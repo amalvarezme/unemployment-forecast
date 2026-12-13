@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "kind": "experiments",
+  "claim": "Only simulations can test whether a reported mechanism sign is correct.",
+  "focal": "run",
+  "nodes": [
+    {
+      "id": "data",
+      "label": "Archived series and simulations",
+      "role": "state",
+      "row": "spine"
+    },
+    {
+      "id": "run",
+      "label": "Compare matched predictions",
+      "role": "focal",
+      "row": "spine"
+    },
+    {
+      "id": "test",
+      "label": "Check each claim separately",
+      "role": "operator",
+      "row": "spine"
+    },
+    {
+      "id": "e1",
+      "label": "E1: unemployment forecast error",
+      "role": "evidence",
+      "row": "evidence",
+      "under": "data"
+    },
+    {
+      "id": "e2",
+      "label": "E2: recovery of internal signs",
+      "role": "evidence",
+      "row": "evidence",
+      "under": "run"
+    },
+    {
+      "id": "e3",
+      "label": "E3: risk and coverage by input",
+      "role": "evidence",
+      "row": "evidence",
+      "under": "test"
+    }
+  ],
+  "edges": [
+    {
+      "from": "data",
+      "to": "run",
+      "semantics": "data",
+      "prominence": "primary"
+    },
+    {
+      "from": "run",
+      "to": "test",
+      "semantics": "data",
+      "prominence": "primary"
+    },
+    {
+      "from": "data",
+      "to": "e1",
+      "semantics": "data",
+      "prominence": "secondary"
+    },
+    {
+      "from": "run",
+      "to": "e2",
+      "semantics": "data",
+      "prominence": "secondary"
+    },
+    {
+      "from": "test",
+      "to": "e3",
+      "semantics": "data",
+      "prominence": "secondary"
+    }
+  ],
+  "sources": [
+    "Experimental_AGREED.md",
+    "experiments/experiments-retrospective-unemployment-forecasting-and-selective-shapley-v01.md"
+  ]
+}
