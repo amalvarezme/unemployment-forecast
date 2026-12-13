@@ -43,14 +43,18 @@ class ImplicitCore(nn.Module):
         r, aux = self.rate(x, xp, w, collect)
         return x + h * r, aux
 
+    def fixed_point(self, x, w, h):
+        return lambda xp: self.phi(x, xp, w, h)[0]
+
     def substep(self, x, w, h, collect=False):
         # explicit Euler predictor
         with torch.no_grad():
-            xp = self.phi(x, x, w, h)[0]
+            update = self.fixed_point(x, w, h)
+            xp = update(x)
             its, ratio = 0, float("nan")
             prev = None
             for its in range(1, self.max_iter + 1):
-                xn = self.phi(x, xp, w, h)[0]
+                xn = update(xp)
                 err = (xn - xp).abs().amax(-1)
                 if prev is not None and prev.max() > 0:
                     ratio = float((err.max() / prev.max()).item())
@@ -112,15 +116,23 @@ class PHCore(ImplicitCore):
         t = self._psi_hidden(x)
         return self.nu * torch.nn.functional.softplus(t @ self.psi_w2 + self.psi_b2)
 
-    def H(self, x):
-        return 0.5 * torch.einsum("bi,ij,bj->b", x, self.M(), x) + self.psi(x)
+    def H(self, x, matrix=None):
+        matrix = self.M() if matrix is None else matrix
+        return 0.5 * ((x @ matrix) * x).sum(-1) + self.psi(x)
 
-    def gradH(self, x):
+    def fixed_point(self, x, w, h):
+        # Keep constants local to a single solve. Differentiable iterations
+        # and final residual checks always recompute from live parameters.
+        matrix = self.M()
+        fixed = (matrix, self.H(x, matrix))
+        return lambda xp: x + h * self.rate(x, xp, w, fixed=fixed)[0]
+
+    def gradH(self, x, matrix=None):
         t = self._psi_hidden(x)
         s = t @ self.psi_w2 + self.psi_b2
         coef = self.nu * torch.sigmoid(s)                                    # d softplus / ds
         gpsi = (coef[:, None] * (self.psi_w2 * (1 - t ** 2))) @ self.psi_W1  # B x D
-        return x @ self.M() + gpsi
+        return x @ (self.M() if matrix is None else matrix) + gpsi
 
     def mats(self, xb):
         h = torch.tanh(self.l1(xb))
@@ -133,22 +145,23 @@ class PHCore(ImplicitCore):
         R = Lm @ Lm.transpose(-1, -2) + self.eps * torch.eye(D, device=Lm.device, dtype=Lm.dtype)
         return J, R, G
 
-    def dgrad(self, x, xp):
+    def dgrad(self, x, xp, fixed=None):
         """Midpoint discrete gradient (Ec. 3). Returns (gradbar, fallback_mask)."""
         xb = 0.5 * (x + xp)
         dx = xp - x
-        g1 = self.gradH(xb)
+        matrix, energy = fixed if fixed is not None else (None, None)
+        g1 = self.gradH(xb, matrix)
         n2 = (dx * dx).sum(-1)
         fb = n2.sqrt() < self.rho
-        num = self.H(xp) - self.H(x) - (g1 * dx).sum(-1)
+        num = self.H(xp, matrix) - (self.H(x) if energy is None else energy) - (g1 * dx).sum(-1)
         corr = torch.where(fb, torch.zeros_like(n2), num / torch.clamp(n2, min=self.rho ** 2))
         return g1 + corr[:, None] * dx, fb
 
-    def rate(self, x, xp, w, collect=False):
+    def rate(self, x, xp, w, collect=False, *, fixed=None):
         xb = 0.5 * (x + xp)
-        gbar, fb = self.dgrad(x, xp)
+        gbar, fb = self.dgrad(x, xp, fixed)
         J, R, G = self.mats(xb)
-        r = torch.einsum("bij,bj->bi", J - R, gbar) + torch.einsum("bij,bj->bi", G, w)
+        r = torch.bmm(J-R, gbar.unsqueeze(2)).squeeze(2) + torch.bmm(G, w.unsqueeze(2)).squeeze(2)
         if not collect:
             return r, None
         power = gbar.unsqueeze(-1).mul(G).sum(-2) * w                        # P_k = gbar' g_k w_k
