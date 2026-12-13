@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "stage": "poc",
+  "protocol": "experiments/experiments-retrospective-unemployment-forecasting-and-selective-shapley-v01.md",
+  "generated_at": "2026-12-13T16:01:21Z",
+  "summary": "This is a pipeline rehearsal, not a test of comparative accuracy. The three matched neural arms returned forecasts at the selected Colombian endpoints. Forecasts, loss traces, solver checks and two reference choices for output Shapley are available. The calendar is too sparse for the registered monthly inference or adaptive coverage. No other country, synthetic recovery test or sign calibration was evaluated. Do not interpret the observed-data attributions as causal effects.",
+  "discussion_type": [
+    "comparative",
+    "sensitivity",
+    "interpretability",
+    "cost"
+  ],
+  "metrics": [
+    {
+      "name": "MASE",
+      "role": "primary",
+      "why": "Compare absolute errors on the frozen initial seasonal scale within track.",
+      "source": "Results/e1/tables/forecasts.json"
+    },
+    {
+      "name": "MAE",
+      "role": "secondary",
+      "why": "Keep error interpretable in percentage points.",
+      "source": "Results/e1/tables/forecasts.json"
+    },
+    {
+      "name": "CRPS",
+      "role": "secondary",
+      "why": "Check the predictive mixture, not just its mean.",
+      "source": "Results/e1/tables/forecasts.json"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "experiment": "E1",
+      "proposal_hypotheses": [
+        "H1"
+      ],
+      "statement": "the deep port-Hamiltonian (pH) forecaster has lower average scaled error than both matched neural controls at 6, 9 and 12 months. The monthly estimand is the archived Colombian series only. The two quarterly tracks are separate descriptive contrasts.",
+      "metric": "MASE",
+      "test": "Paired moving-block test, Holm adjustment and 90% MCS (not estimable)",
+      "criterion": "pH remains in the MCS, both matched controls are excluded, and both contrasts are negative with adjusted p below 0.05. One decisive favorable contrast is partial support; a decisive opposite effect contradicts the affected comparison. No decisive evidence, missing support, an incomplete comparison or invalid inference is inconclusive, not equivalence. Publish all horizon-specific directions even if they disagree with the average. The quarterly tracks never change the primary verdict.",
+      "observed": "All scheduled pilot fits completed. The inference and coverage records explicitly flag insufficient support.",
+      "evidence": [
+        "Results/e1/summary.json",
+        "Results/e1/tables/intervals.json",
+        "Results/e1/tables/forecasts.json",
+        "Results/e1/tables/sensitivity.json"
+      ],
+      "verdict": "inconclusive",
+      "rationale": "The primary estimand requires a consecutive monthly calendar, not two separated endpoints or quarterly replications. Some output signs change between the two references."
+    },
+    {
+      "id": "H2",
+      "experiment": "E2",
+      "proposal_hypotheses": [
+        "H2"
+      ],
+      "statement": "on identical fine abstentions, the internal sum yields fewer unsupported signs than selecting by mean internal magnitude at the same reporting count. It is a coarser explanation, not a recovered interaction sign.",
+      "metric": "Matched unsupported-share reduction",
+      "test": "Paired exact block sign test with Holm adjustment (not run)",
+      "criterion": "positive median improvement with Holm-adjusted p below 0.05, positive lower confidence bound and mean correct recovery at least 50%. Require defined matched risk in every block. Directional evidence with recovery below the floor is partial; adjudicate a clear adverse contrast as not supported. If all reporting ceases, inference lacks support or numerical checks fail, the comparison is inconclusive. Do not treat an accounting identity as empirical evidence of recovery.",
+      "observed": "No simulator-only signs are observed in this rehearsal.",
+      "evidence": [],
+      "verdict": "inconclusive",
+      "rationale": "E2 requires independent synthetic systems and an oracle. An output Shapley identity does not establish internal recovery."
+    },
+    {
+      "id": "H3",
+      "experiment": "E3",
+      "proposal_hypotheses": [
+        "H3"
+      ],
+      "statement": "port-specific calibration increases useful recovery over unanimity subject to minimum reporting and empirical risk targets in every prespecified input-by-horizon group. The sign references exist only in simulation.",
+      "metric": "Useful recovery gain by input and horizon",
+      "test": "Paired exact block sign tests with Holm adjustment (not run)",
+      "criterion": "in each input-by-horizon group require positive eligibility and reports in all 20 test blocks, mean coverage and useful recovery each at least 10%, mean unsupported share at most 10%, and positive recovery gain with Holm-adjusted p below 0.05 and positive lower bound. Report the matched-count magnitude selector for each rule as a descriptive check. A group without releases cannot pass; risk stays undefined. Report each breach, including individual blocks above the target. Full support requires all nine groups. Some passing groups give partial support only; measurable risk breaches contradict the corresponding group claim. Undefined denominators or inadequate evidence are inconclusive, never a pass. A pooled gain does not change these judgments.",
+      "observed": "No disjoint calibration and test systems were generated.",
+      "evidence": [],
+      "verdict": "inconclusive",
+      "rationale": "Reference sensitivity on observed paths cannot establish the risk of issuing a sign on a new system."
+    }
+  ],
+  "novelty": {
+    "claim": "Joint evaluation of structured forecasts, coarsened attribution and selective sign reporting.",
+    "verdict": "not_justified",
+    "evidence": [
+      "Results/e1/summary.json",
+      "Results/e1/tables/sensitivity.json"
+    ],
+    "rationale": "Not established by this rehearsal. It verifies execution and reference sensitivity, not the comparative gain or simulated recovery and transfer claims. Lack of evidence is not a negative hypothesis test."
+  },
+  "qualitative": [],
+  "qualitative_not_applicable": "The rehearsal checks output attribution numerically in tables. No qualitative interpretation of selected pilot paths is warranted. The registered illustrative plots remain due at campaign scale.",
+  "limitations": [
+    "Only Colombia and two endpoints per track; the quarterly tracks overlap.",
+    "No certified first-release vintages. ETS and automatic ARIMA require R forecast, which was unavailable. NHITS is optional and was not run.",
+    "The matched B control uses an additive input map after the earlier state-dependent control failed the contraction screen. The pH ports remain state dependent.",
+    "Neither the synthetic oracle nor selective reporting is tested by this E1-only pilot."
+  ],
+  "next_steps": [
+    "Verify the pilot and confirm full-run placement separately.",
+    "Complete reference implementation checks and full calendar support before making comparative claims.",
+    "Run independent E2 and E3 simulations before assessing the signed mechanism and selective reporting claims."
+  ],
+  "available_evidence": {
+    "figures": [],
+    "tables": [
+      "Results/e1/summary.json",
+      "Results/e1/tables/failures.json",
+      "Results/e1/tables/forecasts.json",
+      "Results/e1/tables/intervals.json",
+      "Results/e1/tables/sensitivity.json"
+    ],
+    "qualitative": [],
+    "significance": []
+  }
+}
