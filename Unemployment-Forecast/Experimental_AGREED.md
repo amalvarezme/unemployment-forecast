@@ -1,0 +1,8 @@
+# Agreed
+
+## Ladder
+- [ ] Complete E2 and E3 under v01; use local execution only and require the complete conservative estimate to be below seven hours before launching all experiments.
+
+<!-- position revision=experiments-retrospective-unemployment-forecasting-and-selective-shapley-v01.md sha256=fe9e8b955e78ebb83e6489654737e0378bb4a1fa51fed6e75735266aa021b077 derivedAt=2026-12-13T16:55:02Z session=01a26fa4-7e40-7112-beb5-2a650c00cb3e target=pilot documents=W3sibGFiZWwiOiJwcm9wb3NhbCIsInJldmlzaW9uIjoicmVzZWFyY2gtY29uY2VwdC1oYW1pbHRvbmlhbi1pbmZvcm1lZC1uZXVyYWwtZm9yZWNhc3Rpbmctb2YtdW5lbXBsb3ltZW50LXIwOC5tZCIsInJldmlzaW9uU2hhMjU2IjoiNjhhNDc0M2JmMjA0Y2Y5NmYzNzM5M2RiZmNhN2M4NjI5ODZmYzU0ZjBmZTExMDkwNzFlZjM5MmFiYmFhNjIwYyJ9XQ== -->
+- [x] 1. Verify the optimized local E1 rehearsal against the approved pilot tables. `@notebook Notebooks/probe.ipynb`
+<!-- /position -->
