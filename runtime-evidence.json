@@ -1,0 +1,706 @@
+{
+  "scope": "Development-only timing, not campaign evidence",
+  "date": "2026-12-13",
+  "baseline": "2c355156f060dec5124e609b3e884a55ecf2ad96",
+  "e1_code": "9c642a1c61d8071c5ab33531a8decb7d5f051c32",
+  "ph_parity": [
+    {
+      "track": "COL-M",
+      "origin": "2020-12",
+      "baseline_seconds": 25.529215965012554,
+      "optimized_seconds": 18.378129224991426,
+      "speedup": 1.3891085241851902,
+      "changed": [],
+      "grad_max_abs_diff": 0.0
+    },
+    {
+      "track": "four-Q",
+      "origin": "2020-Q4",
+      "baseline_seconds": 12.775807477999479,
+      "optimized_seconds": 8.965429289994063,
+      "speedup": 1.4250078902811736,
+      "changed": [],
+      "grad_max_abs_diff": 0.0
+    },
+    {
+      "track": "six-Q",
+      "origin": "2018-Q4",
+      "baseline_seconds": 22.345962151011918,
+      "optimized_seconds": 15.267816517996835,
+      "speedup": 1.4635990761790834,
+      "changed": [],
+      "grad_max_abs_diff": 0.0
+    }
+  ],
+  "original_pilot_seconds": 228.212465952005,
+  "paired_pilot": {
+    "measured_units": 36,
+    "resumed": 0,
+    "seconds": 168.15314670602675,
+    "stamp": "faef7643cf13206bc6776bf62225dc3b92392ead802cf602280c3e6678d2edb2",
+    "workers": 12
+  },
+  "identical_tables": {
+    "intervals": true,
+    "forecasts": true,
+    "failures": true,
+    "sensitivity": true
+  },
+  "mixed_probe": {
+    "workers": 12,
+    "wall": 127.21628419600893,
+    "reference_wall": 30.5653671619948,
+    "units": [
+      {
+        "label": {
+          "iso": "MEX",
+          "track": "six-Q",
+          "variant": "lag1",
+          "origin": "2018-Q3",
+          "cutoff": "2018-Q2"
+        },
+        "seed": 3,
+        "failures": {},
+        "times": {
+          "ph": 9.171154618030414,
+          "a": 1.8897557930031326,
+          "b": 4.371049982990371
+        }
+      },
+      {
+        "label": {
+          "iso": "ALB",
+          "track": "six-Q",
+          "variant": "price_check",
+          "origin": "2017-Q3",
+          "cutoff": "2017-Q3"
+        },
+        "seed": 2,
+        "failures": {},
+        "times": {
+          "ph": 10.28390034599579,
+          "a": 2.3170927980099805,
+          "b": 4.724290014011785
+        }
+      },
+      {
+        "label": {
+          "iso": "CHL",
+          "track": "four-Q",
+          "variant": "lag1",
+          "origin": "2019-Q2",
+          "cutoff": "2019-Q1"
+        },
+        "seed": 4,
+        "failures": {},
+        "times": {
+          "ph": 14.870132205018308,
+          "a": 2.7522579899814446,
+          "b": 6.22649182198802
+        }
+      },
+      {
+        "label": {
+          "iso": "PER",
+          "track": "four-Q",
+          "variant": "lag2",
+          "origin": "2019-Q2",
+          "cutoff": "2018-Q4"
+        },
+        "seed": 0,
+        "failures": {},
+        "times": {
+          "ph": 14.584225591999711,
+          "a": 3.3249813559814356,
+          "b": 7.254352384014055
+        }
+      },
+      {
+        "label": {
+          "iso": "PER",
+          "track": "four-Q",
+          "variant": "lag1",
+          "origin": "2017-Q3",
+          "cutoff": "2017-Q2"
+        },
+        "seed": 1,
+        "failures": {},
+        "times": {
+          "ph": 23.275205978978192,
+          "a": 2.028515323996544,
+          "b": 4.4201196460053325
+        }
+      },
+      {
+        "label": {
+          "iso": "PER",
+          "track": "four-Q",
+          "variant": "lag2",
+          "origin": "2020-Q3",
+          "cutoff": "2020-Q1"
+        },
+        "seed": 0,
+        "failures": {},
+        "times": {
+          "ph": 11.471012002031785,
+          "a": 2.222366689966293,
+          "b": 5.259663578995969
+        }
+      },
+      {
+        "label": {
+          "iso": "COL",
+          "track": "COL-M",
+          "variant": "price_check",
+          "origin": "2014-08",
+          "cutoff": "2014-08"
+        },
+        "seed": 0,
+        "failures": {},
+        "times": {
+          "ph": 22.909768114011968,
+          "a": 3.7724421809834894,
+          "b": 9.331151455990039
+        }
+      },
+      {
+        "label": {
+          "iso": "COL",
+          "track": "COL-M",
+          "variant": "lag1",
+          "origin": "2016-12",
+          "cutoff": "2016-11"
+        },
+        "seed": 2,
+        "failures": {},
+        "times": {
+          "ph": 21.282622722006636,
+          "a": 4.4134095540212,
+          "b": 11.431429618009133
+        }
+      },
+      {
+        "label": {
+          "iso": "COL",
+          "track": "four-Q",
+          "variant": "lag2",
+          "origin": "2017-Q3",
+          "cutoff": "2017-Q1"
+        },
+        "seed": 1,
+        "failures": {},
+        "times": {
+          "ph": 27.220668142021168,
+          "a": 3.375519749999512,
+          "b": 7.180098590994021
+        }
+      },
+      {
+        "label": {
+          "iso": "ALB",
+          "track": "six-Q",
+          "variant": "price_check",
+          "origin": "2018-Q1",
+          "cutoff": "2018-Q1"
+        },
+        "seed": 4,
+        "failures": {},
+        "times": {
+          "ph": 8.18154437301564,
+          "a": 1.375055083015468,
+          "b": 3.469295261980733
+        }
+      },
+      {
+        "label": {
+          "iso": "COL",
+          "track": "four-Q",
+          "variant": "price_check",
+          "origin": "2019-Q1",
+          "cutoff": "2019-Q1"
+        },
+        "seed": 4,
+        "failures": {},
+        "times": {
+          "ph": 36.88392309198389,
+          "a": 2.367928817984648,
+          "b": 4.912830356974155
+        }
+      },
+      {
+        "label": {
+          "iso": "MKD",
+          "track": "four-Q",
+          "variant": "lag1",
+          "origin": "2020-Q2",
+          "cutoff": "2020-Q1"
+        },
+        "seed": 3,
+        "failures": {},
+        "times": {
+          "ph": 12.177303450007457,
+          "a": 2.4684689010027796,
+          "b": 5.728095964004751
+        }
+      },
+      {
+        "label": {
+          "iso": "COL",
+          "track": "COL-M",
+          "variant": "price_check",
+          "origin": "2020-06",
+          "cutoff": "2020-06"
+        },
+        "seed": 3,
+        "failures": {},
+        "times": {
+          "ph": 32.82042250595987,
+          "a": 4.12754059501458,
+          "b": 9.315350632998161
+        }
+      },
+      {
+        "label": {
+          "iso": "COL",
+          "track": "COL-M",
+          "variant": "lag1",
+          "origin": "2015-10",
+          "cutoff": "2015-09"
+        },
+        "seed": 5,
+        "failures": {},
+        "times": {
+          "ph": 29.339278706989717,
+          "a": 5.973388572019758,
+          "b": 12.907725157012464
+        }
+      },
+      {
+        "label": {
+          "iso": "MKD",
+          "track": "four-Q",
+          "variant": "lag1",
+          "origin": "2018-Q1",
+          "cutoff": "2017-Q4"
+        },
+        "seed": 0,
+        "failures": {},
+        "times": {
+          "ph": 9.544480704003945,
+          "a": 1.875828217016533,
+          "b": 4.322815666993847
+        }
+      },
+      {
+        "label": {
+          "iso": "COL",
+          "track": "COL-M",
+          "variant": "lag1",
+          "origin": "2020-06",
+          "cutoff": "2020-05"
+        },
+        "seed": 5,
+        "failures": {},
+        "times": {
+          "ph": 31.354477503016824,
+          "a": 5.761950981017435,
+          "b": 13.400534071988659
+        }
+      },
+      {
+        "label": {
+          "iso": "COL",
+          "track": "four-Q",
+          "variant": "lag2",
+          "origin": "2018-Q4",
+          "cutoff": "2018-Q2"
+        },
+        "seed": 3,
+        "failures": {},
+        "times": {
+          "ph": 12.549411821004469,
+          "a": 2.336167498026043,
+          "b": 5.360160095995525
+        }
+      },
+      {
+        "label": {
+          "iso": "ALB",
+          "track": "six-Q",
+          "variant": "price_check",
+          "origin": "2017-Q1",
+          "cutoff": "2017-Q1"
+        },
+        "seed": 4,
+        "failures": {},
+        "times": {
+          "ph": 12.540511595987482,
+          "a": 2.0769421420118306,
+          "b": 4.828462348028552
+        }
+      },
+      {
+        "label": {
+          "iso": "COL",
+          "track": "COL-M",
+          "variant": "price_check",
+          "origin": "2015-10",
+          "cutoff": "2015-10"
+        },
+        "seed": 1,
+        "failures": {},
+        "times": {
+          "ph": 28.891957199026365,
+          "a": 5.857341363007436,
+          "b": 12.608984093996696
+        }
+      },
+      {
+        "label": {
+          "iso": "COL",
+          "track": "COL-M",
+          "variant": "price_check",
+          "origin": "2018-02",
+          "cutoff": "2018-02"
+        },
+        "seed": 5,
+        "failures": {},
+        "times": {
+          "ph": 22.921838273992762,
+          "a": 3.8609402460278943,
+          "b": 9.061636130994884
+        }
+      },
+      {
+        "label": {
+          "iso": "CHL",
+          "track": "four-Q",
+          "variant": "price_check",
+          "origin": "2018-Q3",
+          "cutoff": "2018-Q3"
+        },
+        "seed": 2,
+        "failures": {},
+        "times": {
+          "ph": 13.990907105995575,
+          "a": 2.7945948659908026,
+          "b": 5.708588248002343
+        }
+      },
+      {
+        "label": {
+          "iso": "PER",
+          "track": "six-Q",
+          "variant": "lag1",
+          "origin": "2017-Q1",
+          "cutoff": "2016-Q4"
+        },
+        "seed": 5,
+        "failures": {},
+        "times": {
+          "ph": 20.07809459400596,
+          "a": 2.5680291450116783,
+          "b": 6.1725601160142105
+        }
+      },
+      {
+        "label": {
+          "iso": "COL",
+          "track": "four-Q",
+          "variant": "price_check",
+          "origin": "2020-Q2",
+          "cutoff": "2020-Q2"
+        },
+        "seed": 0,
+        "failures": {},
+        "times": {
+          "ph": 23.79989945300622,
+          "a": 1.7573897870024666,
+          "b": 3.8868798519542906
+        }
+      },
+      {
+        "label": {
+          "iso": "COL",
+          "track": "four-Q",
+          "variant": "lag2",
+          "origin": "2020-Q1",
+          "cutoff": "2019-Q3"
+        },
+        "seed": 3,
+        "failures": {},
+        "times": {
+          "ph": 16.42518673700397,
+          "a": 3.2300000810064375,
+          "b": 7.599018382985378
+        }
+      },
+      {
+        "label": {
+          "iso": "COL",
+          "track": "COL-M",
+          "variant": "price_check",
+          "origin": "2019-04",
+          "cutoff": "2019-04"
+        },
+        "seed": 2,
+        "failures": {},
+        "times": {
+          "ph": 27.04346553698997,
+          "a": 3.893944959010696,
+          "b": 9.094419778964948
+        }
+      },
+      {
+        "label": {
+          "iso": "COL",
+          "track": "COL-M",
+          "variant": "lag2",
+          "origin": "2019-04",
+          "cutoff": "2019-02"
+        },
+        "seed": 2,
+        "failures": {},
+        "times": {
+          "ph": 34.398592768004164,
+          "a": 6.807022853958188,
+          "b": 13.72850244003348
+        }
+      },
+      {
+        "label": {
+          "iso": "COL",
+          "track": "COL-M",
+          "variant": "lag2",
+          "origin": "2018-02",
+          "cutoff": "2017-12"
+        },
+        "seed": 1,
+        "failures": {},
+        "times": {
+          "ph": 28.759882478014333,
+          "a": 4.753325264988234,
+          "b": 10.340294351015473
+        }
+      },
+      {
+        "label": {
+          "iso": "PER",
+          "track": "four-Q",
+          "variant": "lag2",
+          "origin": "2018-Q1",
+          "cutoff": "2017-Q3"
+        },
+        "seed": 1,
+        "failures": {},
+        "times": {
+          "ph": 11.434010630007833,
+          "a": 2.253786906017922,
+          "b": 5.2685908889980055
+        }
+      },
+      {
+        "label": {
+          "iso": "COL",
+          "track": "COL-M",
+          "variant": "lag1",
+          "origin": "2018-02",
+          "cutoff": "2018-01"
+        },
+        "seed": 1,
+        "failures": {},
+        "times": {
+          "ph": 32.06673112799763,
+          "a": 6.106632226961665,
+          "b": 13.179378428991186
+        }
+      },
+      {
+        "label": {
+          "iso": "COL",
+          "track": "COL-M",
+          "variant": "lag1",
+          "origin": "2014-08",
+          "cutoff": "2014-07"
+        },
+        "seed": 0,
+        "failures": {},
+        "times": {
+          "ph": 29.579176831030054,
+          "a": 3.92637425599969,
+          "b": 8.955565462994855
+        }
+      },
+      {
+        "label": {
+          "iso": "COL",
+          "track": "COL-M",
+          "variant": "lag1",
+          "origin": "2019-04",
+          "cutoff": "2019-03"
+        },
+        "seed": 2,
+        "failures": {},
+        "times": {
+          "ph": 25.133964006992755,
+          "a": 4.133829295984469,
+          "b": 8.597564898984274
+        }
+      },
+      {
+        "label": {
+          "iso": "COL",
+          "track": "COL-M",
+          "variant": "lag2",
+          "origin": "2015-10",
+          "cutoff": "2015-08"
+        },
+        "seed": 4,
+        "failures": {},
+        "times": {
+          "ph": 31.80714994997834,
+          "a": 6.747768554021604,
+          "b": 10.537852480018046
+        }
+      },
+      {
+        "label": {
+          "iso": "COL",
+          "track": "COL-M",
+          "variant": "price_check",
+          "origin": "2016-12",
+          "cutoff": "2016-12"
+        },
+        "seed": 3,
+        "failures": {},
+        "times": {
+          "ph": 22.306464104010956,
+          "a": 3.7531904529896565,
+          "b": 10.024964659998659
+        }
+      },
+      {
+        "label": {
+          "iso": "COL",
+          "track": "COL-M",
+          "variant": "lag2",
+          "origin": "2020-06",
+          "cutoff": "2020-04"
+        },
+        "seed": 5,
+        "failures": {},
+        "times": {
+          "ph": 35.72789218800608,
+          "a": 5.8934518129972275,
+          "b": 9.533049413992558
+        }
+      },
+      {
+        "label": {
+          "iso": "COL",
+          "track": "COL-M",
+          "variant": "lag2",
+          "origin": "2014-08",
+          "cutoff": "2014-06"
+        },
+        "seed": 5,
+        "failures": {},
+        "times": {
+          "ph": 26.62805841700174,
+          "a": 4.913600200001383,
+          "b": 8.978511804016307
+        }
+      },
+      {
+        "label": {
+          "iso": "COL",
+          "track": "COL-M",
+          "variant": "lag2",
+          "origin": "2016-12",
+          "cutoff": "2016-10"
+        },
+        "seed": 4,
+        "failures": {},
+        "times": {
+          "ph": 29.22740174201317,
+          "a": 5.039352068968583,
+          "b": 8.645674605970271
+        }
+      }
+    ]
+  },
+  "mean_costs_monthly_quarterly": {
+    "price_check": [
+      40.26597038066151,
+      24.316672590158607
+    ],
+    "lag1": [
+      44.59067223700307,
+      22.32339335300882
+    ],
+    "lag2": [
+      47.07789723216653,
+      24.72487018784159
+    ]
+  },
+  "country_origins_monthly_quarterly": {
+    "price_check": [
+      84,
+      122
+    ],
+    "lag1": [
+      84,
+      112
+    ],
+    "lag2": [
+      83,
+      60
+    ]
+  },
+  "block_proxies": {
+    "main": {
+      "train_seconds": 23.039357594010653,
+      "calibration_systems": 6.797016391996294,
+      "selection": 0.018077799992170185,
+      "test_systems": 6.790444648009725,
+      "policy_replay": 0.01764312799787149,
+      "seconds": 36.66254064399982
+    },
+    "rotate": {
+      "train_seconds": 21.72921171199414,
+      "test_systems": 11.685661647003144,
+      "seconds": 33.41487496200716
+    },
+    "linear": {
+      "train_seconds": 16.229274026991334,
+      "test_systems": 6.241387197020231,
+      "seconds": 22.470661224011565
+    }
+  },
+  "scenarios": [
+    {
+      "name": "mixed",
+      "neural_seconds": 11254.740268669295,
+      "r_seconds": 462.7256973135324,
+      "simulation_proxy_seconds": 1850.961536600371,
+      "subtotal_seconds": 13568.427502583198,
+      "upper_seconds": 16282.113003099836
+    },
+    {
+      "name": "paired",
+      "neural_seconds": 17010.05100078044,
+      "r_seconds": 462.7256973135324,
+      "simulation_proxy_seconds": 1850.961536600371,
+      "subtotal_seconds": 19323.738234694345,
+      "upper_seconds": 23188.485881633213
+    }
+  ],
+  "margin": 0.2,
+  "limit_seconds": 21600,
+  "launch": false,
+  "caveats": [
+    "Simulation proxies use the development routines, not a full v01 run.",
+    "Final inference, shear checks, figures and report costs not included.",
+    "One timing sample per design; no guaranteed end time."
+  ]
+}
