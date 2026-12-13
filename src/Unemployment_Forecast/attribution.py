@@ -8,9 +8,10 @@ __provenance__ = {
 }
 
 import math
+from time import perf_counter
 from itertools import permutations, product
 import numpy as np
-from .simulation import AXIS, DT, Student, rotate
+from .simulation import AXIS, DT, HORIZONS, Student, rotate
 
 import torch
 
@@ -89,36 +90,54 @@ def _orders(values):
     return result/24
 
 
-def _gradient(net, x, xp):
+def _gradient(net, x, xp, change=None):
     mid, dx = (x+xp)/2, xp-x
     with torch.enable_grad():
         q, = torch.autograd.grad(net.decode(mid.requires_grad_()).sum(), mid)
     norm = dx.square().sum(-1)
-    diff = net.decode(xp)-net.decode(x)-(q*dx).sum(-1)
+    if change is None:
+        change = net.decode(xp)-net.decode(x)
+    diff = change-(q*dx).sum(-1)
     return q + dx*torch.where(norm > 1e-24, diff/norm.clamp_min(1e-24), 0.)[:, None]
 
 
+def _snapshots(horizons):
+    leads = tuple(horizons)
+    if not leads or leads != tuple(sorted(set(leads))) or any(h not in range(1, 13) for h in leads):
+        raise ValueError("expected strictly increasing monthly leads in 1..12")
+    return {2*h for h in leads}
+
+
 @torch.no_grad()
-def game(net, inputs, w, order, defects, *, illustrate=False):
+def game(net, inputs, w, order, defects, *, illustrate=False, horizons=HORIZONS, timing=None):
     """All 16 paths, including the null. Integrate components before taking extrema."""
+    snapshots = _snapshots(horizons)
     bits = (np.arange(16)[:, None] >> np.arange(4)) & 1
     masks = bits[:, np.argsort(order, axis=1)]
     paths = (w[None]*torch.from_numpy(masks)).reshape(-1, 4)
     x0 = net.initial(inputs) if isinstance(net, Student) else inputs
     x = x0.repeat(16, 1)
+    previous = net.decode(x)
     acc = x.new_zeros((len(x), 7))
     shots, states, powers, deletions = [], [], [], []
     power, deletion = torch.zeros_like(w), torch.zeros_like(w)
     singleton = (w[:, None, :]*torch.eye(4, dtype=w.dtype)).reshape(-1, 4)
     omitted = torch.from_numpy(15 ^ (1 << np.argsort(order, axis=1)))
     traces = {"empty": [], "full": []}
-    for step in range(1, 25):
+    for step in range(1, max(snapshots)+1):
+        if timing is not None:
+            start = perf_counter()
         xp, aux = net.advance_checked(x, paths)
+        if timing is not None:
+            timing["solver"] = timing.get("solver", 0.) + (perf_counter()-start)
         z, dx = (x+xp)/2, xp-x
         j, r, g = net.fields(z, paths)
-        q = _gradient(net, x, xp)
+        output = net.decode(xp)
+        change = output-previous
+        previous = output
+        q = _gradient(net, x, xp, change)
         energy = (xp.square()-x.square()).sum(1)/2-DT*(z*(g-r)).sum(1)
-        chain = net.decode(xp)-net.decode(x)-(q*dx).sum(1)
+        chain = change-(q*dx).sum(1)
         projected = (q*(dx-DT*(j-r+g))).sum(1)
         check(defects, "state", aux["res_norm"].numpy())
         check(defects, "energy", energy.numpy())
@@ -128,7 +147,6 @@ def game(net, inputs, w, order, defects, *, illustrate=False):
         terms = DT*torch.stack([(q*f).sum(1) for f in (j, -r, g)], 1)
         if illustrate:
             # The same first origin in each endpoint coalition, not a batch maximum.
-            output = net.decode(xp)
             for label, idx in (("empty", 0), ("full", -len(w))):
                 traces[label].append(dict(time=step*DT, output=output[idx].item(),
                     interaction=terms[idx, 0].item(), resistance=terms[idx, 1].item(),
@@ -144,13 +162,13 @@ def game(net, inputs, w, order, defects, *, illustrate=False):
         power += DT*(factual*forcing).sum(1).abs().reshape(-1, 4)
         x = xp
         if step % 2 == 0:
-            outputs = net.decode(x).reshape(16, len(w))
+            outputs = output.reshape(16, len(w))
             deleted = outputs[omitted, torch.arange(len(w))[:, None]]
             deletion += (outputs[-1, :, None]-deleted).abs()
-        if step in (2, 12, 24):
+        if step in snapshots:
             powers.append(power.clone())
             deletions.append(deletion/(step//2))
-            snap = torch.cat((net.decode(x)[:, None], acc), 1).reshape(16, len(w), 8)
+            snap = torch.cat((output[:, None], acc), 1).reshape(16, len(w), 8)
             check(defects, "output", (snap[..., 0]-net.decode(x0)).numpy(), snap[..., 1:4].sum(-1).numpy())
             shots.append(snap.numpy())
             states.append(x.reshape(16, len(w), 2).numpy())
@@ -211,14 +229,15 @@ def _shear(plant, z, q, defects):
     return coef
 
 
-def reference(plant, origin, w, order, defects):
+def reference(plant, origin, w, order, defects, *, horizons=HORIZONS):
     """Independent NumPy midpoint oracle, explicit S/D/L corners and 24 permutations."""
+    snapshots = _snapshots(horizons)
     cols = (w.numpy()[..., None]*plant.ports)[np.arange(len(w))[:, None], order]
     bits = (np.arange(16)[:, None] >> np.arange(4)) & 1
     force = np.einsum("mk,nkj->mnj", bits, cols)
     x = np.broadcast_to(origin.numpy(), force.shape)
     acc, snaps, states = 0., [], []
-    for step in range(1, 25):
+    for step in range(1, max(snapshots)+1):
         xp, z, j, drag, g = plant.advance(x, force)
         dx = xp-x
         q = np.broadcast_to(np.array([1., 0.]), z.shape).copy()
@@ -245,7 +264,7 @@ def reference(plant, origin, w, order, defects):
         parts.append(_shear(plant, z, q, defects))
         acc = acc + DT*np.concatenate(parts, -1)
         x = xp
-        if step in (2, 12, 24):
+        if step in snapshots:
             snaps.append(np.concatenate((plant.readout(x)[..., None], acc), -1))
             states.append(x)
     values = np.stack(snaps, 2)
