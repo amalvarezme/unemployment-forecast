@@ -115,5 +115,32 @@
     ],
     "qualitative": [],
     "significance": []
-  }
+  },
+  "contribution_type": {
+    "type": "Concept & Feasibility",
+    "why": "The E1 pilot completed all 108 fits and showed that some output Shapley signs change with the reference. H1 is inconclusive because only two monthly origins were evaluated; H2 and H3 are inconclusive because the required simulations were not run. The novelty verdict is not_justified: the pilot demonstrates that the forecasting and attribution pipeline runs, not that it improves accuracy or recovers reliable signs.",
+    "affinity": {
+      "General": {
+        "score": 20,
+        "why": "The matched neural comparisons are relevant to forecasting research, but the pilot cannot establish an accuracy gain or assess whether the explanation methods generalize."
+      },
+      "Theory": {
+        "score": 5,
+        "why": "The pilot checks numerical behavior rather than establishing a new theorem or proof technique."
+      },
+      "Use-Inspired": {
+        "score": 55,
+        "why": "The study uses actual Colombian unemployment data and classical references, but two monthly origins and missing ETS and automatic ARIMA comparisons limit the evidence of practical value."
+      },
+      "Concept & Feasibility": {
+        "score": 80,
+        "why": "All three neural arms produced forecasts and the pilot measured attribution sensitivity to two references, demonstrating feasibility for E1 but not for the proposed selective reporting procedure."
+      },
+      "Negative Results": {
+        "score": 5,
+        "why": "No hypothesis was contradicted: insufficient monthly support and unrun simulations explain the inconclusive verdicts, and reference sensitivity alone does not refute the proposed method."
+      }
+    }
+  },
+  "contribution_type_protocol": "experiments/experiments-retrospective-unemployment-forecasting-and-selective-shapley-v01.md"
 }
