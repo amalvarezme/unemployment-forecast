@@ -26,7 +26,7 @@ def references(data):
     for _ in range(max(leads)):
         path.append(float(coef @ [1., path[-1], path[-2], cpi[-1], fx[-1]]))
     return dict(persistence=[float(y[-1])]*len(leads),
-                seasonal=[float(y[h-lag-1]) for h in leads],
+                seasonal=[float(y[(h-1) % lag-lag]) for h in leads],
                 arx=[path[h+1] for h in leads])
 
 

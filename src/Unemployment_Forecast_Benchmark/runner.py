@@ -1,4 +1,4 @@
-"""Run only the reduced, retrospective Colombia rehearsal for r08 / v01."""
+"""Isolated pilot and locked E1 schedules. Default command remains pilot-only."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import fcntl
@@ -15,11 +15,11 @@ import numpy as np
 import torch
 
 from Unemployment_Forecast import data, dynamics, forecast
-from . import benchmark
+from . import benchmark, classical
 
 REPO = Path(__file__).resolve().parents[2]
 PRODUCT = REPO/"Unemployment-Forecast"
-PANEL = REPO.parents[1]/"datasets/panel-r08"
+PANEL = next((p/"datasets/panel-r08" for p in REPO.parents if (p/"datasets/panel-r08/temporal/enrollment/manifest.json").is_file()), REPO.parents[1]/"datasets/panel-r08")
 OUTPUT = PRODUCT/"Results/e1"
 LOCK = "bc3a2436f15d09d76417fce5c10586a877f7f503389d0e43396331ab6884931c"
 # Boundary dates exercise expanding history, not a sample for inference.
@@ -31,7 +31,7 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def windows(root):
+def verify_panel(root):
     root = Path(root)
     folder = root/"temporal/enrollment"
     path = folder/"manifest.json"
@@ -47,6 +47,32 @@ def windows(root):
     for file, record in manifest["outputs"].items():
         if sha(folder/file) != record["sha256"]:
             raise ValueError(f"enrollment drift: {file}")
+
+
+def schedule(root):
+    verify_panel(root)
+    return list(data.calendar(root))
+
+
+SEEDS = tuple(range(801, 807))
+UPDATES = 300
+
+
+def plan(panel):
+    return plan_summary(schedule(panel))
+
+
+def plan_summary(cases):
+    counts = {v: sum(c["variant"] == v for c in cases)
+              for v in ("price_check", "lag1", "lag2")}
+    n = sum(counts.values()) * len(SEEDS)
+    return dict(cases=counts, seeds=list(SEEDS), updates=UPDATES, units=n,
+                fits=n*len(benchmark.ARMS), not_scored={"six-Q/lag2": 7})
+
+
+
+def windows(root):
+    verify_panel(root)
     return [data.window(root, track, "COL", origin)
             for track, dates in CASES.items() for origin in dates]
 
@@ -90,24 +116,40 @@ def run(out=OUTPUT, *, panel=PANEL, workers=1, seeds=tuple(range(6)), steps=300)
         raise ValueError("expected 1–12 workers and 1–300 updates")
     if not seeds or len(set(seeds)) != len(seeds) or not set(seeds) <= set(range(6)):
         raise ValueError("use distinct development seeds 0–5 only")
+    return _locked(out, panel, workers, seeds, steps, False)
+
+
+def run_e1(out, *, panel=PANEL, workers=12):
+    """Execute the locked E1 design, never the synthetic studies or a subset."""
+    if not 1 <= workers <= 12:
+        raise ValueError("expected 1–12 workers")
+    if Path(out).resolve().is_relative_to(PRODUCT.resolve()):
+        raise ValueError("the E1 output must be separate from the approved pilot")
+    return _locked(out, panel, workers, SEEDS, UPDATES, True)
+
+
+def _locked(out, panel, workers, seeds, steps, full):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     fd = os.open(out, os.O_DIRECTORY | os.O_RDONLY)
     try:
         fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        return _run(out, panel, workers, seeds, steps)
+        return _run(out, panel, workers, seeds, steps, full)
     finally:
         os.close(fd)
 
 
-def _run(out, panel, workers, seeds, steps):
+def _run(out, panel, workers, seeds, steps, full):
     torch.set_num_threads(1)
-    cases = windows(panel)
+    cases = schedule(panel) if full else windows(panel)
     widths, counts = forecast.matched_widths()
     sources = {str(f.relative_to(REPO)): sha(f) for f in sorted((REPO/"src").glob("*/*.py"))}
     stamp = dict(enrollment=LOCK, sources=sources, ladder=dynamics.LADDER, dtype=str(dynamics.DTYPE), seeds=list(seeds), steps=steps, cpu=platform.machine(),
                  torch=str(torch.__version__), numpy=np.__version__, python=platform.python_version(),
                  widths=widths, parameters=counts, threads=1, schedule=CASES, scope="pilot")
+    if full:
+        stamp.update(scope="v01-e1", schedule=plan_summary(cases),
+                     reference_version=classical.VERSION, r_packages=sha(REPO/"tools/forecast-sha256.txt"))
     identity = digest(stamp)
     manifest = out/"manifest.json"
     if manifest.exists():
@@ -116,12 +158,34 @@ def _run(out, panel, workers, seeds, steps):
     elif any(out.iterdir()):
         raise ValueError("unidentified pilot directory")
     publish(manifest, stamp)
+    start = time.perf_counter()
+    if full:
+        # Cache deterministic controls once per variant/series/cutoff, never per seed.
+        for offset in range(0, len(cases), 32):
+            block = cases[offset:offset+32]
+            file = out/"references"/f"{offset}.json"
+            if file.exists():
+                cached = json.loads(file.read_text())
+                if cached["stamp"] != identity or cached["offset"] != offset or cached["digest"] != digest(
+                        [identity, offset, cached["rows"]]):
+                    raise ValueError("invalid reference checkpoint")
+                rows = cached["rows"]
+            else:
+                rows = list(classical.predict(block))
+                publish(file, dict(offset=offset, stamp=identity, rows=rows,
+                                   digest=digest([identity, offset, rows])))
+            for case, refs in zip(block, rows, strict=True):
+                case["classical"] = refs
     jobs = {}
     for case in cases:
         label = {k:case[k] for k in ("track","iso","origin","series","cutoff")}
+        if full:
+            label["variant"] = case["variant"]
         prefix = {k:case[k] for k in ("leads","raw","z","constant")}
         for seed in seeds:
             key = f"{label['track']}-{label['iso']}-{label['origin']}-s{seed}"
+            if full:
+                key = case["variant"]+"-"+key
             if key in jobs:
                 raise ValueError("duplicate pilot key")
             jobs[key] = (prefix, label, seed, steps, widths)
@@ -143,7 +207,6 @@ def _run(out, panel, workers, seeds, steps):
         done[key] = result
 
     pending = [k for k in jobs if k not in done]
-    start = time.perf_counter()
     if pending and workers > 1:
         with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context("spawn")) as pool:
             tasks = {pool.submit(measure, *jobs[k]): k for k in pending}
@@ -153,7 +216,7 @@ def _run(out, panel, workers, seeds, steps):
         for key in pending:
             save(key, measure(*jobs[key]))
     rows = [done[k] for k in jobs]
-    summary, tables = benchmark.reduce(cases, rows)
+    summary, tables = benchmark.reduce(cases, rows, full=full)
     for name, records in tables.items():
         publish(out/"tables"/(name+".json"), records)
     history = [h for r in rows for arm in sorted(r["members"]) for h in r["members"][arm]["history"]]
@@ -172,14 +235,24 @@ def _run(out, panel, workers, seeds, steps):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--out", type=Path, default=OUTPUT, help="new or matching pilot output directory")
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--plan-e1", action="store_true", help="validate the v01 calendar and print counts without fitting")
+    mode.add_argument("--e1", action="store_true", help="run every v01 E1 case; requires explicit output outside pilot")
+    cli.add_argument("--out", type=Path, help="new or matching output directory (default: pilot only)")
     cli.add_argument("--panel", type=Path, default=PANEL, help="frozen panel-r08 input directory")
     cli.add_argument("--workers", type=int, default=1, help="local processes (1–12); one CPU thread each")
     args = cli.parse_args()
-    summary = run(args.out, panel=args.panel, workers=args.workers)
+    if args.plan_e1:
+        print(serialize(plan(args.panel)))
+        return
+    if args.e1 and not args.out:
+        cli.error("--e1 requires --out")
+    execute = run_e1 if args.e1 else run
+    summary = execute(args.out or OUTPUT, panel=args.panel, workers=args.workers)
     print(serialize(summary))
     if summary["failed_fits"]:
-        raise SystemExit("Pilot has failures. Inspect tables/failures.json; do not replace seeds.")
+        stage = "E1" if args.e1 else "Pilot"
+        raise SystemExit(f"{stage} has failures. Inspect tables/failures.json; do not replace seeds.")
 
 
 if __name__ == "__main__":

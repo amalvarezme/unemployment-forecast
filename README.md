@@ -1,6 +1,57 @@
-# Retrospective unemployment forecasting — r08 pilot
+# Retrospective unemployment forecasting — E1, protocol v01
 
-This isolated CPU project rehearses E1 of the retrospective v01 protocol.
+The separate full-v01 worktree implements the E1 calendar. The existing
+notebooks and Results directory are historical pilot evidence at 2c35515;
+do not treat them as outputs of the optimized implementation. Run with
+fresh output paths. E2/E3 are not launched by the E1 runner.
+
+## E1 execution contract
+
+Use the Python environment below. On Ubuntu 26.04 amd64, run
+`sh tools/prepare-forecast.sh` once after creating the isolated venv. It
+downloads the pinned archive packages, checks SHA-256 and extracts them
+under `.venv/r-local` only. No root installation, login or remote worker
+is needed. Rebuild that environment rather than moving the extracted tree.
+Use `--plan-e1` to validate the locked manifest and calendar without training:
+
+```sh
+PYTHONPATH=src .venv/bin/python -B -m Unemployment_Forecast_Benchmark.runner --plan-e1
+```
+
+Only for a separately authorized run: `--e1 --workers 12 --out PATH` selects
+all E1 cells. Supply a new directory outside the pilot. This is not the
+command for the entire paper. The v01 campaign uses 801–806, 300 updates
+and 545 country-origins (206 primary, 196 lag1, 143 lag2). The historical
+six-country lag2 calendar has seven dates, below the eight-date floor.
+The forecast origin is fixed; training and the entire known input prefix
+end one or two native periods earlier for delays. The solver extends each
+lead accordingly, including training. The delayed interval streams cannot
+update until outcomes enter the available prefix. Each stream and seasonal
+scale is specific to its calendar, track and country.
+
+The pinned R forecast 9.0.1 fits ETS and automatic ARIMA by AICc on
+observed prefixes only. The R process reads no targets and its outputs
+are cached independently of the neural seeds. The deterministic references
+include persistence, seasonal persistence and conditional OLS ARX. The
+optional NHITS reference is not run. The manifest binds the source hashes,
+environment, reference package pins and input revision. A failed neural
+fit remains a failure and blocks the affected paired comparison.
+
+The aggregate table first averages origins by native lead, then gives
+equal weight to leads and to countries. For delay comparisons use only
+the corresponding paired_lag1 and paired_lag2 subsets. Read pre-2020,
+since-2020 and nonoverlap separately; the subsets cannot replace primary
+evidence. Aggregate n counts horizon cells, not independent observations.
+Report failure and support counts beside aggregate errors.
+
+`benchmark.primary_inference(rows)` keeps a complete panel descriptive
+until a dependence assessment permits the paired block tests. The explicit
+`dependence_ok=True` path requires every primary cell. It uses MCS, paired
+moving blocks and Holm with the protocol parameters. A short, gapped or
+incomplete comparison cannot pass. No H1 verdict follows from timing tests.
+
+## Historical pilot
+
 It does **not** authorize a campaign, a remote job or a claim about H1.
 The comparison uses the two Colombian endpoints of each of COL-M, four-Q
 and six-Q: six track/origin cases, not six independent observations.
@@ -12,7 +63,7 @@ real-time evaluation. Never tune on the archived targets.
 Use the target Python 3.14 environment, CPU torch 2.15.0 and NumPy 2.5.5.
 The approved snapshot lives outside this repository; see
 [Data](Unemployment-Forecast/Data/README.md). There is no downloader.
-Run from the repository root:
+Run from the worktree root:
 
 ```sh
 export PATH="$PWD/.venv/bin:$PATH" PYTHONPATH="$PWD/src"
@@ -50,8 +101,7 @@ replace seeds or compare incomplete groups as if they were paired.
   Inference requires continuous monthly support and a defensible dependence
   assessment. Block tests are exercised on synthetic data only.
 - Persistence, seasonal persistence and conditional OLS ARX run locally.
-  ETS and automatic ARIMA from R forecast are not installed, and optional
-  NHITS is not included. Do not present this pilot as the full protocol.
+  ETS, automatic ARIMA and optional NHITS were not part of that pilot. Do not present this pilot as the full protocol.
 
 ## Timing
 
