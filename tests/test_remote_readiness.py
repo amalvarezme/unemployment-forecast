@@ -12,9 +12,6 @@ on the GPU. Both are cheap to catch here.
   `torch.device("meta")` it costs nothing and needs no GPU; `meta` alone does
   not refuse a CPU tensor mixed into it, which is why the guard exists.
 
-Fill in `FORWARD` below with a callable that builds this target's inputs on
-the device it is given and runs its forward pass. Until then that one test
-skips and says so. Every torch test skips when torch is not installed.
 """
 
 from __future__ import annotations
@@ -28,9 +25,17 @@ import pytest
 
 PACKAGE = "Unemployment_Forecast"
 
-#: Fill in: `def FORWARD(device): ...` building this target's inputs on
-#: `device` and running its forward. `None` until the target wires it.
-FORWARD = None
+
+def FORWARD(device):
+    """Exercise the differentiable one-iteration map, without scalar convergence reads."""
+    from Unemployment_Forecast.forecast import Shell
+    for arm, width in [("ph", 16), ("a", 13), ("b", 57)]:
+        model = Shell(arm, width).to(device)
+        history = torch.ones((1, 18), dtype=torch.float64, device=device)
+        x = model.initial(history)
+        y, _ = model.core.phi(x, x, history[:, :2], .5)
+        model.decode(y)
+
 
 try:
     import torch

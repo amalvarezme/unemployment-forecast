@@ -5,7 +5,8 @@ Each module declares the sections and equations it implements in
 test under tests/.
 """
 
-__all__ = []
+__all__ = ["attribution", "data", "dynamics", "evaluation", "forecast"]
+__backend__ = "torch"
 
 __implementation__ = {
     # The managed revision this declaration is bound to -- a filename under
@@ -13,7 +14,10 @@ __implementation__ = {
     # When another skill shares this package, name one revision per
     # document label instead, so each skill reads its own lineage:
     #     "revision": {"proposal": "<filename>", "<label>": "<filename>"},
-    "revision": "research-concept-hamiltonian-informed-neural-forecasting-of-unemployment-r08.md",
+    "revision": {
+        "proposal": "research-concept-hamiltonian-informed-neural-forecasting-of-unemployment-r08.md",
+        "experiments": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v01.md",
+    },
 
     # What kind of prediction the protocol assumes, over which unit,
     # by which metric and in which direction it is judged, e.g.:
