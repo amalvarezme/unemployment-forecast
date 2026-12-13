@@ -49,7 +49,7 @@ __implementation__ = {
 #
 # Example (a repository with no remote service at all still has a ladder):
 #     __levels__ = ["local", "cluster"]
-__levels__: list = []
+__levels__ = ["pilot"]
 
 # A callable this repository's own code can run, isolated, under this
 # repository's own venv -- named and resolved statically by the forge
@@ -179,7 +179,16 @@ __levels__: list = []
 #             "placement": "local",
 #         },
 #     }
-__steps__: dict = {}
+__steps__ = {
+    "pilot": {
+        "module": "Unemployment_Forecast_Benchmark.runner",
+        "function": "rehearse",
+        "advances": 1,
+        "reads": [],
+        "produces": ["Results/e1", "Notebooks/probe.ipynb"],
+        "placement": "local",
+    },
+}
 
 # A target-chosen name mapped to the record it addresses -- a leveled
 # `@record:level <name>` witness in AGREED.md's position section reaches

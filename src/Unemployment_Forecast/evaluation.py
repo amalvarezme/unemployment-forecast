@@ -108,3 +108,58 @@ def paired_inference(origins, losses):
     delta = by_origin[:, :1] - by_origin[:, 1:]
     return dict(n=n, status="descriptive_only", reason="pilot: no MCS or hypothesis decision",
                 ph_minus_a=float(delta[:, 0].mean()), ph_minus_b=float(delta[:, 1].mean()))
+
+
+def block_tests(origins, losses, *, dependence_ok=False):
+    """v01 E1: monthly paired MBB and range-statistic MCS; never enabled by pilot data.
+
+    Common resampled indices preserve arms and horizons. An external dependence
+    assessment is necessary even when the date count passes the support gate.
+    """
+    guard = paired_inference(origins, losses)
+    if guard["status"] != "descriptive_only" or not dependence_ok:
+        return guard
+    n = len(origins)
+    values = np.asarray(losses, dtype=float).mean(axis=2)
+    names = ("ph", "a", "b")
+    means = values.mean(axis=0)
+
+    def estimate(length):
+        rng = np.random.default_rng(81001)
+        starts = rng.integers(n-length+1, size=(10000, math.ceil(n/length)))
+        idx = (starts[..., None]+np.arange(length)).reshape(10000, -1)[:, :n]
+        boot = values[idx].mean(axis=1)
+        contrasts = []
+        for j in (1, 2):
+            delta = means[0] - means[j]
+            sample = boot[:, 0] - boot[:, j]
+            low, high = np.percentile(sample, [2.5, 97.5])
+            contrasts.append(dict(comparison=f"ph-{names[j]}", effect_size=float(delta),
+                                  ci_low=float(low), ci_high=float(high),
+                                  p_value=(1+int(np.sum(sample-delta <= delta)))/10001))
+        first, last = sorted(contrasts, key=lambda row: row["p_value"])
+        first["p_adjusted"] = min(1., 2*first["p_value"])
+        last["p_adjusted"] = max(first["p_adjusted"], last["p_value"])
+
+        active = list(range(3))
+        stages = []
+        while len(active) > 1:
+            pairs = [(i, j) for i in active for j in active if i != j]
+            diff = np.array([means[i]-means[j] for i,j in pairs])
+            centered = np.stack([boot[:,i]-boot[:,j] for i,j in pairs], axis=1)-diff
+            se = np.sqrt(np.mean(centered**2, axis=0))
+            if np.any(se <= np.finfo(float).eps):
+                return dict(status="not_estimable", reason="degenerate block variance")
+            t = diff/se
+            worst = int(np.argmax(t))
+            p = (1+int(np.sum((centered/se).max(axis=1) >= t[worst])))/10001
+            stages.append(dict(members=[names[i] for i in active], p_value=p))
+            if p >= .10:
+                break
+            active.remove(pairs[worst][0])
+        return dict(status="estimated", n=n, block_length=length, resamples=10000,
+                    seed=81001, contrasts=contrasts, mcs=[names[i] for i in active], stages=stages)
+
+    primary = estimate(12)
+    primary["sensitivity"] = {str(k): estimate(k) for k in (6, 18)}
+    return primary
