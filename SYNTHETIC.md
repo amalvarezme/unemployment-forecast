@@ -72,3 +72,33 @@ selects or recalibrates a policy.
   does not replace failed seeds. Interrupted tasks recompute deterministically
   and must reproduce any existing calibration freeze. Use a fresh root after
   changes to the code or design.
+
+## Review and measurement boundaries
+
+The full-campaign ceiling is seven hours. The coordinator requires the
+measured 12/3/1 worker schedule and fresh source and runtime fingerprints.
+The administrative approval, the runtime estimate and the scientific
+decision are different records. A rehearsal is never confirmatory evidence.
+
+- Keep the v01 H1 significance decision separate. Run the same module
+  with `--assess-e1 accepted --reason "..." --out ROOT` only after a
+  documented assessment of the consecutive matched monthly loss series
+  supports moving-block inference. Use `rejected` otherwise. The operation
+  verifies the forecast hash and writes the decision, contrasts, confidence
+  set, and block-length sensitivities in `ROOT/e1/dependence.json` and
+  `ROOT/e1/significance.json`. Unsupported cases remain inconclusive.
+  An existing decision cannot be silently reversed.
+- The synthetic ten-slot family is separate from the two H1 tests.
+  Coverage, risk and recovery gates use exact ratios of counts within
+  each block and equal block weights. Exactly one tenth is admissible
+  at the inclusive bounds; undefined rates cannot earn a pass.
+- `--render --out ROOT` draws PDFs from saved records with no new fits.
+  The examples include both endpoint coalitions, substep trajectories,
+  residuals and selected/withheld cases. Source records retain all
+  matched histories by seed; `e1/seed-history/` groups mean and SD
+  within an origin, not across dates.
+- `--ingest --out ROOT` archives a completed, checked campaign under
+  `Results/full-v01` without replacing the pilot. Run after rendering
+  and the dependence assessment. An incomplete run stays at its source.
+  Neither the historical pilot discussion nor its scores are the
+  discussion of the complete design.

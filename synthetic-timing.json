@@ -1,6 +1,6 @@
 {
   "development_only": true,
-  "source_commit": "6af6c5c",
+  "source_commit": "65f7487",
   "design": {
     "blocks": 1,
     "members": 6,
@@ -12,7 +12,7 @@
     "validation": 64
   },
   "kernels": {
-    "src/Unemployment_Forecast/attribution.py": "fbf48bca6cfc4a1c80fff524969e55c6d221d3e5b40015f2c30e2e9e94992135",
+    "src/Unemployment_Forecast/attribution.py": "454ca9320c28b97426757a1d89ca2f1643899ae508bd161205698ff4b2f3aab4",
     "src/Unemployment_Forecast/data.py": "4791bbe89a0be0553533b3bd3f8b19a4f8fe63c4c8ebdf6a4cdd540a524156c6",
     "src/Unemployment_Forecast/dynamics.py": "6cffd2d364f2b5a324dc647c61ed88f792dacb29d1b60e631fe7b25bfcf47652",
     "src/Unemployment_Forecast/evaluation.py": "03f43a490ea7e6d03c2e3f42a51b4d5602fabec3152af4923acdddac151e2aee",
@@ -21,7 +21,7 @@
     "src/Unemployment_Forecast/simulation.py": "a3cc8ca862867df74e19a0a93376648480326de4f42bbb432ad30dfec1376b64",
     "src/Unemployment_Forecast_Benchmark/benchmark.py": "ccc3e429989ba30832e6ca880db0299008d9804de9051cb19b59e463f18ccd97",
     "src/Unemployment_Forecast_Benchmark/classical.py": "73d09bfbdf43a03ed48063e278614e4190e35fc45f6bfa7e6d2856080ec767d3",
-    "src/Unemployment_Forecast_Benchmark/synthetic.py": "bb411ec99b7fe2ea0410eaa40128d41064bc3dc77c14a0c44c0a706b89f35914"
+    "src/Unemployment_Forecast_Benchmark/synthetic.py": "786347d7af7e44dd3c279155f510f091fb44dbd2bd94bcb0fd38962606d3bfa3"
   },
   "calibration": "single paired development block per arm; no confirmatory seeds",
   "runtime": {
@@ -34,29 +34,46 @@
   "e2": {
     "arm_seconds": {
       "linear": [
-        24.45226218699827
+        24.58868700300809
       ],
       "main": [
-        37.976834286004305
+        38.61198700001114
       ],
       "rotate": [
-        37.93559031098266
+        38.1837230650126
       ]
     },
     "measured_units": 3,
     "resumed": 0,
-    "seconds": 42.81690064599388,
-    "stamp": "049fcf2299c413ffe47946e0f30455c5fb69d21b12314fbc853a67b0dea93f5f",
+    "seconds": 43.3817232150177,
+    "stamp": "1cfb3ec52f25e2a09bbdb6c5bd78a8e2a98ab2cc9da42fb7f30c6739a74ef3f8",
     "workers": 3,
-    "process_seconds": 44.76,
-    "failures": 0
+    "failures": 0,
+    "process_seconds": 45.2
   },
   "e3": {
     "measured_units": 1,
-    "seconds": 0.07086421697749756,
-    "stamp": "016fe7af74f9a91f4490253bc413fc1b643448c5007258eaeebc87fc927466a1",
+    "seconds": 0.07524925598409027,
+    "stamp": "98686988eabda54aa10ba3e6bbec0203ad5212fffcbbb8e7077b2661694c8132",
     "workers": 1,
-    "process_seconds": 1.83,
-    "failures": 0
-  }
+    "failures": 0,
+    "process_seconds": 1.84
+  },
+  "coordinator": "9516755a0b10c80ad516e6b2ec46e49b4b92fa30cce02c0ee65bcfe54ac73407",
+  "reporting_probe": {
+    "e1": {
+      "seconds": 2.5979894699994475,
+      "files": 15
+    },
+    "e2": {
+      "seconds": 2.1344231499824673,
+      "files": 18
+    },
+    "e3": {
+      "seconds": 0.32667592598591,
+      "files": 4
+    }
+  },
+  "reporting_seconds": 72.60388674936257,
+  "reporting_basis": "Conservative: 54 E1 boundary examples vs six measured; 20x each E2/E3 rendering despite shared plots."
 }

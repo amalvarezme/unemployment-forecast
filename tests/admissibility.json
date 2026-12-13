@@ -1,6 +1,13 @@
 {
+  "documents": [
+    {
+      "label": "proposal",
+      "revision": "research-concept-hamiltonian-informed-neural-forecasting-of-unemployment-r08.md",
+      "revisionSha256": "68a4743bf204cf96f37393dbfca7c862986fc54f0fe1109071ef392abbaa620c"
+    }
+  ],
   "findings": {},
   "noFindings": true,
-  "revision": "research-concept-hamiltonian-informed-neural-forecasting-of-unemployment-r08.md",
-  "revisionSha256": "68a4743bf204cf96f37393dbfca7c862986fc54f0fe1109071ef392abbaa620c"
+  "revision": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v01.md",
+  "revisionSha256": "fe9e8b955e78ebb83e6489654737e0378bb4a1fa51fed6e75735266aa021b077"
 }
