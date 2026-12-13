@@ -70,3 +70,19 @@ The classical references use the R forecast implementations of
 [ETS](https://pkg.robjhyndman.com/forecast/reference/ets.html) and
 [automatic ARIMA](https://pkg.robjhyndman.com/forecast/reference/auto.arima.html).
 Package versions and archive checksums are in `tools/`.
+
+## Updated decision after the integrated rehearsal
+
+The preceding six-hour assessment is historical. The operator subsequently
+raised the local ceiling to seven hours. The integrated development queue
+took 175.54 s for the same 36 E1 units as the 168.15 s paired run. We
+retained both observations and scaled the paired neural cost by their ratio.
+The plan takes the higher cost. It replaces the synthetic proxies with the
+measured E2/E3 development block times and charges the three E2 arms
+sequentially, including launch overhead, even though they run concurrently.
+It includes a separate extrapolation for rendering. See
+[the updated plan](local-plan.json) and [timing details](synthetic-timing.json).
+
+This is an admission estimate, not a guarantee: the upper planning value
+has about ten minutes of slack. A manual dependence assessment, scientific
+interpretation and writing are not timed. No approval follows from the plan.

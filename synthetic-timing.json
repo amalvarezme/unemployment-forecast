@@ -30,7 +30,7 @@
     "python": "3.14.10",
     "cpu": "x86_64"
   },
-  "e1_record": "24739113d1ec01570321c2818e265ca1946558d3d3c89fba5a83bf16b71abde5",
+  "e1_record": "caca7ac46178f55adc0c16aece73f29f1bbd5a9e67d46e5830729c133e61c151",
   "e2": {
     "arm_seconds": {
       "linear": [

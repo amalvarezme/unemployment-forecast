@@ -1,0 +1,41 @@
+{
+  "stage_seconds": {
+    "e1": 18220.174354960105,
+    "e2": 2159.448201360414,
+    "e3": 36.800000000000004,
+    "reporting": 72.60388674936257
+  },
+  "upper_seconds": 24586.831731683855,
+  "limit_seconds": 25200,
+  "within_budget": true,
+  "margin": 0.2,
+  "workers": {
+    "e1": 12,
+    "e2": 3,
+    "e3": 1
+  },
+  "e1_design": {
+    "cases": {
+      "price_check": 206,
+      "lag1": 196,
+      "lag2": 143
+    },
+    "seeds": [
+      801,
+      802,
+      803,
+      804,
+      805,
+      806
+    ],
+    "updates": 300,
+    "units": 3270,
+    "fits": 9810,
+    "not_scored": {
+      "six-Q/lag2": 7
+    }
+  },
+  "e2_blocks_per_arm": 20,
+  "e3_fits": 0,
+  "includes": "local computational stages; not manual review or manuscript preparation"
+}

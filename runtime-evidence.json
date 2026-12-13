@@ -693,6 +693,14 @@
       "simulation_proxy_seconds": 1850.961536600371,
       "subtotal_seconds": 19323.738234694345,
       "upper_seconds": 23188.485881633213
+    },
+    {
+      "name": "integrated paired",
+      "neural_seconds": 17757.44865764657,
+      "r_seconds": 462.7256973135324,
+      "simulation_proxy_seconds": 1850.961536600371,
+      "subtotal_seconds": 20071.135891560476,
+      "upper_seconds": 24085.363069872572
     }
   ],
   "margin": 0.2,
@@ -702,5 +710,12 @@
     "Simulation proxies use the development routines, not a full v01 run.",
     "Final inference, shear checks, figures and report costs not included.",
     "One timing sample per design; no guaranteed end time."
-  ]
+  ],
+  "integrated_e1_replay": {
+    "measured_units": 36,
+    "resumed": 0,
+    "seconds": 175.5415588769829,
+    "stamp": "b876dbd76f76e81073209d00777789d0fbb16baebfc4d18375cb51153f604dd2",
+    "workers": 12
+  }
 }
