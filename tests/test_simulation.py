@@ -55,3 +55,20 @@ def test_teacher_and_student_linear_ablation():
     student.max_iter = 1
     with pytest.raises(ArithmeticError):
         sim.predict(student, torch.ones(2, 30, dtype=x.dtype), w, 1)
+
+
+def test_component_paths_reconcile_every_half_step():
+    plant = sim.Plant("main", 90009)
+    (_, w, _), origin, order = sim.generate(plant, 90010, 4)
+    game = attr.game(plant, origin, w, order, {}, illustrate=True)
+    for name in ("empty", "full"):
+        path = game["paths"][name]
+        assert len(path) == 24
+        previous = plant.decode(origin)[0].item()
+        for row in path:
+            assert row["output"]-previous == pytest.approx(sum(row[k] for k in
+                ("interaction", "resistance", "forcing", "projected", "chain")), abs=1e-12)
+            assert row["state_residual"] < 1e-8 and abs(row["energy_residual"]) < 1e-8
+            previous = row["output"]
+    assert game["paths"]["full"][-1]["output"] == pytest.approx(game["prediction"][0, -1])
+    assert game["paths"]["empty"][-1]["forcing"] == 0.

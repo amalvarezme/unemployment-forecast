@@ -99,7 +99,7 @@ def _gradient(net, x, xp):
 
 
 @torch.no_grad()
-def game(net, inputs, w, order, defects):
+def game(net, inputs, w, order, defects, *, illustrate=False):
     """All 16 paths, including the null. Integrate components before taking extrema."""
     bits = (np.arange(16)[:, None] >> np.arange(4)) & 1
     masks = bits[:, np.argsort(order, axis=1)]
@@ -111,17 +111,31 @@ def game(net, inputs, w, order, defects):
     power, deletion = torch.zeros_like(w), torch.zeros_like(w)
     singleton = (w[:, None, :]*torch.eye(4, dtype=w.dtype)).reshape(-1, 4)
     omitted = torch.from_numpy(15 ^ (1 << np.argsort(order, axis=1)))
+    traces = {"empty": [], "full": []}
     for step in range(1, 25):
         xp, aux = net.advance_checked(x, paths)
         z, dx = (x+xp)/2, xp-x
         j, r, g = net.fields(z, paths)
         q = _gradient(net, x, xp)
+        energy = (xp.square()-x.square()).sum(1)/2-DT*(z*(g-r)).sum(1)
+        chain = net.decode(xp)-net.decode(x)-(q*dx).sum(1)
+        projected = (q*(dx-DT*(j-r+g))).sum(1)
         check(defects, "state", aux["res_norm"].numpy())
-        check(defects, "energy", ((xp.square()-x.square()).sum(1)/2-DT*(z*(g-r)).sum(1)).numpy())
-        check(defects, "decoder", (net.decode(xp)-net.decode(x)-(q*dx).sum(1)).numpy())
-        check(defects, "projected_residual", (q*(dx-DT*(j-r+g))).sum(1).numpy())
+        check(defects, "energy", energy.numpy())
+        check(defects, "decoder", chain.numpy())
+        check(defects, "projected_residual", projected.numpy())
         slopes = torch.from_numpy(np.concatenate(_gates(z.numpy()), -1))
-        acc[:, :3] += DT*torch.stack([(q*f).sum(1) for f in (j, -r, g)], 1)
+        terms = DT*torch.stack([(q*f).sum(1) for f in (j, -r, g)], 1)
+        if illustrate:
+            # The same first origin in each endpoint coalition, not a batch maximum.
+            output = net.decode(xp)
+            for label, idx in (("empty", 0), ("full", -len(w))):
+                traces[label].append(dict(time=step*DT, output=output[idx].item(),
+                    interaction=terms[idx, 0].item(), resistance=terms[idx, 1].item(),
+                    forcing=terms[idx, 2].item(), projected=projected[idx].item(),
+                    chain=chain[idx].item(), state_residual=aux["res_norm"][idx].item(),
+                    energy_residual=energy[idx].item()))
+        acc[:, :3] += terms
         acc[:, 3:] += DT*slopes*(q*rotate(z)).sum(1, keepdim=True)
         # Eq. 6 uses latent energy, not the output gradient. Deletion uses
         # already-computed coalitions missing each physical port.
@@ -151,7 +165,7 @@ def game(net, inputs, w, order, defects):
         check(defects, "internal", (phi[..., 1]+shift)+(phi[..., 2]-shift), internal)
         check(defects, "port", phi[..., 0]-internal, phi[..., 3])
     return dict(phi=phi[..., :4], bounds=np.stack((phi[..., 1]-radius, phi[..., 1]+radius), -1),
-                prediction=values[-1, ..., 0], states=np.stack(states, 2),
+                prediction=values[-1, ..., 0], paths=traces, states=np.stack(states, 2),
                 power=torch.stack(powers, 2).numpy(), deletion=torch.stack(deletions, 2).numpy())
 
 

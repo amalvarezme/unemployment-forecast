@@ -1,5 +1,6 @@
 """Instrument v01 E2 and replay E3 without fitting or selecting on test outcomes."""
 
+from fractions import Fraction
 import time
 import numpy as np
 import torch
@@ -41,14 +42,14 @@ def system(arm, models, seeds, n, defects, *, calibration=False, illustrate=Fals
     """Estimates are in physical input order. Oracle values never enter the hull."""
     plant = simulation.Plant(arm, seeds[0])
     (history, w, y), origin, order = simulation.generate(plant, seeds[1], n)
-    games = [attribution.game(net, history, w, order, defects) for net in models]
+    games = [attribution.game(net, history, w, order, defects, illustrate=illustrate) for net in models]
     fitted = np.stack([g["phi"] for g in games])
     hull = _hull(np.stack([g["bounds"] for g in games]))
     fine = selection.signs(hull)
     internal = fitted[..., 1] + fitted[..., 2]
     attribution.check(defects, "internal_shapley", internal, fitted[..., 0]-fitted[..., 3])
     ref = attribution.reference(plant, origin, w, order, defects)
-    teacher = attribution.game(plant, origin, w, order, defects)
+    teacher = attribution.game(plant, origin, w, order, defects, illustrate=illustrate)
     for key in ("phi", "bounds", "states"):
         attribution.check(defects, "oracle_"+key, ref[key], teacher[key])
     truth_y = y[:, [0, 5, 11]].numpy()
@@ -78,6 +79,7 @@ def system(arm, models, seeds, n, defects, *, calibration=False, illustrate=Fals
                 rmse=float(np.sqrt(np.mean((predictions.mean(0)-truth_y)**2))))
     if illustrate:
         data["illustration"] = dict(history=history[0].tolist(), future=w[0].tolist(),
+            paths=[g["paths"] for g in games], oracle_paths=teacher["paths"],
             truth=truth_y[0].tolist(), forecasts=predictions[:, 0].tolist(),
             components=fitted[:, 0].tolist(), oracle=ref["phi"][0].tolist(),
             intervals=ref["bounds"][0].tolist(), shear=ref["shear"][0].tolist(),
@@ -179,20 +181,37 @@ def e2_tables(blocks):
 
 
 def _metrics(rows):
-    return {k: evaluation.block_interval([r[k] for r in rows]) for k in ("coverage", "risk", "recovery")}
+    metrics = {k: evaluation.block_interval([r[k] for r in rows]) for k in ("coverage", "risk", "recovery")}
+    # Keep integer counts through the decision. Rounded means are for display only.
+    if len(rows) == 20:
+        for key, denominator in (("coverage", "eligible"), ("recovery", "eligible"), ("risk", "issued")):
+            if any(not r[denominator] for r in rows):
+                continue
+            def numerator(r):
+                if key == "coverage":
+                    return r["issued"]
+                if key == "recovery":
+                    return r["correct"]
+                return r["issued"] - r["correct"]
+            mean = sum(Fraction(numerator(r), r[denominator]) for r in rows)/len(rows)
+            metrics[key].update(estimate=float(mean), exact=str(mean))
+    return metrics
 
 
 def _verdict(row, metrics):
-    if row["comparison"] != "H2" and metrics["risk"]["estimate"] > .10:
+    if any(m["estimate"] is None for m in metrics.values()):
+        return "inconclusive"
+    amounts = {k: Fraction(m.get("exact", str(m["estimate"]))) for k, m in metrics.items()}
+    if row["comparison"] != "H2" and amounts["risk"] > Fraction(1, 10):
         return "contradicted"
     if row["p_adjusted"] is None:
         return "inconclusive"
     positive = row["effect_size"] > 0 and row["p_adjusted"] < .05 and row["ci_low"] > 0
     if row["comparison"] == "H2":
         if positive:
-            return "supported" if metrics["recovery"]["estimate"] >= .5 else "partial"
+            return "supported" if amounts["recovery"] >= Fraction(1, 2) else "partial"
         return "not_supported" if row["ci_high"] < 0 else "inconclusive"
-    if positive and min(metrics[k]["estimate"] for k in ("coverage", "recovery")) >= .10:
+    if positive and min(amounts["coverage"], amounts["recovery"]) >= Fraction(1, 10):
         return "supported"
     return "inconclusive"
 

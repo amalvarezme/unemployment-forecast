@@ -18,6 +18,12 @@ from Unemployment_Forecast import data, dynamics, forecast, simulation
 from . import benchmark, classical, synthetic
 
 REPO = Path(__file__).resolve().parents[2]
+DOCUMENTS = {
+    "experiments/experiments-retrospective-unemployment-forecasting-and-selective-shapley-v01.md":
+        "fe9e8b955e78ebb83e6489654737e0378bb4a1fa51fed6e75735266aa021b077",
+    "proposals/research-concept-hamiltonian-informed-neural-forecasting-of-unemployment-r08.md":
+        "68a4743bf204cf96f37393dbfca7c862986fc54f0fe1109071ef392abbaa620c",
+}
 PRODUCT = REPO/"Unemployment-Forecast"
 PANEL = next((p/"datasets/panel-r08" for p in REPO.parents if (p/"datasets/panel-r08/temporal/enrollment/manifest.json").is_file()), REPO.parents[1]/"datasets/panel-r08")
 OUTPUT = PRODUCT/"Results/e1"
@@ -144,7 +150,7 @@ def _run(out, panel, workers, seeds, steps, full):
     cases = schedule(panel) if full else windows(panel)
     widths, counts = forecast.matched_widths()
     sources = {str(f.relative_to(REPO)): sha(f) for f in sorted((REPO/"src").glob("*/*.py"))}
-    stamp = dict(enrollment=LOCK, sources=sources, ladder=dynamics.LADDER, dtype=str(dynamics.DTYPE), seeds=list(seeds), steps=steps, cpu=platform.machine(),
+    stamp = dict(enrollment=LOCK, documents=DOCUMENTS, sources=sources, ladder=dynamics.LADDER, dtype=str(dynamics.DTYPE), seeds=list(seeds), steps=steps, cpu=platform.machine(),
                  torch=str(torch.__version__), numpy=np.__version__, python=platform.python_version(),
                  widths=widths, parameters=counts, threads=1, schedule=CASES, scope="pilot")
     if full:
@@ -235,7 +241,7 @@ def _run(out, panel, workers, seeds, steps, full):
 
 
 def _experiment_stamp(config):
-    return dict(config=config, sources={str(f.relative_to(REPO)): sha(f)
+    return dict(config=config, documents=DOCUMENTS, sources={str(f.relative_to(REPO)): sha(f)
                                        for f in sorted((REPO/"src").glob("*/*.py"))},
                 torch=str(torch.__version__), numpy=np.__version__, python=platform.python_version(),
                 threads=1, cpu=platform.machine(), protocol="v01", proposal="r08")
@@ -427,6 +433,18 @@ def _e1_material(out, cases, rows, forecasts):
                 point[term+"_sd"] = float(np.std(values))
             histories.append(point)
     publish(out/"history.json", histories)
+    # Preserve within-case dispersion instead of treating dates as seeds.
+    matched = {}
+    for row in rows:
+        for arm, member in row["members"].items():
+            key = (serialize(row["case"]),arm)
+            matched.setdefault(key, []).append(member["history"])
+    for (case,arm), curves in matched.items():
+        columns = ("loss","loss_data","log_scale")
+        values = np.asarray([[[h[col] for col in columns] for h in curve] for curve in curves])
+        publish(out/"seed-history"/(digest([case,arm])+".json"),
+                dict(case=json.loads(case),arm=arm, columns=columns, count=len(curves),
+                     mean=values.mean(0).tolist(), sd=values.std(0).tolist()))
 
 
 def _publish_shared_reports(root):
@@ -439,6 +457,9 @@ def _publish_shared_reports(root):
 
 def local_plan(panel=PANEL):
     """Price the whole workload from independent development measurements."""
+    for name, expected in DOCUMENTS.items():
+        if sha(Path(panel).resolve().parents[1]/name) != expected:
+            raise ValueError("changed proposal or protocol: "+name)
     schedule_info = plan(panel)
     raw = REPO/"runtime-evidence.json"
     evidence = json.loads((REPO/"synthetic-timing.json").read_text())
@@ -447,6 +468,7 @@ def local_plan(panel=PANEL):
             or evidence["design"] != synthetic.design(True, True)
             or evidence["runtime"] != {k:v for k,v in _experiment_stamp({}).items()
                                        if k in ("torch", "numpy", "python", "cpu")}
+            or evidence.get("coordinator") != sha(Path(__file__))
             or not evidence["kernels"]
             or any(sha(REPO/k) != v for k,v in evidence["kernels"].items())):
         raise ValueError("stale timing evidence; remeasure before scheduling")
@@ -460,7 +482,8 @@ def local_plan(panel=PANEL):
     arms = sum(e2["arm_seconds"][a][0] for a in simulation.ARMS)
     overhead = max(0., e2["process_seconds"]-max(v[0] for v in e2["arm_seconds"].values()))
     blocks = synthetic.design(False, False)["blocks"]
-    stages = dict(e1=e1, e2=(arms+overhead)*blocks, e3=e3["process_seconds"]*blocks)
+    stages = dict(e1=e1, e2=(arms+overhead)*blocks, e3=e3["process_seconds"]*blocks,
+                  reporting=evidence["reporting_seconds"])
     if not all(0 < t < float("inf") for t in stages.values()):
         raise ValueError("invalid timing measurements")
     upper = sum(stages.values())*1.2
@@ -476,6 +499,9 @@ def all_local(out, *, panel=PANEL, workers=12, rehearsal=False, representative=F
     if root.is_relative_to(PRODUCT.resolve()) or not 1 <= workers <= 12:
         raise ValueError("expected 1–12 workers and a separate campaign root")
     config = synthetic.design(rehearsal, representative)
+    prior = root/"campaign.json"
+    if prior.exists() and json.loads(prior.read_text()).get("scope") != config["scope"]:
+        raise ValueError("incompatible campaign scope")
     if not rehearsal:
         if workers != 12:
             raise ValueError("the measured local schedule requires 12 E1 workers")
@@ -518,6 +544,10 @@ def main():
     mode.add_argument("--plan-e1", action="store_true", help="validate the v01 calendar and print counts without fitting")
     mode.add_argument("--e1", action="store_true", help="run every v01 E1 case; requires explicit output outside pilot")
     mode.add_argument("--all-local", action="store_true", help="sequence E1, E2 and E3 under the measured local limit")
+    mode.add_argument("--assess-e1", choices=("accepted","rejected"), help="record an external dependence decision for OUT/e1")
+    cli.add_argument("--reason", help="rationale for --assess-e1")
+    mode.add_argument("--render", action="store_true", help="render checked local campaign records, no fitting")
+    mode.add_argument("--ingest", action="store_true", help="archive a completed full campaign separately from the pilot")
     mode.add_argument("--plan-local", action="store_true", help="check the seven-hour budget without fitting")
     mode.add_argument("--e2", action="store_true", help="simulate all v01 blocks and freeze primary policies")
     mode.add_argument("--e3", action="store_true", help="replay E2 from the same campaign root; no refits")
@@ -527,6 +557,20 @@ def main():
     cli.add_argument("--panel", type=Path, default=PANEL, help="frozen panel-r08 input directory")
     cli.add_argument("--workers", type=int, default=1, help="local processes (1–12); one CPU thread each")
     args = cli.parse_args()
+    if args.reason and not args.assess_e1:
+        cli.error("--reason applies only to --assess-e1")
+    if args.assess_e1 or args.render or args.ingest:
+        if not args.out or args.rehearsal or args.representative:
+            cli.error("post-run operations require --out and no rehearsal options")
+        from . import reporting
+        if args.assess_e1:
+            if not args.reason:
+                cli.error("--assess-e1 requires --reason")
+            result = reporting.adjudicate(args.out/"e1", args.assess_e1, args.reason)
+        else:
+            result = (reporting.render if args.render else reporting.ingest)(args.out)
+        print(serialize(result))
+        return
     if args.plan_local:
         if args.representative or args.rehearsal:
             cli.error("the full budget cannot be estimated from a short rehearsal")

@@ -43,3 +43,25 @@ def test_dev_pipeline_rehearses_in_isolation(tmp_path):
     assert json.loads((tmp_path/"e1/manifest.json").read_text())["scope"] == "pilot"
     with pytest.raises(ValueError, match="campaign"):
         runner.all_local(tmp_path,workers=12)
+
+
+def test_assessment_is_explicit_and_uses_only_verified_primary_outputs(tmp_path):
+    from Unemployment_Forecast_Benchmark import reporting
+    e1=tmp_path/"e1"
+    target=e1/"tables/forecasts.json"
+    rows=[dict(variant="price_check",track="COL-M",iso="COL",arm=arm,
+               origin=f"{2014+k//12}-{1+k%12:02}",lead=h,paired=True,
+               mase=(1 if arm=="ph" else 4)+((k+1)**(j+1)%13)*.01)
+          for k in range(84) for j,arm in enumerate(("ph","a","b")) for h in (6,9,12)]
+    runner.publish(target, rows)
+    runner.publish(e1/"summary.json",{"tables":{"forecasts":runner.sha(target)},"scale":"v01-e1"})
+    with pytest.raises(ValueError):
+        reporting.adjudicate(e1, "accepted","   ")
+    result=reporting.adjudicate(e1,"accepted","Synthetic fixture with full ordered support")
+    assert result["inference"]["status"]=="estimated"
+    assert len(json.loads((e1/"significance.json").read_text()))==2
+    with pytest.raises(ValueError):
+        reporting.adjudicate(e1,"rejected","Do not change an existing assessment")
+    target.write_text("[]")
+    with pytest.raises(ValueError,match="changed"):
+        reporting.adjudicate(e1,"accepted","Synthetic fixture with full ordered support")

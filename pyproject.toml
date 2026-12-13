@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "unemployment-forecast"
 version = "0.1.0"
 requires-python = ">=3.14"
-dependencies = ["numpy==2.5.5", "torch==2.15.0+cpu"]
+dependencies = ["numpy==2.5.5", "torch==2.15.0+cpu", "matplotlib==3.11.2"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

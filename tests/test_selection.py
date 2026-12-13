@@ -50,3 +50,21 @@ def test_full_decision_requires_supported_groups():
     metrics["risk"]["estimate"] = .11
     assert _verdict(row, metrics) == "contradicted"
     assert _verdict(dict(row, comparison="H2"), metrics) == "partial"
+
+
+def test_exact_twenty_block_boundaries():
+    from Unemployment_Forecast_Benchmark.synthetic import _metrics, _verdict
+    row = dict(comparison="port1_h6", p_adjusted=.01, effect_size=.1, ci_low=.01)
+
+    def counts(n, issued, correct):
+        return dict(eligible=n, issued=issued, correct=correct,
+                    coverage=issued/n if n else None, recovery=correct/n if n else None,
+                    risk=(issued-correct)/issued if issued else None)
+
+    edge = counts(90, 10, 9)
+    assert _verdict(row, _metrics([edge]*20)) == "supported"
+    assert _verdict(row, _metrics([edge]*19+[counts(90, 10, 8)])) == "contradicted"
+    assert _verdict(row, _metrics([edge]*19+[counts(91, 10, 9)])) == "inconclusive"
+    assert _verdict(row, _metrics([counts(100, 10, 10)]*20)) == "supported"
+    for missing in (counts(0, 0, 0), counts(90, 0, 0)):
+        assert _verdict(row, _metrics([edge]*19+[missing])) == "inconclusive"

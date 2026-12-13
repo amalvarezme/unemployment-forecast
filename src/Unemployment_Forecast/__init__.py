@@ -180,12 +180,12 @@ __levels__ = ["pilot"]
 #         },
 #     }
 __steps__ = {
-    "pilot": {
+    "local_rehearsal": {
         "module": "Unemployment_Forecast_Benchmark.runner",
         "function": "rehearse",
         "advances": 1,
         "reads": [],
-        "produces": ["Results/e1", "Notebooks/probe.ipynb"],
+        "produces": ["Results/e1/rehearsal-summary.json", "Notebooks/probe.ipynb"],
         "placement": "local",
     },
 }
