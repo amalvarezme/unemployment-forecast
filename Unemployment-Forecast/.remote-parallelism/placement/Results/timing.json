@@ -1,0 +1,98 @@
+{
+  "schema": 2,
+  "hosts": {
+    "local": {
+      "cpuCount": 24,
+      "ramGB": 30.5,
+      "mps": false,
+      "cuda": false
+    }
+  },
+  "measurements": [
+    {
+      "measuredAt": "2026-12-13T15:53:20Z",
+      "host": "local",
+      "candidate": "local-cpu-1",
+      "device": "cpu",
+      "arm": "paired-monthly",
+      "unit": "epoch",
+      "secondsPerUnit": 38.1063,
+      "unitsMeasured": 1,
+      "processes": 1,
+      "batchSize": 64,
+      "numWorkers": 0,
+      "threads": 1,
+      "dtype": "float64",
+      "loadSeconds": 0.0,
+      "computeSeconds": 38.1063,
+      "hostLabel": "host-3857a2b2b95a",
+      "threadSettings": {
+        "torch": 1,
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      }
+    },
+    {
+      "measuredAt": "2026-12-13T15:54:26Z",
+      "host": "local",
+      "candidate": "local-cpu-12",
+      "device": "cpu",
+      "arm": "paired-monthly",
+      "unit": "epoch",
+      "secondsPerUnit": 56.2231,
+      "unitsMeasured": 1,
+      "processes": 12,
+      "batchSize": 64,
+      "numWorkers": 0,
+      "threads": 1,
+      "dtype": "float64",
+      "loadSeconds": 0.0,
+      "computeSeconds": 56.2231,
+      "hostLabel": "host-3857a2b2b95a",
+      "threadSettings": {
+        "torch": 1,
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      }
+    }
+  ],
+  "scales": {
+    "poc": {
+      "arms": 1,
+      "folds": 6,
+      "seeds": 6,
+      "epochs": 1
+    },
+    "full": {
+      "arms": 1,
+      "folds": 545,
+      "seeds": 6,
+      "epochs": 1
+    }
+  },
+  "runtimes": {
+    "host-3857a2b2b95a": {
+      "host": "host-3857a2b2b95a",
+      "hostSource": "platform.node digest",
+      "hardware": {
+        "machine": "x86_64",
+        "cpu": "AMD Ryzen AI 9 HX 470 w/ Radeon 890M",
+        "cpuCount": 24,
+        "gpu": null
+      },
+      "libraries": {
+        "python": "3.14.10",
+        "numpy": "2.5.5",
+        "torch": "2.15.0+cpu"
+      },
+      "threads": {
+        "torch": 1,
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      }
+    }
+  }
+}

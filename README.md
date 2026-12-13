@@ -52,3 +52,12 @@ replace seeds or compare incomplete groups as if they were paired.
 - Persistence, seasonal persistence and conditional OLS ARX run locally.
   ETS and automatic ARIMA from R forecast are not installed, and optional
   NHITS is not included. Do not present this pilot as the full protocol.
+
+## Timing
+
+Run `python -B -m Unemployment_Forecast_Benchmark.timing` with the environment
+above to measure an individual fit for each of pH/A/B at the last origin of
+COL-M, four-Q and six-Q, in that order, using development seed 0. The timing
+record uses one update as the unit. Extrapolation from the three tracks is
+a screening estimate, not a replacement for scenario-specific delay timings.
+The local pilot is a repeated workflow check, not a tuning run.

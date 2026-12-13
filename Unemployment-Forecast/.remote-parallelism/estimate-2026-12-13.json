@@ -1,0 +1,61 @@
+{
+  "estimates": {
+    "poc": {
+      "local": {
+        "seconds": 953.6,
+        "low": 762.88,
+        "high": 1144.31,
+        "formula": "mean secondsPerUnit per arm 0.03 s x 300 epochs x 6 folds x 6 seeds x 3 arms + setupSeconds 0 s x 6 folds x 6 seeds = 953.6 s; \u00b120%, single-probe extrapolation",
+        "measurements": 9,
+        "device": "cpu",
+        "secondsPerUnit": 0.03,
+        "perArm": {
+          "a": 0.01,
+          "b": 0.01,
+          "ph": 0.07
+        },
+        "setupSeconds": 0
+      }
+    },
+    "full": {
+      "local": {
+        "seconds": 86618.21,
+        "low": 69294.57,
+        "high": 103941.86,
+        "formula": "mean secondsPerUnit per arm 0.03 s x 300 epochs x 545 folds x 6 seeds x 3 arms + setupSeconds 0 s x 545 folds x 6 seeds = 86618.21 s; \u00b120%, single-probe extrapolation",
+        "measurements": 9,
+        "device": "cpu",
+        "secondsPerUnit": 0.03,
+        "perArm": {
+          "a": 0.01,
+          "b": 0.01,
+          "ph": 0.07
+        },
+        "setupSeconds": 0
+      }
+    }
+  },
+  "placement": {
+    "poc": {
+      "where": "local",
+      "host": "local",
+      "reason": "local upper bound 1144.31 s is within 20 minutes",
+      "pocBudget": "within"
+    },
+    "full": {
+      "where": "cloud",
+      "host": null,
+      "reason": "local upper bound 103941.86 s exceeds 20 minutes, so it runs on a cloud host; run a timing probe on a cloud host first"
+    }
+  },
+  "placementRules": {
+    "localLimitSeconds": 1200,
+    "pocBudgetSeconds": 18000,
+    "bound": "high"
+  },
+  "timing": "implementations/unemployment-forecast/Unemployment-Forecast/Results/timing.json",
+  "range": "\u00b120%, single-probe extrapolation",
+  "unmeasuredMeans": "no measurement on that host; a remote host is never estimated from local timings",
+  "launchAuthorization": false,
+  "recordedOn": "2026-12-13"
+}

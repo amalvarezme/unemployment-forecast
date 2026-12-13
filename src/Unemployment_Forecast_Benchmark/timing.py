@@ -20,7 +20,6 @@ def main():
             seconds = time.perf_counter()-start
             measurements.append(dict(host="local", device="cpu", arm=arm, unit="epoch",
                                      measuredAt=datetime.now(timezone.utc).isoformat(),
-                                     track=case["track"], origin=case["origin"], seed=0,
                                      secondsPerUnit=seconds/300, unitsMeasured=300))
     scales = {name:dict(arms=3, folds=n, seeds=6, epochs=300)
               for name,n in [("poc",6),("full",545)]}

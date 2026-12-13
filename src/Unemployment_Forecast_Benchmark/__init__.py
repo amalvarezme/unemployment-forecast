@@ -13,7 +13,7 @@ __benchmark__ = {
         "objectiveEntry": "verdict.objective",
         "components": {"terms": ["loss_data", "log_scale"], "share": "fit_abs_share"},
         "record": "summary.json",
-        "records": ["Results/e1", "Results/timing.json", "Results/timing-estimate.json"],
+        "records": ["Results/e1", "Results/timing.json", "Results/discussion.json", "Results/qualitative"],
         "figures": [],
         "dimensions": {"mase": "lower", "mae": "lower", "crps": "lower"},
     },
