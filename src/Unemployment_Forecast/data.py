@@ -1,7 +1,7 @@
 """Expanding retrospective E1 windows and resolved training targets."""
 
 __provenance__ = {
-    "revision": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v01.md",
+    "revision": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v03.md",
     "sections": ["E1"],
     "experiments": ["E1"],
     "invariants": ['expanding_cutoff_masks'],

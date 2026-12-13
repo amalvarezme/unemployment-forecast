@@ -5,7 +5,7 @@ import numpy as np
 from .simulation import HORIZONS
 
 __provenance__ = {
-    "revision": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v01.md",
+    "revision": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v03.md",
     "sections": ["E2", "E3"],
     "experiments": ["E2", "E3"],
     "invariants": ["calibration_screen_and_null_exclusion", "masked_matching_and_silence"],

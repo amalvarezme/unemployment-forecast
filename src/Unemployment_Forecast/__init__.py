@@ -5,7 +5,7 @@ Each module declares the sections and equations it implements in
 test under tests/.
 """
 
-__all__ = ["attribution", "data", "dynamics", "evaluation", "forecast"]
+__all__ = ["attribution", "data", "dynamics", "evaluation", "forecast", "selection", "simulation", "uncertainty"]
 __backend__ = "torch"
 
 __implementation__ = {
@@ -16,7 +16,7 @@ __implementation__ = {
     #     "revision": {"proposal": "<filename>", "<label>": "<filename>"},
     "revision": {
         "proposal": "research-concept-hamiltonian-informed-neural-forecasting-of-unemployment-r08.md",
-        "experiments": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v01.md",
+        "experiments": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v03.md",
     },
 
     # What kind of prediction the protocol assumes, over which unit,
@@ -30,7 +30,7 @@ __implementation__ = {
     "premises": {
         "prediction": "retrospective unemployment rate in percentage points at native leads",
         "statisticalUnit": "matched forecast origin within country and native frequency",
-        "metric": "MASE",
+        "metric": "MAE",
         "direction": "lower",
     },
 }

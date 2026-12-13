@@ -8,7 +8,7 @@ from torch import nn
 from .dynamics import DTYPE, ImplicitCore, mlp
 
 __provenance__ = {
-    "revision": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v01.md",
+    "revision": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v03.md",
     "sections": ["E2"],
     "experiments": ["E2"],
     "invariants": ["disjoint_draws_and_paired_stress", "teacher_and_student_linear_ablation"],
