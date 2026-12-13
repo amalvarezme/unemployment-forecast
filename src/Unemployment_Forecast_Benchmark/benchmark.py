@@ -18,7 +18,7 @@ def reduce(windows, units):
         runs = [r for r in units if r["case"] == label]
         references = evaluation.references(case)
         for job in runs:
-            for arm, message in job["failures"].items():
+            for arm, message in sorted(job["failures"].items()):
                 tables["failures"].append(dict(**label, arm=arm, seed=job["seed"], error=message))
         complete = all(set(j["members"]) == set(ARMS) for j in runs) and bool(runs)
         if complete:

@@ -49,6 +49,9 @@ def test_failed_fit_retained(tmp_path):
         report = runner.run(tmp_path, workers=1, steps=1, seeds=(0,))
         assert report["failed_fits"] == 3 and report["successful_fits"] == 0
         assert report["paired_origins"] == 0
+        before = {path: path.read_bytes() for path in tmp_path.rglob("*.json")}
+        assert runner.run(tmp_path, workers=1, steps=1, seeds=(0,)) == report
+        assert all(p.read_bytes() == content for p, content in before.items())
         assert len(json.loads((tmp_path/"tables/failures.json").read_text())) == 3
         assert not any(r["arm"] == "ph" for r in json.loads((tmp_path/"tables/forecasts.json").read_text()))
 
