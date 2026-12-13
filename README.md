@@ -1,9 +1,46 @@
-# Retrospective unemployment forecasting — E1, protocol v01
+# Retrospective forecasting and selective reporting — protocol v01
 
-The separate full-v01 worktree implements the E1 calendar. The existing
+The full-v01 worktree implements E1, E2 and E3. The existing
 notebooks and Results directory are historical pilot evidence at 2c35515;
 do not treat them as outputs of the optimized implementation. Run with
 fresh output paths. E2/E3 are not launched by the E1 runner.
+
+## Local run contract
+
+Use the target venv and single-thread library settings below. All commands
+are modes of `python -B -m Unemployment_Forecast_Benchmark.runner`.
+The old default is still an E1 pilot. No mode sends data to a remote host.
+
+- `--plan-local` checks local costs without running any fits.
+- `--all-local --rehearsal --workers 2 --out PATH` runs the short integrated
+  development check. Add `--representative` and use 12 workers for the full
+  development rehearsal. No development outputs enter a production run.
+- `--e2` and `--e3` take the same parent directory, in that order; add the
+  same rehearsal flags to both if using development data. [E2/E3 methods](SYNTHETIC.md).
+- After launch authorization only, `--all-local --workers 12 --out PATH` is
+  the complete CPU sequence. Use a new directory outside the pilot or the
+  identical root to resume. Only a measured estimate strictly under seven
+  hours passes. The plan is an admission estimate, not a wall-clock guarantee
+  or a substitute for human authorization. E1 uses twelve workers, E2 three
+  and E3 one. The campaign marker rejects a different scale or code. The
+  coordinator owns a separate lock; failed scientific units remain visible
+  and do not get a new seed on restart.
+
+The E1 timing basis is the slower mix-adjusted scenario in
+`runtime-evidence.json`, including R reference fits. The E2/E3 basis
+is one independent full-size development block per arm in
+`synthetic-timing.json`. Charge all three E2 workers serially plus
+startup overhead and repeat the entire E3 invocation per primary block.
+Multiply the combined estimate by 1.20. Timing does not include human
+review, subsequent plotting or manuscript preparation. Remeasure if
+the machine, major workload or solver changes.
+
+`campaign-summary.json` records execution status, not hypothesis support.
+The common output root includes stage directories, convergence records and
+the ten-slot synthetic significance table. The raw E1 inputs are retained
+only for the boundary examples in `e1/illustrative/forecasts.json`; keep
+these local under the input terms. E1 tests need a separate dependence
+assessment. Never infer accuracy from an incomplete run.
 
 ## E1 execution contract
 

@@ -219,6 +219,7 @@ def _run(out, panel, workers, seeds, steps, full):
     summary, tables = benchmark.reduce(cases, rows, full=full)
     for name, records in tables.items():
         publish(out/"tables"/(name+".json"), records)
+    _e1_material(out, cases, rows, tables["forecasts"])
     history = [h for r in rows for arm in sorted(r["members"]) for h in r["members"][arm]["history"]]
     if history:
         fit = float(np.mean([abs(h["loss_data"]) for h in history]))
@@ -394,19 +395,152 @@ def run_e3(out, *, workers=1, rehearsal=False, representative=False):
     return _synthetic_run(out, workers, rehearsal, representative, True)
 
 
+def _e1_material(out, cases, rows, forecasts):
+    """Freeze boundary examples by calendar, never by model error."""
+    groups = {}
+    for c in cases:
+        groups.setdefault((c["track"], c["iso"], c.get("variant", "price_check")), []).append(c)
+    examples = []
+    for (track, iso, variant), group in sorted(groups.items()):
+        for idx in sorted({0, len(group)-1}):
+            c = group[idx]
+            def selected(label):
+                return (label["track"], label["iso"], label.get("variant", "price_check"),
+                        label["origin"]) == (track, iso, variant, c["origin"])
+            examples.append(dict(track=track, iso=iso, variant=variant, origin=c["origin"],
+                                 cutoff=c["cutoff"], start=c["start"], prefix=c["raw"].tolist(),
+                                 columns=["unemployment_pct", "inflation_yoy", "fx"],
+                                 forecasts=[r for r in forecasts if selected(r)],
+                                 ph_traces=[dict(seed=r["seed"], trace=r["members"]["ph"]["trace"])
+                                            for r in rows if selected(r["case"]) and "ph" in r["members"]]))
+    publish(out/"illustrative/forecasts.json", examples)
+    histories = []
+    for arm in benchmark.ARMS:
+        curves = [m[arm]["history"] for m in (r["members"] for r in rows) if arm in m]
+        if not curves:
+            continue
+        for i, points in enumerate(zip(*curves, strict=True), 1):
+            point = dict(model=arm, step=i, fits=len(curves))
+            for term in ("loss", "loss_data", "log_scale"):
+                values = [r[term] for r in points]
+                point[term] = float(np.mean(values))
+                point[term+"_sd"] = float(np.std(values))
+            histories.append(point)
+    publish(out/"history.json", histories)
+
+
+def _publish_shared_reports(root):
+    """Publish native machine-readable records only from completed stages."""
+    sources = {"history-e1.json":"e1/history.json", "history-e2.json":"e2/tables/losses.json",
+               "significance.json":"e3/significance.json"}
+    for name, source in sources.items():
+        publish(root/name, json.loads((root/source).read_text()))
+
+
+def local_plan(panel=PANEL):
+    """Price the whole workload from independent development measurements."""
+    schedule_info = plan(panel)
+    raw = REPO/"runtime-evidence.json"
+    evidence = json.loads((REPO/"synthetic-timing.json").read_text())
+    old = json.loads(raw.read_text())
+    if (sha(raw) != evidence["e1_record"] or schedule_info["fits"] != 9810
+            or evidence["design"] != synthetic.design(True, True)
+            or evidence["runtime"] != {k:v for k,v in _experiment_stamp({}).items()
+                                       if k in ("torch", "numpy", "python", "cpu")}
+            or not evidence["kernels"]
+            or any(sha(REPO/k) != v for k,v in evidence["kernels"].items())):
+        raise ValueError("stale timing evidence; remeasure before scheduling")
+    e2, e3 = evidence["e2"], evidence["e3"]
+    if (e2["failures"] or e3["failures"] or e2["measured_units"] != 3
+            or e3["measured_units"] != 1 or e2["workers"] != 3 or e3["workers"] != 1):
+        raise ValueError("incomplete development timing")
+    # Replace the earlier synthetic proxies; do not add the same work twice.
+    e1 = max(r["neural_seconds"]+r["r_seconds"] for r in old["scenarios"])
+    # Account for all three arm runtimes even though workers run concurrently.
+    arms = sum(e2["arm_seconds"][a][0] for a in simulation.ARMS)
+    overhead = max(0., e2["process_seconds"]-max(v[0] for v in e2["arm_seconds"].values()))
+    blocks = synthetic.design(False, False)["blocks"]
+    stages = dict(e1=e1, e2=(arms+overhead)*blocks, e3=e3["process_seconds"]*blocks)
+    if not all(0 < t < float("inf") for t in stages.values()):
+        raise ValueError("invalid timing measurements")
+    upper = sum(stages.values())*1.2
+    return dict(stage_seconds=stages, upper_seconds=upper, limit_seconds=7*3600,
+                within_budget=upper < 7*3600, margin=.20, workers=dict(e1=12, e2=3, e3=1),
+                e1_design=schedule_info, e2_blocks_per_arm=blocks, e3_fits=0,
+                includes="local computational stages; not manual review or manuscript preparation")
+
+
+def all_local(out, *, panel=PANEL, workers=12, rehearsal=False, representative=False):
+    """Coordinate one bounded campaign. No implicit partial run or remote fallback."""
+    root = Path(out).resolve()
+    if root.is_relative_to(PRODUCT.resolve()) or not 1 <= workers <= 12:
+        raise ValueError("expected 1–12 workers and a separate campaign root")
+    config = synthetic.design(rehearsal, representative)
+    if not rehearsal:
+        if workers != 12:
+            raise ValueError("the measured local schedule requires 12 E1 workers")
+        estimate = local_plan(panel)
+        if not 0 < estimate["upper_seconds"] < 7*3600:
+            raise ValueError("local budget requires a complete estimate below seven hours")
+    else:
+        estimate = None
+    root.mkdir(parents=True, exist_ok=True)
+    with (root/".campaign.lock").open("a") as guard:
+        fcntl.flock(guard, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        marker = root/"campaign.json"
+        campaign = dict(scope=config["scope"], design=config, enrollment=LOCK,
+                        workers=workers, stamp=digest(_experiment_stamp(config)), estimate=estimate)
+        if marker.exists():
+            if json.loads(marker.read_text()) != campaign:
+                raise ValueError("incompatible campaign; use a new output root")
+        elif any(p.name != ".campaign.lock" for p in root.iterdir()):
+            raise ValueError("not an empty or previously admitted campaign directory")
+        publish(marker, campaign)
+        if rehearsal:
+            e1 = run(root/"e1", panel=panel, workers=workers,
+                     seeds=tuple(range(6)) if representative else (0,), steps=300 if representative else 1)
+        else:
+            e1 = run_e1(root/"e1", panel=panel, workers=workers)
+        flags = dict(rehearsal=rehearsal, representative=representative)
+        e2 = run_e2(root, workers=min(3, workers), **flags)
+        e3 = run_e3(root, workers=1, **flags)
+        _publish_shared_reports(root)
+        failed = e1["failed_fits"] or e2["failed_blocks"] or e3["failed_blocks"]
+        record = dict(status="failed" if failed else "complete", scope=config["scope"],
+                      e1=e1, e2=e2, e3=e3, design=digest(campaign))
+        publish(root/"campaign-summary.json", record)
+        return record
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     mode = cli.add_mutually_exclusive_group()
     mode.add_argument("--plan-e1", action="store_true", help="validate the v01 calendar and print counts without fitting")
     mode.add_argument("--e1", action="store_true", help="run every v01 E1 case; requires explicit output outside pilot")
+    mode.add_argument("--all-local", action="store_true", help="sequence E1, E2 and E3 under the measured local limit")
+    mode.add_argument("--plan-local", action="store_true", help="check the seven-hour budget without fitting")
     mode.add_argument("--e2", action="store_true", help="simulate all v01 blocks and freeze primary policies")
     mode.add_argument("--e3", action="store_true", help="replay E2 from the same campaign root; no refits")
-    cli.add_argument("--rehearsal", action="store_true", help="E2/E3 only: one short development block per arm")
+    cli.add_argument("--rehearsal", action="store_true", help="E2, E3 or --all-local: development seeds, never campaign results")
     cli.add_argument("--representative", action="store_true", help="full-size development block with --rehearsal")
     cli.add_argument("--out", type=Path, help="new or matching output directory (default: pilot only)")
     cli.add_argument("--panel", type=Path, default=PANEL, help="frozen panel-r08 input directory")
     cli.add_argument("--workers", type=int, default=1, help="local processes (1–12); one CPU thread each")
     args = cli.parse_args()
+    if args.plan_local:
+        if args.representative or args.rehearsal:
+            cli.error("the full budget cannot be estimated from a short rehearsal")
+        print(serialize(local_plan(args.panel)))
+        return
+    if args.all_local:
+        if not args.out or (args.representative and not args.rehearsal):
+            cli.error("--all-local requires --out; --representative also requires --rehearsal")
+        status = all_local(args.out, panel=args.panel, workers=args.workers,
+                           rehearsal=args.rehearsal, representative=args.representative)
+        print(serialize(status))
+        if status["status"] != "complete":
+            raise SystemExit("Campaign has failures; retain the recorded evidence.")
+        return
     if args.e2 or args.e3:
         if not args.out or (args.representative and not args.rehearsal):
             cli.error("E2/E3 require --out; --representative also requires --rehearsal")
