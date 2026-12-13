@@ -1,4 +1,4 @@
-"""Isolated pilot and locked E1 schedules. Default command remains pilot-only."""
+"""Isolated pilot and locked E1/E2/E3 schedules. Default command remains pilot-only."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import fcntl
@@ -14,8 +14,8 @@ import time
 import numpy as np
 import torch
 
-from Unemployment_Forecast import data, dynamics, forecast
-from . import benchmark, classical
+from Unemployment_Forecast import data, dynamics, forecast, simulation
+from . import benchmark, classical, synthetic
 
 REPO = Path(__file__).resolve().parents[2]
 PRODUCT = REPO/"Unemployment-Forecast"
@@ -233,15 +233,192 @@ def _run(out, panel, workers, seeds, steps, full):
     return summary
 
 
+def _experiment_stamp(config):
+    return dict(config=config, sources={str(f.relative_to(REPO)): sha(f)
+                                       for f in sorted((REPO/"src").glob("*/*.py"))},
+                torch=str(torch.__version__), numpy=np.__version__, python=platform.python_version(),
+                threads=1, cpu=platform.machine(), protocol="v01", proposal="r08")
+
+
+def _block_task(out, arm, b, config, identity):
+    key = f"{arm}-{b:02}"
+
+    def freeze(record):
+        path = out/"frozen"/(key+".json")
+        record["stamp"] = identity
+        if path.exists() and json.loads(path.read_text()) != record:
+            raise ValueError(f"freeze changed: {key}")
+        publish(path, record)
+        return digest(record)
+
+    result = synthetic.measure(arm, b, config, freeze)
+    result["stamp"] = identity
+    return dict(result, digest=digest(result))
+
+
+def _read_block(out, arm, b, identity):
+    key = f"{arm}-{b:02}"
+    path = out/"runs"/(key+".json")
+    if not path.is_file():
+        raise ValueError("missing E2 evidence: "+key)
+    record = json.loads(path.read_text())
+    checksum = record.pop("digest", None)
+    if (checksum != digest(record) or record["stamp"] != identity or record["arm"] != arm
+            or record["block"] != b):
+        raise ValueError("invalid E2 checkpoint: "+key)
+    frozen = None
+    if "frozen" in record:
+        path = out/"frozen"/(key+".json")
+        if not path.is_file():
+            raise ValueError("missing freeze: "+key)
+        frozen = json.loads(path.read_text())
+        if digest(frozen) != record["frozen"] or frozen["stamp"] != identity:
+            raise ValueError("invalid freeze: "+key)
+    elif not record["failure"]:
+        raise ValueError("missing freeze: "+key)
+    return record, frozen
+
+
+def _validate_output(out, stamp, *, read_only=False):
+    manifest = out/"manifest.json"
+    if manifest.is_file():
+        if json.loads(manifest.read_text()) != stamp:
+            raise ValueError("changed design or source stamp: choose a fresh output root")
+    elif read_only:
+        raise ValueError("missing E2 evidence")
+    elif out.exists() and any(out.iterdir()):
+        raise ValueError("unidentified output directory")
+    else:
+        publish(manifest, stamp)
+
+
+def _run_blocks(root, config, workers, replay):
+    start = time.perf_counter()
+    stamp = _experiment_stamp(config)
+    identity = digest(stamp)
+    out = root/"e2"
+    _validate_output(out, stamp, read_only=replay)
+    jobs = [(arm, b) for arm in simulation.ARMS for b in range(config["blocks"])]
+    expected = {f"{arm}-{b:02}" for arm, b in jobs}
+    for folder in ("frozen", "runs"):
+        if any(p.stem not in expected for p in (out/folder).glob("*.json")):
+            raise ValueError("unexpected E2 checkpoint")
+    if replay:
+        return _replay(root, stamp, jobs, start)
+    pending = []
+    for arm, b in jobs:
+        if (out/"runs"/f"{arm}-{b:02}.json").is_file():
+            _read_block(out, arm, b, identity)
+        else:
+            pending.append((arm, b))
+    if pending and workers > 1:
+        with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context("spawn")) as pool:
+            tasks = {pool.submit(_block_task, out, arm, b, config, identity): (arm, b) for arm, b in pending}
+            for task in as_completed(tasks):
+                arm, b = tasks[task]
+                publish(out/"runs"/f"{arm}-{b:02}.json", task.result())
+    else:
+        for arm, b in pending:
+            publish(out/"runs"/f"{arm}-{b:02}.json", _block_task(out, arm, b, config, identity))
+    blocks = [_read_block(out, arm, b, identity)[0] for arm, b in jobs]
+    tables = synthetic.e2_tables(blocks)
+    for name, records in tables.items():
+        publish(out/"tables"/(name+".json"), records)
+    for r in blocks:
+        if r["systems"] and "illustration" in r["systems"][0]:
+            publish(out/"illustrative"/f"{r['arm']}-{r['block']:02}.json",
+                    dict(example=r["systems"][0]["illustration"], first_eligible=r["first_eligible"],
+                         first_withheld=r["first_withheld"]))
+    summary = dict(scope=config["scope"], stamp=identity, blocks=len(blocks), verdict="pending_shared_family",
+                   successful_fits=sum(len(r["fits"]) for r in blocks), failed_blocks=len(tables["failures"]),
+                   tables={k: sha(out/"tables"/(k+".json")) for k in tables},
+                   evidence={p.stem: sha(p) for p in sorted((out/"runs").glob("*.json"))})
+    publish(out/"summary.json", summary)
+    if pending:
+        publish(out/"timing.json", dict(stamp=identity, seconds=time.perf_counter()-start, workers=workers,
+            measured_units=len(pending), resumed=len(jobs)-len(pending),
+            arm_seconds={a: [r["seconds"] for r in blocks if r["arm"] == a] for a in simulation.ARMS}))
+    return summary
+
+
+def _replay(root, stamp, jobs, start):
+    source, out = root/"e2", root/"e3"
+    path = source/"summary.json"
+    if not path.is_file():
+        raise ValueError("missing E2 evidence")
+    summary = json.loads(path.read_text())
+    blocks, choices = [], []
+    for arm, b in jobs:
+        if arm == "main":
+            key = f"{arm}-{b:02}"
+            block, frozen = _read_block(source, arm, b, digest(stamp))
+            if summary["evidence"].get(key) != sha(source/"runs"/(key+".json")):
+                raise ValueError("changed E2 evidence: "+key)
+            blocks.append(block)
+            choices.append(frozen)
+    stamp = dict(stamp, e2_summary=sha(path))
+    _validate_output(out, stamp)
+    result, tables, significance = synthetic.replay(blocks, choices)
+    for name, records in tables.items():
+        publish(out/"tables"/(name+".json"), records)
+    publish(out/"significance.json", significance)
+    result.update(stamp=digest(stamp), scope=stamp["config"]["scope"],
+                  failed_blocks=sum(bool(b["failure"]) for b in blocks),
+                  tables={k: sha(out/"tables"/(k+".json")) for k in tables},
+                  significance=sha(out/"significance.json"))
+    publish(out/"summary.json", result)
+    publish(out/"timing.json", dict(seconds=time.perf_counter()-start, workers=1,
+                                    measured_units=len(blocks), stamp=result["stamp"]))
+    return result
+
+
+def _synthetic_run(out, workers, rehearsal, representative, replay):
+    config = synthetic.design(rehearsal, representative)
+    root = Path(out).resolve()
+    if not 1 <= workers <= 12 or root.is_relative_to(PRODUCT.resolve()):
+        raise ValueError("expected 1–12 workers and output separate from the pilot")
+    root.mkdir(parents=True, exist_ok=True)
+    fd = os.open(root, os.O_DIRECTORY | os.O_RDONLY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return _run_blocks(root, config, workers, replay)
+    finally:
+        os.close(fd)
+
+
+def run_e2(out, *, workers=1, rehearsal=False, representative=False):
+    return _synthetic_run(out, workers, rehearsal, representative, False)
+
+
+def run_e3(out, *, workers=1, rehearsal=False, representative=False):
+    return _synthetic_run(out, workers, rehearsal, representative, True)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     mode = cli.add_mutually_exclusive_group()
     mode.add_argument("--plan-e1", action="store_true", help="validate the v01 calendar and print counts without fitting")
     mode.add_argument("--e1", action="store_true", help="run every v01 E1 case; requires explicit output outside pilot")
+    mode.add_argument("--e2", action="store_true", help="simulate all v01 blocks and freeze primary policies")
+    mode.add_argument("--e3", action="store_true", help="replay E2 from the same campaign root; no refits")
+    cli.add_argument("--rehearsal", action="store_true", help="E2/E3 only: one short development block per arm")
+    cli.add_argument("--representative", action="store_true", help="full-size development block with --rehearsal")
     cli.add_argument("--out", type=Path, help="new or matching output directory (default: pilot only)")
     cli.add_argument("--panel", type=Path, default=PANEL, help="frozen panel-r08 input directory")
     cli.add_argument("--workers", type=int, default=1, help="local processes (1–12); one CPU thread each")
     args = cli.parse_args()
+    if args.e2 or args.e3:
+        if not args.out or (args.representative and not args.rehearsal):
+            cli.error("E2/E3 require --out; --representative also requires --rehearsal")
+        run_stage = run_e2 if args.e2 else run_e3
+        result = run_stage(args.out, workers=args.workers, rehearsal=args.rehearsal,
+                           representative=args.representative)
+        print(serialize(result))
+        if result["failed_blocks"]:
+            raise SystemExit("Synthetic blocks failed. Inspect e2/tables/failures.json; do not replace seeds.")
+        return
+    if args.rehearsal or args.representative:
+        cli.error("synthetic rehearsal options require --e2 or --e3")
     if args.plan_e1:
         print(serialize(plan(args.panel)))
         return

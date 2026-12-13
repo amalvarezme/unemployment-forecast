@@ -1,10 +1,10 @@
-"""E1 observations, mixture scoring and adaptive interval diagnostics."""
+"""Forecast diagnostics and paired synthetic block inference."""
 
 __provenance__ = {
     "revision": "research-concept-hamiltonian-informed-neural-forecasting-of-unemployment-r08.md",
     "sections": ["Model"],
-    "equations": ['4', '5'],
-    "invariants": ['mixture_score_and_undefined_scale', 'delayed_resolution_and_support'],
+    "equations": ["4", "5", "10"],
+    "invariants": ['mixture_score_and_undefined_scale', 'delayed_resolution_and_support', "block_tests_keep_ties_and_family_slots"],
 }
 
 from collections import deque
@@ -163,3 +163,45 @@ def block_tests(origins, losses, *, dependence_ok=False):
     primary = estimate(12)
     primary["sensitivity"] = {str(k): estimate(k) for k in (6, 18)}
     return primary
+
+
+def block_interval(values, *, median=False):
+    """Paired whole-block resamples share a fixed index vector for every endpoint."""
+    if len(values) != 20 or any(v is None for v in values):
+        return dict(estimate=None, ci_low=None, ci_high=None)
+    x = np.asarray(values, dtype=float)
+    if not np.isfinite(x).all():
+        raise ArithmeticError("nonfinite block endpoint")
+    statistic = np.median if median else np.mean
+    draws = np.random.default_rng(81002).integers(20, size=(10000, 20))
+    low, high = np.percentile(statistic(x[draws], axis=1), [2.5, 97.5])
+    return dict(estimate=float(statistic(x)), ci_low=float(low), ci_high=float(high))
+
+
+def sign_family(effects):
+    """One exact positive-direction test per slot; absent evidence never reduces Holm m."""
+    if len(effects) != 10 or "H2" not in effects:
+        raise ValueError("expected H2 and nine H3 contrasts")
+    rows = []
+    for name, values in effects.items():
+        stats = block_interval(values, median=True)
+        ties = [i for i, v in enumerate(values) if v == 0]
+        n = sum(v is not None and v != 0 for v in values)
+        wins = sum(v is not None and v > 0 for v in values)
+        p = None
+        if stats["estimate"] is not None and n:
+            p = sum(math.comb(n, k) for k in range(wins, n+1))/2**n
+        rows.append(dict(hypothesis="H2" if name == "H2" else "H3",
+                         experiment="E2" if name == "H2" else "E3", comparison=name,
+                         test="one-sided exact sign", alpha=.05, correction="Holm",
+                         statistic=wins, n=n, ties=ties, win_fraction=wins/n if n else None,
+                         p_value=p, p_adjusted=None, effect_size_name="median paired difference",
+                         effect_size=stats["estimate"], ci_low=stats["ci_low"], ci_high=stats["ci_high"],
+                         block_effects=values))
+    adjusted = 0.
+    ordered = sorted(rows, key=lambda row: row["p_value"] if row["p_value"] is not None else 1.)
+    for i, row in enumerate(ordered):
+        if row["p_value"] is not None:
+            adjusted = max(adjusted, min(1., (10-i)*row["p_value"]))
+            row["p_adjusted"] = adjusted
+    return rows
