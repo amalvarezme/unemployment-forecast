@@ -108,7 +108,9 @@ def test_frozen_split_and_matched_counts():
         return [{k: v for k, v in row.items() if "cost" not in k and k != "methods"}
                 for row in result["rows"]]
 
-    assert run() == run()
+    first_pass = run()
+    replay = run()
+    assert first_pass == replay
     assert len(calls) == 2 and calls[0] == calls[1]
     assert calls[0]["mask_keys"] and calls[0]["choices"]["pooled"]
 
