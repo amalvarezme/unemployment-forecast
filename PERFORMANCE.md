@@ -1,5 +1,33 @@
 # E1 local implementation checks
 
+## Stable v03 diagnostic — 14 December 2026
+
+The independent branch starts at `97781b8`. For Eq. 3, the quadratic
+energy difference equals the midpoint gradient dotted with the step.
+Cancel these terms analytically and evaluate the remaining nonlinear
+increment using tanh differences and a softplus log-ratio for close logits.
+Only the metric and initial hidden features are cached within a solve.
+The direct energy balance check, Float64, fallback radius, substep ladder
+and acceptance thresholds are unchanged. Earlier timing comparisons below
+do not describe this version.
+
+Two training-only replays used the original panel, 300 updates, batch
+size 64 and the Phase 4 batch and mask streams. Initial parameter hashes
+and batch hashes matched the failed fits in `v03-20261213-191011`.
+Training used `temporal._fit` with the original mode and seed, not a
+continuation from a failed update. A finite fit must complete all 3,600
+monthly solves and pass the residual (1e-10) and balance (1e-8) limits.
+
+| Origin | Mode | Seed | Updates | Max residual | Max balance defect |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 2020-07 | Seasonal, dropout | 804 | 300 | 1.5084e-11 | 1.2164e-11 |
+| 2020-11 | Level, plain | 801 | 300 | 2.9326e-11 | 1.3044e-11 |
+
+Neither replay required more than four substeps. These checks are not new
+forecast scores. Do not insert them into the original incomplete campaign.
+
+## Historical baseline
+
 The baseline is the approved pilot commit `2c35515`. Reuse the previous
 latent state energy and quadratic metric only inside a single gradient-free
 fixed-point solve. Recompute all differentiable terms, returned-state

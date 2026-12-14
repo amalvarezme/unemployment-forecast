@@ -123,16 +123,33 @@ class PHCore(ImplicitCore):
     def fixed_point(self, x, w, h):
         # Keep constants local to a single solve. Differentiable iterations
         # and final residual checks always recompute from live parameters.
-        matrix = self.M()
-        fixed = (matrix, self.H(x, matrix))
+        fixed = (self.M(), self._psi_hidden(x))
         return lambda xp: x + h * self.rate(x, xp, w, fixed=fixed)[0]
 
-    def gradH(self, x, matrix=None):
+    def _grad_psi(self, x):
         t = self._psi_hidden(x)
         s = t @ self.psi_w2 + self.psi_b2
         coef = self.nu * torch.sigmoid(s)                                    # d softplus / ds
-        gpsi = (coef[:, None] * (self.psi_w2 * (1 - t ** 2))) @ self.psi_W1  # B x D
-        return x @ (self.M() if matrix is None else matrix) + gpsi
+        return (coef[:, None] * (self.psi_w2 * (1 - t ** 2))) @ self.psi_W1
+
+    def gradH(self, x, matrix=None):
+        return x @ (self.M() if matrix is None else matrix) + self._grad_psi(x)
+
+    def _psi_increment(self, t, xp, dx):
+        """Evaluate psi(xp) - psi(x) without subtracting nearby energies."""
+        tp = self._psi_hidden(xp)
+        # tanh(b) - tanh(a) = tanh(b-a) * (1 - tanh(a)*tanh(b)).
+        dt = torch.tanh(dx @ self.psi_W1.T) * (1 - t * tp)
+        ds = dt @ self.psi_w2
+        s = t @ self.psi_w2 + self.psi_b2
+        sp = tp @ self.psi_w2 + self.psi_b2
+        # For small ds use the softplus log-ratio. Bound the inactive branch
+        # too: an infinite expm1 can poison gradients through torch.where.
+        close = torch.log1p(torch.sigmoid(s) * torch.expm1(ds.clamp(-1., 1.)))
+        direct = torch.nn.functional.softplus(sp) - torch.nn.functional.softplus(s)
+        # Match softplus's linear branch, including crossings of its threshold.
+        delta = torch.where((ds.abs() <= 1) & (s <= 20) & (sp <= 20), close, direct)
+        return self.nu * torch.where((s > 20) & (sp > 20), ds, delta)
 
     def mats(self, xb):
         h = torch.tanh(self.l1(xb))
@@ -149,11 +166,16 @@ class PHCore(ImplicitCore):
         """Midpoint discrete gradient (Ec. 3). Returns (gradbar, fallback_mask)."""
         xb = 0.5 * (x + xp)
         dx = xp - x
-        matrix, energy = fixed if fixed is not None else (None, None)
-        g1 = self.gradH(xb, matrix)
+        matrix, t = fixed if fixed is not None else (self.M(), self._psi_hidden(x))
+        if t.ndim == 1:  # Legacy (matrix, H(x)) cache has no hidden features.
+            t = self._psi_hidden(x)
+        gpsi = self._grad_psi(xb)
+        g1 = xb @ matrix + gpsi
         n2 = (dx * dx).sum(-1)
         fb = n2.sqrt() < self.rho
-        num = self.H(xp, matrix) - (self.H(x) if energy is None else energy) - (g1 * dx).sum(-1)
+        # The quadratic energy increment is exactly (xb @ M) dot dx.
+        # Cancel it analytically before dividing by the squared step length.
+        num = self._psi_increment(t, xp, dx) - (gpsi * dx).sum(-1)
         corr = torch.where(fb, torch.zeros_like(n2), num / torch.clamp(n2, min=self.rho ** 2))
         return g1 + corr[:, None] * dx, fb
 
