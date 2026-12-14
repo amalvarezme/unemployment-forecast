@@ -1,41 +1,28 @@
 {
   "schema": 1,
-  "reviewed": "54dd308",
-  "corrected": "65f7487",
-  "protocol": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v01.md",
+  "reviewed": "927bfef",
+  "corrected": "c219aeb",
+  "protocol": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v03.md",
   "proposal": "research-concept-hamiltonian-informed-neural-forecasting-of-unemployment-r08.md",
   "findings": [
     {
-      "severity": "blocker",
-      "evidence": "evaluation.py:168\u2013178 and synthetic.py:185\u2013197: averaging twenty one-in-ten risks in floating point can exceed 0.10.",
-      "correction": "Exact count fractions for inclusive decisions, including undefined denominators. Regression checks cover the boundary and a breach."
+      "severity": "major",
+      "dimension": "optimization",
+      "evidence": "temporal_scores.py:234-235,261-264 and phase4_stats.py:191-207. Incremental scoring was compared to amortized fitting on the Colombian Pareto frontier.",
+      "correction": "Retain incremental rows for disclosure but exclude them as both candidates and rivals. Record the cost basis."
     },
     {
       "severity": "major",
-      "evidence": "benchmark.py:129\u2013158: dependence assessment was accessible only in code.",
-      "correction": "Explicit post-run adjudication with archived rationale, evidence hash, H1 contrasts and confidence set. No automatic acceptance."
-    },
-    {
-      "severity": "major",
-      "evidence": "synthetic.py:79\u201385 and runner.py:398\u2013429: missing paths and record-only figures.",
-      "correction": "Capture both endpoint coalitions at all 24 substeps, render from local evidence only."
-    },
-    {
-      "severity": "major",
-      "evidence": "Package declarations: only the pilot was visible.",
-      "correction": "Local sequence, managed joint rehearsal and separate archive route for full results."
+      "dimension": "statistical reporting",
+      "evidence": "phase4.py:127-138, phase4_stats.py:309-317. The optimized development block had seven active-port hybrid breaches not exposed in the aggregate.",
+      "correction": "Export system_screens per block, system, port, lead, rule and comparator. Keep silence and unmatched reports. Replayed all seven on the archived development example."
     },
     {
       "severity": "minor",
-      "evidence": "runner.py:417\u2013429: SD pooled across seeds and dates.",
-      "correction": "Added grouped seed histories per origin and arm."
-    },
-    {
-      "severity": "minor",
-      "evidence": "runner.py:237\u2013241,440\u2013470: insufficient revision and timing stamps.",
-      "correction": "Exact r08/v01 document hashes and refreshed timing with coordinator hash."
+      "dimension": "statistical reporting",
+      "evidence": "phase4_sim_scores.py:170-195. Zero-width cells for a single deterministic path can appear as low-low.",
+      "correction": "Label cells containing degeneracy explicitly and preserve both counts; do not interpret a zero spread as calibrated confidence."
     }
   ],
-  "scope": "development only, CPU",
-  "production_authorized": false
+  "limits": "No production run. Interpret timing as projected compute, not demonstrated speedup or model quality. No remote host measured. v01 review is preserved in the original worktree and in the base commit 303cac6."
 }

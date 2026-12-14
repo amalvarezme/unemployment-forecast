@@ -1,22 +1,25 @@
-# E1–E3 implementation review
+# Phase 4 and E4 | Pre-launch review
 
-Scope: local CPU implementation at 54dd308, protocol v01 and proposal r08.
-The worktree is separate from the approved pilot. No production data was
-drawn for this review.
+Review: 927bfef; correction: c219aeb.
 
-## Findings and corrections
+## Major — optimization
 
-| Severity | Evidence at review | Disposition |
-| --- | --- | --- |
-| Blocker | evaluation.py:168–178 and synthetic.py:185–197: averaging twenty one-in-ten risks in floating point can exceed 0.10. | Exact count fractions for inclusive decisions, including undefined denominators. Regression checks cover the boundary and a breach. |
-| Major | benchmark.py:129–158: dependence assessment was accessible only in code. | Explicit post-run adjudication with archived rationale, evidence hash, H1 contrasts and confidence set. No automatic acceptance. |
-| Major | synthetic.py:79–85 and runner.py:398–429: missing paths and record-only figures. | Capture both endpoint coalitions at all 24 substeps, render from local evidence only. |
-| Major | Package declarations: only the pilot was visible. | Local sequence, managed joint rehearsal and separate archive route for full results. |
-| Minor | runner.py:417–429: SD pooled across seeds and dates. | Added grouped seed histories per origin and arm. |
-| Minor | runner.py:237–241,440–470: insufficient revision and timing stamps. | Exact r08/v01 document hashes and refreshed timing with coordinator hash. |
+temporal_scores.py:234-235,261-264 and phase4_stats.py:191-207. Incremental scoring was compared to amortized fitting on the Colombian Pareto frontier.
 
-The first review exercised 46 passing tests. After the fixes, 50 passed.
-A fresh sweep of 200 independent development configurations across the
-three synthetic arms found no numerical defect above the protocol limit.
-This is finite evidence, not a proof of global stability. CPU-only placement
-is deliberate. No GPU speedup is assumed. Timing is not a hypothesis test.
+**Correction.** Retain incremental rows for disclosure but exclude them as both candidates and rivals. Record the cost basis.
+
+## Major — statistical reporting
+
+phase4.py:127-138, phase4_stats.py:309-317. The optimized development block had seven active-port hybrid breaches not exposed in the aggregate.
+
+**Correction.** Export system_screens per block, system, port, lead, rule and comparator. Keep silence and unmatched reports. Replayed all seven on the archived development example.
+
+## Minor — statistical reporting
+
+phase4_sim_scores.py:170-195. Zero-width cells for a single deterministic path can appear as low-low.
+
+**Correction.** Label cells containing degeneracy explicitly and preserve both counts; do not interpret a zero spread as calibrated confidence.
+
+## Limits
+
+No production run. Interpret timing as projected compute, not demonstrated speedup or model quality. No remote host measured. v01 review is preserved in the original worktree and in the base commit 303cac6.
