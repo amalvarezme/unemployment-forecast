@@ -194,7 +194,12 @@ def _frontier(metrics):
         real = row["domain"] == "colombia"
         fields = ("mae", "cost_seconds") if real else ("mae", "shap_mae", "coverage", "cost_seconds")
 
+        def incremental(item):
+            return real and item['method'] not in ('de', 'hybrid')
+
         def vector(item):
+            if incremental(item):
+                return None
             if item["n"] != (84 if real else 20) or any(item.get(k) is None for k in fields):
                 return None
             return [(-1 if k == "coverage" else 1)*item[k] for k in fields]
@@ -204,7 +209,9 @@ def _frontier(metrics):
         if point is not None:
             rivals = (vector(r) for r in metrics if r["domain"] == row["domain"] and r["lead"] == row["lead"])
             frontier = not any(v and v != point and all(x <= y for x, y in zip(v, point)) for v in rivals)
-        yield dict(row, objectives=list(fields), frontier=frontier)
+        yield dict(row, objectives=list(fields), frontier=frontier,
+                   cost_basis=('incremental_only' if incremental(row) else
+                               'amortized' if real else 'inference_allocation'))
 
 
 def _draws(real, seed, repetitions):

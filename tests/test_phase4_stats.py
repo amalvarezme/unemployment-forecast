@@ -165,3 +165,13 @@ def test_descriptive_contrasts_and_numerical_failures():
     assert effect["mae"] == pytest.approx(-.03)
     assert effect["crps"] == pytest.approx(-.7)
     assert "p_value" not in effect
+
+
+def test_incremental_scoring_cost_cannot_dominate_real_frontier():
+    rows=[
+        dict(domain="colombia",n=84,lead=6,method=method,mae=loss,cost_seconds=cost)
+        for method,loss,cost in [('de',1.,1.),('hybrid',1.2,1.5),('mc6',.8,.001)]]
+    from Unemployment_Forecast_Benchmark.phase4_stats import _frontier
+    out=list(_frontier(rows))
+    assert [r['frontier'] for r in out]==[True,False,None]
+    assert out[2]['cost_basis']=='incremental_only'

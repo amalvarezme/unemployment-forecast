@@ -9,7 +9,30 @@ from .phase4_calibration import calibrate
 from .phase4_stats import analyze, LEADS
 
 
-def _history(root, costs):
+def _system_screens(block, counts):
+    """Keep every system including silence. E4 is strict at 10%; E3 is inclusive."""
+    for record in counts:
+        strict = record['comparator'] == 'de'
+        for group in ('rule', 'matched', 'unmatched', 'de_unmatched'):
+            if group not in record:
+                continue
+            d = record[group]
+            n, wrong = d['issued'], d['issued']-d['correct']
+            breach = (10*wrong >= n if strict else 10*wrong > n) if n else None
+            yield dict(d, block=block, group=group, risk=wrong/n if n else None,
+                       breach=breach, silent=n==0, strict=strict, null=record['port']=='null',
+                       **{k:record[k] for k in ('system','port','lead','policy','comparator')})
+
+
+def _system_cells(block, cells):
+    """Flag zero spreads, which are not evidence of low uncertainty."""
+    for cell in cells:
+        degenerate=bool(cell['degenerate_forecast'] or cell['degenerate_explanation'])
+        yield dict(cell, block=block, contains_degenerate=degenerate,
+                   regular_cell=bool(cell['n']) and not degenerate)
+
+
+def _history(root, costs, tables):
     from .phase4 import read_record, _read
     if not costs:
         return []
@@ -26,6 +49,10 @@ def _history(root, costs):
                 label=(fit['arm'],fit['mode'],fit['dropout'])
                 grouped[label].append([step['loss'] for step in fit['history']])
         else:
+            block = int(key)
+            tables['system_screens'].extend(_system_screens(block, record['counts']))
+            tables['simulation_cells'].extend(_system_cells(block, record['cells']))
+            tables['simulation_intervals'].extend(dict(r, block=block) for r in record['intervals'])
             for tag,fits in record['fits'].items():
                 for fit in fits:
                     grouped['ph','simulation',tag=='dropout'].append(fit['mse'])
@@ -124,12 +151,13 @@ def write_report(root, real, sim, failures, costs, assessment, uncertainty):
     cells=calibrate(real)
     tables=analyze(real,sim,dependence_ok=bool(assessment))
     tables.update(forecasts=real,blocks=sim,failures=failures,costs=costs,cells=cells)
+    tables.update(system_screens=[], simulation_cells=[], simulation_intervals=[])
+    history=_history(root,costs,tables)
     hashes={}
     for key,rows in tables.items():
         path=(out if key.startswith('significance') else out/'tables')/(key+'.json')
         runner.publish(path,rows)
         hashes[key]=runner.sha(path)
-    history=_history(root,costs)
     runner.publish(out/'history.json',history)
     if complete:
         _draw(out/'figures',real,sim,cells,history)

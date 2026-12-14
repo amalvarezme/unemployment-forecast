@@ -27,3 +27,26 @@ def test_chronology_with_single_focal_date(tmp_path):
     forecasts=json.loads((tmp_path/'report/tables/forecasts.json').read_text())
     assert forecasts[0]['calibrated']['80']['status']=='not_estimable'
     assert len(forecasts)==5
+
+
+def test_unsupported_systems_and_silent_groups_are_not_pooled_away():
+    from Unemployment_Forecast_Benchmark.phase4_output import _system_screens
+    def rate(issued,correct):
+        return dict(issued=issued,correct=correct,eligible=20)
+    cells=[dict(system=i,port='port1',lead=6,policy=policy,comparator='de' if policy=='hybrid' else 'magnitude',
+                rule=rate(10,9), matched=rate(0,0),unmatched=rate(12,10))
+           for i,policy in enumerate(['hybrid','separate'])]
+    rows=list(_system_screens(7,cells))
+    assert rows[0]['block']==7 and rows[0]['breach'] and not rows[0]['silent']
+    assert rows[1]['breach'] is None and rows[1]['silent']
+    assert rows[2]['breach'] and rows[2]['group']=='unmatched'
+    assert rows[3]['breach'] is False
+
+
+def test_synthetic_uncertainty_marks_degenerate_cells():
+    from Unemployment_Forecast_Benchmark.phase4_output import _system_cells
+    cells=[dict(n=64,degenerate_forecast=64,degenerate_explanation=64),
+           dict(n=4,degenerate_forecast=0,degenerate_explanation=0)]
+    a,b=_system_cells(0,cells)
+    assert a['block']==0 and a['contains_degenerate'] and not a['regular_cell']
+    assert b['regular_cell']

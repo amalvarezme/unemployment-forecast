@@ -57,3 +57,20 @@ and hybrid recovery and coverage floors are 10%. Mean selective risk must be str
 below 10%. Each endpoint retains its own adverse effects, breaches and missing support.
 Neither selective support in simulation nor an observed Colombian margin establishes
 the accuracy of real economic explanations.
+
+## Reading costs and small groups
+
+On the Colombian frontier, exclude single, MC, MC6 and hybrid6 from both
+sides of dominance comparisons. Their time is incremental scoring after the
+ensemble fits have been paid for, not a standalone execution. Keep the rows
+with a null frontier flag. DE and hybrid use amortized campaign costs.
+Synthetic allocations are inference-only. Do not compare costs across domains.
+
+The report exports all system/port/lead counts in system_screens.json, including
+matched and unmatched versions. A breach is a per-system flag, not a replacement
+for the equal-block verdict. Use the null port for leakage only. No releases
+means undefined risk, never a zero. simulation_cells.json marks cells containing
+zero spreads explicitly; these are not ordinary low-uncertainty evidence.
+The raw simulation cell label includes those cases; exclude flagged cells from
+comparisons of ordinary low versus high uncertainty. simulation_intervals.json
+preserves the finite and nonfinite denominators separately.
