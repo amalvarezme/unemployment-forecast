@@ -1,0 +1,1 @@
+{"measurements":[{"arm":"synthetic","device":"cpu","host":"local","measuredAt":"2026-12-13T23:54:08.960648+00:00","secondsPerUnit":526.3768716270084,"unit":"epoch","unitsMeasured":1}],"scales":{"full":{"arms":1,"epochs":1,"folds":20,"seeds":1},"poc":{"arms":1,"epochs":1,"folds":1,"seeds":1}},"schema":1}

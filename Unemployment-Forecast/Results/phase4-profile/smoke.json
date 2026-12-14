@@ -1,0 +1,1 @@
+{"configs":{"real":{"chunk":10,"draws":6,"origins":2,"steps":1,"systems":2,"train_size":64},"synthetic":{"chunk":10,"draws":6,"origins":2,"steps":1,"systems":2,"train_size":64}},"device":"cpu","elapsed":{"real":9.06817036200664,"synthetic":6.0279471809917595},"failures":[],"launch_authorized":false,"quick":true,"scope":"development","seconds":15.096133832994383}
