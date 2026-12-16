@@ -1,1 +1,133 @@
-{"measurements":[{"arm":"ph","device":"cpu","host":"local","measuredAt":"2026-12-13T15:51:07.277049+00:00","secondsPerUnit":0.08479696790338494,"unit":"epoch","unitsMeasured":300},{"arm":"a","device":"cpu","host":"local","measuredAt":"2026-12-13T15:51:10.519736+00:00","secondsPerUnit":0.010808887103339658,"unit":"epoch","unitsMeasured":300},{"arm":"b","device":"cpu","host":"local","measuredAt":"2026-12-13T15:51:17.866128+00:00","secondsPerUnit":0.024487917066629356,"unit":"epoch","unitsMeasured":300},{"arm":"ph","device":"cpu","host":"local","measuredAt":"2026-12-13T15:51:30.753987+00:00","secondsPerUnit":0.0429594634033856,"unit":"epoch","unitsMeasured":300},{"arm":"a","device":"cpu","host":"local","measuredAt":"2026-12-13T15:51:32.027552+00:00","secondsPerUnit":0.004245152380026412,"unit":"epoch","unitsMeasured":300},{"arm":"b","device":"cpu","host":"local","measuredAt":"2026-12-13T15:51:35.155167+00:00","secondsPerUnit":0.010425334500032477,"unit":"epoch","unitsMeasured":300},{"arm":"ph","device":"cpu","host":"local","measuredAt":"2026-12-13T15:51:56.882061+00:00","secondsPerUnit":0.07242290778337823,"unit":"epoch","unitsMeasured":300},{"arm":"a","device":"cpu","host":"local","measuredAt":"2026-12-13T15:51:58.304757+00:00","secondsPerUnit":0.004742269003375744,"unit":"epoch","unitsMeasured":300},{"arm":"b","device":"cpu","host":"local","measuredAt":"2026-12-13T15:52:01.304351+00:00","secondsPerUnit":0.009998601913393941,"unit":"epoch","unitsMeasured":300}],"scales":{"full":{"arms":3,"epochs":300,"folds":545,"seeds":6},"poc":{"arms":3,"epochs":300,"folds":6,"seeds":6}},"schema":1}
+{
+ "environment": {
+  "device": "cpu",
+  "numpy": "2.5.5",
+  "python": "3.14.10",
+  "torch": "2.15.0+cpu"
+ },
+ "measurements": [
+  {
+   "arm": "joint-gru",
+   "device": "cpu",
+   "host": "local",
+   "measuredAt": "2026-12-16T22:35:41.798786+00:00",
+   "secondsPerUnit": 0.4654440739977872,
+   "unit": "epoch",
+   "unitsMeasured": 1
+  },
+  {
+   "arm": "v3-gru",
+   "device": "cpu",
+   "host": "local",
+   "measuredAt": "2026-12-16T22:35:41.809225+00:00",
+   "secondsPerUnit": 0.010437361008371226,
+   "unit": "epoch",
+   "unitsMeasured": 1
+  },
+  {
+   "arm": "free-gru",
+   "device": "cpu",
+   "host": "local",
+   "measuredAt": "2026-12-16T22:35:41.812506+00:00",
+   "secondsPerUnit": 0.003277103998698294,
+   "unit": "epoch",
+   "unitsMeasured": 1
+  },
+  {
+   "arm": "exact-gru",
+   "device": "cpu",
+   "host": "local",
+   "measuredAt": "2026-12-16T22:35:41.815324+00:00",
+   "secondsPerUnit": 0.0028140180074842647,
+   "unit": "epoch",
+   "unitsMeasured": 1
+  },
+  {
+   "arm": "fixed_u-gru",
+   "device": "cpu",
+   "host": "local",
+   "measuredAt": "2026-12-16T22:35:41.818018+00:00",
+   "secondsPerUnit": 0.002693476009881124,
+   "unit": "epoch",
+   "unitsMeasured": 1
+  },
+  {
+   "arm": "joint-attention",
+   "device": "cpu",
+   "host": "local",
+   "measuredAt": "2026-12-16T22:35:41.822055+00:00",
+   "secondsPerUnit": 0.004035674995975569,
+   "unit": "epoch",
+   "unitsMeasured": 1
+  },
+  {
+   "arm": "v3-attention",
+   "device": "cpu",
+   "host": "local",
+   "measuredAt": "2026-12-16T22:35:41.835205+00:00",
+   "secondsPerUnit": 0.01315627399890218,
+   "unit": "epoch",
+   "unitsMeasured": 1
+  },
+  {
+   "arm": "free-attention",
+   "device": "cpu",
+   "host": "local",
+   "measuredAt": "2026-12-16T22:35:41.840781+00:00",
+   "secondsPerUnit": 0.005571351997787133,
+   "unit": "epoch",
+   "unitsMeasured": 1
+  },
+  {
+   "arm": "exact-attention",
+   "device": "cpu",
+   "host": "local",
+   "measuredAt": "2026-12-16T22:35:41.846126+00:00",
+   "secondsPerUnit": 0.005342579010175541,
+   "unit": "epoch",
+   "unitsMeasured": 1
+  },
+  {
+   "arm": "fixed_u-attention",
+   "device": "cpu",
+   "host": "local",
+   "measuredAt": "2026-12-16T22:35:41.851457+00:00",
+   "secondsPerUnit": 0.005330526997568086,
+   "unit": "epoch",
+   "unitsMeasured": 1
+  },
+  {
+   "arm": "monthly-free",
+   "device": "cpu",
+   "host": "local",
+   "measuredAt": "2026-12-16T22:35:41.853827+00:00",
+   "secondsPerUnit": 0.002365781008847989,
+   "unit": "epoch",
+   "unitsMeasured": 1
+  },
+  {
+   "arm": "monthly-exact",
+   "device": "cpu",
+   "host": "local",
+   "measuredAt": "2026-12-16T22:35:41.855981+00:00",
+   "secondsPerUnit": 0.0021527170029003173,
+   "unit": "epoch",
+   "unitsMeasured": 1
+  }
+ ],
+ "scales": {
+  "full": {
+   "arms": 12,
+   "epochs": 24,
+   "folds": 240,
+   "seeds": 3
+  },
+  "poc": {
+   "arms": 12,
+   "epochs": 24,
+   "folds": 35,
+   "seeds": 3
+  }
+ },
+ "schema": 1
+}
