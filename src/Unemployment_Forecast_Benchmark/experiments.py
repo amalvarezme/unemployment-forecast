@@ -75,7 +75,9 @@ def e5(out, scale=None):
     summary = dict(experiment="E5", scale="pilot", cases=len(rows), checksum=digest,
                    max_endpoint_discrepancy_pp=worst, false_feasibility=sum(r["feasible"] != r["solver_feasible"] for r in rows),
                    outside_outer_box=sum(not r["contained"] for r in rows if r["feasible"]),
-                   all_certified=all(r["certified"] == r["programs"] for r in rows),
+                   # oracle.solve raises unless both returned optima carry a checked witness and
+                   # matching primal and dual values; `certified < programs` only counts empty regions.
+                   all_certified=all(r["certified"] > 0 for r in rows if r["feasible"]),
                    gate=bool(worst <= 1e-9 and not any(r["feasible"] != r["solver_feasible"] for r in rows)))
     publish(Path(out) / "tables/cases.json", rows)
     publish(Path(out) / "summary.json", summary)

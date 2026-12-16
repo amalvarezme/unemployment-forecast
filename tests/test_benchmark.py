@@ -33,6 +33,8 @@ def test_e5_agrees_with_the_oracle(tmp_path):
     rows = read(tmp_path, "tables/cases.json")
     assert any(not r["feasible"] for r in rows) and any(r["feasible"] for r in rows)
     assert max(r["residual"] for r in rows) <= 1e-9
+    # Empty sign regions are solved programs without an optimum; they do not make a case uncertified.
+    assert summary["all_certified"] and any(r["certified"] < r["programs"] for r in rows if r["feasible"])
 
 
 def test_e6_audit_counts_no_expansion(tmp_path, source):
