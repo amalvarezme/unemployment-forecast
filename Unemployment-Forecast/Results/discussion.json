@@ -98,7 +98,7 @@
       "rationale": "Fewer than six complete date blocks, and with no retraction by either model the stability contrast cannot fall below zero at this scale; this is development data, not the prospective lane F that H6 requires."
     },
     {
-      "id": "H4",
+      "id": "J1",
       "experiment": "E8",
       "proposal_hypotheses": [],
       "statement": "Jury requirement J1: adding the accounting identity during learning matters on the linked target, as opposed to changing only the final decoder.",
@@ -114,7 +114,7 @@
       "rationale": "The pilot has 3 complete blocks, below the six the test requires. The GRU arm stays within the margin, while the attention arm already exceeds it, which would refute J1 for that encoder if it persists at full scale."
     },
     {
-      "id": "H5",
+      "id": "J2",
       "experiment": "E9",
       "proposal_hypotheses": [],
       "statement": "Jury requirement J2: on Colombian national rates, exact training limits violations without an unacceptable unemployment cost against the same free network and its post-projection.",
