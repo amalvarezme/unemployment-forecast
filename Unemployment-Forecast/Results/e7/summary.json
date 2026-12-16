@@ -1,0 +1,16 @@
+{
+ "comparisons": 4,
+ "experiment": "E7",
+ "family": "H",
+ "ols_absent": 2,
+ "ols_windows": 33,
+ "reps": 10000,
+ "scale": "pilot",
+ "seed": 1732,
+ "verdicts": {
+  "H6-MAE-GRU": "inconclusive",
+  "H6-MAE-attention": "inconclusive",
+  "H6-risk-GRU": "inconclusive",
+  "H6-risk-attention": "inconclusive"
+ }
+}

@@ -1,0 +1,20 @@
+[
+ {
+  "dates": 12,
+  "encoder": "gru",
+  "matched": 328,
+  "new_retracted": 0.0,
+  "old_retracted": 0.0,
+  "ols_absent": 2,
+  "ols_windows": 33
+ },
+ {
+  "dates": 12,
+  "encoder": "attention",
+  "matched": 312,
+  "new_retracted": 0.0,
+  "old_retracted": 0.0,
+  "ols_absent": 2,
+  "ols_windows": 33
+ }
+]
