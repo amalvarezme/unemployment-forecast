@@ -1,0 +1,12 @@
+{
+ "closed_form_vs_direct_pp": 1.3322676295501878e-15,
+ "erasures": 0,
+ "experiment": "E6",
+ "fits": 6,
+ "gate": true,
+ "inside_retractions": 0,
+ "non_nested": 0,
+ "reversals": 0,
+ "scale": "pilot",
+ "strict": 687
+}
