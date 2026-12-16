@@ -15,8 +15,8 @@ __implementation__ = {
     # document label instead, so each skill reads its own lineage:
     #     "revision": {"proposal": "<filename>", "<label>": "<filename>"},
     "revision": {
-        "proposal": "research-concept-hamiltonian-informed-neural-forecasting-of-unemployment-r08.md",
-        "experiments": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v01.md",
+        "proposal": "research-concept-hamiltonian-informed-neural-forecasting-of-unemployment-r13.md",
+        "experiments": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v04.md",
     },
 
     # What kind of prediction the protocol assumes, over which unit,
@@ -28,9 +28,9 @@ __implementation__ = {
     #         "direction": "higher",
     #     }
     "premises": {
-        "prediction": "retrospective unemployment rate in percentage points at native leads",
-        "statisticalUnit": "matched forecast origin within country and native frequency",
-        "metric": "MASE",
+        "prediction": "one-quarter linked unemployment share and Colombian national monthly unemployment rate, in percentage points",
+        "statisticalUnit": "target-date block",
+        "metric": "MAE in percentage points",
         "direction": "lower",
     },
 }
