@@ -97,6 +97,19 @@ def _linked_series(clean, country):
             for (c, q) in clean if c == country}
 
 
+def ols_forecasts(clean, keys, period=4, min_length=8):
+    """Observable OLS U forecast per (country, origin); None where the origin lacks the
+    required uninterrupted history, so the window is absent for OLS rather than zero."""
+    out = {}
+    for country, q in keys:
+        try:
+            out[country, q] = float(baselines.lagged_ols(_linked_series(clean, country), q, period,
+                                                         min_length=min_length)[2])
+        except ValueError:
+            out[country, q] = None
+    return out
+
+
 # ------------------------------------------------------------------------------- E6
 def e6(out, source=None, scale=None):
     """Nested disclosure: refinement audit and the direct midpoint solve against the closed form."""
@@ -155,9 +168,8 @@ def e7(out, source=None, scale=None):
     bt["base"] = baselines.anchor(bt, beta=bt["beta"])
     bv, btest = (baselines.build(clean, partial, keys[k], masks, m, beta=bt["beta"])
                  for k, m in (("val", "partial"), ("test", "partial")))
-    ols = {}
-    for country, q in keys["test"]:
-        ols[country, q] = baselines.lagged_ols(_linked_series(clean, country), q, 4, min_length=8)[2]
+    # MAE non-inferiority is scored on the common windows where OLS is eligible (v04 E7).
+    ols = ols_forecasts(clean, keys["test"])
     tests, tables = {}, []
     for encoder in ENCODERS:
         num_new, num_old, quota, dates_out = {}, {}, {}, None
@@ -180,8 +192,10 @@ def e7(out, source=None, scale=None):
                 quota[date] = quota.get(date, 0) + c["quota"]
             err = (jtest["base"][:, 2] + delta - jtest["y"][:, 2]).abs().numpy()
             for i, (country, q) in enumerate(jtest["keys"]):
+                if ols.get((country, q)) is None:
+                    continue
                 mae_new.append((q, country, seed, i, float(err[i])))
-                mae_ols.append((q, country, seed, i, abs(float(ols[country, q]) - float(jtest["y"][i, 2]))))
+                mae_ols.append((q, country, seed, i, abs(ols[country, q] - float(jtest["y"][i, 2]))))
         dates = sorted(quota)
         a, b, c = (np.array([x[d] for d in dates], dtype=float) for x in (num_new, num_old, quota))
 
@@ -197,9 +211,13 @@ def e7(out, source=None, scale=None):
         tests[f"H6-MAE-{encoder.upper() if encoder == 'gru' else encoder}"] = evaluation.paired_test(
             new_loss - ols_loss, evaluation.MARGIN, block=evaluation.BLOCK_QUARTERS, reps=scale["reps"], seed=evaluation.SEED)
         tables.append(dict(encoder=encoder, dates=len(dates), matched=int(c.sum()),
+                           ols_windows=sum(v is not None for v in ols.values()),
+                           ols_absent=sum(v is None for v in ols.values()),
                            new_retracted=float(a.sum()), old_retracted=float(b.sum())))
     rows = evaluation.family(tests)
     summary = dict(experiment="E7", scale="pilot", family="H", comparisons=len(rows),
+                   ols_windows=sum(v is not None for v in ols.values()),
+                   ols_absent=sum(v is None for v in ols.values()),
                    verdicts={r["comparison"]: r["verdict"] for r in rows}, reps=scale["reps"], seed=evaluation.SEED)
     publish(Path(out) / "tables/inference.json", rows)
     publish(Path(out) / "tables/counts.json", tables)

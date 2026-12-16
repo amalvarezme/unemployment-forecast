@@ -94,3 +94,13 @@ def test_timing_record_matches_estimator_schema_and_excludes_warm_up():
     assert records[0]["secondsPerUnit"] < 0.1
     record = timing.record({"arm": arm})
     assert set(record) == {"schema", "scales", "measurements"}
+
+
+def test_e7_ols_reference_marks_short_histories_absent(source):
+    """A window without 8 uninterrupted quarters before its origin is absent for OLS, never an error."""
+    clean, _, keys, _ = experiments.panel(source, TINY)
+    country, origin = keys["test"][0]
+    short = {k: v for k, v in clean.items() if k[0] != country or k[1] >= origin - 3}
+    forecasts = experiments.ols_forecasts(short, keys["test"])
+    assert forecasts[country, origin] is None
+    assert any(v is not None for k, v in forecasts.items() if k[0] != country)
