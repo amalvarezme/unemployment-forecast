@@ -1,6 +1,7 @@
 """The proof-of-concept computations run end to end on the synthetic fixtures, at reduced scale."""
 
 import json
+import time
 
 import numpy as np
 import pytest
@@ -75,3 +76,21 @@ def test_timing_probe_writes_one_epoch_per_arm(tmp_path, source, monkeypatch):
                and m["secondsPerUnit"] > 0 for m in record["measurements"])
     assert record["scales"]["poc"]["arms"] == record["scales"]["full"]["arms"] == len(arms)
     assert record["scales"]["full"]["folds"] == 240 and record["scales"]["poc"]["epochs"] == 24
+
+
+def test_timing_record_matches_estimator_schema_and_excludes_warm_up():
+    from Unemployment_Forecast_Benchmark import timing
+    seen = []
+    slow_first = {"n": 0}
+
+    def arm():
+        slow_first["n"] += 1
+        seen.append("call")
+        if slow_first["n"] == 1:
+            time.sleep(0.2)  # one-off warm-up cost that must not be multiplied into the estimate
+
+    records = timing.measure({"arm": arm})
+    assert len(seen) == 2
+    assert records[0]["secondsPerUnit"] < 0.1
+    record = timing.record({"arm": arm})
+    assert set(record) == {"schema", "scales", "measurements"}

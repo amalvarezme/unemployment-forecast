@@ -45,8 +45,15 @@ def arms(source=None, raw=None, context=None):
 
 
 def measure(calls, device="cpu"):
+    """Seconds per epoch for each arm, after one untimed warm-up call.
+
+    The first call of an arm pays one-off costs (kernel selection, allocator
+    growth); the estimator multiplies the measured epoch by every epoch, fold and
+    seed, so that cost must not enter the measurement.
+    """
     records = []
     for name, call in calls.items():
+        call()
         start = time.perf_counter()
         call()
         records.append(dict(host="local", device=device, arm=name, unit="epoch",
@@ -55,14 +62,17 @@ def measure(calls, device="cpu"):
     return records
 
 
+def record(calls):
+    """The timing record in the estimator's schema 1: schema, scales and measurements only."""
+    scales = {name: dict(arms=len(calls), **scale) for name, scale in SCALES.items()}
+    return dict(schema=1, scales=scales, measurements=measure(calls))
+
+
 def main(path=None, **sources):
     t.set_num_threads(1)
-    calls = arms(**sources)
-    scales = {name: dict(arms=len(calls), **scale) for name, scale in SCALES.items()}
-    record = dict(schema=1, scales=scales, measurements=measure(calls),
-                  environment=experiments.host())
-    experiments.publish(path or experiments.PRODUCT / "Results/timing.json", record)
-    return record
+    probe = record(arms(**sources))
+    experiments.publish(path or experiments.PRODUCT / "Results/timing.json", probe)
+    return probe
 
 
 if __name__ == "__main__":
