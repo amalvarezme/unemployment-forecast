@@ -14,7 +14,7 @@
 - [x] accounting: free three-output head, exact training, nonlinear and fixed-U projections for J1 (E8); invariants projection_feasible, exact_training_zero_violation. `test_exact_training_zero_violation`
 - [x] monthly: Colombian national monthly benchmark for J2 (E9); invariants no_interpolation_to_monthly, break_resets_history. `test_break_resets_history`
 - [x] baselines: seasonal persistence, OLS, regression with SARIMA errors as the declared conditional grid (v04 Statistical references), with statsmodels as a pinned cross-check and the v3 comparator; invariant baseline_uses_origin_information_only. `test_baseline_uses_origin_information_only`
-- [ ] Benchmark rewritten with one arm and one local pilot step per experiment E5–E9; synthetic fixtures from datasets/ph-forecast-toy-poc.
+- [x] Benchmark rewritten with one arm and one local pilot step per experiment E5–E9; seeded synthetic linked-release fixtures (tests/fixtures.py, E5 seeds 9101–9103) replace datasets/ph-forecast-toy-poc, which is a dynamics toy and not a linked-release fixture (operator, 2026-12-16, with the G-EXP-POC approval). `test_e5_agrees_with_the_oracle`
 
 <!-- position revision=research-concept-hamiltonian-informed-neural-forecasting-of-unemployment-r13.md sha256=5421a741d9951a1c9d4443f444897e8ff6c440f593bbc7dd40ebddeea8b13efe derivedAt=2026-12-16T22:50:14Z session=walk-r13-poc-5 target=pilot -->
 - [x] 1. Run E5 sharp identification locally at pilot scale. `@notebook Notebooks/e5.ipynb`
