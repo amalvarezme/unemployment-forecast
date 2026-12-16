@@ -1,0 +1,17 @@
+{
+ "comparisons": 6,
+ "exact_violation_share": 0.0,
+ "experiment": "E8",
+ "family": "J",
+ "free_violation_share": 1.0,
+ "reps": 10000,
+ "scale": "pilot",
+ "verdicts": {
+  "J1-GRU-MAE-U-vs-free": "inconclusive",
+  "J1-GRU-MAE-U-vs-post": "inconclusive",
+  "J1-GRU-violation-vs-free": "inconclusive",
+  "J1-attention-MAE-U-vs-free": "inconclusive",
+  "J1-attention-MAE-U-vs-post": "inconclusive",
+  "J1-attention-violation-vs-free": "inconclusive"
+ }
+}
