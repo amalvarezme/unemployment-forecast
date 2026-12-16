@@ -3,86 +3,159 @@
   "stage": "poc",
   "protocol": "experiments/experiments-retrospective-unemployment-forecasting-and-selective-shapley-v04.md",
   "generated_at": "2026-12-16T22:48:03Z",
-  "summary": "",
-  "discussion_type": [],
-  "metrics": [],
+  "summary": "Local proof of concept of protocol v04 on frozen development data (lane D) at pilot scale: E5 and E6 ran their deterministic gates on fixtures and the first eligible linked tables; E7 to E9 ran three-seed pilots with 12 linked target dates and 24 Colombian months. The mathematical gates held (E5 endpoint discrepancy 7.1e-15 pp, no false feasibility, nothing outside the outer box; E6 no non-nested range, reversal or erasure over 687 strict reports). Every inferential comparison is inconclusive because the pilot has fewer than six complete date blocks. Two adverse signals are recorded for the full run: the attention encoder's exact-training arm loses U accuracy beyond the 0.020 pp margin in E8, and in E9 the statistical regression is about 0.043 pp more accurate than every network arm. Development evidence only; no prospective claim.",
+  "discussion_type": [
+    "comparative",
+    "ablation",
+    "interpretability"
+  ],
+  "metrics": [
+    {
+      "name": "max endpoint discrepancy (pp)",
+      "role": "primary",
+      "why": "E5 deterministic gate: solver endpoints against the exact rational oracle.",
+      "source": "Results/e5/summary.json"
+    },
+    {
+      "name": "non-nested ranges, reversals and erasures",
+      "role": "primary",
+      "why": "E6 deterministic gate for H5 under nested disclosure.",
+      "source": "Results/e6/summary.json"
+    },
+    {
+      "name": "matched retraction risk difference",
+      "role": "primary",
+      "why": "E7 H6 stability estimand at equal declaration counts.",
+      "source": "Results/e7/tables/inference.json"
+    },
+    {
+      "name": "U MAE (pp)",
+      "role": "primary",
+      "why": "Forecast accuracy against the 0.020 pp non-inferiority margin (E7 to E9).",
+      "source": "Results/e9/summary.json"
+    },
+    {
+      "name": "accounting violation share",
+      "role": "secondary",
+      "why": "J1 and J2 coherence endpoint of the training intervention.",
+      "source": "Results/e8/summary.json"
+    }
+  ],
   "hypotheses": [
     {
       "id": "H1",
       "experiment": "E5",
-      "proposal_hypotheses": [],
-      "statement": "",
-      "metric": "",
-      "test": "",
+      "proposal_hypotheses": [
+        "H4"
+      ],
+      "statement": "Conditional on the stated release constraints, the normalized cycle bounds are sharp, never wider than independent edge bounds, and strictly tighter for some admissible releases.",
+      "metric": "max endpoint discrepancy (pp)",
+      "test": "Deterministic comparison against an exact rational Charnes-Cooper oracle; no p-value.",
       "criterion": "Exact rational witnesses must agree with dual bounds; numerical endpoints must agree within 1e−9 pp, never exceed the independent outer box beyond tolerance, and give a strict improvement on the shared-mass fixture. No false feasibility decision is allowed.",
-      "observed": "",
-      "evidence": [],
-      "verdict": "pending",
-      "rationale": ""
+      "observed": "607 cases (7 named fixtures and seeds 9101-9103): max endpoint discrepancy 7.105e-15 pp, 0 false feasibility decisions, 0 cases outside the outer box, every returned optimum certified; on the competing-edges fixture the joint width is 33.3 against an outer width of 100.0, and 111 of 306 feasible cases are strictly tighter.",
+      "evidence": [
+        "Results/e5/summary.json",
+        "Results/e5/tables/cases.json"
+      ],
+      "verdict": "partially_supported",
+      "rationale": "Every pilot gate holds, including the strict improvement, but the decision matrix also requires proof review; until then support is restricted to the verified pilot domain."
     },
     {
       "id": "H2",
       "experiment": "E6",
-      "proposal_hypotheses": [],
-      "statement": "",
-      "metric": "",
-      "test": "",
+      "proposal_hypotheses": [
+        "H5"
+      ],
+      "statement": "With fixed history and parameters, every strict joint declaration retains both signs under any nonempty nested disclosure, including full release when the table lies in the initial set.",
+      "metric": "non-nested ranges, reversals and erasures",
+      "test": "Deterministic count against exact identities; no p-value.",
       "criterion": "Zero violations on eligible nested cases, a nonempty set of strict assertions and absolute response and storage discrepancies at most 1e−9 in normalized test units. Include the identity case, the interior-extremum witness and the equal-fit gain examples in [the joint proof](../datasets/ia-hln-v4/JOINT.md). Require the narrow box to distinguish the gains and the wide box to tie them. These model costs are not economic laws.",
-      "observed": "",
-      "evidence": [],
-      "verdict": "pending",
-      "rationale": ""
+      "observed": "6 fits (two encoders, three seeds): 0 non-nested ranges, 0 reversals, 0 erasures, 0 retractions inside the box, 687 strict reports; closed form against the direct midpoint solve differs by at most 1.33e-15 pp.",
+      "evidence": [
+        "Results/e6/summary.json",
+        "Results/e6/tables/audit.json"
+      ],
+      "verdict": "partially_supported",
+      "rationale": "No violation appears on the pilot fits, but proof review is pending and the pilot record does not report the named joint-proof examples separately, so support is confined to the verified pilot subdomain."
     },
     {
       "id": "H3",
       "experiment": "E7",
-      "proposal_hypotheses": [],
-      "statement": "",
-      "metric": "",
-      "test": "",
+      "proposal_hypotheses": [
+        "H6"
+      ],
+      "statement": "On new releases, v4 lowers retractions against v3 at matched declaration counts for both encoders, while the one-sided 95% upper MAE difference versus the observable regression stays below 0.020 percentage points.",
+      "metric": "matched retraction risk difference; U MAE (pp)",
+      "test": "Paired circular moving-block bootstrap, 10000 repetitions, seed 1732, Holm within family H.",
       "criterion": "For each encoder require a one-sided upper bound below zero for retraction risk difference and strictly below +0.020 pp for U MAE difference, the coverage conditions and Holm-adjusted rejection of each required null. The joint H6 verdict requires both encoders, never a best-of-two selection. Apply the common date procedure and family H below. The 0.020 pp margin is an inherited proposal threshold, equivalent in rate units to two persons per ten thousand labour-force members. That scale is not a welfare valuation. Require written stakeholder justification before calling it a tolerable loss for deployment. If not justified, retain a sensitivity screen only.",
-      "observed": "",
-      "evidence": [],
-      "verdict": "pending",
-      "rationale": ""
+      "observed": "12 target dates (3 blocks), 33 OLS-eligible windows and 2 absent; 328 (GRU) and 312 (attention) matched declarations with 0 retractions for both v4 and v3, so the risk difference is 0; U MAE difference against OLS -0.128 pp (GRU, upper -0.009) and -0.130 pp (attention, upper -0.010), Holm-adjusted p 0.057.",
+      "evidence": [
+        "Results/e7/summary.json",
+        "Results/e7/tables/inference.json",
+        "Results/e7/tables/counts.json"
+      ],
+      "verdict": "inconclusive",
+      "rationale": "Fewer than six complete date blocks, and with no retraction by either model the stability contrast cannot fall below zero at this scale; this is development data, not the prospective lane F that H6 requires."
     },
     {
       "id": "H4",
       "experiment": "E8",
       "proposal_hypotheses": [],
-      "statement": "",
-      "metric": "",
-      "test": "",
+      "statement": "Jury requirement J1: adding the accounting identity during learning matters on the linked target, as opposed to changing only the final decoder.",
+      "metric": "accounting violation share; U MAE (pp)",
+      "test": "Paired circular moving-block bootstrap, 10000 repetitions, Holm within family J.",
       "criterion": "Require fewer violations than the matched free network and a one-sided upper U MAE difference strictly below +0.020 pp versus each of free and nonlinear post within each encoder. Require Holm-adjusted rejection of the corresponding nulls. Also publish fixed-U, seasonal and SARIMA differences, including adverse outcomes. Equal zero violations against exact post-processing are a tie, not a gain. Any claim of better accuracy than post separately requires an upper bound below zero; non-inferiority cannot authorize that statement.",
-      "observed": "",
-      "evidence": [],
-      "verdict": "pending",
-      "rationale": ""
+      "observed": "Exact training 0.0 violation share against 1.0 for the free network. GRU: U MAE difference -0.008 pp against free (upper 0.0045) and against post-projection (upper 0.0079). Attention: +0.053 pp against free (upper 0.064) and +0.070 pp against post-projection (upper 0.082).",
+      "evidence": [
+        "Results/e8/summary.json",
+        "Results/e8/tables/inference.json"
+      ],
+      "verdict": "inconclusive",
+      "rationale": "The pilot has 3 complete blocks, below the six the test requires. The GRU arm stays within the margin, while the attention arm already exceeds it, which would refute J1 for that encoder if it persists at full scale."
     },
     {
       "id": "H5",
       "experiment": "E9",
       "proposal_hypotheses": [],
-      "statement": "",
-      "metric": "",
-      "test": "",
+      "statement": "Jury requirement J2: on Colombian national rates, exact training limits violations without an unacceptable unemployment cost against the same free network and its post-projection.",
+      "metric": "U MAE (pp); accounting violation share",
+      "test": "Paired circular moving-block bootstrap with 12-month blocks, 10000 repetitions, Holm within family J.",
       "criterion": "Require upper bounds below zero for violations versus free and below +0.020 pp for U MAE versus free and nonlinear post, with the common Holm rule. The strongest statistical alternative is separately named: for a practical non-inferiority claim also require the U margin versus the prespecified protected SARIMA regression. The latter has the same U forecast as its raw source by construction; only its P/E predictions can change. A failure here blocks a deployment recommendation even if the neural-only contrast is favourable.",
-      "observed": "",
-      "evidence": [],
-      "verdict": "pending",
-      "rationale": ""
+      "observed": "24 months: U MAE exact 0.329, free 0.331, post-projection 0.331, regression and protected regression 0.286, prior year 0.854 pp; exact minus free -0.002 pp (upper -0.0007), exact minus post -0.002 pp (upper -0.0008).",
+      "evidence": [
+        "Results/e9/summary.json",
+        "Results/e9/tables/inference.json",
+        "Results/e9/tables/scores.json"
+      ],
+      "verdict": "inconclusive",
+      "rationale": "Only 2 complete yearly blocks. The neural contrasts sit inside the margin, but the protected regression is about 0.043 pp more accurate than every network arm, above the 0.020 pp margin, which by the protocol would block a deployment recommendation."
     }
   ],
   "novelty": {
-    "claim": "",
-    "verdict": "pending",
-    "evidence": [],
-    "rationale": ""
+    "claim": "Sharp identification of the normalized flow cycle under masked releases, carried into a structural response whose strict signs survive nested disclosure, evaluated against retraction and accuracy as separate estimands.",
+    "verdict": "partially_justified",
+    "evidence": [
+      "Results/e5/summary.json",
+      "Results/e6/summary.json",
+      "Results/e7/tables/inference.json"
+    ],
+    "rationale": "The two mathematical components behave as claimed on the pilot domain (E5, E6). The empirical advantage over v3 is not shown: neither model retracted at pilot scale, and the forecasting and accounting contrasts are inconclusive with adverse signals in E8 (attention) and E9 (statistical regression)."
   },
   "qualitative": [],
-  "qualitative_not_applicable": "",
-  "limitations": [],
-  "next_steps": [],
+  "qualitative_not_applicable": "The pilot records tables only. The illustrations v04 declares (envelopes, disclosure sequences, projection displacement) are drawn from full-run records; at pilot scale they would show one country-date without a representative sample.",
+  "limitations": [
+    "Development lane D only: revised snapshots, retrospective dates and previously examined tables; no prospective H6 verdict.",
+    "Pilot scale: one in seven linked windows, 12 target dates and 24 months, below the six complete blocks each test requires.",
+    "Proof review of H4 and H5 has not been performed; the deterministic gates cover the pilot domain only.",
+    "The v04 design-power check is not yet implemented in the verdict rule.",
+    "The bootstrap uses 10000 repetitions per v04 while proposal r13 equation 8 states 5000."
+  ],
+  "next_steps": [
+    "Run the full development scale (240 linked windows, 3 seeds; 24 monthly windows, 5 seeds), estimated at 17 to 20 minutes locally.",
+    "Investigate the attention exact-training cost in E8 before the full run, without changing the declared criterion.",
+    "Report the network against the protected regression in E9 as a declared comparison, since the pilot shows a gap above the margin.",
+    "Align the bootstrap repetition count between proposal r13 and protocol v04, and implement the design-power check."
+  ],
   "available_evidence": {
     "figures": [],
     "tables": [
