@@ -1,165 +1,178 @@
-"""E1 observations, mixture scoring and adaptive interval diagnostics."""
+"""Date-block inference of the forecast and stability contrasts (Eq. 8).
 
-__provenance__ = {
-    "revision": "research-concept-hamiltonian-informed-neural-forecasting-of-unemployment-r08.md",
-    "sections": ["Model"],
-    "equations": ['4', '5'],
-    "invariants": ['mixture_score_and_undefined_scale', 'delayed_resolution_and_support'],
-}
+Aggregation follows the protocol: losses are averaged within a target date
+first (over masks with their template multiplicity, then countries with equal
+weight, then seeds with equal weight), so that *date blocks*, not seeds, masks
+or countries within a date, are the resampling units. The test is a paired
+centred circular moving-block bootstrap with one-sided upper bounds; Holm
+controls multiplicity within a declared family.
 
-from collections import deque
-import math
+Ported in part from `datasets/ia-hln-v4/experiment.py` (`aggregate`, `assess`).
+The inferential plan is new: add-one lower-tail p-values on the centred
+resample, upper bound `D - q_0.05(e)`, doubled-block sensitivity and the
+inconclusive rules for undefined replicates and too few blocks.
+
+Protocol v04 fixes 10000 repetitions and resampling seed 1732 for the
+historical screen; proposal r13 Eq. 8 says 5000 draws. The count is a
+parameter whose default is the protocol's.
+"""
+
+from __future__ import annotations
+
+from collections import defaultdict
 
 import numpy as np
 
-from .data import ordinal
+__provenance__ = {
+    "revision": "research-concept-hamiltonian-informed-neural-forecasting-of-unemployment-r13.md",
+    "sections": ["Data and evaluation"],
+    "equations": ["8"],
+    "invariants": ["bootstrap_resamples_date_blocks", "holm_monotone"],
+}
+
+REPETITIONS = 10000          # protocol v04 (proposal Eq. 8 text: 5000)
+SEED = 1732
+BLOCK_QUARTERS = 4
+BLOCK_MONTHS = 12
+ALPHA = 0.05
+MARGIN = 0.020               # percentage points
+MIN_BLOCKS = 6               # fewer complete primary blocks: inconclusive
+MAX_UNDEFINED = 0.05         # more undefined replicates: inconclusive
 
 
-def references(data):
-    """Persistence, same-season and conditional ARX(2) with frozen future inputs."""
-    y, cpi, fx = data["raw"].T
-    leads = data["leads"]
-    lag = 12 if data["track"] == "COL-M" else 4
-    design = np.column_stack([np.ones(len(y)-2), y[1:-1], y[:-2], cpi[2:], fx[2:]])
-    coef, *_ = np.linalg.lstsq(design, y[2:], rcond=None)
-    path = list(y[-2:])
-    for _ in range(max(leads)):
-        path.append(float(coef @ [1., path[-1], path[-2], cpi[-1], fx[-1]]))
-    return dict(persistence=[float(y[-1])]*len(leads),
-                seasonal=[float(y[h-lag-1]) for h in leads],
-                arx=[path[h+1] for h in leads])
+def aggregate(date, country, seed, mask, value, template=None):
+    """Loss per target date: masks, then countries, then seeds, each equally weighted.
+
+    Arguments are parallel sequences, one entry per fitted decision. `mask`
+    repeats with the template's multiplicity, so the plain mean over masks is
+    the multiplicity-weighted one; pass `template` (a distinct-template id per
+    mask) for the equally weighted distinct-template sensitivity. Returns
+    (sorted dates, losses). A statistic never mixes two axes silently: every
+    (date, country, seed) cell must be present for every seed it appears in.
+    """
+    cells = defaultdict(list)
+    for i, (d, c, s) in enumerate(zip(date, country, seed)):
+        cells[d, c, s].append(i)
+    values = np.asarray(value, dtype=float)
+    reduced = {}
+    for key, rows in cells.items():
+        if template is None:
+            reduced[key] = values[rows].mean()
+        else:
+            by_template = defaultdict(list)
+            for r in rows:
+                by_template[template[r]].append(values[r])
+            reduced[key] = np.mean([np.mean(v) for v in by_template.values()])
+    per_date = defaultdict(lambda: defaultdict(list))
+    for (d, c, s), v in reduced.items():
+        per_date[d][s].append((c, v))
+    seeds = sorted({s for d in per_date.values() for s in d})
+    out = []
+    for d in sorted(per_date):
+        if set(per_date[d]) != set(seeds):
+            raise ValueError(f"date {d!r} is missing a seed: refusing to pool unequal units")
+        out.append(np.mean([np.mean([v for _, v in per_date[d][s]]) for s in seeds]))
+    return sorted(per_date), np.asarray(out)
 
 
-def _absolute_normal(delta, sd):
-    """Expected absolute normal deviation; used for both terms of mixture CRPS."""
-    z = delta/sd
-    return delta*math.erf(z/math.sqrt(2)) + sd*math.sqrt(2/math.pi)*math.exp(-z*z/2)
+def block_indices(n, block, reps=REPETITIONS, seed=SEED):
+    """Circular moving-block resample of `n` ordered dates: indices [reps, n].
+
+    Each row concatenates contiguous runs of `block` dates (wrapping around the
+    calendar) and is cut at `n`. A date's whole vector travels together; no
+    other axis can be resampled through these indices.
+    """
+    if not 1 <= block <= n:
+        raise ValueError("block length must lie in [1, n]")
+    rng = np.random.default_rng(seed)
+    count = -(-n // block)
+    starts = rng.integers(n, size=(reps, count))
+    return ((starts[:, :, None] + np.arange(block)) % n).reshape(reps, -1)[:, :n]
 
 
-def score(target, means, sigmas, scale):
-    """One matched origin and lead; equal weights, no Gaussian moment substitution."""
-    n = len(means)
-    if not n or len(sigmas) != n or not all(map(math.isfinite, [target, *means, *sigmas])) or min(sigmas) <= 0:
-        raise ValueError("finite means and positive member spreads required")
-    mean = math.fsum(means)/n
-    spread = math.sqrt(math.fsum((m-mean)**2+s**2 for m, s in zip(means, sigmas))/n)
-    absolute = abs(mean-target)
-    first = math.fsum(_absolute_normal(m-target, s) for m, s in zip(means, sigmas))
-    second = math.fsum(_absolute_normal(m-v, math.hypot(s, u))
-                       for m, s in zip(means, sigmas) for v, u in zip(means, sigmas))
-    return dict(forecast=mean, spread=spread, mae=absolute,
-                mase=absolute/scale if scale is not None and 0 < scale < math.inf else None,
-                crps=first/n-second/(2*n*n))
+def paired_test(difference, boundary=0.0, *, block=BLOCK_QUARTERS, reps=REPETITIONS, seed=SEED,
+                alpha=ALPHA, statistic=None):
+    """One-sided test of the null `D >= boundary` by the paired centred block bootstrap.
+
+    `difference` holds the paired difference per ordered date (favourable when
+    smaller). With `statistic(index_matrix)` instead, the resampled statistic
+    is recomputed from date-level sums in every resample (rates). The centred
+    resample is `e = D* - D`; the lower-tail p-value is the add-one fraction of
+    `e <= D - boundary`, and the upper bound is `D - q_0.05(e)`.
+    """
+    difference = np.asarray(difference, dtype=float)
+    n = len(difference)
+    idx = block_indices(n, block, reps, seed)
+    if statistic is None:
+        observed = float(difference.mean())
+        resampled = difference[idx].mean(axis=1)
+    else:
+        observed, resampled = statistic(np.arange(n)[None])[0], statistic(idx)
+    defined = np.isfinite(resampled)
+    undefined = float(1 - defined.mean())
+    e = resampled[defined] - observed
+    p = (1 + np.sum(e <= observed - boundary)) / (len(e) + 1)
+    return dict(n=n, blocks=-(-n // block), block=block, reps=reps, seed=seed, effect=observed,
+                raw_p=float(p), upper=float(observed - np.quantile(e, alpha)),
+                lower_basic=float(observed - np.quantile(e, 1 - alpha / 2)),
+                upper_basic=float(observed - np.quantile(e, alpha / 2)),
+                undefined_share=undefined, boundary=boundary, alpha=alpha)
 
 
-def intervals(origins, targets, forecasts, spreads, lead, coverage):
-    """One chronological arm/lead/level stream; update only after resolution."""
-    if lead <= 0 or coverage not in (.8, .95):
-        raise ValueError("invalid lead or coverage")
-    alpha = nominal = 1.-coverage
-    pending, resolved = deque(), deque(maxlen=24)
+def holm(pvalues, alpha=ALPHA):
+    """Holm step-down adjusted p-values (monotone, never below the raw value) and rejections."""
+    p = np.asarray(pvalues, dtype=float)
+    order = np.argsort(p, kind="stable")
+    m = len(p)
+    adjusted = np.empty(m)
+    running = 0.0
+    for rank, i in enumerate(order):
+        running = max(running, min(1.0, (m - rank) * p[i]))
+        adjusted[i] = running
+    return adjusted, adjusted <= alpha
+
+
+def benjamini_hochberg(pvalues):
+    """BH-adjusted p-values for supplementary comparisons, reported separately."""
+    p = np.asarray(pvalues, dtype=float)
+    order = np.argsort(-p, kind="stable")
+    m, adjusted, running = len(p), np.empty(len(p)), 1.0
+    for rank, i in enumerate(order):
+        running = min(running, p[i] * m / (m - rank))
+        adjusted[i] = running
+    return adjusted
+
+
+def verdict(test, adjusted_p):
+    """supported, not_supported or inconclusive, with the reason; never a bare label.
+
+    Fewer than the floor of complete blocks, or more undefined replicates than
+    allowed, give no verdict. A decisive adverse bound (the whole basic
+    interval at or beyond the boundary) refutes; otherwise crossing the
+    boundary is inconclusive.
+    """
+    if test["blocks"] < MIN_BLOCKS:
+        return "inconclusive", f"fewer than {MIN_BLOCKS} complete blocks ({test['blocks']})"
+    if test["undefined_share"] > MAX_UNDEFINED:
+        return "inconclusive", f"{test['undefined_share']:.1%} undefined replicates"
+    if adjusted_p <= test["alpha"] and test["upper"] < test["boundary"]:
+        return "supported", "Holm-adjusted rejection with the upper bound below the boundary"
+    if test["lower_basic"] >= test["boundary"]:
+        return "not_supported", "decisive adverse bound"
+    return "inconclusive", "the interval crosses the decision boundary"
+
+
+def family(tests, alpha=ALPHA):
+    """Holm over one declared family of `paired_test` results; adds adjusted p and verdict."""
+    names = list(tests)
+    adjusted, reject = holm([tests[n]["raw_p"] for n in names], alpha)
     rows = []
-    last = None
-    for label, y, mu, sd in zip(origins, targets, forecasts, spreads, strict=True):
-        now = ordinal(label)
-        if last is not None and now <= last:
-            raise ValueError("unordered origins")
-        if not all(map(math.isfinite, [y, mu, sd])) or sd <= 0:
-            raise ValueError("invalid forecast or spread")
-        last = now
-        while pending and pending[0][0] <= now:
-            _, residual, missed = pending.popleft()
-            resolved.append(residual)
-            if missed is not None:
-                alpha += .01*(nominal-missed)
-        row = dict(origin=label, alpha=alpha, support=len(resolved), lower=None, upper=None,
-                   covered=None, width=None, score=None, status="not_estimable")
-        error = abs(y-mu)
-        missed = None
-        if len(resolved) >= 20:
-            if alpha <= 0 or alpha >= 1:
-                missed = alpha >= 1
-                row.update(status="empty" if missed else "unbounded")
-            else:
-                radius = sd*float(np.quantile(resolved, 1.-alpha, method="inverted_cdf"))
-                missed = bool(error > radius)
-                row.update(status="finite", lower=mu-radius, upper=mu+radius, width=2*radius,
-                           score=2*radius + (2/nominal)*max(0., error-radius))
-            row["covered"] = not missed
-        pending.append((now+lead, error/sd, missed))
-        rows.append(row)
+    for name, adj, ok in zip(names, adjusted, reject):
+        label, reason = verdict(tests[name], adj)
+        rows.append(dict(comparison=name, test="paired centred circular block bootstrap",
+                         statistic=tests[name]["effect"], raw_p=tests[name]["raw_p"],
+                         adjusted_p=float(adj), correction="Holm", effect=tests[name]["effect"],
+                         ci_lower=tests[name]["lower_basic"], ci_upper=tests[name]["upper_basic"],
+                         upper_one_sided=tests[name]["upper"], n=tests[name]["n"], alpha=alpha,
+                         verdict=label, reason=reason, rejected=bool(ok)))
     return rows
-
-
-def paired_inference(origins, losses):
-    """Guard the pilot against unsupported tests and H1 decisions.
-
-    Accept [common monthly origins, pH/A/B, native horizons]. Full MCS and
-    hypothesis tests require the campaign and its dependence assessment.
-    """
-    n = len(origins)
-    data = np.asarray(losses, dtype=float)
-    result = dict(n=n, status="not_estimable", reason="incomplete matched support")
-    if data.shape != (n, 3, 3) or not np.isfinite(data).all():
-        return result
-    if n < 48 or any("Q" in d for d in origins) or not np.all(np.diff(list(map(ordinal, origins))) == 1):
-        return dict(result, reason="need 48 consecutive common monthly origins")
-    by_origin = data.mean(axis=2)
-    delta = by_origin[:, :1] - by_origin[:, 1:]
-    return dict(n=n, status="descriptive_only", reason="pilot: no MCS or hypothesis decision",
-                ph_minus_a=float(delta[:, 0].mean()), ph_minus_b=float(delta[:, 1].mean()))
-
-
-def block_tests(origins, losses, *, dependence_ok=False):
-    """v01 E1: monthly paired MBB and range-statistic MCS; never enabled by pilot data.
-
-    Common resampled indices preserve arms and horizons. An external dependence
-    assessment is necessary even when the date count passes the support gate.
-    """
-    guard = paired_inference(origins, losses)
-    if guard["status"] != "descriptive_only" or not dependence_ok:
-        return guard
-    n = len(origins)
-    values = np.asarray(losses, dtype=float).mean(axis=2)
-    names = ("ph", "a", "b")
-    means = values.mean(axis=0)
-
-    def estimate(length):
-        rng = np.random.default_rng(81001)
-        starts = rng.integers(n-length+1, size=(10000, math.ceil(n/length)))
-        idx = (starts[..., None]+np.arange(length)).reshape(10000, -1)[:, :n]
-        boot = values[idx].mean(axis=1)
-        contrasts = []
-        for j in (1, 2):
-            delta = means[0] - means[j]
-            sample = boot[:, 0] - boot[:, j]
-            low, high = np.percentile(sample, [2.5, 97.5])
-            contrasts.append(dict(comparison=f"ph-{names[j]}", effect_size=float(delta),
-                                  ci_low=float(low), ci_high=float(high),
-                                  p_value=(1+int(np.sum(sample-delta <= delta)))/10001))
-        first, last = sorted(contrasts, key=lambda row: row["p_value"])
-        first["p_adjusted"] = min(1., 2*first["p_value"])
-        last["p_adjusted"] = max(first["p_adjusted"], last["p_value"])
-
-        active = list(range(3))
-        stages = []
-        while len(active) > 1:
-            pairs = [(i, j) for i in active for j in active if i != j]
-            diff = np.array([means[i]-means[j] for i,j in pairs])
-            centered = np.stack([boot[:,i]-boot[:,j] for i,j in pairs], axis=1)-diff
-            se = np.sqrt(np.mean(centered**2, axis=0))
-            if np.any(se <= np.finfo(float).eps):
-                return dict(status="not_estimable", reason="degenerate block variance")
-            t = diff/se
-            worst = int(np.argmax(t))
-            p = (1+int(np.sum((centered/se).max(axis=1) >= t[worst])))/10001
-            stages.append(dict(members=[names[i] for i in active], p_value=p))
-            if p >= .10:
-                break
-            active.remove(pairs[worst][0])
-        return dict(status="estimated", n=n, block_length=length, resamples=10000,
-                    seed=81001, contrasts=contrasts, mcs=[names[i] for i in active], stages=stages)
-
-    primary = estimate(12)
-    primary["sensitivity"] = {str(k): estimate(k) for k in (6, 18)}
-    return primary
