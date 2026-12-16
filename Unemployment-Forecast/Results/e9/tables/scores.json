@@ -1,0 +1,65 @@
+[
+ {
+  "mae_e": 0.3745930755238539,
+  "mae_p": 0.3825346659673652,
+  "mae_u": 0.33096707896528194,
+  "mean_gap": 0.022753503386517753,
+  "method": "free",
+  "months": 24,
+  "violation_share": 0.9444444444444445
+ },
+ {
+  "mae_e": 0.3741024220630808,
+  "mae_p": 0.381902614695769,
+  "mae_u": 0.33092210182561016,
+  "mean_gap": 0.0,
+  "method": "post",
+  "months": 24,
+  "violation_share": 0.0
+ },
+ {
+  "mae_e": 0.3739942378565914,
+  "mae_p": 0.3817974166976069,
+  "mae_u": 0.33096707896528194,
+  "mean_gap": 0.0,
+  "method": "fixed_free",
+  "months": 24,
+  "violation_share": 0.0
+ },
+ {
+  "mae_e": 0.3749989177245442,
+  "mae_p": 0.3829730253226303,
+  "mae_u": 0.3289948574642962,
+  "mean_gap": 0.0,
+  "method": "exact",
+  "months": 24,
+  "violation_share": 0.0
+ },
+ {
+  "mae_e": 0.3294733851738349,
+  "mae_p": 0.4028926943122671,
+  "mae_u": 0.28601898909079654,
+  "mean_gap": 0.10680005050541326,
+  "method": "regression",
+  "months": 24,
+  "violation_share": 1.0
+ },
+ {
+  "mae_e": 0.34098473950874614,
+  "mae_p": 0.3821434817687406,
+  "mae_u": 0.28601898909079654,
+  "mean_gap": 0.0,
+  "method": "protected",
+  "months": 24,
+  "violation_share": 0.0
+ },
+ {
+  "mae_e": 0.8664166666666677,
+  "mae_p": 0.48112500000000047,
+  "mae_u": 0.8543333333333334,
+  "mean_gap": 0.00038210666666612286,
+  "method": "prior_year",
+  "months": 24,
+  "violation_share": 0.0
+ }
+]

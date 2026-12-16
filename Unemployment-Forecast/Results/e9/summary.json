@@ -1,0 +1,21 @@
+{
+ "experiment": "E9",
+ "family": "J",
+ "mae_u": {
+  "exact": 0.3289948574642962,
+  "fixed_free": 0.33096707896528194,
+  "free": 0.33096707896528194,
+  "post": 0.33092210182561016,
+  "prior_year": 0.8543333333333334,
+  "protected": 0.28601898909079654,
+  "regression": 0.28601898909079654
+ },
+ "months": 24,
+ "reps": 10000,
+ "scale": "pilot",
+ "verdicts": {
+  "J2-network-MAE-U-vs-free": "inconclusive",
+  "J2-network-MAE-U-vs-post": "inconclusive",
+  "J2-protected-vs-regression": "inconclusive"
+ }
+}

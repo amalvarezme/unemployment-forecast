@@ -1,0 +1,53 @@
+[
+ {
+  "adjusted_p": 0.00029997000299970003,
+  "alpha": 0.05,
+  "ci_lower": -0.0034668160651066004,
+  "ci_upper": -0.0005399101329912354,
+  "comparison": "J2-network-MAE-U-vs-free",
+  "correction": "Holm",
+  "effect": -0.001972221500985777,
+  "n": 24,
+  "raw_p": 9.999000099990002e-05,
+  "reason": "fewer than 6 complete blocks (2)",
+  "rejected": true,
+  "statistic": -0.001972221500985777,
+  "test": "paired centred circular block bootstrap",
+  "upper_one_sided": -0.0007421506225493389,
+  "verdict": "inconclusive"
+ },
+ {
+  "adjusted_p": 0.00029997000299970003,
+  "alpha": 0.05,
+  "ci_lower": -0.0033524036054548463,
+  "ci_upper": -0.0005020851171731663,
+  "comparison": "J2-network-MAE-U-vs-post",
+  "correction": "Holm",
+  "effect": -0.001927244361314006,
+  "n": 24,
+  "raw_p": 9.999000099990002e-05,
+  "reason": "fewer than 6 complete blocks (2)",
+  "rejected": true,
+  "statistic": -0.001927244361314006,
+  "test": "paired centred circular block bootstrap",
+  "upper_one_sided": -0.0007644350404096096,
+  "verdict": "inconclusive"
+ },
+ {
+  "adjusted_p": 0.00029997000299970003,
+  "alpha": 0.05,
+  "ci_lower": 0.0,
+  "ci_upper": 0.0,
+  "comparison": "J2-protected-vs-regression",
+  "correction": "Holm",
+  "effect": 0.0,
+  "n": 24,
+  "raw_p": 9.999000099990002e-05,
+  "reason": "fewer than 6 complete blocks (2)",
+  "rejected": true,
+  "statistic": 0.0,
+  "test": "paired centred circular block bootstrap",
+  "upper_one_sided": 0.0,
+  "verdict": "inconclusive"
+ }
+]
