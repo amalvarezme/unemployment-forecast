@@ -62,9 +62,10 @@ def test_baseline_uses_origin_information_only():
     flat = {i: (np.array([60., 54., 10.]), False) for i in range(40)}
     np.testing.assert_allclose(baselines.sarima_regression(flat, 40, PERIOD), [60, 54, 10], atol=1e-8)
     np.testing.assert_allclose(baselines.lagged_ols(flat, 40, PERIOD), [60, 54, 10], atol=1e-8)
-    # The statsmodels family agrees with the conditional grid to within a point on the toy series.
+    # The statsmodels cross-check stays close to the conditional grid on the toy series
+    # (measured gap 0.24 pp; about 0.01 pp on the Colombian monthly series).
     grid = baselines.sarima_regression(series, target, PERIOD)[2]
-    assert abs(baselines.statsmodels_reference(series, target, PERIOD) - grid) < 1.0
+    assert abs(baselines.statsmodels_reference(series, target, PERIOD) - grid) < 0.3
 
 
 @pytest.fixture(scope="module")
