@@ -16,9 +16,10 @@
 - [x] baselines: seasonal persistence, OLS, regression with SARIMA errors as the declared conditional grid (v04 Statistical references), with statsmodels as a pinned cross-check and the v3 comparator; invariant baseline_uses_origin_information_only. `test_baseline_uses_origin_information_only`
 - [ ] Benchmark rewritten with one arm and one local pilot step per experiment E5–E9; synthetic fixtures from datasets/ph-forecast-toy-poc.
 
-<!-- position revision=research-concept-hamiltonian-informed-neural-forecasting-of-unemployment-r08.md sha256=68a4743bf204cf96f37393dbfca7c862986fc54f0fe1109071ef392abbaa620c derivedAt=2026-12-13T16:08:01Z session=01a26fa4-7e40-7112-beb5-2a650c00cb3e target=pilot -->
-- [x] 1. Rehearse the reduced E1 comparison locally. `@notebook Notebooks/probe.ipynb`
+<!-- position revision=research-concept-hamiltonian-informed-neural-forecasting-of-unemployment-r13.md sha256=5421a741d9951a1c9d4443f444897e8ff6c440f593bbc7dd40ebddeea8b13efe derivedAt=2026-12-16T22:37:24Z session=walk-r13-poc-1 target=pilot -->
+- [ ] 1. Rehearse the reduced E1 comparison locally. `@notebook Notebooks/probe.ipynb`
 <!-- /position -->
+
 
 
 
