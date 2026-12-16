@@ -1,0 +1,11 @@
+{
+ "all_certified": false,
+ "cases": 607,
+ "checksum": "b304acc136552e544a5479c769c4ccbfadd4511410ac6118ddfd81050818cb46",
+ "experiment": "E5",
+ "false_feasibility": 0,
+ "gate": true,
+ "max_endpoint_discrepancy_pp": 7.105427357601002e-15,
+ "outside_outer_box": 0,
+ "scale": "pilot"
+}
