@@ -16,13 +16,14 @@
 - [x] baselines: seasonal persistence, OLS, regression with SARIMA errors as the declared conditional grid (v04 Statistical references), with statsmodels as a pinned cross-check and the v3 comparator; invariant baseline_uses_origin_information_only. `test_baseline_uses_origin_information_only`
 - [ ] Benchmark rewritten with one arm and one local pilot step per experiment E5–E9; synthetic fixtures from datasets/ph-forecast-toy-poc.
 
-<!-- position revision=research-concept-hamiltonian-informed-neural-forecasting-of-unemployment-r13.md sha256=5421a741d9951a1c9d4443f444897e8ff6c440f593bbc7dd40ebddeea8b13efe derivedAt=2026-12-16T22:47:23Z session=walk-r13-poc-4 target=pilot -->
+<!-- position revision=research-concept-hamiltonian-informed-neural-forecasting-of-unemployment-r13.md sha256=5421a741d9951a1c9d4443f444897e8ff6c440f593bbc7dd40ebddeea8b13efe derivedAt=2026-12-16T22:47:29Z session=walk-r13-poc-4 target=pilot -->
 - [x] 1. Run E5 sharp identification locally at pilot scale. `@notebook Notebooks/e5.ipynb`
 - [x] 2. Run E6 nested disclosure and re-encoding locally at pilot scale. `@notebook Notebooks/e6.ipynb`
 - [x] 3. Run E7 reporting coverage and forecast non-inferiority locally at pilot scale. `@notebook Notebooks/e7.ipynb`
 - [x] 4. Run E8 linked accounting and the training intervention locally at pilot scale. `@notebook Notebooks/e8.ipynb`
-- [ ] 5. Run E9 Colombian monthly jury benchmark locally at pilot scale. `@notebook Notebooks/e9.ipynb`
+- [x] 5. Run E9 Colombian monthly jury benchmark locally at pilot scale. `@notebook Notebooks/e9.ipynb`
 <!-- /position -->
+
 
 
 
