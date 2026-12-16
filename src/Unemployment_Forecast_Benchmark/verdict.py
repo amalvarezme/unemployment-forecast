@@ -28,7 +28,13 @@ def conclusions(record):
         counts[label] = counts.get(label, 0) + 1
     tally = ", ".join(f"{n} {label}" for label, n in sorted(counts.items())) or "no verdict"
     run = len(record.get("experiments", []))
-    return {"support": f"{status}.{absent} {run} experiments reported; {tally}. "
+    measures = record.get("measures") or {record.get("experiment", "record"): record}
+    measured = "; ".join(
+        f"{name}: " + ", ".join(f"{k}={v:.6g}" for k, v in sorted(values.items())
+                                if isinstance(v, (int, float)) and not isinstance(v, bool)
+                                and k not in ("reps", "seed"))
+        for name, values in sorted(measures.items()))
+    return {"support": f"{status}.{absent} {run} experiments reported; {tally}. Measured: {measured}. "
                        "Development data only; no prospective claim."}
 
 

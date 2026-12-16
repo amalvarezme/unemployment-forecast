@@ -18,6 +18,19 @@ def reduce(records):
     verdicts = {}
     for name in ("e7", "e8", "e9"):
         verdicts.update(records.get(name, {}).get("verdicts", {}))
-    return dict(scale="pilot", experiments=sorted(records), missing=missing, gates=gates,
+    def numbers(summary):
+        flat = {}
+        for k, v in sorted(summary.items()):
+            if k in ("reps", "seed"):
+                continue
+            if isinstance(v, dict):
+                flat.update({f"{k}.{a}": b for a, b in sorted(v.items())
+                             if isinstance(b, (int, float)) and not isinstance(b, bool)})
+            elif isinstance(v, (int, float)) and not isinstance(v, bool):
+                flat[k] = v
+        return flat
+
+    measures = {name: numbers(records[name]) for name in sorted(records)}
+    return dict(scale="pilot", experiments=sorted(records), missing=missing, gates=gates, measures=measures,
                 gates_failed=sorted(name for name, ok in gates.items() if ok is False),
                 verdicts=verdicts, claim="descriptive: proof of concept on development data only")

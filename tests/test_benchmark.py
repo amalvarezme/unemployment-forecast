@@ -104,3 +104,16 @@ def test_e7_ols_reference_marks_short_histories_absent(source):
     forecasts = experiments.ols_forecasts(short, keys["test"])
     assert forecasts[country, origin] is None
     assert any(v is not None for k, v in forecasts.items() if k[0] != country)
+
+
+def test_conclusion_follows_the_measured_numbers():
+    from Unemployment_Forecast_Benchmark import benchmark, verdict
+    e5 = {"experiment": "E5", "gate": True, "cases": 607, "max_endpoint_discrepancy_pp": 7e-15}
+    e8 = {"experiment": "E8", "exact_violation_share": 0.0, "free_violation_share": 1.0,
+          "verdicts": {"J1-a": "inconclusive"}}
+    reduced = benchmark.reduce({"e5": e5, "e8": e8})
+    moved = benchmark.reduce({"e5": dict(e5, cases=12), "e8": dict(e8, free_violation_share=0.4)})
+    assert verdict.conclusion(reduced) != verdict.conclusion(moved)
+    assert "607" in verdict.conclusion(reduced) and "0.4" in verdict.conclusion(moved)
+    # A single experiment summary is concluded from its own numbers too.
+    assert verdict.conclusion(e5) != verdict.conclusion(dict(e5, cases=3))
