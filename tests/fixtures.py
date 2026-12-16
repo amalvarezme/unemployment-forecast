@@ -17,13 +17,14 @@ TEMPLATE_CELLS = [("EU",), ("IU",), ("EU", "IU"), ("EI", "UI"), ("UE",), ("EI",)
 def tables(seed=0, countries=("AUT", "BEL", "ZZZ")):
     """Complete synthetic E/U/I tables, thousands, positive and slowly moving."""
     rng = np.random.default_rng(seed)
-    base = np.array([[400., 5, 10], [6, 20, 4], [12, 5, 300]])
+    # A clear clockwise E->U->I->E circulation: net edges of about 22, 19 and 12.
+    base = np.array([[400., 30, 10], [8, 20, 25], [22, 6, 300]])
     out = {}
     for c, scale in zip(countries, (1., 2.5, .7)):
         level = rng.uniform(.9, 1.1)
         for q in range(FIRST, LAST + 1):
-            level *= 1 + .01 * rng.normal()
-            out[c, q] = scale * level * base * (1 + .05 * rng.normal(size=(3, 3))) + .5
+            level *= 1 + .002 * rng.normal()
+            out[c, q] = scale * level * base * (1 + .004 * rng.normal(size=(3, 3))) + .5
     return out
 
 

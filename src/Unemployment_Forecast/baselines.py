@@ -205,8 +205,13 @@ def shifts(net, d):
     """Issued structural correction of each row (zero when none), with its range."""
     net.eval()
     o = net(blind(d))
-    return dict(effect=o["effect"].numpy(), lo=o["lo"].numpy(), hi=o["hi"].numpy(),
-                active=o["active"].numpy(), forecast=o["pred"].numpy())
+    out = dict(effect=o["effect"].numpy(), lo=o["lo"].numpy(), hi=o["hi"].numpy(),
+               active=o["active"].numpy(), forecast=o["pred"].numpy())
+    if "truth" in d:
+        # The frozen-weights shift: the masked encoder's gains applied to the realised table.
+        exact = (o["w"] * (d["truth"] - d["previous"])).sum((1, 2))
+        out["frozen_shift"] = np.where(o["active"].numpy(), exact.numpy(), np.nan)
+    return out
 
 
 # ---------------------------------------------------------------- origin-only baselines
