@@ -5,7 +5,8 @@ Each module declares the sections and equations it implements in
 test under tests/.
 """
 
-__all__ = ["attribution", "data", "dynamics", "evaluation", "forecast"]
+__all__ = ["releases", "bottleneck", "oracle", "cayley", "encoders", "joint", "refinement",
+           "retraction", "evaluation", "accounting", "monthly", "baselines"]
 __backend__ = "torch"
 
 __implementation__ = {
@@ -180,14 +181,16 @@ __levels__ = ["pilot"]
 #         },
 #     }
 __steps__ = {
-    "pilot": {
-        "module": "Unemployment_Forecast_Benchmark.runner",
-        "function": "rehearse",
-        "advances": 1,
-        "reads": [],
-        "produces": ["Results/e1", "Notebooks/probe.ipynb"],
-        "placement": "local",
-    },
+    "e5": {"module": "Unemployment_Forecast_Benchmark.runner", "function": "e5", "advances": 1, "reads": [],
+           "produces": ["Results/e5", "Notebooks/e5.ipynb"], "placement": "local"},
+    "e6": {"module": "Unemployment_Forecast_Benchmark.runner", "function": "e6", "advances": 2, "reads": [],
+           "produces": ["Results/e6", "Notebooks/e6.ipynb"], "placement": "local"},
+    "e7": {"module": "Unemployment_Forecast_Benchmark.runner", "function": "e7", "advances": 3, "reads": [],
+           "produces": ["Results/e7", "Notebooks/e7.ipynb"], "placement": "local"},
+    "e8": {"module": "Unemployment_Forecast_Benchmark.runner", "function": "e8", "advances": 4, "reads": [],
+           "produces": ["Results/e8", "Notebooks/e8.ipynb"], "placement": "local"},
+    "e9": {"module": "Unemployment_Forecast_Benchmark.runner", "function": "e9", "advances": 5, "reads": [],
+           "produces": ["Results/e9", "Notebooks/e9.ipynb"], "placement": "local"},
 }
 
 # A target-chosen name mapped to the record it addresses -- a leveled

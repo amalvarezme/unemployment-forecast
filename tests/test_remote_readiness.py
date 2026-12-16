@@ -27,14 +27,15 @@ PACKAGE = "Unemployment_Forecast"
 
 
 def FORWARD(device):
-    """Exercise the differentiable one-iteration map, without scalar convergence reads."""
-    from Unemployment_Forecast.forecast import Shell
-    for arm, width in [("ph", 16), ("a", 13), ("b", 57)]:
-        model = Shell(arm, width).to(device)
-        history = torch.ones((1, 18), dtype=torch.float64, device=device)
-        x = model.initial(history)
-        y, _ = model.core.phi(x, x, history[:, :2], .5)
-        model.decode(y)
+    """Exercise the linked head's forward with every input built on `device`."""
+    from Unemployment_Forecast.accounting import ARMS, LinkedHead, forecast
+    for encoder in ("gru", "attention"):
+        net = LinkedHead(9, encoder, 3).to(device)
+        batch = dict(x=torch.ones((2, 3, 9), dtype=torch.float64, device=device),
+                     country=torch.zeros(2, dtype=torch.long, device=device),
+                     base=torch.ones((2, 3), dtype=torch.float64, device=device))
+        for arm in ARMS:
+            forecast(net, batch, arm)
 
 
 try:

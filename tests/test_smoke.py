@@ -1,13 +1,13 @@
-"""Level 1: imports and revision stamps for the E1 modules."""
+"""Level 1: imports and revision stamps for the r13 modules."""
 
 from __future__ import annotations
 
 import importlib
 
 MODULES = [f"Unemployment_Forecast.{name}" for name in
-           ("dynamics", "forecast", "data", "attribution", "evaluation")]
-EXPERIMENTS = "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v01.md"
-REVISION = "research-concept-hamiltonian-informed-neural-forecasting-of-unemployment-r08.md"
+           ("releases", "bottleneck", "oracle", "cayley", "encoders", "joint", "refinement", "retraction",
+            "evaluation", "accounting", "monthly", "baselines")]
+REVISION = "research-concept-hamiltonian-informed-neural-forecasting-of-unemployment-r13.md"
 
 
 def _unanswered(value: str) -> bool:
@@ -41,5 +41,4 @@ def test_every_module_declares_provenance() -> None:
     for module in MODULES:
         provenance = getattr(importlib.import_module(module), "__provenance__", None)
         assert provenance is not None, f"{module} has no __provenance__"
-        expected = EXPERIMENTS if module.endswith(".data") else REVISION
-        assert provenance["revision"] == expected
+        assert provenance["revision"] == REVISION
