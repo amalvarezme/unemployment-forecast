@@ -10,7 +10,7 @@
   "outer_width": 100.0,
   "programs": 15,
   "residual": 7.105427357601002e-15,
-  "runtime": 0.05080151699075941,
+  "runtime": 0.050925137009471655,
   "solver_feasible": true,
   "solver_high": 33.33333333333333,
   "solver_low": -0.0
@@ -26,7 +26,7 @@
   "outer_width": 25.76923076923077,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.0525620090047596,
+  "runtime": 0.05264340800931677,
   "solver_feasible": true,
   "solver_high": 25.0,
   "solver_low": 7.6923076923076925
@@ -42,7 +42,7 @@
   "outer_width": 25.76923076923077,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.053576908001559786,
+  "runtime": 0.053058997000334784,
   "solver_feasible": true,
   "solver_high": -7.6923076923076925,
   "solver_low": -25.0
@@ -58,7 +58,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06575978100590874,
+  "runtime": 0.06538507399091031,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -74,7 +74,7 @@
   "outer_width": 200.0,
   "programs": 15,
   "residual": 7.105427357601002e-15,
-  "runtime": 0.04928158299298957,
+  "runtime": 0.04954866800107993,
   "solver_feasible": true,
   "solver_high": 33.33333333333333,
   "solver_low": -33.33333333333333
@@ -90,7 +90,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0023052089964039624,
+  "runtime": 0.0023039640072965994,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -106,7 +106,7 @@
   "outer_width": 50.0,
   "programs": 15,
   "residual": 7.105427357601002e-15,
-  "runtime": 0.05147029600630049,
+  "runtime": 0.051208161006798036,
   "solver_feasible": true,
   "solver_high": 33.33333333333333,
   "solver_low": -0.0
@@ -122,7 +122,7 @@
   "outer_width": 3.225806451612903,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07472942399908789,
+  "runtime": 0.07623063000210095,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -3.225806451612903
@@ -138,7 +138,7 @@
   "outer_width": 21.21212121212121,
   "programs": 15,
   "residual": 3.552713678800501e-15,
-  "runtime": 0.09170706699660514,
+  "runtime": 0.09041346400044858,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -20.588235294117645
@@ -154,7 +154,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07885729899862781,
+  "runtime": 0.07862374899559654,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -170,7 +170,7 @@
   "outer_width": 2.3255813953488373,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06919696800468955,
+  "runtime": 0.06884367601014674,
   "solver_feasible": true,
   "solver_high": 2.1739130434782608,
   "solver_low": -0.0
@@ -186,7 +186,7 @@
   "outer_width": 2.7027027027027026,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06518280300952028,
+  "runtime": 0.06565992200921755,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -2.7027027027027026
@@ -202,7 +202,7 @@
   "outer_width": 6.451612903225806,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08715067899902351,
+  "runtime": 0.08780419299728237,
   "solver_feasible": true,
   "solver_high": 5.405405405405405,
   "solver_low": -0.0
@@ -218,7 +218,7 @@
   "outer_width": 2.380952380952381,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08321032099775039,
+  "runtime": 0.08323451499745715,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -2.1739130434782608
@@ -234,7 +234,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.0687850440008333,
+  "runtime": 0.06868041299458127,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -250,7 +250,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.061667881993344054,
+  "runtime": 0.06216066499473527,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -266,7 +266,7 @@
   "outer_width": 3.3333333333333335,
   "programs": 15,
   "residual": 4.440892098500626e-16,
-  "runtime": 0.07027798899798654,
+  "runtime": 0.070214252002188,
   "solver_feasible": true,
   "solver_high": 2.941176470588235,
   "solver_low": -0.0
@@ -282,7 +282,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07585408601153176,
+  "runtime": 0.07611097699555103,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -298,7 +298,7 @@
   "outer_width": 2.7777777777777777,
   "programs": 15,
   "residual": 4.440892098500626e-16,
-  "runtime": 0.07686423700943124,
+  "runtime": 0.07713169799535535,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -2.564102564102564
@@ -314,7 +314,7 @@
   "outer_width": 14.285714285714286,
   "programs": 15,
   "residual": 1.7763568394002505e-15,
-  "runtime": 0.06686184200225398,
+  "runtime": 0.06711602699942887,
   "solver_feasible": true,
   "solver_high": 14.285714285714285,
   "solver_low": -0.0
@@ -330,7 +330,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08837733000109438,
+  "runtime": 0.08798689099785406,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -346,7 +346,7 @@
   "outer_width": 3.0303030303030303,
   "programs": 15,
   "residual": 4.440892098500626e-16,
-  "runtime": 0.06734665999829303,
+  "runtime": 0.06845264200819656,
   "solver_feasible": true,
   "solver_high": 2.941176470588235,
   "solver_low": -0.0
@@ -362,7 +362,7 @@
   "outer_width": 5.405405405405405,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06953933100157883,
+  "runtime": 0.07096507199457847,
   "solver_feasible": true,
   "solver_high": 5.405405405405405,
   "solver_low": -0.0
@@ -378,7 +378,7 @@
   "outer_width": 10.526315789473685,
   "programs": 15,
   "residual": 1.7763568394002505e-15,
-  "runtime": 0.06896657000470441,
+  "runtime": 0.06822744499368127,
   "solver_feasible": true,
   "solver_high": 10.526315789473683,
   "solver_low": -0.0
@@ -394,7 +394,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07422281500475947,
+  "runtime": 0.07484560500597581,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -410,7 +410,7 @@
   "outer_width": 5.2631578947368425,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07807459800096694,
+  "runtime": 0.07839787100965623,
   "solver_feasible": true,
   "solver_high": 4.444444444444445,
   "solver_low": -0.0
@@ -426,7 +426,7 @@
   "outer_width": 2.6315789473684212,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08108803900540806,
+  "runtime": 0.0801659440039657,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -2.4390243902439024
@@ -442,7 +442,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.05517659999895841,
+  "runtime": 0.055231047997949645,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -458,7 +458,7 @@
   "outer_width": 6.521739130434782,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07402643100067507,
+  "runtime": 0.07438171599642374,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -6.521739130434782
@@ -474,7 +474,7 @@
   "outer_width": 3.0303030303030303,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07942305500910152,
+  "runtime": 0.0797034269926371,
   "solver_feasible": true,
   "solver_high": 3.0303030303030303,
   "solver_low": -0.0
@@ -490,7 +490,7 @@
   "outer_width": 13.333333333333334,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07247867400292307,
+  "runtime": 0.07304196699988097,
   "solver_feasible": true,
   "solver_high": 9.75609756097561,
   "solver_low": -0.0
@@ -506,7 +506,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06982440799765754,
+  "runtime": 0.06966021700645797,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -522,7 +522,7 @@
   "outer_width": 5.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06734115901053883,
+  "runtime": 0.06616861399379559,
   "solver_feasible": true,
   "solver_high": 4.651162790697675,
   "solver_low": -0.0
@@ -538,7 +538,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07166823299485259,
+  "runtime": 0.0718358729936881,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -554,7 +554,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08544409699970856,
+  "runtime": 0.08564159899833612,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -570,7 +570,7 @@
   "outer_width": 8.695652173913043,
   "programs": 15,
   "residual": 8.881784197001252e-16,
-  "runtime": 0.07782818100531586,
+  "runtime": 0.07805800100322813,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -7.142857142857142
@@ -586,7 +586,7 @@
   "outer_width": 2.5,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07541391999984626,
+  "runtime": 0.07562322499870788,
   "solver_feasible": true,
   "solver_high": 2.2222222222222223,
   "solver_low": -0.0
@@ -602,7 +602,7 @@
   "outer_width": 1.7886178861788622,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07046411299961619,
+  "runtime": 0.07019879299332388,
   "solver_feasible": true,
   "solver_high": 6.666666666666667,
   "solver_low": 5.0
@@ -618,7 +618,7 @@
   "outer_width": 6.451612903225806,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06249867098813411,
+  "runtime": 0.06285567099985201,
   "solver_feasible": true,
   "solver_high": 6.451612903225806,
   "solver_low": -0.0
@@ -634,7 +634,7 @@
   "outer_width": 5.405405405405405,
   "programs": 15,
   "residual": 8.881784197001252e-16,
-  "runtime": 0.08530129199789371,
+  "runtime": 0.08489094900141936,
   "solver_feasible": true,
   "solver_high": 5.263157894736842,
   "solver_low": -0.0
@@ -650,7 +650,7 @@
   "outer_width": 8.51063829787234,
   "programs": 15,
   "residual": 1.7763568394002505e-15,
-  "runtime": 0.07578865400864743,
+  "runtime": 0.07522467599483207,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -8.333333333333332
@@ -666,7 +666,7 @@
   "outer_width": 9.30232558139535,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07836991500516888,
+  "runtime": 0.07810134098690469,
   "solver_feasible": true,
   "solver_high": 8.0,
   "solver_low": -0.0
@@ -682,7 +682,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.0706303309998475,
+  "runtime": 0.07041319999552798,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -698,7 +698,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06559038598788902,
+  "runtime": 0.06496939300268423,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -714,7 +714,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.061783294993801974,
+  "runtime": 0.062406940007349476,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -730,7 +730,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06740797299426049,
+  "runtime": 0.06783491700480226,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -746,7 +746,7 @@
   "outer_width": 4.761904761904762,
   "programs": 15,
   "residual": 8.881784197001252e-16,
-  "runtime": 0.06732002900389489,
+  "runtime": 0.0664143470057752,
   "solver_feasible": true,
   "solver_high": 4.166666666666666,
   "solver_low": -0.0
@@ -762,7 +762,7 @@
   "outer_width": 13.88888888888889,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.0901981409988366,
+  "runtime": 0.0897776649944717,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -11.11111111111111
@@ -778,7 +778,7 @@
   "outer_width": 4.545454545454546,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08839469100348651,
+  "runtime": 0.08929495200573001,
   "solver_feasible": true,
   "solver_high": 4.545454545454546,
   "solver_low": -0.0
@@ -794,7 +794,7 @@
   "outer_width": 11.764705882352942,
   "programs": 15,
   "residual": 1.7763568394002505e-15,
-  "runtime": 0.07559177000075579,
+  "runtime": 0.075899354997091,
   "solver_feasible": true,
   "solver_high": 11.76470588235294,
   "solver_low": -0.0
@@ -810,7 +810,7 @@
   "outer_width": 10.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07104710199928377,
+  "runtime": 0.07136553300369997,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -10.0
@@ -826,7 +826,7 @@
   "outer_width": 2.6315789473684212,
   "programs": 15,
   "residual": 4.440892098500626e-16,
-  "runtime": 0.0792482709948672,
+  "runtime": 0.07910165301291272,
   "solver_feasible": true,
   "solver_high": 2.631578947368421,
   "solver_low": -0.0
@@ -842,7 +842,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07455141200625803,
+  "runtime": 0.07458653500361834,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -858,7 +858,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06887510999513324,
+  "runtime": 0.068585246001021,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -874,7 +874,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07772464900335763,
+  "runtime": 0.07805651900707744,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -890,7 +890,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06816593599796761,
+  "runtime": 0.06770458600658458,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -906,7 +906,7 @@
   "outer_width": 5.882352941176471,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06538604699017014,
+  "runtime": 0.06574241400812753,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -5.0
@@ -922,7 +922,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06972468199091963,
+  "runtime": 0.070944524006336,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -938,7 +938,7 @@
   "outer_width": 17.073170731707318,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07664123199356254,
+  "runtime": 0.07633699500001967,
   "solver_feasible": true,
   "solver_high": 17.073170731707318,
   "solver_low": -0.0
@@ -954,7 +954,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07188019399472978,
+  "runtime": 0.07101578499714378,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -970,7 +970,7 @@
   "outer_width": 4.651162790697675,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07967389799887314,
+  "runtime": 0.07863319599709939,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -4.0
@@ -986,7 +986,7 @@
   "outer_width": 16.216216216216218,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07804927999677602,
+  "runtime": 0.07952869299333543,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -15.0
@@ -1002,7 +1002,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.0635663970024325,
+  "runtime": 0.06376517299213447,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -1018,7 +1018,7 @@
   "outer_width": 4.878048780487805,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06649238600220997,
+  "runtime": 0.0666165010043187,
   "solver_feasible": true,
   "solver_high": 4.761904761904762,
   "solver_low": -0.0
@@ -1034,7 +1034,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.0675689399940893,
+  "runtime": 0.06728873599786311,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -1050,7 +1050,7 @@
   "outer_width": 14.285714285714285,
   "programs": 15,
   "residual": 4.440892098500626e-16,
-  "runtime": 0.09553307099849917,
+  "runtime": 0.09587366900814231,
   "solver_feasible": true,
   "solver_high": 9.090909090909092,
   "solver_low": -3.846153846153846
@@ -1066,7 +1066,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07225066098908428,
+  "runtime": 0.0726402220025193,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -1082,7 +1082,7 @@
   "outer_width": 4.444444444444445,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07257050300540868,
+  "runtime": 0.07296847000543494,
   "solver_feasible": true,
   "solver_high": 4.3478260869565215,
   "solver_low": -0.0
@@ -1098,7 +1098,7 @@
   "outer_width": 3.5714285714285716,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06879533099709079,
+  "runtime": 0.06880423100665212,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -3.0303030303030303
@@ -1114,7 +1114,7 @@
   "outer_width": 2.7777777777777777,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.1475758250016952,
+  "runtime": 0.14743085400550626,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -2.5
@@ -1130,7 +1130,7 @@
   "outer_width": 2.5641025641025643,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07968532999802846,
+  "runtime": 0.0792199200077448,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -2.380952380952381
@@ -1146,7 +1146,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06727028600289486,
+  "runtime": 0.06713296700036153,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -1162,7 +1162,7 @@
   "outer_width": 5.555555555555555,
   "programs": 15,
   "residual": 4.440892098500626e-16,
-  "runtime": 0.09601779798686039,
+  "runtime": 0.09582322499773,
   "solver_feasible": true,
   "solver_high": 2.564102564102564,
   "solver_low": -2.1739130434782608
@@ -1178,7 +1178,7 @@
   "outer_width": 5.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07943168999918271,
+  "runtime": 0.07903923600679263,
   "solver_feasible": true,
   "solver_high": 5.0,
   "solver_low": -0.0
@@ -1194,7 +1194,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.0886007210065145,
+  "runtime": 0.08773819899943192,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -1210,7 +1210,7 @@
   "outer_width": 8.571428571428571,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07244587200693786,
+  "runtime": 0.07251616200665012,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -8.571428571428571
@@ -1226,7 +1226,7 @@
   "outer_width": 10.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08118741199723445,
+  "runtime": 0.08090220499434508,
   "solver_feasible": true,
   "solver_high": 9.30232558139535,
   "solver_low": -0.0
@@ -1242,7 +1242,7 @@
   "outer_width": 18.91891891891892,
   "programs": 15,
   "residual": 1.7763568394002505e-15,
-  "runtime": 0.09125898400088772,
+  "runtime": 0.0913241759990342,
   "solver_feasible": true,
   "solver_high": 14.634146341463413,
   "solver_low": -2.1739130434782608
@@ -1258,7 +1258,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07335439400048926,
+  "runtime": 0.07302983300178312,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -1274,7 +1274,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07645789200614672,
+  "runtime": 0.07688551899627782,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -1290,7 +1290,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.05708092500572093,
+  "runtime": 0.05734347600082401,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -1306,7 +1306,7 @@
   "outer_width": 3.7037037037037037,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07313348499883432,
+  "runtime": 0.07354452500294428,
   "solver_feasible": true,
   "solver_high": 3.4482758620689653,
   "solver_low": -0.0
@@ -1322,7 +1322,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06972244799544569,
+  "runtime": 0.06995709400507621,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -1338,7 +1338,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06671987700974569,
+  "runtime": 0.06810013701033313,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -1354,7 +1354,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07473096299509052,
+  "runtime": 0.07640075199014973,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -1370,7 +1370,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06376307099708356,
+  "runtime": 0.06470731699664611,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -1386,7 +1386,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07656900699657854,
+  "runtime": 0.07804116899205837,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -1402,7 +1402,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06358660399564542,
+  "runtime": 0.06504581400076859,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -1418,7 +1418,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07325177399616223,
+  "runtime": 0.07517922100669239,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -1434,7 +1434,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07089237398758996,
+  "runtime": 0.0715356369910296,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -1450,7 +1450,7 @@
   "outer_width": 5.882352941176471,
   "programs": 15,
   "residual": 8.881784197001252e-16,
-  "runtime": 0.08235870000498835,
+  "runtime": 0.0829048619925743,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -5.88235294117647
@@ -1466,7 +1466,7 @@
   "outer_width": 2.7777777777777777,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06822097700205632,
+  "runtime": 0.06889424700057134,
   "solver_feasible": true,
   "solver_high": 2.7777777777777777,
   "solver_low": -0.0
@@ -1482,7 +1482,7 @@
   "outer_width": 8.108108108108109,
   "programs": 15,
   "residual": 8.881784197001252e-16,
-  "runtime": 0.06870064500253648,
+  "runtime": 0.06854830599331763,
   "solver_feasible": true,
   "solver_high": 7.142857142857142,
   "solver_low": -0.0
@@ -1498,7 +1498,7 @@
   "outer_width": 3.125,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07448437600396574,
+  "runtime": 0.07617178800865076,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -3.0303030303030303
@@ -1514,7 +1514,7 @@
   "outer_width": 5.405405405405405,
   "programs": 15,
   "residual": 8.881784197001252e-16,
-  "runtime": 0.07781041599810123,
+  "runtime": 0.07761920700431801,
   "solver_feasible": true,
   "solver_high": 5.128205128205128,
   "solver_low": -0.0
@@ -1530,7 +1530,7 @@
   "outer_width": 8.333333333333334,
   "programs": 15,
   "residual": 1.7763568394002505e-15,
-  "runtime": 0.0858666260028258,
+  "runtime": 0.08610401301120874,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -8.333333333333332
@@ -1546,7 +1546,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07174197700805962,
+  "runtime": 0.07155668499763124,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -1562,7 +1562,7 @@
   "outer_width": 10.526315789473685,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.09015421698859427,
+  "runtime": 0.0662489100068342,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -8.88888888888889
@@ -1578,7 +1578,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07267653700546362,
+  "runtime": 0.07246170099824667,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -1594,7 +1594,7 @@
   "outer_width": 11.428571428571429,
   "programs": 15,
   "residual": 1.7763568394002505e-15,
-  "runtime": 0.07747903199924622,
+  "runtime": 0.07688711200898979,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -10.526315789473683
@@ -1610,7 +1610,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08125361199199688,
+  "runtime": 0.0810587940068217,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -1626,7 +1626,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06319647999771405,
+  "runtime": 0.06316659499134403,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -1642,7 +1642,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07065570499980822,
+  "runtime": 0.07081538300553802,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -1658,7 +1658,7 @@
   "outer_width": 2.380952380952381,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06969553700764664,
+  "runtime": 0.06997437600512058,
   "solver_feasible": true,
   "solver_high": 2.380952380952381,
   "solver_low": -0.0
@@ -1674,7 +1674,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.05092199800128583,
+  "runtime": 0.051114644986228086,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -1690,7 +1690,7 @@
   "outer_width": 2.5,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08354556700214744,
+  "runtime": 0.08402577599918004,
   "solver_feasible": true,
   "solver_high": 2.5,
   "solver_low": -0.0
@@ -1706,7 +1706,7 @@
   "outer_width": 2.127659574468085,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07037913300155196,
+  "runtime": 0.07077155199658591,
   "solver_feasible": true,
   "solver_high": 2.127659574468085,
   "solver_low": -0.0
@@ -1722,7 +1722,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002847192998160608,
+  "runtime": 0.0029164279985707253,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -1738,7 +1738,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0023959079990163445,
+  "runtime": 0.00242475800041575,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -1754,7 +1754,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.00281856999208685,
+  "runtime": 0.0028599840006791055,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -1770,7 +1770,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0027748889988288283,
+  "runtime": 0.0028170239966129884,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -1786,7 +1786,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0014452860050369054,
+  "runtime": 0.0014499829994747415,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -1802,7 +1802,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0020964419964002445,
+  "runtime": 0.00205916199774947,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -1818,7 +1818,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0019396620045881718,
+  "runtime": 0.001928239013068378,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -1834,7 +1834,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001648994002607651,
+  "runtime": 0.0016748799971537665,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -1850,7 +1850,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0025929419934982434,
+  "runtime": 0.0026175349921686575,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -1866,7 +1866,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0019194149936083704,
+  "runtime": 0.0019174290064256638,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -1882,7 +1882,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002141386008588597,
+  "runtime": 0.0027239119954174384,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -1898,7 +1898,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001956192994839512,
+  "runtime": 0.00201237500004936,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -1914,7 +1914,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016663160058669746,
+  "runtime": 0.0017187310004374012,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -1930,7 +1930,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0014651429955847561,
+  "runtime": 0.0014737079909536988,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -1946,7 +1946,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002305510002770461,
+  "runtime": 0.0023085430002538487,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -1962,7 +1962,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.00234454199380707,
+  "runtime": 0.002356361990678124,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -1978,7 +1978,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0017257360013900325,
+  "runtime": 0.0016807220090413466,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -1994,7 +1994,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0019388910004636273,
+  "runtime": 0.0019294520025141537,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2010,7 +2010,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.00262132499483414,
+  "runtime": 0.002573644000221975,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2026,7 +2026,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016546850092709064,
+  "runtime": 0.0016446840018033981,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2042,7 +2042,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0023909069859655574,
+  "runtime": 0.002396766998572275,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2058,7 +2058,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0018919540016213432,
+  "runtime": 0.0018982740002684295,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2074,7 +2074,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002105398991261609,
+  "runtime": 0.0021237409964669496,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2090,7 +2090,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0019555420003598556,
+  "runtime": 0.0019823589973384514,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2106,7 +2106,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0019197949877707288,
+  "runtime": 0.0019507609977154061,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2122,7 +2122,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002120586999808438,
+  "runtime": 0.0021470350038725883,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2138,7 +2138,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002358427009312436,
+  "runtime": 0.0023854250030126423,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2154,7 +2154,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0018676589970709756,
+  "runtime": 0.001887663995148614,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2170,7 +2170,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002037693004240282,
+  "runtime": 0.0020417689956957474,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2186,7 +2186,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001662809998379089,
+  "runtime": 0.0016726460016798228,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2202,7 +2202,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0020714260026579723,
+  "runtime": 0.002202125993790105,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2218,7 +2218,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021910380019107834,
+  "runtime": 0.0022207509900908917,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2234,7 +2234,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002386720007052645,
+  "runtime": 0.0023989009932847694,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2250,7 +2250,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0013773910031886771,
+  "runtime": 0.0013820489984937012,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2266,7 +2266,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021595889993477613,
+  "runtime": 0.002174485009163618,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2282,7 +2282,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0023351650015683845,
+  "runtime": 0.0023530449980171397,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2298,7 +2298,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021602410124614835,
+  "runtime": 0.0021482070005731657,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2314,7 +2314,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021971690002828836,
+  "runtime": 0.0021777310030302033,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2330,7 +2330,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002820724999764934,
+  "runtime": 0.002838694999809377,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2346,7 +2346,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.00282606300606858,
+  "runtime": 0.002854724007192999,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2362,7 +2362,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0026197019906248897,
+  "runtime": 0.002669891997356899,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2378,7 +2378,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0024955519911600277,
+  "runtime": 0.0025175100017804652,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2394,7 +2394,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001837071991758421,
+  "runtime": 0.0018839179974747822,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2410,7 +2410,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0023819119960535318,
+  "runtime": 0.002395414005150087,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2426,7 +2426,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021477779955603182,
+  "runtime": 0.002128239008015953,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2442,7 +2442,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0019387310021556914,
+  "runtime": 0.0019403019978199154,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2458,7 +2458,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002196397996158339,
+  "runtime": 0.0022112830047262833,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2474,7 +2474,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002328923001186922,
+  "runtime": 0.002334921999135986,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2490,7 +2490,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016261419950751588,
+  "runtime": 0.0016155409975908697,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2506,7 +2506,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021618840110022575,
+  "runtime": 0.0021664899977622554,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2522,7 +2522,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002396458003204316,
+  "runtime": 0.0025136129988823086,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2538,7 +2538,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0028513910074252635,
+  "runtime": 0.0028587309934664518,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2554,7 +2554,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0026411209983052686,
+  "runtime": 0.0026474000042071566,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2570,7 +2570,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0024210039991885424,
+  "runtime": 0.0024457179970340803,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2586,7 +2586,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0017196239932673052,
+  "runtime": 0.0017289409879595041,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2602,7 +2602,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0023120319965528324,
+  "runtime": 0.002325734996702522,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2618,7 +2618,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0018255110044265166,
+  "runtime": 0.0018272720044478774,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2634,7 +2634,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.00192953301302623,
+  "runtime": 0.001930092999828048,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2650,7 +2650,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021551609970629215,
+  "runtime": 0.0021712689922424033,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2666,7 +2666,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002154219997464679,
+  "runtime": 0.0021758980001322925,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2682,7 +2682,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002147757011698559,
+  "runtime": 0.0021459720010170713,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2698,7 +2698,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0014029379963176325,
+  "runtime": 0.0014042590046301484,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2714,7 +2714,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002842093992512673,
+  "runtime": 0.002849274009349756,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2730,7 +2730,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002609041999676265,
+  "runtime": 0.0026037690113298595,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2746,7 +2746,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002105799998389557,
+  "runtime": 0.0021036339894635603,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2762,7 +2762,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0026125379954464734,
+  "runtime": 0.002621331994305365,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2778,7 +2778,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0019379989971639588,
+  "runtime": 0.0019002679910045117,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2794,7 +2794,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016775170079199597,
+  "runtime": 0.0016772850067354739,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2810,7 +2810,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001749340008245781,
+  "runtime": 0.0017571919888723642,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2826,7 +2826,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001601374999154359,
+  "runtime": 0.0016041089984355494,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2842,7 +2842,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002384256004006602,
+  "runtime": 0.0024053419911069795,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2858,7 +2858,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.00260185899969656,
+  "runtime": 0.0026236769917886704,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2874,7 +2874,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021566340001299977,
+  "runtime": 0.0021827699965797365,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2890,7 +2890,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0022332970111165196,
+  "runtime": 0.002265654009534046,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2906,7 +2906,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0018948290089610964,
+  "runtime": 0.0018990660028066486,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2922,7 +2922,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016804019978735596,
+  "runtime": 0.0016852189874043688,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2938,7 +2938,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016301590076182038,
+  "runtime": 0.00164018600480631,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2954,7 +2954,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002831222998793237,
+  "runtime": 0.0028497050079749897,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2970,7 +2970,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0014793000009376556,
+  "runtime": 0.0014465879939962178,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -2986,7 +2986,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002086694003082812,
+  "runtime": 0.002158856004825793,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -3002,7 +3002,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002397110001766123,
+  "runtime": 0.0024424510047538206,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -3018,7 +3018,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016523600061191246,
+  "runtime": 0.002274029000545852,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -3034,7 +3034,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002607137997983955,
+  "runtime": 0.0026273030089214444,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -3050,7 +3050,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0025928120012395084,
+  "runtime": 0.002609140006825328,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -3066,7 +3066,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0017783039947971702,
+  "runtime": 0.0017828199925133958,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -3082,7 +3082,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0023587280011270195,
+  "runtime": 0.002388491004239768,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -3098,7 +3098,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021048079943284392,
+  "runtime": 0.0021420650009531528,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -3114,7 +3114,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002167533995816484,
+  "runtime": 0.002171598986024037,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -3130,7 +3130,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002037794009083882,
+  "runtime": 0.002040477003902197,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -3146,7 +3146,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0025845670024864376,
+  "runtime": 0.00259491300676018,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -3162,7 +3162,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.00204419600777328,
+  "runtime": 0.0019487770041450858,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -3178,7 +3178,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001637783003388904,
+  "runtime": 0.001567211002111435,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -3194,7 +3194,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.00231335501302965,
+  "runtime": 0.002294277001055889,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -3210,7 +3210,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0020206120098009706,
+  "runtime": 0.0019954839954152703,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -3226,7 +3226,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0019883030035998672,
+  "runtime": 0.0019741840078495443,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -3242,7 +3242,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0014758930046809837,
+  "runtime": 0.001472875999752432,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -3258,7 +3258,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0023883740068413317,
+  "runtime": 0.00243812300323043,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -3274,7 +3274,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0020946289878338575,
+  "runtime": 0.0020783169893547893,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -3290,7 +3290,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016465689986944199,
+  "runtime": 0.0016395849961554632,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -3306,7 +3306,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0020130379998590797,
+  "runtime": 0.002035536992480047,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -3322,7 +3322,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06609546899562702,
+  "runtime": 0.06595367299451027,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -3338,7 +3338,7 @@
   "outer_width": 8.0,
   "programs": 15,
   "residual": 8.881784197001252e-16,
-  "runtime": 0.0794322490110062,
+  "runtime": 0.07872089601005428,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -7.142857142857142
@@ -3354,7 +3354,7 @@
   "outer_width": 7.5,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.1009772799880011,
+  "runtime": 0.10020029499719385,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -6.122448979591836
@@ -3370,7 +3370,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06575979699846357,
+  "runtime": 0.06418538000434637,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -3386,7 +3386,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08269591300631873,
+  "runtime": 0.08122051299142186,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -3402,7 +3402,7 @@
   "outer_width": 13.513513513513514,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07009824299893808,
+  "runtime": 0.06952560500940308,
   "solver_feasible": true,
   "solver_high": 12.195121951219512,
   "solver_low": -0.0
@@ -3418,7 +3418,7 @@
   "outer_width": 4.25531914893617,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06780554600118194,
+  "runtime": 0.06736544601153582,
   "solver_feasible": true,
   "solver_high": 4.25531914893617,
   "solver_low": -0.0
@@ -3434,7 +3434,7 @@
   "outer_width": 10.256410256410257,
   "programs": 15,
   "residual": 1.7763568394002505e-15,
-  "runtime": 0.07771247399796266,
+  "runtime": 0.07744175799598452,
   "solver_feasible": true,
   "solver_high": 10.256410256410255,
   "solver_low": -0.0
@@ -3450,7 +3450,7 @@
   "outer_width": 5.882352941176471,
   "programs": 15,
   "residual": 8.881784197001252e-16,
-  "runtime": 0.07505307899555191,
+  "runtime": 0.07506796500820201,
   "solver_feasible": true,
   "solver_high": 5.88235294117647,
   "solver_low": -0.0
@@ -3466,7 +3466,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06820367398904637,
+  "runtime": 0.0682066430017585,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -3482,7 +3482,7 @@
   "outer_width": 14.634146341463413,
   "programs": 15,
   "residual": 1.7763568394002505e-15,
-  "runtime": 0.09216383800958283,
+  "runtime": 0.09248922100232448,
   "solver_feasible": true,
   "solver_high": 3.9215686274509802,
   "solver_low": -8.333333333333332
@@ -3498,7 +3498,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08103804200072773,
+  "runtime": 0.08023193299595732,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -3514,7 +3514,7 @@
   "outer_width": 12.195121951219512,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.09037408299627714,
+  "runtime": 0.0898059339961037,
   "solver_feasible": true,
   "solver_high": 6.730769230769231,
   "solver_low": -2.2222222222222223
@@ -3530,7 +3530,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06769560198881663,
+  "runtime": 0.06771488300000783,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -3546,7 +3546,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07740410300903022,
+  "runtime": 0.077023794001434,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -3562,7 +3562,7 @@
   "outer_width": 2.7777777777777777,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06937346899940167,
+  "runtime": 0.06888644200807903,
   "solver_feasible": true,
   "solver_high": 2.4390243902439024,
   "solver_low": -0.0
@@ -3578,7 +3578,7 @@
   "outer_width": 8.108108108108109,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07965296800830401,
+  "runtime": 0.07862595000187866,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -8.108108108108109
@@ -3594,7 +3594,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08371049199195113,
+  "runtime": 0.08400155999697745,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -3610,7 +3610,7 @@
   "outer_width": 1.4379084967320264,
   "programs": 15,
   "residual": 8.881784197001252e-16,
-  "runtime": 0.07863513199845329,
+  "runtime": 0.07881882699439302,
   "solver_feasible": true,
   "solver_high": 5.88235294117647,
   "solver_low": 4.444444444444445
@@ -3626,7 +3626,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07046989999071229,
+  "runtime": 0.07109177399252076,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -3642,7 +3642,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06876137500512414,
+  "runtime": 0.06901298499724362,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -3658,7 +3658,7 @@
   "outer_width": 2.3255813953488373,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.10253937299421523,
+  "runtime": 0.07548230100655928,
   "solver_feasible": true,
   "solver_high": 2.3255813953488373,
   "solver_low": -0.0
@@ -3674,7 +3674,7 @@
   "outer_width": 17.857142857142858,
   "programs": 15,
   "residual": 1.7763568394002505e-15,
-  "runtime": 0.08871664300386328,
+  "runtime": 0.0867714070045622,
   "solver_feasible": true,
   "solver_high": 14.285714285714285,
   "solver_low": -0.0
@@ -3690,7 +3690,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08200130600016564,
+  "runtime": 0.08174138599133585,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -3706,7 +3706,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06085189701116178,
+  "runtime": 0.05929360500886105,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -3722,7 +3722,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07599736699194182,
+  "runtime": 0.07458905600651633,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -3738,7 +3738,7 @@
   "outer_width": 5.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06907545699505135,
+  "runtime": 0.06886068399762735,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -4.545454545454546
@@ -3754,7 +3754,7 @@
   "outer_width": 3.225806451612903,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07358123199082911,
+  "runtime": 0.07388001499930397,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -3.225806451612903
@@ -3770,7 +3770,7 @@
   "outer_width": 4.545454545454546,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06382319099793676,
+  "runtime": 0.06421300100919325,
   "solver_feasible": true,
   "solver_high": 4.545454545454546,
   "solver_low": -0.0
@@ -3786,7 +3786,7 @@
   "outer_width": 9.090909090909092,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07932638200873043,
+  "runtime": 0.07931182900210842,
   "solver_feasible": true,
   "solver_high": 9.090909090909092,
   "solver_low": -0.0
@@ -3802,7 +3802,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06162645100266673,
+  "runtime": 0.06147938998765312,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -3818,7 +3818,7 @@
   "outer_width": 10.526315789473685,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07379949699679855,
+  "runtime": 0.0744345810089726,
   "solver_feasible": true,
   "solver_high": 9.090909090909092,
   "solver_low": -0.0
@@ -3834,7 +3834,7 @@
   "outer_width": 5.2631578947368425,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08008924400201067,
+  "runtime": 0.08017878299870063,
   "solver_feasible": true,
   "solver_high": 4.444444444444445,
   "solver_low": -0.0
@@ -3850,7 +3850,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06590627699915785,
+  "runtime": 0.06613669199577998,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -3866,7 +3866,7 @@
   "outer_width": 4.651162790697675,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06670258300437126,
+  "runtime": 0.06739217499853112,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -4.444444444444445
@@ -3882,7 +3882,7 @@
   "outer_width": 12.5,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06562149099772796,
+  "runtime": 0.0679568100022152,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -10.0
@@ -3898,7 +3898,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06880375400942285,
+  "runtime": 0.0683676209882833,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -3914,7 +3914,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06238813100208063,
+  "runtime": 0.06276195400278084,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -3930,7 +3930,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06376323899894487,
+  "runtime": 0.06339447500067763,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -3946,7 +3946,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.05344417699961923,
+  "runtime": 0.053486895994865336,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -3962,7 +3962,7 @@
   "outer_width": 2.9411764705882355,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07689383599790744,
+  "runtime": 0.07326798100257292,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -2.4390243902439024
@@ -3978,7 +3978,7 @@
   "outer_width": 10.81081081081081,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.0781865699973423,
+  "runtime": 0.07899603400437627,
   "solver_feasible": true,
   "solver_high": 10.81081081081081,
   "solver_low": -0.0
@@ -3994,7 +3994,7 @@
   "outer_width": 2.9411764705882355,
   "programs": 15,
   "residual": 4.440892098500626e-16,
-  "runtime": 0.07214571301301476,
+  "runtime": 0.0724351190001471,
   "solver_feasible": true,
   "solver_high": 2.941176470588235,
   "solver_low": -0.0
@@ -4010,7 +4010,7 @@
   "outer_width": 12.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08875004299625289,
+  "runtime": 0.09017613799369428,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -10.0
@@ -4026,7 +4026,7 @@
   "outer_width": 2.380952380952381,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.0789443840039894,
+  "runtime": 0.07949384499806911,
   "solver_feasible": true,
   "solver_high": 2.272727272727273,
   "solver_low": -0.0
@@ -4042,7 +4042,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06773005500144791,
+  "runtime": 0.06806939899979625,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4058,7 +4058,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06710121099604294,
+  "runtime": 0.06713223399128765,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4074,7 +4074,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06999529000313487,
+  "runtime": 0.06995376601116732,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4090,7 +4090,7 @@
   "outer_width": 9.090909090909092,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07666843899642117,
+  "runtime": 0.07652251599938609,
   "solver_feasible": true,
   "solver_high": 9.090909090909092,
   "solver_low": -0.0
@@ -4106,7 +4106,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06511381000746042,
+  "runtime": 0.06345008700736798,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4122,7 +4122,7 @@
   "outer_width": 4.878048780487805,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07451856700936332,
+  "runtime": 0.07522062500356697,
   "solver_feasible": true,
   "solver_high": 4.878048780487805,
   "solver_low": -0.0
@@ -4138,7 +4138,7 @@
   "outer_width": 2.272727272727273,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08721272500406485,
+  "runtime": 0.08661246100382414,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -2.272727272727273
@@ -4154,7 +4154,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06662124099966604,
+  "runtime": 0.06676108599640429,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4170,7 +4170,7 @@
   "outer_width": 5.882352941176471,
   "programs": 15,
   "residual": 8.881784197001252e-16,
-  "runtime": 0.08685878099640831,
+  "runtime": 0.08624823699938133,
   "solver_feasible": true,
   "solver_high": 5.263157894736842,
   "solver_low": -0.0
@@ -4186,7 +4186,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08006326500617433,
+  "runtime": 0.08111575699876994,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4202,7 +4202,7 @@
   "outer_width": 15.0,
   "programs": 15,
   "residual": 1.7763568394002505e-15,
-  "runtime": 0.09711552600492723,
+  "runtime": 0.09814409699174576,
   "solver_feasible": true,
   "solver_high": 10.416666666666668,
   "solver_low": -2.4390243902439024
@@ -4218,7 +4218,7 @@
   "outer_width": 6.976744186046512,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06447310200019274,
+  "runtime": 0.0649358980008401,
   "solver_feasible": true,
   "solver_high": 6.976744186046512,
   "solver_low": -0.0
@@ -4234,7 +4234,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06589518599503208,
+  "runtime": 0.06647663000330795,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4250,7 +4250,7 @@
   "outer_width": 14.285714285714286,
   "programs": 15,
   "residual": 1.7763568394002505e-15,
-  "runtime": 0.0742770090000704,
+  "runtime": 0.0752386980020674,
   "solver_feasible": true,
   "solver_high": 10.256410256410255,
   "solver_low": -0.0
@@ -4266,7 +4266,7 @@
   "outer_width": 5.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08005083199532237,
+  "runtime": 0.0801995910005644,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -5.0
@@ -4282,7 +4282,7 @@
   "outer_width": 8.108108108108109,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07864531900850125,
+  "runtime": 0.07966949000547174,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -7.5
@@ -4298,7 +4298,7 @@
   "outer_width": 2.7777777777777777,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08064708700112533,
+  "runtime": 0.08131885300099384,
   "solver_feasible": true,
   "solver_high": 1.0638297872340425,
   "solver_low": -0.0
@@ -4314,7 +4314,7 @@
   "outer_width": 4.25531914893617,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07537559399497695,
+  "runtime": 0.07454871099616867,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -4.0
@@ -4330,7 +4330,7 @@
   "outer_width": 14.285714285714286,
   "programs": 15,
   "residual": 1.7763568394002505e-15,
-  "runtime": 0.0827951950050192,
+  "runtime": 0.08167878900712822,
   "solver_feasible": true,
   "solver_high": 11.320754716981133,
   "solver_low": -0.0
@@ -4346,7 +4346,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07295276600052603,
+  "runtime": 0.07222909700067248,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4362,7 +4362,7 @@
   "outer_width": 2.380952380952381,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07249549900006969,
+  "runtime": 0.07214340899372473,
   "solver_feasible": true,
   "solver_high": 2.380952380952381,
   "solver_low": -0.0
@@ -4378,7 +4378,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06276729400269687,
+  "runtime": 0.06272210000315681,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4394,7 +4394,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06885890501143876,
+  "runtime": 0.0688061710097827,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4410,7 +4410,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.053732881002360955,
+  "runtime": 0.05437950800114777,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4426,7 +4426,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07025201499345712,
+  "runtime": 0.07040814599895384,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4442,7 +4442,7 @@
   "outer_width": 2.272727272727273,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08285117799823638,
+  "runtime": 0.0841498829977354,
   "solver_feasible": true,
   "solver_high": 2.0,
   "solver_low": -0.0
@@ -4458,7 +4458,7 @@
   "outer_width": 9.67741935483871,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08045353800116573,
+  "runtime": 0.08046755701070651,
   "solver_feasible": true,
   "solver_high": 8.108108108108109,
   "solver_low": -0.0
@@ -4474,7 +4474,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06650887300202157,
+  "runtime": 0.06688992500130553,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4490,7 +4490,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07277032799902372,
+  "runtime": 0.07288278698979411,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4506,7 +4506,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06637996400240809,
+  "runtime": 0.06663442200806458,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4522,7 +4522,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.09254635298566427,
+  "runtime": 0.09307905098830815,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4538,7 +4538,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07497601299837697,
+  "runtime": 0.07540966400119942,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4554,7 +4554,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06204323100973852,
+  "runtime": 0.06331706099445,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4570,7 +4570,7 @@
   "outer_width": 13.88888888888889,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07261381798889488,
+  "runtime": 0.07326826099597383,
   "solver_feasible": true,
   "solver_high": 12.5,
   "solver_low": -0.0
@@ -4586,7 +4586,7 @@
   "outer_width": 6.25,
   "programs": 15,
   "residual": 8.881784197001252e-16,
-  "runtime": 0.07138158500310965,
+  "runtime": 0.07159741800569464,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -5.263157894736842
@@ -4602,7 +4602,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07564825800363906,
+  "runtime": 0.07554154799436219,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4618,7 +4618,7 @@
   "outer_width": 3.3333333333333335,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.0777470149914734,
+  "runtime": 0.07754986599320546,
   "solver_feasible": true,
   "solver_high": 3.225806451612903,
   "solver_low": -0.0
@@ -4634,7 +4634,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.0756281409994699,
+  "runtime": 0.0765242780034896,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4650,7 +4650,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07916342800308485,
+  "runtime": 0.0795788219984388,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4666,7 +4666,7 @@
   "outer_width": 12.5,
   "programs": 15,
   "residual": 1.7763568394002505e-15,
-  "runtime": 0.06982651598809753,
+  "runtime": 0.07026330899680033,
   "solver_feasible": true,
   "solver_high": 11.76470588235294,
   "solver_low": -0.0
@@ -4682,7 +4682,7 @@
   "outer_width": 4.545454545454546,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07564728600846138,
+  "runtime": 0.07574611699965317,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -4.081632653061225
@@ -4698,7 +4698,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06678615599230397,
+  "runtime": 0.06780197199259419,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4714,7 +4714,7 @@
   "outer_width": 5.128205128205129,
   "programs": 15,
   "residual": 8.881784197001252e-16,
-  "runtime": 0.07692769699497148,
+  "runtime": 0.07796308099932503,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -5.128205128205128
@@ -4730,7 +4730,7 @@
   "outer_width": 7.6923076923076925,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08487814100226387,
+  "runtime": 0.08518363599432632,
   "solver_feasible": true,
   "solver_high": 6.896551724137931,
   "solver_low": -0.0
@@ -4746,7 +4746,7 @@
   "outer_width": 4.761904761904762,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06567582899879199,
+  "runtime": 0.06576637401303742,
   "solver_feasible": true,
   "solver_high": 4.3478260869565215,
   "solver_low": -0.0
@@ -4762,7 +4762,7 @@
   "outer_width": 11.11111111111111,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08706888800952584,
+  "runtime": 0.08745564099808689,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -9.090909090909092
@@ -4778,7 +4778,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07546064999769442,
+  "runtime": 0.07534171799488831,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4794,7 +4794,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.0644787719938904,
+  "runtime": 0.0649333920009667,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4810,7 +4810,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07292421300371643,
+  "runtime": 0.07318332300928887,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4826,7 +4826,7 @@
   "outer_width": 2.857142857142857,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07481170799292158,
+  "runtime": 0.07509235700126737,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -2.857142857142857
@@ -4842,7 +4842,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07336751300317701,
+  "runtime": 0.07353136700112373,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4858,7 +4858,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07294289700803347,
+  "runtime": 0.07302887699916027,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4874,7 +4874,7 @@
   "outer_width": 5.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.09188786300364882,
+  "runtime": 0.09262138200574555,
   "solver_feasible": true,
   "solver_high": 5.0,
   "solver_low": -0.0
@@ -4890,7 +4890,7 @@
   "outer_width": 3.125,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08259502200235147,
+  "runtime": 0.08336307600256987,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -2.7777777777777777
@@ -4906,7 +4906,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06148788299469743,
+  "runtime": 0.061722129001282156,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -4922,7 +4922,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.00191472600272391,
+  "runtime": 0.0019431969994911924,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -4938,7 +4938,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001956612992216833,
+  "runtime": 0.001992047007661313,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -4954,7 +4954,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0014434729964705184,
+  "runtime": 0.0014727660018252209,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -4970,7 +4970,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002452251996146515,
+  "runtime": 0.002441979988361709,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -4986,7 +4986,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0024397880042670295,
+  "runtime": 0.0024607349914731458,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5002,7 +5002,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002100721001625061,
+  "runtime": 0.00214576099824626,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5018,7 +5018,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0018554160051280633,
+  "runtime": 0.0019066399981966242,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5034,7 +5034,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001735193989588879,
+  "runtime": 0.0018438129918649793,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5050,7 +5050,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0015893529925961047,
+  "runtime": 0.0016026969969971105,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5066,7 +5066,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002533683000365272,
+  "runtime": 0.0024531500093871728,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5082,7 +5082,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0026338769966969267,
+  "runtime": 0.0026844590029213578,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5098,7 +5098,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002407528998446651,
+  "runtime": 0.0025014599959831685,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5114,7 +5114,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0024382750125369057,
+  "runtime": 0.002468759994371794,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5130,7 +5130,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.00262809700507205,
+  "runtime": 0.0026477909996174276,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5146,7 +5146,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0019526670075720176,
+  "runtime": 0.0020049509912496433,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5162,7 +5162,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0018711049924604595,
+  "runtime": 0.0018963600014103577,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5178,7 +5178,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0019725430029211566,
+  "runtime": 0.0019843629997922108,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5194,7 +5194,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0024378550006076694,
+  "runtime": 0.0025377770070917904,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5210,7 +5210,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002430812004604377,
+  "runtime": 0.0024591520050307736,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5226,7 +5226,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0020078090019524097,
+  "runtime": 0.0020296160073485225,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5242,7 +5242,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001751704010530375,
+  "runtime": 0.001772962001268752,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5258,7 +5258,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002182361000450328,
+  "runtime": 0.0022090389975346625,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5274,7 +5274,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0019271290075266734,
+  "runtime": 0.001839575998019427,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5290,7 +5290,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021684660023311153,
+  "runtime": 0.0021628929971484467,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5306,7 +5306,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0015318869991460815,
+  "runtime": 0.001515726005891338,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5322,7 +5322,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0017117399984272197,
+  "runtime": 0.0017084029968827963,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5338,7 +5338,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016558460047235712,
+  "runtime": 0.0016647510055918247,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5354,7 +5354,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001892253989353776,
+  "runtime": 0.0019105469982605428,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5370,7 +5370,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0025976010074373335,
+  "runtime": 0.002635508993989788,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5386,7 +5386,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0017008099966915324,
+  "runtime": 0.0017274279962293804,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5402,7 +5402,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002575610007625073,
+  "runtime": 0.002619688995764591,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5418,7 +5418,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0019136640039505437,
+  "runtime": 0.0019271570054115728,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5434,7 +5434,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002289249998284504,
+  "runtime": 0.0022837580036139116,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5450,7 +5450,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016595839988440275,
+  "runtime": 0.0015737030043965206,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5466,7 +5466,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021280810033204034,
+  "runtime": 0.0021857560059288517,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5482,7 +5482,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016147899877978489,
+  "runtime": 0.0016305280005326495,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5498,7 +5498,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0014037299988558516,
+  "runtime": 0.0014240960008464754,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5514,7 +5514,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0013892730057705194,
+  "runtime": 0.001378531989757903,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5530,7 +5530,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016728979971958324,
+  "runtime": 0.001686160991084762,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5546,7 +5546,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0015602089988533407,
+  "runtime": 0.0015739829977974296,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5562,7 +5562,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021695280011044815,
+  "runtime": 0.002187809004681185,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5578,7 +5578,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002353307994781062,
+  "runtime": 0.002390645007835701,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5594,7 +5594,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002278870000736788,
+  "runtime": 0.002303523011505604,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5610,7 +5610,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021844459988642484,
+  "runtime": 0.0022012340050423518,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5626,7 +5626,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016201299877138808,
+  "runtime": 0.0016328519996022806,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5642,7 +5642,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0028341290017124265,
+  "runtime": 0.002878898987546563,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5658,7 +5658,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0014770460111321881,
+  "runtime": 0.0014960489934310317,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5674,7 +5674,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0014775870076846331,
+  "runtime": 0.0014317500026663765,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5690,7 +5690,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0029020549991400912,
+  "runtime": 0.002873699995689094,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5706,7 +5706,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0025765110040083528,
+  "runtime": 0.0026043300022138283,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5722,7 +5722,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0026365829980932176,
+  "runtime": 0.002645216998644173,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5738,7 +5738,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0015129430103115737,
+  "runtime": 0.001484658001572825,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5754,7 +5754,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0019783839961746708,
+  "runtime": 0.0019967660045949742,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5770,7 +5770,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0019112899899482727,
+  "runtime": 0.0019427059887675568,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5786,7 +5786,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0024873570073395967,
+  "runtime": 0.0024503660097252578,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5802,7 +5802,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001644194999244064,
+  "runtime": 0.0016565160040045157,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5818,7 +5818,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0020538139942800626,
+  "runtime": 0.002067287001409568,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5834,7 +5834,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0015968070074450225,
+  "runtime": 0.0016177450015675277,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5850,7 +5850,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001840357988839969,
+  "runtime": 0.0018355479987803847,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5866,7 +5866,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0024147210060618818,
+  "runtime": 0.00243320400477387,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5882,7 +5882,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016004439967218786,
+  "runtime": 0.001619247006601654,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5898,7 +5898,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.00212100800126791,
+  "runtime": 0.002147105013136752,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5914,7 +5914,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016860220057424158,
+  "runtime": 0.0018063640018226579,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5930,7 +5930,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0013891129929106683,
+  "runtime": 0.0014820829965174198,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5946,7 +5946,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001829287997679785,
+  "runtime": 0.0018611140112625435,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5962,7 +5962,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016741809959057719,
+  "runtime": 0.0017058469966286793,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5978,7 +5978,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0015696570044383407,
+  "runtime": 0.001589933002833277,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -5994,7 +5994,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002858974999981001,
+  "runtime": 0.0029882019880460575,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6010,7 +6010,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002201638009864837,
+  "runtime": 0.0022323620069073513,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6026,7 +6026,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002580579006462358,
+  "runtime": 0.002615121004055254,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6042,7 +6042,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0026401400100439787,
+  "runtime": 0.00267525200615637,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6058,7 +6058,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0026010370056610554,
+  "runtime": 0.0026206710026599467,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6074,7 +6074,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0018218539917143062,
+  "runtime": 0.0018315810011699796,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6090,7 +6090,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0023997339885681868,
+  "runtime": 0.002417234005406499,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6106,7 +6106,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0014669369993498549,
+  "runtime": 0.001488745998358354,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6122,7 +6122,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0023782649950589985,
+  "runtime": 0.0024120049929479137,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6138,7 +6138,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0014040209935046732,
+  "runtime": 0.0014258290029829368,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6154,7 +6154,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0025688580062706023,
+  "runtime": 0.0026064950070576742,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6170,7 +6170,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0028223570116097108,
+  "runtime": 0.0028596839983947575,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6186,7 +6186,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0017403940000804141,
+  "runtime": 0.0017621020087972283,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6202,7 +6202,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021939430007478222,
+  "runtime": 0.00219599500996992,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6218,7 +6218,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.00164775199664291,
+  "runtime": 0.0017063679988496006,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6234,7 +6234,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016839489981066436,
+  "runtime": 0.0017231189995072782,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6250,7 +6250,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016693320067133754,
+  "runtime": 0.0017015600024024025,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6266,7 +6266,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002801048001856543,
+  "runtime": 0.002850896999007091,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6282,7 +6282,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.00187368001206778,
+  "runtime": 0.0019087330001639202,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6298,7 +6298,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0019681249978020787,
+  "runtime": 0.002000863998546265,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6314,7 +6314,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021500019938685,
+  "runtime": 0.002188309998018667,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6330,7 +6330,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0022721880086464807,
+  "runtime": 0.0023245019983733073,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6346,7 +6346,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0017310660041403025,
+  "runtime": 0.0017772690043784678,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6362,7 +6362,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0023889639996923506,
+  "runtime": 0.0024467789917252958,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6378,7 +6378,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0024197809980250895,
+  "runtime": 0.002548237011069432,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6394,7 +6394,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001820631994633004,
+  "runtime": 0.0018544630001997575,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6410,7 +6410,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0019445220095803961,
+  "runtime": 0.001982959991437383,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6426,7 +6426,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0018587020022096112,
+  "runtime": 0.00189163199684117,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6442,7 +6442,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016462189960293472,
+  "runtime": 0.0017019799997797236,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6458,7 +6458,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002105259001837112,
+  "runtime": 0.002150029002223164,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6474,7 +6474,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0020967229938833043,
+  "runtime": 0.0021359329984989017,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6490,7 +6490,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001953055994817987,
+  "runtime": 0.0019888819952029735,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6506,7 +6506,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002030551011557691,
+  "runtime": 0.0019917969912057742,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -6522,7 +6522,7 @@
   "outer_width": 2.7027027027027026,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07182518699846696,
+  "runtime": 0.07244987499143463,
   "solver_feasible": true,
   "solver_high": 2.7027027027027026,
   "solver_low": -0.0
@@ -6538,7 +6538,7 @@
   "outer_width": 9.090909090909092,
   "programs": 15,
   "residual": 8.881784197001252e-16,
-  "runtime": 0.0821894200053066,
+  "runtime": 0.08369420799135696,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -7.142857142857142
@@ -6554,7 +6554,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08149295099428855,
+  "runtime": 0.05919283600815106,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -6570,7 +6570,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.053049866008223034,
+  "runtime": 0.05438699098885991,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -6586,7 +6586,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06482013400818687,
+  "runtime": 0.06536663399310783,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -6602,7 +6602,7 @@
   "outer_width": 8.333333333333334,
   "programs": 15,
   "residual": 1.7763568394002505e-15,
-  "runtime": 0.07425397500628605,
+  "runtime": 0.07513188000302762,
   "solver_feasible": true,
   "solver_high": 8.333333333333332,
   "solver_low": -0.0
@@ -6618,7 +6618,7 @@
   "outer_width": 2.7027027027027026,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07549169700359926,
+  "runtime": 0.07669029399403371,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -2.127659574468085
@@ -6634,7 +6634,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08658436000405345,
+  "runtime": 0.08727373401052319,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -6650,7 +6650,7 @@
   "outer_width": 2.3255813953488373,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07179572198947426,
+  "runtime": 0.07263873399642762,
   "solver_feasible": true,
   "solver_high": 2.3255813953488373,
   "solver_low": -0.0
@@ -6666,7 +6666,7 @@
   "outer_width": 24.242424242424242,
   "programs": 15,
   "residual": 3.552713678800501e-15,
-  "runtime": 0.0840937169996323,
+  "runtime": 0.08406308099802118,
   "solver_feasible": true,
   "solver_high": 20.51282051282051,
   "solver_low": -0.0
@@ -6682,7 +6682,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07803486600460019,
+  "runtime": 0.07847889499680605,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -6698,7 +6698,7 @@
   "outer_width": 2.0146520146520146,
   "programs": 15,
   "residual": 8.881784197001252e-16,
-  "runtime": 0.06938128100591712,
+  "runtime": 0.07031968199589755,
   "solver_feasible": true,
   "solver_high": 7.142857142857142,
   "solver_low": 5.263157894736842
@@ -6714,7 +6714,7 @@
   "outer_width": 5.405405405405405,
   "programs": 15,
   "residual": 8.881784197001252e-16,
-  "runtime": 0.0735291419987334,
+  "runtime": 0.07450169201183598,
   "solver_feasible": true,
   "solver_high": 5.128205128205128,
   "solver_low": -0.0
@@ -6730,7 +6730,7 @@
   "outer_width": 4.166666666666667,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07112447799590882,
+  "runtime": 0.07248662199708633,
   "solver_feasible": true,
   "solver_high": 4.0,
   "solver_low": -0.0
@@ -6746,7 +6746,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07483942899852991,
+  "runtime": 0.076507705001859,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -6762,7 +6762,7 @@
   "outer_width": 11.11111111111111,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07370130000344943,
+  "runtime": 0.07401847800065298,
   "solver_feasible": true,
   "solver_high": 11.11111111111111,
   "solver_low": -0.0
@@ -6778,7 +6778,7 @@
   "outer_width": 9.090909090909092,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07756082799460273,
+  "runtime": 0.07900798400805797,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -9.090909090909092
@@ -6794,7 +6794,7 @@
   "outer_width": 9.090909090909092,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07075389199599158,
+  "runtime": 0.07169503800105304,
   "solver_feasible": true,
   "solver_high": 8.108108108108109,
   "solver_low": -0.0
@@ -6810,7 +6810,7 @@
   "outer_width": 8.771929824561404,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.09457703100633807,
+  "runtime": 0.09519256099883933,
   "solver_feasible": true,
   "solver_high": 8.620689655172415,
   "solver_low": -0.0
@@ -6826,7 +6826,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.05885962500178721,
+  "runtime": 0.059323848006897606,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -6842,7 +6842,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.0595091470022453,
+  "runtime": 0.0602892650058493,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -6858,7 +6858,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.0646521319868043,
+  "runtime": 0.06604742299532518,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -6874,7 +6874,7 @@
   "outer_width": 16.666666666666668,
   "programs": 15,
   "residual": 1.7763568394002505e-15,
-  "runtime": 0.0831700160051696,
+  "runtime": 0.08537437800259795,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -14.705882352941178
@@ -6890,7 +6890,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.053292875993065536,
+  "runtime": 0.05385519600531552,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -6906,7 +6906,7 @@
   "outer_width": 16.666666666666668,
   "programs": 15,
   "residual": 1.7763568394002505e-15,
-  "runtime": 0.07996044200262986,
+  "runtime": 0.08129090900183655,
   "solver_feasible": true,
   "solver_high": 13.636363636363635,
   "solver_low": -0.0
@@ -6922,7 +6922,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06869273498887196,
+  "runtime": 0.06900712200149428,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -6938,7 +6938,7 @@
   "outer_width": 6.896551724137931,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07513699900300708,
+  "runtime": 0.07546296100190375,
   "solver_feasible": true,
   "solver_high": 6.896551724137931,
   "solver_low": -0.0
@@ -6954,7 +6954,7 @@
   "outer_width": 4.166666666666667,
   "programs": 15,
   "residual": 8.881784197001252e-16,
-  "runtime": 0.07901429900084622,
+  "runtime": 0.08036049599468242,
   "solver_feasible": true,
   "solver_high": 4.166666666666666,
   "solver_low": -0.0
@@ -6970,7 +6970,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07428219600114971,
+  "runtime": 0.07518827301100828,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -6986,7 +6986,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06323237200558651,
+  "runtime": 0.06420399100170471,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -7002,7 +7002,7 @@
   "outer_width": 6.666666666666667,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08503221400314942,
+  "runtime": 0.08582654398924205,
   "solver_feasible": true,
   "solver_high": 6.0,
   "solver_low": -0.0
@@ -7018,7 +7018,7 @@
   "outer_width": 15.789473684210526,
   "programs": 15,
   "residual": 1.7763568394002505e-15,
-  "runtime": 0.0811623170011444,
+  "runtime": 0.08239169599255547,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -14.285714285714285
@@ -7034,7 +7034,7 @@
   "outer_width": 7.894736842105263,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07815182200283743,
+  "runtime": 0.07853214300121181,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -7.5
@@ -7050,7 +7050,7 @@
   "outer_width": 13.043478260869565,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.0707754519971786,
+  "runtime": 0.0714176729961764,
   "solver_feasible": true,
   "solver_high": 13.043478260869565,
   "solver_low": -0.0
@@ -7066,7 +7066,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.0731610889924923,
+  "runtime": 0.07416132200160064,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -7082,7 +7082,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.0752562499983469,
+  "runtime": 0.07582990099035669,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -7098,7 +7098,7 @@
   "outer_width": 6.451612903225806,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06994644599035382,
+  "runtime": 0.07019826599571388,
   "solver_feasible": true,
   "solver_high": 5.714285714285714,
   "solver_low": -0.0
@@ -7114,7 +7114,7 @@
   "outer_width": 4.761904761904762,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06801139199524187,
+  "runtime": 0.06892001000232995,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -4.761904761904762
@@ -7130,7 +7130,7 @@
   "outer_width": 5.714285714285714,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08237962200655602,
+  "runtime": 0.08427253800618928,
   "solver_feasible": true,
   "solver_high": 5.714285714285714,
   "solver_low": -0.0
@@ -7146,7 +7146,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06242978600494098,
+  "runtime": 0.06350368399580475,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -7162,7 +7162,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07401419899542816,
+  "runtime": 0.0755098779918626,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -7178,7 +7178,7 @@
   "outer_width": 3.4482758620689653,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06478590900951531,
+  "runtime": 0.06514763699669857,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -3.4482758620689653
@@ -7194,7 +7194,7 @@
   "outer_width": 2.272727272727273,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07694511700537987,
+  "runtime": 0.07824275600432884,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -2.2222222222222223
@@ -7210,7 +7210,7 @@
   "outer_width": 8.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06548917100008111,
+  "runtime": 0.06661085599625949,
   "solver_feasible": true,
   "solver_high": 8.0,
   "solver_low": -0.0
@@ -7226,7 +7226,7 @@
   "outer_width": 10.204081632653061,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07408403800218366,
+  "runtime": 0.07590486899425741,
   "solver_feasible": true,
   "solver_high": 9.433962264150944,
   "solver_low": -0.0
@@ -7242,7 +7242,7 @@
   "outer_width": 11.764705882352942,
   "programs": 15,
   "residual": 1.7763568394002505e-15,
-  "runtime": 0.06973430300422478,
+  "runtime": 0.07075356401037425,
   "solver_feasible": true,
   "solver_high": 10.256410256410255,
   "solver_low": -0.0
@@ -7258,7 +7258,7 @@
   "outer_width": 3.4482758620689653,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07986622700991575,
+  "runtime": 0.08165938100137282,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -3.3333333333333335
@@ -7274,7 +7274,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07605617999797687,
+  "runtime": 0.07638484699418768,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -7290,7 +7290,7 @@
   "outer_width": 11.904761904761905,
   "programs": 15,
   "residual": 1.7763568394002505e-15,
-  "runtime": 0.07798646599985659,
+  "runtime": 0.07847656900412403,
   "solver_feasible": true,
   "solver_high": 11.904761904761903,
   "solver_low": -0.0
@@ -7306,7 +7306,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07382813400181476,
+  "runtime": 0.07005199498962611,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -7322,7 +7322,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.059752247005235404,
+  "runtime": 0.0608152280037757,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -7338,7 +7338,7 @@
   "outer_width": 2.9411764705882355,
   "programs": 15,
   "residual": 4.440892098500626e-16,
-  "runtime": 0.08323968401236925,
+  "runtime": 0.0845164990023477,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -2.941176470588235
@@ -7354,7 +7354,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.0697220500005642,
+  "runtime": 0.07037361999391578,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -7370,7 +7370,7 @@
   "outer_width": 3.125,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07558674100437202,
+  "runtime": 0.076493307002238,
   "solver_feasible": true,
   "solver_high": 3.125,
   "solver_low": -0.0
@@ -7386,7 +7386,7 @@
   "outer_width": 4.166666666666667,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06894792600360233,
+  "runtime": 0.06972416800272185,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -3.3333333333333335
@@ -7402,7 +7402,7 @@
   "outer_width": 3.7037037037037037,
   "programs": 15,
   "residual": 4.440892098500626e-16,
-  "runtime": 0.09061911900062114,
+  "runtime": 0.09126859599200543,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -3.7037037037037033
@@ -7418,7 +7418,7 @@
   "outer_width": 12.820512820512821,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07970316399587318,
+  "runtime": 0.08052556098846253,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -12.5
@@ -7434,7 +7434,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06313185500039253,
+  "runtime": 0.06387519199051894,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -7450,7 +7450,7 @@
   "outer_width": 2.5641025641025643,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07393958000466228,
+  "runtime": 0.07426651500281878,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -2.5
@@ -7466,7 +7466,7 @@
   "outer_width": 8.333333333333334,
   "programs": 15,
   "residual": 1.7763568394002505e-15,
-  "runtime": 0.07925869101018179,
+  "runtime": 0.08009829100046773,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -8.333333333333332
@@ -7482,7 +7482,7 @@
   "outer_width": 5.555555555555555,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06161518598673865,
+  "runtime": 0.06236904401157517,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -5.0
@@ -7498,7 +7498,7 @@
   "outer_width": 5.714285714285714,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.0729400690033799,
+  "runtime": 0.07330702999024652,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -5.714285714285714
@@ -7514,7 +7514,7 @@
   "outer_width": 3.0303030303030303,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07248487600008957,
+  "runtime": 0.07331189898832235,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -3.0303030303030303
@@ -7530,7 +7530,7 @@
   "outer_width": 4.545454545454546,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07500314999197144,
+  "runtime": 0.0750362109974958,
   "solver_feasible": true,
   "solver_high": 4.3478260869565215,
   "solver_low": -0.0
@@ -7546,7 +7546,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07198266600607894,
+  "runtime": 0.07336800200573634,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -7562,7 +7562,7 @@
   "outer_width": 2.7777777777777777,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06238440099696163,
+  "runtime": 0.06218009399890434,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -2.7777777777777777
@@ -7578,7 +7578,7 @@
   "outer_width": 2.857142857142857,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07642848900286481,
+  "runtime": 0.07665033800003584,
   "solver_feasible": true,
   "solver_high": 2.7777777777777777,
   "solver_low": -0.0
@@ -7594,7 +7594,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.061646173999179155,
+  "runtime": 0.06199502099480014,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -7610,7 +7610,7 @@
   "outer_width": 11.428571428571429,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.0724871999991592,
+  "runtime": 0.07251823900151066,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -11.11111111111111
@@ -7626,7 +7626,7 @@
   "outer_width": 6.666666666666667,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07013582499348558,
+  "runtime": 0.06951894800295122,
   "solver_feasible": true,
   "solver_high": 6.666666666666667,
   "solver_low": -0.0
@@ -7642,7 +7642,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.056519759993534535,
+  "runtime": 0.0564234880002914,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -7658,7 +7658,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07853844700730406,
+  "runtime": 0.07686549599748105,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -7674,7 +7674,7 @@
   "outer_width": 6.666666666666667,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06836803100304678,
+  "runtime": 0.06836076400941238,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -6.451612903225806
@@ -7690,7 +7690,7 @@
   "outer_width": 7.142857142857143,
   "programs": 15,
   "residual": 8.881784197001252e-16,
-  "runtime": 0.07455115199263673,
+  "runtime": 0.0753203560016118,
   "solver_feasible": true,
   "solver_high": 7.142857142857142,
   "solver_low": -0.0
@@ -7706,7 +7706,7 @@
   "outer_width": 5.128205128205129,
   "programs": 15,
   "residual": 8.881784197001252e-16,
-  "runtime": 0.08849292199010961,
+  "runtime": 0.08875470299972221,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -5.128205128205128
@@ -7722,7 +7722,7 @@
   "outer_width": 11.428571428571429,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.09100990201113746,
+  "runtime": 0.09091376898868475,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -11.11111111111111
@@ -7738,7 +7738,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08302080699650105,
+  "runtime": 0.08351539498835336,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -7754,7 +7754,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06910646900360007,
+  "runtime": 0.06999349599936977,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -7770,7 +7770,7 @@
   "outer_width": 8.333333333333334,
   "programs": 15,
   "residual": 1.7763568394002505e-15,
-  "runtime": 0.07009821600513533,
+  "runtime": 0.06997721600055229,
   "solver_feasible": true,
   "solver_high": 8.333333333333332,
   "solver_low": -0.0
@@ -7786,7 +7786,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07284824900852982,
+  "runtime": 0.07272215699777007,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -7802,7 +7802,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08197766500234138,
+  "runtime": 0.07956571399699897,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -7818,7 +7818,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06835841300198808,
+  "runtime": 0.06776395899942145,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -7834,7 +7834,7 @@
   "outer_width": 9.67741935483871,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08363688700774219,
+  "runtime": 0.08391570499225054,
   "solver_feasible": true,
   "solver_high": 8.823529411764707,
   "solver_low": -0.0
@@ -7850,7 +7850,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07707422399835195,
+  "runtime": 0.07700370100792497,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -7866,7 +7866,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06562779599335045,
+  "runtime": 0.06542265499592759,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -7882,7 +7882,7 @@
   "outer_width": 4.651162790697675,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06651879599667154,
+  "runtime": 0.06695798700093292,
   "solver_feasible": true,
   "solver_high": 4.545454545454546,
   "solver_low": -0.0
@@ -7898,7 +7898,7 @@
   "outer_width": 13.88888888888889,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.0690683180000633,
+  "runtime": 0.06853988599323202,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -11.11111111111111
@@ -7914,7 +7914,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06871625600615516,
+  "runtime": 0.06707025499781594,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -7930,7 +7930,7 @@
   "outer_width": 2.4390243902439024,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07097597100073472,
+  "runtime": 0.07127338499412872,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -2.4390243902439024
@@ -7946,7 +7946,7 @@
   "outer_width": 2.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07985189800092485,
+  "runtime": 0.08018719400570262,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -1.9607843137254901
@@ -7962,7 +7962,7 @@
   "outer_width": 9.30232558139535,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06552701999316923,
+  "runtime": 0.06505323199962731,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -9.30232558139535
@@ -7978,7 +7978,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06773526899632998,
+  "runtime": 0.06824283499736339,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -7994,7 +7994,7 @@
   "outer_width": 11.764705882352942,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.07823272900714073,
+  "runtime": 0.07895338999514934,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -9.523809523809524
@@ -8010,7 +8010,7 @@
   "outer_width": 14.634146341463415,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08452693599974737,
+  "runtime": 0.08157800800108816,
   "solver_feasible": true,
   "solver_high": 13.953488372093023,
   "solver_low": -0.0
@@ -8026,7 +8026,7 @@
   "outer_width": 10.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.0742241150001064,
+  "runtime": 0.07494602299993858,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -9.375
@@ -8042,7 +8042,7 @@
   "outer_width": 6.976744186046512,
   "programs": 15,
   "residual": 8.881784197001252e-16,
-  "runtime": 0.08528977799869608,
+  "runtime": 0.08461754400923382,
   "solver_feasible": true,
   "solver_high": 6.8181818181818175,
   "solver_low": -0.0
@@ -8058,7 +8058,7 @@
   "outer_width": 3.5714285714285716,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08442324299539905,
+  "runtime": 0.08476180200523231,
   "solver_feasible": true,
   "solver_high": 3.0303030303030303,
   "solver_low": -0.0
@@ -8074,7 +8074,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.06889410498843063,
+  "runtime": 0.068932270994992,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -8090,7 +8090,7 @@
   "outer_width": 0.0,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08551887200155761,
+  "runtime": 0.08572126799845137,
   "solver_feasible": true,
   "solver_high": 0.0,
   "solver_low": -0.0
@@ -8106,7 +8106,7 @@
   "outer_width": 3.4482758620689653,
   "programs": 15,
   "residual": 0.0,
-  "runtime": 0.08659958399948664,
+  "runtime": 0.0871721930016065,
   "solver_feasible": true,
   "solver_high": 3.4482758620689653,
   "solver_low": -0.0
@@ -8122,7 +8122,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0019991120061604306,
+  "runtime": 0.0020161920110695064,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8138,7 +8138,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0022064759978093207,
+  "runtime": 0.0022134570026537403,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8154,7 +8154,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002420853008516133,
+  "runtime": 0.0024428720062132925,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8170,7 +8170,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016403680056100711,
+  "runtime": 0.001677824999205768,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8186,7 +8186,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016530020075151697,
+  "runtime": 0.0016833859990583733,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8202,7 +8202,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0024713470047572628,
+  "runtime": 0.002407906998996623,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8218,7 +8218,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002225340998847969,
+  "runtime": 0.0022041000047465786,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8234,7 +8234,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016815239941934124,
+  "runtime": 0.0016806109924800694,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8250,7 +8250,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0020410099969012663,
+  "runtime": 0.002027181995799765,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8266,7 +8266,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0023435199982486665,
+  "runtime": 0.0023360640043392777,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8282,7 +8282,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002657681005075574,
+  "runtime": 0.0026749320095404983,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8298,7 +8298,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0026698439905885607,
+  "runtime": 0.0026464379916433245,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8314,7 +8314,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021591580007225275,
+  "runtime": 0.002163515004212968,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8330,7 +8330,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016689409967511892,
+  "runtime": 0.0016980630025500432,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8346,7 +8346,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001949479992617853,
+  "runtime": 0.002087152999592945,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8362,7 +8362,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001953177008545026,
+  "runtime": 0.0019658179953694344,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8378,7 +8378,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016215329960687086,
+  "runtime": 0.0016381720051867887,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8394,7 +8394,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0018783389969030395,
+  "runtime": 0.0018961199966724962,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8410,7 +8410,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0018386349984211847,
+  "runtime": 0.0018517179996706545,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8426,7 +8426,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021853969956282526,
+  "runtime": 0.002203519004979171,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8442,7 +8442,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0018983350018970668,
+  "runtime": 0.0019095450115855783,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8458,7 +8458,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0019759790011448786,
+  "runtime": 0.002013346995227039,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8474,7 +8474,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0019316770049044862,
+  "runtime": 0.0019177299982402474,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8490,7 +8490,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001483646992710419,
+  "runtime": 0.0014804710081079975,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8506,7 +8506,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0017065800057025626,
+  "runtime": 0.0017156459944089875,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8522,7 +8522,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0024029400083236396,
+  "runtime": 0.002506880002329126,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8538,7 +8538,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002193041000282392,
+  "runtime": 0.0021988910011714324,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8554,7 +8554,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0026334470021538436,
+  "runtime": 0.0026338650059187785,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8570,7 +8570,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0024178580060834065,
+  "runtime": 0.002434085006825626,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8586,7 +8586,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.00168815600045491,
+  "runtime": 0.0016940159985097125,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8602,7 +8602,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001971231002244167,
+  "runtime": 0.001998028004891239,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8618,7 +8618,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0019255350052844733,
+  "runtime": 0.0019282589928479865,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8634,7 +8634,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0019371170055819675,
+  "runtime": 0.0019396299903746694,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8650,7 +8650,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0026090820028912276,
+  "runtime": 0.0026128160097869113,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8666,7 +8666,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001609630009625107,
+  "runtime": 0.0016215409996220842,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8682,7 +8682,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021719930082326755,
+  "runtime": 0.002355589997023344,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8698,7 +8698,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.00184355401142966,
+  "runtime": 0.0018625369993969798,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8714,7 +8714,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0014776769967284054,
+  "runtime": 0.0015030820068204775,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8730,7 +8730,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021425679879030213,
+  "runtime": 0.002153525987523608,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8746,7 +8746,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002421453988063149,
+  "runtime": 0.002456126007018611,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8762,7 +8762,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002788714991766028,
+  "runtime": 0.0028085579979233444,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8778,7 +8778,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002192439991631545,
+  "runtime": 0.00220470099884551,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8794,7 +8794,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016485130036016926,
+  "runtime": 0.0016268309991573915,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8810,7 +8810,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0018615570006659254,
+  "runtime": 0.0019622420077212155,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8826,7 +8826,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016260710108326748,
+  "runtime": 0.0016469379916088656,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8842,7 +8842,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0015681850054534152,
+  "runtime": 0.0015908550121821463,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8858,7 +8858,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0019100369972875342,
+  "runtime": 0.0019367049972061068,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8874,7 +8874,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0025919699983205646,
+  "runtime": 0.0026067349972436205,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8890,7 +8890,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002117039999575354,
+  "runtime": 0.0022341959993354976,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8906,7 +8906,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021755990019300953,
+  "runtime": 0.002194601998780854,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8922,7 +8922,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0022056849993532524,
+  "runtime": 0.0022470900003099814,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8938,7 +8938,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016820349992485717,
+  "runtime": 0.0017022910033119842,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8954,7 +8954,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0026372739957878366,
+  "runtime": 0.002688376000151038,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8970,7 +8970,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021873009973205626,
+  "runtime": 0.0021865070011699572,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -8986,7 +8986,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021065509936306626,
+  "runtime": 0.0021144540078239515,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9002,7 +9002,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0023220399889396504,
+  "runtime": 0.0022228450106922537,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9018,7 +9018,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016569590079598129,
+  "runtime": 0.0016490319976583123,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9034,7 +9034,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016437040030723438,
+  "runtime": 0.0016610239981673658,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9050,7 +9050,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0028724400035571307,
+  "runtime": 0.0032945989951258525,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9066,7 +9066,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0014576789981219918,
+  "runtime": 0.0014651920064352453,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9082,7 +9082,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002623668988235295,
+  "runtime": 0.0026835570024559274,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9098,7 +9098,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0014182660088408738,
+  "runtime": 0.0014118430117378011,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9114,7 +9114,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021437599934870377,
+  "runtime": 0.002138077004929073,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9130,7 +9130,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016472309944219887,
+  "runtime": 0.0016472290008096024,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9146,7 +9146,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0019160090014338493,
+  "runtime": 0.0019347520137671381,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9162,7 +9162,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0017097860109061003,
+  "runtime": 0.0015818679967196658,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9178,7 +9178,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0017509319877717644,
+  "runtime": 0.001737637008773163,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9194,7 +9194,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0015366050065495074,
+  "runtime": 0.0014881450042594224,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9210,7 +9210,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002192881001974456,
+  "runtime": 0.002211183003964834,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9226,7 +9226,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0026794919976964593,
+  "runtime": 0.0026508470036787912,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9242,7 +9242,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002636622011777945,
+  "runtime": 0.0026650530053302646,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9258,7 +9258,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001882426004158333,
+  "runtime": 0.0018799800018314272,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9274,7 +9274,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002261618006741628,
+  "runtime": 0.0022510370035888627,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9290,7 +9290,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0020272749970899895,
+  "runtime": 0.0020073949999641627,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9306,7 +9306,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021984509949106723,
+  "runtime": 0.0022063540091039613,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9322,7 +9322,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016604350093984976,
+  "runtime": 0.0016687580064171925,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9338,7 +9338,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002198190995841287,
+  "runtime": 0.0022071049897931516,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9354,7 +9354,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0019691369961947203,
+  "runtime": 0.001998558989726007,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9370,7 +9370,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0026297299918951467,
+  "runtime": 0.002654434007126838,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9386,7 +9386,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0027729349967557937,
+  "runtime": 0.002649404006660916,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9402,7 +9402,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002171561005525291,
+  "runtime": 0.002178883005399257,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9418,7 +9418,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0018587020022096112,
+  "runtime": 0.0018669760029297322,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9434,7 +9434,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001735112993628718,
+  "runtime": 0.0017529649921925738,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9450,7 +9450,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002853363999747671,
+  "runtime": 0.0028586120024556294,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9466,7 +9466,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0024332160101039335,
+  "runtime": 0.0024358089867746457,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9482,7 +9482,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0027693489973898977,
+  "runtime": 0.0026565869920887053,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9498,7 +9498,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0020684709888882935,
+  "runtime": 0.002071975002763793,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9514,7 +9514,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001672407001024112,
+  "runtime": 0.0014541619893861935,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9530,7 +9530,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002370550006162375,
+  "runtime": 0.0023767189995851368,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9546,7 +9546,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021643380023306236,
+  "runtime": 0.0021850449993507937,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9562,7 +9562,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0026046739949379116,
+  "runtime": 0.002614890006952919,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9578,7 +9578,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0013841329928254709,
+  "runtime": 0.001383921000524424,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9594,7 +9594,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0021485089964699,
+  "runtime": 0.002130234002834186,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9610,7 +9610,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0016209409950533882,
+  "runtime": 0.0016239460092037916,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9626,7 +9626,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.001929774007294327,
+  "runtime": 0.0019198240042896941,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9642,7 +9642,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0017015319899655879,
+  "runtime": 0.0016919519985094666,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9658,7 +9658,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0017118100076913834,
+  "runtime": 0.0016996459889924154,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9674,7 +9674,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002190105995396152,
+  "runtime": 0.0021907960035605356,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9690,7 +9690,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.002402309008175507,
+  "runtime": 0.0024039900017669424,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
@@ -9706,7 +9706,7 @@
   "outer_width": 0.0,
   "programs": 1,
   "residual": 0.0,
-  "runtime": 0.0018663060036487877,
+  "runtime": 0.0018636990134837106,
   "solver_feasible": false,
   "solver_high": 0.0,
   "solver_low": 0.0
