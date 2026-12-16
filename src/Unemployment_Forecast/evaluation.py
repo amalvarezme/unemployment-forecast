@@ -102,6 +102,7 @@ def paired_test(difference, boundary=0.0, *, block=BLOCK_QUARTERS, reps=REPETITI
     """
     difference = np.asarray(difference, dtype=float)
     n = len(difference)
+    block = min(block, n)          # a calendar shorter than one block is one block (verdict: inconclusive)
     idx = block_indices(n, block, reps, seed)
     if statistic is None:
         observed = float(difference.mean())

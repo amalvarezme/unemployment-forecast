@@ -1,25 +1,35 @@
-"""Render workload and support diagnostics, never pilot rankings."""
+"""Render the proof-of-concept records and state what they can and cannot settle."""
+from __future__ import annotations
+
 from IPython.display import Markdown, display
 
 
 def objective():
-    return ("Check that every scheduled fit returns a usable forecast. "
-            "Lower MASE, MAE and CRPS are preferable, but this rehearsal cannot settle H1.")
+    return ("Check that each local proof of concept (E5 to E9) runs on the frozen development data, that the "
+            "hard gates hold (oracle agreement, nesting, exact accounting) and report the paired bounds. "
+            "Aim for an endpoint discrepancy of at most 1e-9 pp, zero non-nested ranges, zero accounting violations for "
+            "the exact arm and an upper bound below the 0.020 pp margin; lower is better for every error and violation. "
+            "A pilot cannot settle a hypothesis.")
 
 
 def render(record):
-    rows = [("Scheduled", record["expected_fits"]), ("Succeeded", record["successful_fits"]),
-            ("Failed", record["failed_fits"]), ("Matched origins", record["paired_origins"])]
-    display(Markdown("| Pilot accounting | Count |\n|---|---:|\n"+
-                     "\n".join(f"| {name} | {number} |" for name, number in rows)))
+    rows = [(name, "pass" if ok else "FAIL") for name, ok in sorted(record.get("gates", {}).items())]
+    rows += [(name, label) for name, label in sorted(record.get("verdicts", {}).items())]
+    display(Markdown("| Item | Result |\n|---|---|\n" + "\n".join(f"| {a} | {b} |" for a, b in rows)))
 
 
 def conclusions(record):
-    done = record["successful_fits"]
-    total = record["expected_fits"]
-    status = "Incomplete coverage" if done != total else "All scheduled fits returned"
-    return {"support": f"{status}. Completion fraction: {done/max(total,1):.3f}. "
-            "The sparse dates do not support monthly inference or a claim about quarterly panels."}
+    failed = record.get("gates_failed", [])
+    missing = record.get("missing", [])
+    status = ("A hard gate failed: " + ", ".join(failed)) if failed else "Every reported gate holds"
+    absent = (" Not run: " + ", ".join(missing) + ".") if missing else ""
+    counts = {}
+    for label in record.get("verdicts", {}).values():
+        counts[label] = counts.get(label, 0) + 1
+    tally = ", ".join(f"{n} {label}" for label, n in sorted(counts.items())) or "no verdict"
+    run = len(record.get("experiments", []))
+    return {"support": f"{status}.{absent} {run} experiments reported; {tally}. "
+                       "Development data only; no prospective claim."}
 
 
 def conclusion(record):

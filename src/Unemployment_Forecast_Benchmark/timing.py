@@ -1,30 +1,68 @@
-"""Measure one full CPU fit per arm at each end-of-track window, without scores."""
-from datetime import datetime, timezone
+"""Timing probe: one epoch of one fold per arm on this interpreter, written to Results/timing.json.
+
+The scales are copied from protocol v04 and the declared pilot: the pilot scores
+every seventh of the 240 linked primary windows; the full run scores all 240 (and
+24 monthly windows); each arm fits three seeds of 24 epochs (monthly: 40).
+"""
+from __future__ import annotations
+
+import json
 import time
+from datetime import datetime, timezone
 
-from . import runner
+import numpy as np
+import torch as t
+
+from Unemployment_Forecast import accounting, baselines, joint, monthly, releases
+
+from . import experiments
+
+SCALES = {"poc": dict(folds=35, seeds=3, epochs=24), "full": dict(folds=240, seeds=3, epochs=24)}
 
 
-def main():
-    runner.torch.set_num_threads(1)
-    runner.torch.use_deterministic_algorithms(True)
-    widths, _ = runner.forecast.matched_widths()
-    measurements = []
-    for case in runner.windows(runner.PANEL):
-        if case['origin'] != runner.CASES[case['track']][-1]:
-            continue
-        prefix = {k:case[k] for k in ("leads","raw","z","constant")}
-        for arm, width in widths.items():
-            start = time.perf_counter()
-            runner.forecast.fit(arm, width, prefix, seed=0, steps=300)
-            seconds = time.perf_counter()-start
-            measurements.append(dict(host="local", device="cpu", arm=arm, unit="epoch",
-                                     measuredAt=datetime.now(timezone.utc).isoformat(),
-                                     secondsPerUnit=seconds/300, unitsMeasured=300))
-    scales = {name:dict(arms=3, folds=n, seeds=6, epochs=300)
-              for name,n in [("poc",6),("full",545)]}
-    runner.publish(runner.PRODUCT/"Results/timing.json",
-                   dict(schema=1, scales=scales, measurements=measurements))
+def arms(source=None, raw=None, context=None):
+    """Callables, one per arm; each trains one epoch of one fold."""
+    clean, partial, keys, band = experiments.panel(source, dict(stride=7))
+    masks = releases.bank(partial)
+    jt = joint.data(clean, partial, keys["train"], "fit", band)
+    jv = joint.data(clean, partial, keys["val"], "partial", band)
+    at, av = experiments.expand(jt), experiments.expand(jv)
+    bt = baselines.build(clean, partial, keys["train"], masks, "mixed")
+    baselines.anchor(bt, bt["y"])
+    bt["base"] = baselines.anchor(bt, beta=bt["beta"])
+    bv = baselines.build(clean, partial, keys["val"], masks, "partial", beta=bt["beta"])
+    calls = {}
+    for encoder in experiments.ENCODERS:
+        calls[f"joint-{encoder}"] = lambda e=encoder: joint.fit(jt, jv, e, "joint", 801, 1)
+        calls[f"v3-{encoder}"] = lambda e=encoder: baselines.train(bt, bv, e, "ph", 801, 1)
+        for arm in accounting.ARMS:
+            calls[f"{arm}-{encoder}"] = lambda e=encoder, a=arm: accounting.fit(at, av, e, a, 801, len(joint.IDS), 1)
+    z, ctx = monthly.series(raw), monthly.quarterly_context(context)
+    train, val, test = monthly.splits(z, ctx)
+    for arm in monthly.ARMS:
+        calls[f"monthly-{arm}"] = lambda a=arm: monthly.fit(train, val, test, 801, a, 1)
+    return calls
+
+
+def measure(calls, device="cpu"):
+    records = []
+    for name, call in calls.items():
+        start = time.perf_counter()
+        call()
+        records.append(dict(host="local", device=device, arm=name, unit="epoch",
+                            measuredAt=datetime.now(timezone.utc).isoformat(),
+                            secondsPerUnit=time.perf_counter() - start, unitsMeasured=1))
+    return records
+
+
+def main(path=None, **sources):
+    t.set_num_threads(1)
+    calls = arms(**sources)
+    scales = {name: dict(arms=len(calls), **scale) for name, scale in SCALES.items()}
+    record = dict(schema=1, scales=scales, measurements=measure(calls),
+                  environment=experiments.host())
+    experiments.publish(path or experiments.PRODUCT / "Results/timing.json", record)
+    return record
 
 
 if __name__ == "__main__":

@@ -1,9 +1,11 @@
-"""Local E1 rehearsal. This package has no remote job or full-run entry."""
+"""Local proof of concept of experiments E5 to E9 (protocol v04). No remote job or full-run entry."""
 __benchmark__ = {
     "arms": {
-        "ph": {"sections": ["Model", "E1"]},
-        "a": {"sections": ["Model", "E1"]},
-        "b": {"sections": ["Model", "E1"]},
+        "e5-oracle": {"sections": ["Model", "E5"], "equations": ["1", "2", "3"]},
+        "e6-nested": {"sections": ["Model", "E6"], "equations": ["4", "5", "6"]},
+        "e7-coverage": {"sections": ["Model", "Data and evaluation", "E7"], "equations": ["6", "7", "8"]},
+        "e8-linked-accounting": {"sections": ["Model", "E8"], "equations": ["6", "7"]},
+        "e9-monthly": {"sections": ["Data and evaluation", "E9"], "equations": ["6", "8"]},
     },
     "search": {},
     "report": {
@@ -11,13 +13,15 @@ __benchmark__ = {
         "conclusions": ["verdict.conclusion"],
         "conclusionEntry": "verdict.conclusions",
         "objectiveEntry": "verdict.objective",
-        "components": {"terms": ["loss_data", "log_scale"], "share": "fit_abs_share"},
+        "components": {"terms": ["loss_data", "loss_penalty"], "share": "penalty_share"},
         "record": "summary.json",
-        "records": ["Results/e1", "Results/timing.json", "Results/discussion.json", "Results/qualitative"],
+        "records": ["Results/e5", "Results/e6", "Results/e7", "Results/e8", "Results/e9",
+                    "Results/timing.json", "Results/discussion.json"],
         "figures": [],
-        "dimensions": {"mase": "lower", "mae": "lower", "crps": "lower",
-                       "loss_data": "diagnostic", "log_scale": "diagnostic",
-                       "fit_abs_share": "diagnostic"},
+        "dimensions": {"max_endpoint_discrepancy_pp": "lower", "non_nested": "lower",
+                       "adjusted_p": "lower", "violation_share": "lower", "mae_u": "lower",
+                       "loss_data": "diagnostic", "loss_penalty": "diagnostic",
+                       "penalty_share": "diagnostic"},
     },
     "distribution": {},
     "entry": {"module": "Unemployment_Forecast_Benchmark.runner", "function": "run"},
