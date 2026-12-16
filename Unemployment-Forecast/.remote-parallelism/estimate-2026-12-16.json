@@ -1,0 +1,79 @@
+{
+  "estimates": {
+    "poc": {
+      "local": {
+        "seconds": 144.41,
+        "low": 115.53,
+        "high": 173.29,
+        "formula": "mean secondsPerUnit per arm 0 s x 24 epochs x 35 folds x 3 seeds x 12 arms + setupSeconds 0 s x 35 folds x 3 seeds = 144.41 s; \u00b120%, single-probe extrapolation",
+        "measurements": 12,
+        "device": "cpu",
+        "secondsPerUnit": 0,
+        "perArm": {
+          "exact-attention": 0.01,
+          "exact-gru": 0,
+          "fixed_u-attention": 0.01,
+          "fixed_u-gru": 0,
+          "free-attention": 0.01,
+          "free-gru": 0,
+          "joint-attention": 0,
+          "joint-gru": 0,
+          "monthly-exact": 0,
+          "monthly-free": 0,
+          "v3-attention": 0.01,
+          "v3-gru": 0.01
+        },
+        "setupSeconds": 0
+      }
+    },
+    "full": {
+      "local": {
+        "seconds": 990.22,
+        "low": 792.17,
+        "high": 1188.26,
+        "formula": "mean secondsPerUnit per arm 0 s x 24 epochs x 240 folds x 3 seeds x 12 arms + setupSeconds 0 s x 240 folds x 3 seeds = 990.22 s; \u00b120%, single-probe extrapolation",
+        "measurements": 12,
+        "device": "cpu",
+        "secondsPerUnit": 0,
+        "perArm": {
+          "exact-attention": 0.01,
+          "exact-gru": 0,
+          "fixed_u-attention": 0.01,
+          "fixed_u-gru": 0,
+          "free-attention": 0.01,
+          "free-gru": 0,
+          "joint-attention": 0,
+          "joint-gru": 0,
+          "monthly-exact": 0,
+          "monthly-free": 0,
+          "v3-attention": 0.01,
+          "v3-gru": 0.01
+        },
+        "setupSeconds": 0
+      }
+    }
+  },
+  "placement": {
+    "poc": {
+      "where": "local",
+      "host": "local",
+      "reason": "local upper bound 173.29 s is within 20 minutes",
+      "pocBudget": "within"
+    },
+    "full": {
+      "where": "local",
+      "host": "local",
+      "reason": "local upper bound 1188.26 s is within 20 minutes"
+    }
+  },
+  "placementRules": {
+    "localLimitSeconds": 1200,
+    "pocBudgetSeconds": 18000,
+    "bound": "high"
+  },
+  "timing": "implementations/unemployment-forecast/Unemployment-Forecast/Results/timing.json",
+  "range": "\u00b120%, single-probe extrapolation",
+  "unmeasuredMeans": "no measurement on that host; a remote host is never estimated from local timings",
+  "launchAuthorization": false,
+  "recordedOn": "2026-12-16"
+}
