@@ -176,5 +176,32 @@
     ],
     "qualitative": [],
     "significance": []
-  }
+  },
+  "contribution_type": {
+    "type": "Concept & Feasibility",
+    "why": "H1 (E5) and H2 (E6) are partially_supported: 607 cases, max endpoint discrepancy 7.1e-15 pp, 0 false feasibility, 111 of 306 feasible cases strictly tighter; 6 fits, 0 reversals or erasures over 687 strict reports. H3-H5 (E7-E9) are inconclusive at pilot scale (3 and 2 blocks, below six), 0 retractions for v4 and v3, novelty partially_justified. The idea works only at pilot scale; adverse signals (attention +0.070 pp vs post in E8, regression 0.286 vs 0.329 pp U MAE in E9) rule out General.",
+    "affinity": {
+      "General": {
+        "score": 20,
+        "why": "No accuracy gain is shown: every E7-E9 contrast is inconclusive, and E9's regression (0.286 pp) beats every network arm (0.329-0.331 pp) by more than the 0.020 pp margin."
+      },
+      "Theory": {
+        "score": 58,
+        "why": "H1 and H2 are mathematical (sharp cycle bounds, sign retention under nested disclosure) and their gates hold exactly, but proof review is pending and support is confined to the verified pilot domain."
+      },
+      "Use-Inspired": {
+        "score": 45,
+        "why": "Real use case (Colombian and linked unemployment releases) with non-ML comparators (OLS, SARIMA regression), but H3's prospective lane F is untested and E9 blocks a deployment recommendation."
+      },
+      "Concept & Feasibility": {
+        "score": 72,
+        "why": "The two mathematical components behave as claimed (E5 7.1e-15 pp, E6 0 reversals over 687 reports) while the empirical claims are inconclusive below six blocks: an idea shown to work only at pilot scale."
+      },
+      "Negative Results": {
+        "score": 25,
+        "why": "No central hypothesis is not_supported: H3-H5 are inconclusive at pilot scale, and the E8 attention and E9 regression gaps are adverse signals without the deeper analysis a negative result needs."
+      }
+    }
+  },
+  "contribution_type_protocol": "experiments/experiments-retrospective-unemployment-forecasting-and-selective-shapley-v04.md"
 }
