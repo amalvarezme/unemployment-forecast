@@ -48,31 +48,43 @@ def setup(source=None, scale=None):
     kept = set(primary)
     keys = dict(train=parts["train"], val=parts["val"], dev=parts["train"] + parts["val"], primary=primary,
                 b2=[k for k in measured["b2"] if k in kept], later=measured["later"], natural=measured["natural"])
-    return dict(source=source, clean=clean, partial=partial, strata=measured, band=joint.calibrate(clean),
-                masks=releases.bank(partial), keys=keys)
+    ctx = dict(source=source, clean=clean, partial=partial, strata=measured, band=joint.calibrate(clean),
+               masks=releases.bank(partial), keys=keys, trained={})
+    # v04 E7: "The same observable OLS forecast underlies both, using only the training partition".
+    ctx["beta"] = _train(ctx, "primary")["beta"]
+    return ctx
+
+
+def _train(ctx, config):
+    """v3's training batch for `config`, its OLS coefficients fitted on the training partition only (cached)."""
+    if config not in ctx["trained"]:
+        mode, calibrated = V3_CONFIGS[config]
+        band = ctx["band"] if calibrated else None
+        train = baselines.build(ctx["clean"], ctx["partial"], ctx["keys"]["train"], ctx["masks"], mode, band=band)
+        baselines.anchor(train, train["y"])
+        train["base"] = baselines.anchor(train, beta=train["beta"])
+        ctx["trained"][config] = train
+    return ctx["trained"][config]
 
 
 def v4(ctx, stratum, mode=None):
-    """The proposed model's batch for a stratum, or None when the stratum is empty."""
+    """The proposed model's batch for a stratum on the shared OLS anchor, or None when the stratum is empty."""
     keys = ctx["keys"][stratum]
     if not keys:
         return None
-    return joint.data(ctx["clean"], ctx["partial"], keys, mode or MODES[stratum], ctx["band"])
+    return joint.data(ctx["clean"], ctx["partial"], keys, mode or MODES[stratum], ctx["band"], beta=ctx["beta"])
 
 
 def v3(ctx, config, strata_=("val", "primary", "later", "natural")):
     """The v3 comparator's training batch (coefficients fitted on it) and scoring batches for `config`."""
-    mode, calibrated = V3_CONFIGS[config]
-    band = ctx["band"] if calibrated else None
-    train = baselines.build(ctx["clean"], ctx["partial"], ctx["keys"]["train"], ctx["masks"], mode, band=band)
-    baselines.anchor(train, train["y"])
-    train["base"] = baselines.anchor(train, beta=train["beta"])
+    band = ctx["band"] if V3_CONFIGS[config][1] else None
+    train = _train(ctx, config)
     out = {"train": train}
     for name in strata_:
         if ctx["keys"][name]:
             out[name] = baselines.build(ctx["clean"], ctx["partial"], ctx["keys"][name], ctx["masks"], MODES[name],
                                         beta=train["beta"], band=band)
-            if name in ("primary", "later"):
+            if name in ("primary", "later", "dev"):
                 out[name + "_full"] = baselines.build(ctx["clean"], ctx["partial"], ctx["keys"][name], ctx["masks"],
                                                       "full", beta=train["beta"], band=band)
     return out

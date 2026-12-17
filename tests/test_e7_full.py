@@ -1,0 +1,65 @@
+"""E7 at full scale: coverage gates, unmatched/shared metrics, strata, v3 sensitivities, family H records."""
+
+import json
+
+import numpy as np
+import pytest
+
+from fixtures import write_source
+from Unemployment_Forecast_Full import e7
+
+TINY = dict(label="full", stride=3, seeds=(801,), epochs=2, reps=60, per_seed=1)
+H = {"H6-risk-GRU", "H6-risk-attention", "H6-MAE-GRU", "H6-MAE-attention"}
+
+
+@pytest.fixture(scope="module")
+def result(tmp_path_factory):
+    path = tmp_path_factory.mktemp("e7")
+    source = path / "cells.csv.gz"
+    write_source(source)
+    out = path / "e7"
+    return out, e7.run(out, TINY, source=source, power_trials=4, power_reps=50)
+
+
+def test_coverage_gates_are_measured_per_encoder_and_seed():
+    """v04: 5% matched coverage, nonempty quotas on half the dates, one declaration per full annual block."""
+    dates = [8092, 8093, 8094, 8095, 8096]
+    ok = e7.coverage(dates, quota={8092: 1, 8093: 1, 8094: 0, 8095: 1, 8096: 1}, eligible=40)
+    assert ok["coverage"] == pytest.approx(4 / 40) and ok["passed"]
+    thin = e7.coverage(dates, quota={8092: 1, 8093: 0, 8094: 0, 8095: 0, 8096: 0}, eligible=40)
+    assert not thin["passed"] and "half" in thin["reason"]
+    rare = e7.coverage(dates, quota={8092: 0, 8093: 0, 8094: 0, 8095: 0, 8096: 1}, eligible=4000)
+    assert not rare["passed"] and "5%" in rare["reason"] and "annual block 2023" in rare["reason"]
+
+
+def test_full_e7_writes_family_h_with_every_gate(result):
+    out, summary = result
+    rows = json.loads((out / "significance.json").read_text())
+    assert {r["comparison"] for r in rows} == H
+    assert all(r["hypothesis"] == "H6" and r["experiment"] == "E7" and r["correction"] == "Holm" for r in rows)
+    # Four power trials are an implementation check, never a power estimate: every verdict stays inconclusive.
+    assert all(r["verdict"] == "inconclusive" for r in rows)
+    doubled = json.loads((out / "significance-doubled-block.json").read_text())
+    assert {r["comparison"] for r in doubled} == {f"{n}-doubled-block" for n in H}
+    extra = {r["comparison"] for r in json.loads((out / "significance-supplementary.json").read_text())}
+    assert {"H6-risk-GRU-vs-v3-fixed-band", "H6-risk-GRU-vs-v3-archived-mixture", "H6-risk-GRU-frozen-v3-effect",
+            "H6-MAE-GRU-anchor-only"} <= extra
+    assert summary["scale"] == "full" and set(summary["verdicts"]) == H
+
+
+def test_full_e7_reports_counts_strata_and_parameters(result):
+    out, summary = result
+    counts = json.loads((out / "tables/counts.json").read_text())
+    proposed = next(r for r in counts if r["method"] == "Proposed" and r["encoder"] == "gru" and r["stratum"] == "primary")
+    for key in ("matched", "coverage", "reversals", "erasures", "unknown", "unmatched", "shared", "zero_correction_share",
+                "out_of_box", "u_mae", "upper", "decision", "parameters"):
+        assert key in proposed, key
+    assert {r["stratum"] for r in counts} >= {"primary", "later"}
+    assert {r["method"] for r in counts} >= {"Predecessor", "Proposed", "Observable regression"}
+    power = json.loads((out / "power.json").read_text())["results"]
+    assert set(power) == H and all(r["status"] in ("implementation-check", "withheld", "unattainable")
+                                   for r in power.values())
+    assert (out / "history-e7.json").is_file() and (out / "tables/loss-trajectory.json").is_file()
+    manifest = json.loads((out / "manifest.json").read_text())
+    assert {r["arm"] for r in manifest["runs"]} == {"v4-joint", "v3-primary", "v3-fixed-band", "v3-archived-mixture"}
+    assert manifest["predictions"] and all(p.endswith(".npz") for p in manifest["predictions"])

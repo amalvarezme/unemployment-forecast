@@ -145,9 +145,23 @@ class Run:
         self.record["runs"].append(entry)
         return result
 
-    def predictions(self, name, ids, matrix, *, target=None, source=None):
-        """Unrounded P/E/U per row with its id, the raw source it derives from and its errors."""
+    def predictions(self, name, ids, matrix, *, target=None, source=None, fmt="json"):
+        """Unrounded P/E/U per row with its id, the raw source it derives from and its errors.
+
+        `fmt="npz"` writes the same columns as float64 arrays (ids as strings) for
+        the linked panels, whose thousands of rows per fit would bloat a JSON file.
+        """
         matrix = np.asarray(matrix, dtype=float)
+        if fmt == "npz":
+            path = Path("runs/predictions") / f"{name}.npz"
+            (self.out / path).parent.mkdir(parents=True, exist_ok=True)
+            columns = dict(id=np.array([k if isinstance(k, str) else " ".join(map(str, k)) for k in ids]),
+                           source=np.array(source or name), P=matrix[:, 0], E=matrix[:, 1], U=matrix[:, 2])
+            if target is not None:
+                columns.update({f"error_{c}": matrix[:, j] - np.asarray(target)[:, j] for j, c in enumerate("PEU")})
+            np.savez_compressed(self.out / path, **columns)
+            self.record.setdefault("predictions", []).append(str(path))
+            return path
         rows = []
         for i, key in enumerate(ids):
             row = dict(id=key if isinstance(key, str) else list(key), source=source or name,

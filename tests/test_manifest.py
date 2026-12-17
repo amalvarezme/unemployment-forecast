@@ -68,3 +68,12 @@ def test_predictions_are_unrounded_and_traceable(tmp_path):
     rows = json.loads((tmp_path / path).read_text())
     assert rows[0]["U"] == value and rows[0]["id"] == "2024-01" and rows[0]["source"] == "free-seed801"
     assert rows[0]["error_U"] == pytest.approx(value - 10.0)
+
+
+def test_linked_predictions_can_be_written_as_npz(tmp_path):
+    run = manifest.Run("E7", tmp_path, scale={})
+    value = 7.123456789012345
+    path = run.predictions("v4-gru-801", [("AUT", 8092)], np.array([[60.0, 55.0, value]]),
+                           target=np.array([[60.0, 55.0, 7.0]]), fmt="npz")
+    data = np.load(tmp_path / path)
+    assert data["U"][0] == value and str(data["id"][0]) == "AUT 8092" and data["error_U"][0] == pytest.approx(value - 7)
