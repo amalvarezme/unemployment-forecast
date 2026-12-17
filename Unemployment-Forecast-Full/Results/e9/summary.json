@@ -1,0 +1,48 @@
+{
+ "best_statistical": "Regression",
+ "best_statistical_rule": "lowest test-month U MAE among statistical controls; post hoc, descriptive only",
+ "experiment": "E9",
+ "family": "J",
+ "family_size": 10,
+ "lane": "D",
+ "linked_inputs": "read",
+ "mae_u": {
+  "Free network": 0.3371133316716458,
+  "Immutable-U forecast": 0.3371133316716458,
+  "Prior year": 0.8543333333333334,
+  "Protected regression": 0.28601898909079654,
+  "Reconciled forecast": 0.3372541288038845,
+  "Regression": 0.28601898909079654,
+  "Training projection": 0.328177549784832
+ },
+ "months": 24,
+ "note": "the 24-month historical evaluation has two annual blocks and is descriptive (v04)",
+ "power": {
+  "J2-network-MAE-U-vs-free": "passed",
+  "J2-network-MAE-U-vs-post": "passed",
+  "J2-network-MAE-U-vs-protected-regression": "failed",
+  "J2-network-violation-vs-free": "failed"
+ },
+ "reps": 10000,
+ "scale": "full",
+ "seed": 1732,
+ "seeds": [
+  801,
+  802,
+  803,
+  804,
+  805
+ ],
+ "verdicts": {
+  "J1-GRU-MAE-U-vs-free": "inconclusive",
+  "J1-GRU-MAE-U-vs-post": "inconclusive",
+  "J1-GRU-violation-vs-free": "inconclusive",
+  "J1-attention-MAE-U-vs-free": "inconclusive",
+  "J1-attention-MAE-U-vs-post": "inconclusive",
+  "J1-attention-violation-vs-free": "inconclusive",
+  "J2-network-MAE-U-vs-free": "inconclusive",
+  "J2-network-MAE-U-vs-post": "inconclusive",
+  "J2-network-MAE-U-vs-protected-regression": "inconclusive",
+  "J2-network-violation-vs-free": "inconclusive"
+ }
+}

@@ -1,0 +1,240 @@
+{
+ "annual": {
+  "2024": {
+   "Free network": 0.37967719672687833,
+   "Immutable-U forecast": 0.37967719672687833,
+   "Prior year": 0.5150000000000001,
+   "Protected regression": 0.33243746168721344,
+   "Reconciled forecast": 0.3784568271294151,
+   "Regression": 0.33243746168721344,
+   "Training projection": 0.3658060487038201
+  },
+  "2025": {
+   "Free network": 0.2945494666164133,
+   "Immutable-U forecast": 0.2945494666164133,
+   "Prior year": 1.1936666666666669,
+   "Protected regression": 0.2396005164943796,
+   "Reconciled forecast": 0.2960514304783539,
+   "Regression": 0.2396005164943796,
+   "Training projection": 0.29054905086584387
+  }
+ },
+ "monthly": {
+  "2024-01": {
+   "Free network": 0.7441536122178143,
+   "Immutable-U forecast": 0.7441536122178143,
+   "Prior year": 1.1210000000000004,
+   "Protected regression": 0.5079839780371564,
+   "Reconciled forecast": 0.7355331900911356,
+   "Regression": 0.5079839780371564,
+   "Training projection": 0.6885883687834689
+  },
+  "2024-02": {
+   "Free network": 0.5006080015357572,
+   "Immutable-U forecast": 0.5006080015357572,
+   "Prior year": 0.45399999999999885,
+   "Protected regression": 0.6880989421898729,
+   "Reconciled forecast": 0.5037834243776789,
+   "Regression": 0.6880989421898729,
+   "Training projection": 0.5360583538974065
+  },
+  "2024-03": {
+   "Free network": 0.04392315835030516,
+   "Immutable-U forecast": 0.04392315835030516,
+   "Prior year": 1.013,
+   "Protected regression": 0.1786177083078222,
+   "Reconciled forecast": 0.04159210076425381,
+   "Regression": 0.1786177083078222,
+   "Training projection": 0.03785449610013458
+  },
+  "2024-04": {
+   "Free network": 0.4851875772124494,
+   "Immutable-U forecast": 0.4851875772124494,
+   "Prior year": 0.10299999999999976,
+   "Protected regression": 0.2990152631810048,
+   "Reconciled forecast": 0.4796354211841514,
+   "Regression": 0.2990152631810048,
+   "Training projection": 0.44998931475108606
+  },
+  "2024-05": {
+   "Free network": 0.2823626414846963,
+   "Immutable-U forecast": 0.2823626414846963,
+   "Prior year": 0.15499999999999936,
+   "Protected regression": 0.14161873961004545,
+   "Reconciled forecast": 0.28167092375399994,
+   "Regression": 0.14161873961004545,
+   "Training projection": 0.26092083528162463
+  },
+  "2024-06": {
+   "Free network": 0.04159360386210338,
+   "Immutable-U forecast": 0.04159360386210338,
+   "Prior year": 0.9260000000000002,
+   "Protected regression": 0.17991030948595643,
+   "Reconciled forecast": 0.04385585961868976,
+   "Regression": 0.17991030948595643,
+   "Training projection": 0.05163749797470096
+  },
+  "2024-07": {
+   "Free network": 0.545949175656266,
+   "Immutable-U forecast": 0.545949175656266,
+   "Prior year": 0.3730000000000011,
+   "Protected regression": 0.38016651565091664,
+   "Reconciled forecast": 0.5435080224097746,
+   "Regression": 0.38016651565091664,
+   "Training projection": 0.5147187042340147
+  },
+  "2024-08": {
+   "Free network": 0.18375811472814477,
+   "Immutable-U forecast": 0.18375811472814477,
+   "Prior year": 0.3800000000000008,
+   "Protected regression": 0.044891759961075195,
+   "Reconciled forecast": 0.18491215416618303,
+   "Regression": 0.044891759961075195,
+   "Training projection": 0.16166971172306788
+  },
+  "2024-09": {
+   "Free network": 0.6801791804357133,
+   "Immutable-U forecast": 0.6801791804357133,
+   "Prior year": 0.12199999999999989,
+   "Protected regression": 0.5291163714139735,
+   "Reconciled forecast": 0.6783724131072095,
+   "Regression": 0.5291163714139735,
+   "Training projection": 0.648991724574228
+  },
+  "2024-10": {
+   "Free network": 0.12224543555458248,
+   "Immutable-U forecast": 0.12224543555458248,
+   "Prior year": 0.0810000000000013,
+   "Protected regression": 0.2635892059527176,
+   "Reconciled forecast": 0.12226494879578205,
+   "Regression": 0.2635892059527176,
+   "Training projection": 0.14617483462144776
+  },
+  "2024-11": {
+   "Free network": 0.8574510270770969,
+   "Immutable-U forecast": 0.8574510270770969,
+   "Prior year": 0.7070000000000007,
+   "Protected regression": 0.7329492845032313,
+   "Reconciled forecast": 0.8574644827212005,
+   "Regression": 0.7329492845032313,
+   "Training projection": 0.8355278212648158
+  },
+  "2024-12": {
+   "Free network": 0.06871483260761017,
+   "Immutable-U forecast": 0.06871483260761017,
+   "Prior year": 0.7449999999999992,
+   "Protected regression": 0.04329146195278888,
+   "Reconciled forecast": 0.06888898456292196,
+   "Regression": 0.04329146195278888,
+   "Training projection": 0.05754092123984478
+  },
+  "2025-01": {
+   "Free network": 0.2253833488532731,
+   "Immutable-U forecast": 0.2253833488532731,
+   "Prior year": 0.9800000000000004,
+   "Protected regression": 0.0803418001543168,
+   "Reconciled forecast": 0.22749239873066002,
+   "Regression": 0.0803418001543168,
+   "Training projection": 0.20080940420087715
+  },
+  "2025-02": {
+   "Free network": 0.06644839451438038,
+   "Immutable-U forecast": 0.06644839451438038,
+   "Prior year": 1.2749999999999986,
+   "Protected regression": 0.030543834582555718,
+   "Reconciled forecast": 0.06966729379389988,
+   "Regression": 0.030543834582555718,
+   "Training projection": 0.05766059226641431
+  },
+  "2025-03": {
+   "Free network": 0.297425604381446,
+   "Immutable-U forecast": 0.297425604381446,
+   "Prior year": 1.4930000000000003,
+   "Protected regression": 0.2131761974733024,
+   "Reconciled forecast": 0.3009909795307131,
+   "Regression": 0.2131761974733024,
+   "Training projection": 0.2911422863666182
+  },
+  "2025-04": {
+   "Free network": 0.9297203122758013,
+   "Immutable-U forecast": 0.9297203122758013,
+   "Prior year": 1.7620000000000005,
+   "Protected regression": 0.8325381362934525,
+   "Reconciled forecast": 0.930409572661637,
+   "Regression": 0.8325381362934525,
+   "Training projection": 0.9207052651071759
+  },
+  "2025-05": {
+   "Free network": 0.23569004686117054,
+   "Immutable-U forecast": 0.23569004686117054,
+   "Prior year": 1.1180000000000003,
+   "Protected regression": 0.30266946050639376,
+   "Reconciled forecast": 0.23355169294129077,
+   "Regression": 0.30266946050639376,
+   "Training projection": 0.23359406382870382
+  },
+  "2025-06": {
+   "Free network": 0.26140266508112936,
+   "Immutable-U forecast": 0.26140266508112936,
+   "Prior year": 1.593,
+   "Protected regression": 0.18459930422053006,
+   "Reconciled forecast": 0.2622657208238895,
+   "Regression": 0.18459930422053006,
+   "Training projection": 0.2609957185752119
+  },
+  "2025-07": {
+   "Free network": 0.06723946848728382,
+   "Immutable-U forecast": 0.06723946848728382,
+   "Prior year": 1.157,
+   "Protected regression": 0.016945667720815294,
+   "Reconciled forecast": 0.06854604737583721,
+   "Regression": 0.016945667720815294,
+   "Training projection": 0.06377384125337393
+  },
+  "2025-08": {
+   "Free network": 0.12201722980015006,
+   "Immutable-U forecast": 0.12201722980015006,
+   "Prior year": 1.0679999999999996,
+   "Protected regression": 0.06194942519571711,
+   "Reconciled forecast": 0.12645506891855546,
+   "Regression": 0.06194942519571711,
+   "Training projection": 0.12768676577844715
+  },
+  "2025-09": {
+   "Free network": 0.2169081675110613,
+   "Immutable-U forecast": 0.2169081675110613,
+   "Prior year": 0.7930000000000001,
+   "Protected regression": 0.1513795075751938,
+   "Reconciled forecast": 0.21929120595017917,
+   "Regression": 0.1513795075751938,
+   "Training projection": 0.21648561652122406
+  },
+  "2025-10": {
+   "Free network": 0.34041383976171974,
+   "Immutable-U forecast": 0.34041383976171974,
+   "Prior year": 0.9679999999999991,
+   "Protected regression": 0.27507909278951015,
+   "Reconciled forecast": 0.3434735847688254,
+   "Regression": 0.27507909278951015,
+   "Training projection": 0.3448958653087935
+  },
+  "2025-11": {
+   "Free network": 0.7455973024522808,
+   "Immutable-U forecast": 0.7455973024522808,
+   "Prior year": 1.0869999999999997,
+   "Protected regression": 0.6851014733720397,
+   "Reconciled forecast": 0.7495074330697091,
+   "Regression": 0.6851014733720397,
+   "Training projection": 0.745472004755451
+  },
+  "2025-12": {
+   "Free network": 0.02634721941726319,
+   "Immutable-U forecast": 0.02634721941726319,
+   "Prior year": 1.0300000000000002,
+   "Protected regression": 0.04088229804872778,
+   "Reconciled forecast": 0.02096616717505011,
+   "Regression": 0.04088229804872778,
+   "Training projection": 0.02336718642783566
+  }
+ }
+}
