@@ -1,0 +1,26 @@
+{
+ "b2_excluded_dates": [
+  "2023-Q1"
+ ],
+ "b2_origins": 220,
+ "comparisons": 6,
+ "decoder_only_U_equal": true,
+ "decoder_only_max_U_gap": 0.0,
+ "experiment": "E8",
+ "failed": [],
+ "failed_fits": 0,
+ "family": "J",
+ "family_completed_in": "E9",
+ "fits": 30,
+ "lane": "D",
+ "power": {
+  "J1-GRU-MAE-U-vs-free": "passed",
+  "J1-GRU-MAE-U-vs-post": "passed",
+  "J1-GRU-violation-vs-free": "passed",
+  "J1-attention-MAE-U-vs-free": "passed",
+  "J1-attention-MAE-U-vs-post": "passed",
+  "J1-attention-violation-vs-free": "passed"
+ },
+ "reps": 10000,
+ "scale": "full"
+}

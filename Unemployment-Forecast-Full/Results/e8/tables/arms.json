@@ -1,0 +1,1382 @@
+[
+ {
+  "E_MAE": 0.36287073127166586,
+  "P_MAE": 0.4011436884976482,
+  "U_MAE": 0.39479595771719894,
+  "arm": "Free",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.0,
+   "P": 0.0,
+   "U": 0.0
+  },
+  "mean_gap": 0.10702509478152326,
+  "origins": 240,
+  "seeds": 3,
+  "stratum": "primary",
+  "upper_vs_free": null,
+  "upper_vs_post": 0.011217660439120288,
+  "violation_share": 0.9860615079365079
+ },
+ {
+  "E_MAE": 0.36818765695114813,
+  "P_MAE": 0.39744919859274974,
+  "U_MAE": 0.3849902569736173,
+  "arm": "Nonlinear post",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.2195960433134303,
+   "P": 0.20641522540358892,
+   "U": 0.15596425684999193
+  },
+  "mean_gap": 0.0,
+  "origins": 240,
+  "seeds": 3,
+  "stratum": "primary",
+  "upper_vs_free": -0.008342114611513808,
+  "upper_vs_post": null,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.3706632563711236,
+  "P_MAE": 0.3974678353506424,
+  "U_MAE": 0.39479595771719894,
+  "arm": "Immutable U",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.2781430550650157,
+   "P": 0.26188187239064575,
+   "U": 0.0
+  },
+  "mean_gap": 0.0,
+  "origins": 240,
+  "seeds": 3,
+  "stratum": "primary",
+  "upper_vs_free": 0.0,
+  "upper_vs_post": 0.011217660439120288,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.3936955378534694,
+  "P_MAE": 0.40539311325577315,
+  "U_MAE": 0.3830739822046518,
+  "arm": "Exact training",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.6107614909983141,
+   "P": 0.24711817817760107,
+   "U": 0.22457299737635772
+  },
+  "mean_gap": 0.0,
+  "origins": 240,
+  "seeds": 3,
+  "stratum": "primary",
+  "upper_vs_free": -0.009650396209189428,
+  "upper_vs_post": -0.0006825120861053179,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.36664329304986376,
+  "P_MAE": 0.39671913221708494,
+  "U_MAE": 0.3790902274549328,
+  "arm": "Fixed-U training",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.24285541078846506,
+   "P": 0.23029112713633282,
+   "U": 0.19852350144101027
+  },
+  "mean_gap": 0.0,
+  "origins": 240,
+  "seeds": 3,
+  "stratum": "primary",
+  "upper_vs_free": -0.013626541492324732,
+  "upper_vs_post": -0.004886330356456933,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.38613423624895954,
+  "P_MAE": 0.4011436884976482,
+  "U_MAE": 0.39479595771719894,
+  "arm": "Decoder only",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.5247144284570169,
+   "P": 0.0,
+   "U": 0.0
+  },
+  "mean_gap": 0.0,
+  "origins": 240,
+  "seeds": 3,
+  "stratum": "primary",
+  "upper_vs_free": 0.0,
+  "upper_vs_post": 0.011217660439120288,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.3738985554699729,
+  "P_MAE": 0.4045277628464474,
+  "U_MAE": 0.3595983377658771,
+  "arm": "Published v4",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.39655635167876824,
+   "P": 0.2899462281828207,
+   "U": 0.3452342378058688
+  },
+  "mean_gap": 0.0,
+  "origins": 240,
+  "seeds": 3,
+  "stratum": "primary",
+  "upper_vs_free": -0.029883152628395214,
+  "upper_vs_post": -0.021512293730532428,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.36438522960048275,
+  "P_MAE": 0.4045277628464474,
+  "U_MAE": 0.3595983377658771,
+  "arm": "Unclosed v4",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.2570526540930871,
+   "P": 0.2899462281828207,
+   "U": 0.3452342378058688
+  },
+  "mean_gap": 0.04405221954693123,
+  "origins": 240,
+  "seeds": 3,
+  "stratum": "primary",
+  "upper_vs_free": -0.029883152628395214,
+  "upper_vs_post": -0.021512293730532428,
+  "violation_share": 0.9681051587301587
+ },
+ {
+  "E_MAE": 0.367549074225576,
+  "P_MAE": 0.4021865635360251,
+  "U_MAE": 0.35714747635237426,
+  "arm": "v4 post",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.2783141504599058,
+   "P": 0.2995296048843201,
+   "U": 0.3017559966002077
+  },
+  "mean_gap": 0.0,
+  "origins": 240,
+  "seeds": 3,
+  "stratum": "primary",
+  "upper_vs_free": -0.03252668575014507,
+  "upper_vs_post": -0.024112582076400532,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.3733200310211773,
+  "P_MAE": 0.4045277628464474,
+  "U_MAE": 0.36057402090057183,
+  "arm": "Fixed-anchor training",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.3582696310865714,
+   "P": 0.2899462281828207,
+   "U": 0.28844562730863554
+  },
+  "mean_gap": 0.0,
+  "origins": 240,
+  "seeds": 3,
+  "stratum": "primary",
+  "upper_vs_free": -0.029561624909286537,
+  "upper_vs_post": -0.021226127546920288,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.5530895150784033,
+  "P_MAE": 0.5185102544048167,
+  "U_MAE": 0.4817724315535221,
+  "arm": "Previous same quarter",
+  "encoder": "gru",
+  "max_change": null,
+  "mean_gap": 3.286260152890464e-15,
+  "origins": 240,
+  "seeds": 1,
+  "stratum": "primary",
+  "upper_vs_free": null,
+  "upper_vs_post": null,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.36438522960048275,
+  "P_MAE": 0.4045277628464474,
+  "U_MAE": 0.3612608593139768,
+  "arm": "Observable OLS",
+  "encoder": "gru",
+  "max_change": null,
+  "mean_gap": 0.04283081275436734,
+  "origins": 240,
+  "seeds": 1,
+  "stratum": "primary",
+  "upper_vs_free": null,
+  "upper_vs_post": null,
+  "violation_share": 0.9681547619047618
+ },
+ {
+  "E_MAE": 0.3601020323234965,
+  "P_MAE": 0.39570888152214717,
+  "U_MAE": 0.3996616666681738,
+  "arm": "Free",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.0,
+   "P": 0.0,
+   "U": 0.0
+  },
+  "mean_gap": 0.10869629773455908,
+  "origins": 220,
+  "seeds": 3,
+  "stratum": "b2",
+  "upper_vs_free": null,
+  "upper_vs_post": 0.013886027873582892,
+  "violation_share": 0.987012987012987
+ },
+ {
+  "E_MAE": 0.36633408218730923,
+  "P_MAE": 0.3917355880384459,
+  "U_MAE": 0.38873138659241047,
+  "arm": "Nonlinear post",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.2195960433134303,
+   "P": 0.20641522540358892,
+   "U": 0.15596425684999193
+  },
+  "mean_gap": 0.0,
+  "origins": 220,
+  "seeds": 3,
+  "stratum": "b2",
+  "upper_vs_free": -0.007399394064804934,
+  "upper_vs_post": null,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.369070927358009,
+  "P_MAE": 0.3917173873371851,
+  "U_MAE": 0.3996616666681738,
+  "arm": "Immutable U",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.2781430550650157,
+   "P": 0.26188187239064575,
+   "U": 0.0
+  },
+  "mean_gap": 0.0,
+  "origins": 220,
+  "seeds": 3,
+  "stratum": "b2",
+  "upper_vs_free": 0.0,
+  "upper_vs_post": 0.013886027873582892,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.3941167363896563,
+  "P_MAE": 0.4006604237581648,
+  "U_MAE": 0.38704201242052977,
+  "arm": "Exact training",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.6107614909983141,
+   "P": 0.24711817817760107,
+   "U": 0.22457299737635772
+  },
+  "mean_gap": 0.0,
+  "origins": 220,
+  "seeds": 3,
+  "stratum": "b2",
+  "upper_vs_free": -0.009308916550230719,
+  "upper_vs_post": -0.00022225969534535447,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.36414135469408326,
+  "P_MAE": 0.39104855449766424,
+  "U_MAE": 0.3831473859340371,
+  "arm": "Fixed-U training",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.24285541078846506,
+   "P": 0.23029112713633282,
+   "U": 0.19852350144101027
+  },
+  "mean_gap": 0.0,
+  "origins": 220,
+  "seeds": 3,
+  "stratum": "b2",
+  "upper_vs_free": -0.012986600708616416,
+  "upper_vs_post": -0.004180813124443666,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.3859621029502564,
+  "P_MAE": 0.39570888152214717,
+  "U_MAE": 0.3996616666681738,
+  "arm": "Decoder only",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.5247144284570169,
+   "P": 0.0,
+   "U": 0.0
+  },
+  "mean_gap": 0.0,
+  "origins": 220,
+  "seeds": 3,
+  "stratum": "b2",
+  "upper_vs_free": 0.0,
+  "upper_vs_post": 0.013886027873582892,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.3704936082778337,
+  "P_MAE": 0.39920621974690074,
+  "U_MAE": 0.36351611614842594,
+  "arm": "Published v4",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.39655635167876824,
+   "P": 0.2899462281828207,
+   "U": 0.3452342378058688
+  },
+  "mean_gap": 0.0,
+  "origins": 220,
+  "seeds": 3,
+  "stratum": "b2",
+  "upper_vs_free": -0.02856638625539229,
+  "upper_vs_post": -0.02027003376027596,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.3598585168117617,
+  "P_MAE": 0.39920621974690074,
+  "U_MAE": 0.36351611614842594,
+  "arm": "Unclosed v4",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.2570526540930871,
+   "P": 0.2899462281828207,
+   "U": 0.3452342378058688
+  },
+  "mean_gap": 0.044136544277129784,
+  "origins": 220,
+  "seeds": 3,
+  "stratum": "b2",
+  "upper_vs_free": -0.02856638625539229,
+  "upper_vs_post": -0.02027003376027596,
+  "violation_share": 0.96991341991342
+ },
+ {
+  "E_MAE": 0.3634570154888689,
+  "P_MAE": 0.39670710557110117,
+  "U_MAE": 0.3600406462732982,
+  "arm": "v4 post",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.2783141504599058,
+   "P": 0.2995296048843201,
+   "U": 0.3017559966002077
+  },
+  "mean_gap": 0.0,
+  "origins": 220,
+  "seeds": 3,
+  "stratum": "b2",
+  "upper_vs_free": -0.03095989843339876,
+  "upper_vs_post": -0.02295982405716933,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.3700019290198029,
+  "P_MAE": 0.39920621974690074,
+  "U_MAE": 0.3641603467903743,
+  "arm": "Fixed-anchor training",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.3582696310865714,
+   "P": 0.2899462281828207,
+   "U": 0.28844562730863554
+  },
+  "mean_gap": 0.0,
+  "origins": 220,
+  "seeds": 3,
+  "stratum": "b2",
+  "upper_vs_free": -0.028405225526134885,
+  "upper_vs_post": -0.02029846345298461,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.5321788713691915,
+  "P_MAE": 0.500735863279038,
+  "U_MAE": 0.4774305689209632,
+  "arm": "Previous same quarter",
+  "encoder": "gru",
+  "max_change": null,
+  "mean_gap": 3.326631899240469e-15,
+  "origins": 220,
+  "seeds": 1,
+  "stratum": "b2",
+  "upper_vs_free": null,
+  "upper_vs_post": null,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.39186104743556016,
+  "P_MAE": 0.4021817492418229,
+  "U_MAE": 0.3858588103272927,
+  "arm": "SARIMA regression",
+  "encoder": "gru",
+  "max_change": null,
+  "mean_gap": 0.14006460985321015,
+  "origins": 220,
+  "seeds": 1,
+  "stratum": "b2",
+  "upper_vs_free": null,
+  "upper_vs_post": null,
+  "violation_share": 0.9886363636363638
+ },
+ {
+  "E_MAE": 0.3598585168117617,
+  "P_MAE": 0.39920621974690074,
+  "U_MAE": 0.3647180896877325,
+  "arm": "Observable OLS",
+  "encoder": "gru",
+  "max_change": null,
+  "mean_gap": 0.04324657906755092,
+  "origins": 220,
+  "seeds": 1,
+  "stratum": "b2",
+  "upper_vs_free": null,
+  "upper_vs_post": null,
+  "violation_share": 0.9699675324675323
+ },
+ {
+  "E_MAE": 0.3449550307736982,
+  "P_MAE": 0.353981002995533,
+  "U_MAE": 0.44990987345351546,
+  "arm": "Free",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.0,
+   "P": 0.0,
+   "U": 0.0
+  },
+  "mean_gap": 0.11037035229103244,
+  "origins": 59,
+  "seeds": 3,
+  "stratum": "later",
+  "upper_vs_free": null,
+  "upper_vs_post": 0.01100126867121178,
+  "violation_share": 0.9929302422723475
+ },
+ {
+  "E_MAE": 0.3534558825253869,
+  "P_MAE": 0.34466767154521244,
+  "U_MAE": 0.43890860478230365,
+  "arm": "Nonlinear post",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.18446635342029793,
+   "P": 0.17395404435859518,
+   "U": 0.11610715197770993
+  },
+  "mean_gap": 0.0,
+  "origins": 59,
+  "seeds": 3,
+  "stratum": "later",
+  "upper_vs_free": -0.01100126867121178,
+  "upper_vs_post": null,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.35650665469047693,
+  "P_MAE": 0.3430616963043189,
+  "U_MAE": 0.44990987345351546,
+  "arm": "Immutable U",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.2222747363819053,
+   "P": 0.20599466284014767,
+   "U": 0.0
+  },
+  "mean_gap": 0.0,
+  "origins": 59,
+  "seeds": 3,
+  "stratum": "later",
+  "upper_vs_free": 0.0,
+  "upper_vs_post": 0.01100126867121178,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.3752063200753804,
+  "P_MAE": 0.3555251580286531,
+  "U_MAE": 0.43614345074826516,
+  "arm": "Exact training",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.48776523959661944,
+   "P": 0.23431839910841745,
+   "U": 0.22550720391724433
+  },
+  "mean_gap": 0.0,
+  "origins": 59,
+  "seeds": 3,
+  "stratum": "later",
+  "upper_vs_free": -0.013766422705250247,
+  "upper_vs_post": -0.0027651540340384675,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.3499999599273839,
+  "P_MAE": 0.3410277114657836,
+  "U_MAE": 0.4281783732603181,
+  "arm": "Fixed-U training",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.20016901647177576,
+   "P": 0.19909845649158342,
+   "U": 0.18598549556209143
+  },
+  "mean_gap": 0.0,
+  "origins": 59,
+  "seeds": 3,
+  "stratum": "later",
+  "upper_vs_free": -0.021731500193197344,
+  "upper_vs_post": -0.010730231521985564,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.37329634233314946,
+  "P_MAE": 0.353981002995533,
+  "U_MAE": 0.44990987345351546,
+  "arm": "Decoder only",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.41267116660016967,
+   "P": 0.0,
+   "U": 0.0
+  },
+  "mean_gap": 0.0,
+  "origins": 59,
+  "seeds": 3,
+  "stratum": "later",
+  "upper_vs_free": 0.0,
+  "upper_vs_post": 0.01100126867121178,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.3498152653190687,
+  "P_MAE": 0.3489144861246605,
+  "U_MAE": 0.40282423547952523,
+  "arm": "Published v4",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.32376950622162326,
+   "P": 0.290147305870299,
+   "U": 0.3209037107459167
+  },
+  "mean_gap": 0.0,
+  "origins": 59,
+  "seeds": 3,
+  "stratum": "later",
+  "upper_vs_free": -0.047085637973990214,
+  "upper_vs_post": -0.03608436930277844,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.33884165087700796,
+  "P_MAE": 0.3489144861246605,
+  "U_MAE": 0.40282423547952523,
+  "arm": "Unclosed v4",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.23382358503778278,
+   "P": 0.290147305870299,
+   "U": 0.3209037107459167
+  },
+  "mean_gap": 0.038084997519219316,
+  "origins": 59,
+  "seeds": 3,
+  "stratum": "later",
+  "upper_vs_free": -0.047085637973990214,
+  "upper_vs_post": -0.03608436930277844,
+  "violation_share": 0.9772869674185464
+ },
+ {
+  "E_MAE": 0.34285198103609926,
+  "P_MAE": 0.3425991337404995,
+  "U_MAE": 0.40150605725826677,
+  "arm": "v4 post",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.26105178285550323,
+   "P": 0.28388160396852413,
+   "U": 0.3187626441536091
+  },
+  "mean_gap": 0.0,
+  "origins": 59,
+  "seeds": 3,
+  "stratum": "later",
+  "upper_vs_free": -0.04840381619524866,
+  "upper_vs_post": -0.03740254752403688,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.3493254074525764,
+  "P_MAE": 0.3489144861246605,
+  "U_MAE": 0.40553878074051813,
+  "arm": "Fixed-anchor training",
+  "encoder": "gru",
+  "max_change": {
+   "E": 0.32376950622162326,
+   "P": 0.290147305870299,
+   "U": 0.29745852029167175
+  },
+  "mean_gap": 0.0,
+  "origins": 59,
+  "seeds": 3,
+  "stratum": "later",
+  "upper_vs_free": -0.04437109271299733,
+  "upper_vs_post": -0.03336982404178555,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.4483996339485164,
+  "P_MAE": 0.4692522676194116,
+  "U_MAE": 0.436124390570948,
+  "arm": "Previous same quarter",
+  "encoder": "gru",
+  "max_change": null,
+  "mean_gap": 3.9827790188658245e-15,
+  "origins": 59,
+  "seeds": 1,
+  "stratum": "later",
+  "upper_vs_free": null,
+  "upper_vs_post": null,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.41251464858023995,
+  "P_MAE": 0.3716084966975872,
+  "U_MAE": 0.40728545172507546,
+  "arm": "SARIMA regression",
+  "encoder": "gru",
+  "max_change": null,
+  "mean_gap": 0.12471416758827669,
+  "origins": 59,
+  "seeds": 1,
+  "stratum": "later",
+  "upper_vs_free": null,
+  "upper_vs_post": null,
+  "violation_share": 0.9987468671679198
+ },
+ {
+  "E_MAE": 0.33884165087700796,
+  "P_MAE": 0.3489144861246605,
+  "U_MAE": 0.4064629363568267,
+  "arm": "Observable OLS",
+  "encoder": "gru",
+  "max_change": null,
+  "mean_gap": 0.035970279708795856,
+  "origins": 59,
+  "seeds": 1,
+  "stratum": "later",
+  "upper_vs_free": null,
+  "upper_vs_post": null,
+  "violation_share": 0.9793233082706766
+ },
+ {
+  "E_MAE": 0.3661976755519824,
+  "P_MAE": 0.4104099721314518,
+  "U_MAE": 0.3697153509086048,
+  "arm": "Free",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.0,
+   "P": 0.0,
+   "U": 0.0
+  },
+  "mean_gap": 0.10684258413092303,
+  "origins": 240,
+  "seeds": 3,
+  "stratum": "primary",
+  "upper_vs_free": null,
+  "upper_vs_post": -0.0010960339405792865,
+  "violation_share": 0.9903769841269842
+ },
+ {
+  "E_MAE": 0.36582396168461684,
+  "P_MAE": 0.4020784701042746,
+  "U_MAE": 0.3719123109410882,
+  "arm": "Nonlinear post",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.2500686416898219,
+   "P": 0.2385670790374661,
+   "U": 0.14454618827195453
+  },
+  "mean_gap": 0.0,
+  "origins": 240,
+  "seeds": 3,
+  "stratum": "primary",
+  "upper_vs_free": 0.0033853152348862258,
+  "upper_vs_post": null,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.3663523990708893,
+  "P_MAE": 0.40067695831141975,
+  "U_MAE": 0.3697153509086048,
+  "arm": "Immutable U",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.2935662694369938,
+   "P": 0.2804884321760994,
+   "U": 0.0
+  },
+  "mean_gap": 0.0,
+  "origins": 240,
+  "seeds": 3,
+  "stratum": "primary",
+  "upper_vs_free": 0.0,
+  "upper_vs_post": -0.0010960339405792865,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.37607462092871113,
+  "P_MAE": 0.41048635221656143,
+  "U_MAE": 0.361642623993868,
+  "arm": "Exact training",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.7637948786665234,
+   "P": 0.5496079211952889,
+   "U": 0.355249322932627
+  },
+  "mean_gap": 0.0,
+  "origins": 240,
+  "seeds": 3,
+  "stratum": "primary",
+  "upper_vs_free": -0.006677685175420089,
+  "upper_vs_post": -0.00792911642463314,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.3650142334705612,
+  "P_MAE": 0.40187562864354937,
+  "U_MAE": 0.370135324760175,
+  "arm": "Fixed-U training",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.3230089873616464,
+   "P": 0.2549411880518875,
+   "U": 0.21424989179947396
+  },
+  "mean_gap": 0.0,
+  "origins": 240,
+  "seeds": 3,
+  "stratum": "primary",
+  "upper_vs_free": 0.00110804135427503,
+  "upper_vs_post": -0.0004625207663483768,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.37300162705480816,
+  "P_MAE": 0.4104099721314518,
+  "U_MAE": 0.3697153509086048,
+  "arm": "Decoder only",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.56155945794427,
+   "P": 0.0,
+   "U": 0.0
+  },
+  "mean_gap": 0.0,
+  "origins": 240,
+  "seeds": 3,
+  "stratum": "primary",
+  "upper_vs_free": 0.0,
+  "upper_vs_post": -0.0010960339405792865,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.37401773990775905,
+  "P_MAE": 0.4045277628464474,
+  "U_MAE": 0.3585979274391051,
+  "arm": "Published v4",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.50917762095645,
+   "P": 0.42300316600963583,
+   "U": 0.2777482744938986
+  },
+  "mean_gap": 0.0,
+  "origins": 240,
+  "seeds": 3,
+  "stratum": "primary",
+  "upper_vs_free": -0.007865263029606977,
+  "upper_vs_post": -0.01027027106241003,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.36438522960048275,
+  "P_MAE": 0.4045277628464474,
+  "U_MAE": 0.3585979274391051,
+  "arm": "Unclosed v4",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.3137457072918366,
+   "P": 0.42300316600963583,
+   "U": 0.2777482744938986
+  },
+  "mean_gap": 0.0446798697355039,
+  "origins": 240,
+  "seeds": 3,
+  "stratum": "primary",
+  "upper_vs_free": -0.007865263029606977,
+  "upper_vs_post": -0.01027027106241003,
+  "violation_share": 0.9696428571428571
+ },
+ {
+  "E_MAE": 0.3675228451899533,
+  "P_MAE": 0.40199947391221674,
+  "U_MAE": 0.35631005498159296,
+  "arm": "v4 post",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.3457197106264118,
+   "P": 0.4417914605422837,
+   "U": 0.2808888534857985
+  },
+  "mean_gap": 0.0,
+  "origins": 240,
+  "seeds": 3,
+  "stratum": "primary",
+  "upper_vs_free": -0.009794021050137238,
+  "upper_vs_post": -0.012354858162791176,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.3730885628047784,
+  "P_MAE": 0.4045277628464474,
+  "U_MAE": 0.3596336796341572,
+  "arm": "Fixed-anchor training",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.4938363714834537,
+   "P": 0.42300316600963583,
+   "U": 0.2777482744938986
+  },
+  "mean_gap": 0.0,
+  "origins": 240,
+  "seeds": 3,
+  "stratum": "primary",
+  "upper_vs_free": -0.007394808703331158,
+  "upper_vs_post": -0.010095939714118147,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.5530895150784033,
+  "P_MAE": 0.5185102544048167,
+  "U_MAE": 0.4817724315535221,
+  "arm": "Previous same quarter",
+  "encoder": "attention",
+  "max_change": null,
+  "mean_gap": 3.286260152890464e-15,
+  "origins": 240,
+  "seeds": 1,
+  "stratum": "primary",
+  "upper_vs_free": null,
+  "upper_vs_post": null,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.36438522960048275,
+  "P_MAE": 0.4045277628464474,
+  "U_MAE": 0.3612608593139768,
+  "arm": "Observable OLS",
+  "encoder": "attention",
+  "max_change": null,
+  "mean_gap": 0.04283081275436734,
+  "origins": 240,
+  "seeds": 1,
+  "stratum": "primary",
+  "upper_vs_free": null,
+  "upper_vs_post": null,
+  "violation_share": 0.9681547619047618
+ },
+ {
+  "E_MAE": 0.36422674157829443,
+  "P_MAE": 0.4053503143068133,
+  "U_MAE": 0.373861018417867,
+  "arm": "Free",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.0,
+   "P": 0.0,
+   "U": 0.0
+  },
+  "mean_gap": 0.10611362431795306,
+  "origins": 220,
+  "seeds": 3,
+  "stratum": "b2",
+  "upper_vs_free": null,
+  "upper_vs_post": 0.000770624835908471,
+  "violation_share": 0.9902056277056276
+ },
+ {
+  "E_MAE": 0.36346669888213123,
+  "P_MAE": 0.39693128232924396,
+  "U_MAE": 0.3750679222370787,
+  "arm": "Nonlinear post",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.2500686416898219,
+   "P": 0.2385670790374661,
+   "U": 0.14454618827195453
+  },
+  "mean_gap": 0.0,
+  "origins": 220,
+  "seeds": 3,
+  "stratum": "b2",
+  "upper_vs_free": 0.003234846356802798,
+  "upper_vs_post": null,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.36387809691587497,
+  "P_MAE": 0.3955554085931494,
+  "U_MAE": 0.373861018417867,
+  "arm": "Immutable U",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.2935662694369938,
+   "P": 0.2804884321760994,
+   "U": 0.0
+  },
+  "mean_gap": 0.0,
+  "origins": 220,
+  "seeds": 3,
+  "stratum": "b2",
+  "upper_vs_free": 0.0,
+  "upper_vs_post": 0.000770624835908471,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.3744071012142276,
+  "P_MAE": 0.40626973021700225,
+  "U_MAE": 0.36553853369923117,
+  "arm": "Exact training",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.7637948786665234,
+   "P": 0.5496079211952889,
+   "U": 0.355249322932627
+  },
+  "mean_gap": 0.0,
+  "origins": 220,
+  "seeds": 3,
+  "stratum": "b2",
+  "upper_vs_free": -0.005748027344153668,
+  "upper_vs_post": -0.005902306384061185,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.36207516084733915,
+  "P_MAE": 0.39618545944986255,
+  "U_MAE": 0.37492568975847,
+  "arm": "Fixed-U training",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.29666227555993885,
+   "P": 0.2549411880518875,
+   "U": 0.21424989179947396
+  },
+  "mean_gap": 0.0,
+  "origins": 220,
+  "seeds": 3,
+  "stratum": "b2",
+  "upper_vs_free": 0.002907696348421418,
+  "upper_vs_post": 0.0026302757775441806,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.37028502225631904,
+  "P_MAE": 0.4053503143068133,
+  "U_MAE": 0.373861018417867,
+  "arm": "Decoder only",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.56155945794427,
+   "P": 0.0,
+   "U": 0.0
+  },
+  "mean_gap": 0.0,
+  "origins": 220,
+  "seeds": 3,
+  "stratum": "b2",
+  "upper_vs_free": 0.0,
+  "upper_vs_post": 0.000770624835908471,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.37040792201308714,
+  "P_MAE": 0.39920621974690074,
+  "U_MAE": 0.3627683419066117,
+  "arm": "Published v4",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.4321316513310762,
+   "P": 0.42300316600963583,
+   "U": 0.2777482744938986
+  },
+  "mean_gap": 0.0,
+  "origins": 220,
+  "seeds": 3,
+  "stratum": "b2",
+  "upper_vs_free": -0.008018762661008266,
+  "upper_vs_post": -0.009475420642805888,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.3598585168117617,
+  "P_MAE": 0.39920621974690074,
+  "U_MAE": 0.3627683419066117,
+  "arm": "Unclosed v4",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.3130114096407084,
+   "P": 0.42300316600963583,
+   "U": 0.2777482744938986
+  },
+  "mean_gap": 0.04463075483129097,
+  "origins": 220,
+  "seeds": 3,
+  "stratum": "b2",
+  "upper_vs_free": -0.008018762661008266,
+  "upper_vs_post": -0.009475420642805888,
+  "violation_share": 0.9717532467532468
+ },
+ {
+  "E_MAE": 0.36334407877286645,
+  "P_MAE": 0.3965942674243628,
+  "U_MAE": 0.35942261857805974,
+  "arm": "v4 post",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.3457197106264118,
+   "P": 0.4417914605422837,
+   "U": 0.2808888534857985
+  },
+  "mean_gap": 0.0,
+  "origins": 220,
+  "seeds": 3,
+  "stratum": "b2",
+  "upper_vs_free": -0.010498827246853266,
+  "upper_vs_post": -0.012537272740515339,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.3696326785101421,
+  "P_MAE": 0.39920621974690074,
+  "U_MAE": 0.36334167284525926,
+  "arm": "Fixed-anchor training",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.41285687710106345,
+   "P": 0.42300316600963583,
+   "U": 0.2777482744938986
+  },
+  "mean_gap": 0.0,
+  "origins": 220,
+  "seeds": 3,
+  "stratum": "b2",
+  "upper_vs_free": -0.007986094994963914,
+  "upper_vs_post": -0.009441293029567858,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.5321788713691915,
+  "P_MAE": 0.500735863279038,
+  "U_MAE": 0.4774305689209632,
+  "arm": "Previous same quarter",
+  "encoder": "attention",
+  "max_change": null,
+  "mean_gap": 3.326631899240469e-15,
+  "origins": 220,
+  "seeds": 1,
+  "stratum": "b2",
+  "upper_vs_free": null,
+  "upper_vs_post": null,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.39186104743556016,
+  "P_MAE": 0.4021817492418229,
+  "U_MAE": 0.3858588103272927,
+  "arm": "SARIMA regression",
+  "encoder": "attention",
+  "max_change": null,
+  "mean_gap": 0.14006460985321015,
+  "origins": 220,
+  "seeds": 1,
+  "stratum": "b2",
+  "upper_vs_free": null,
+  "upper_vs_post": null,
+  "violation_share": 0.9886363636363638
+ },
+ {
+  "E_MAE": 0.3598585168117617,
+  "P_MAE": 0.39920621974690074,
+  "U_MAE": 0.3647180896877325,
+  "arm": "Observable OLS",
+  "encoder": "attention",
+  "max_change": null,
+  "mean_gap": 0.04324657906755092,
+  "origins": 220,
+  "seeds": 1,
+  "stratum": "b2",
+  "upper_vs_free": null,
+  "upper_vs_post": null,
+  "violation_share": 0.9699675324675323
+ },
+ {
+  "E_MAE": 0.3462247639393665,
+  "P_MAE": 0.35503552329250354,
+  "U_MAE": 0.41406499667784685,
+  "arm": "Free",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.0,
+   "P": 0.0,
+   "U": 0.0
+  },
+  "mean_gap": 0.09365463584230771,
+  "origins": 59,
+  "seeds": 3,
+  "stratum": "later",
+  "upper_vs_free": null,
+  "upper_vs_post": -0.006536981594664426,
+  "violation_share": 0.9843567251461988
+ },
+ {
+  "E_MAE": 0.34637444070451834,
+  "P_MAE": 0.3464635359951882,
+  "U_MAE": 0.4206019782725113,
+  "arm": "Nonlinear post",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.20292823296302487,
+   "P": 0.19145018075849407,
+   "U": 0.1164644829034609
+  },
+  "mean_gap": 0.0,
+  "origins": 59,
+  "seeds": 3,
+  "stratum": "later",
+  "upper_vs_free": 0.006536981594664426,
+  "upper_vs_post": null,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.3468800139121817,
+  "P_MAE": 0.3447751098355259,
+  "U_MAE": 0.41406499667784685,
+  "arm": "Immutable U",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.2381334946371112,
+   "P": 0.22494149894249915,
+   "U": 0.0
+  },
+  "mean_gap": 0.0,
+  "origins": 59,
+  "seeds": 3,
+  "stratum": "later",
+  "upper_vs_free": 0.0,
+  "upper_vs_post": -0.006536981594664426,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.36157556428804555,
+  "P_MAE": 0.36348306918331685,
+  "U_MAE": 0.4034708793797221,
+  "arm": "Exact training",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.7100607635810974,
+   "P": 0.5012508116495269,
+   "U": 0.37282604277364495
+  },
+  "mean_gap": 0.0,
+  "origins": 59,
+  "seeds": 3,
+  "stratum": "later",
+  "upper_vs_free": -0.010594117298124761,
+  "upper_vs_post": -0.017131098892789187,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.34580022620667444,
+  "P_MAE": 0.3465265880395367,
+  "U_MAE": 0.41698517561046494,
+  "arm": "Fixed-U training",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.28698970371242183,
+   "P": 0.23358132928316877,
+   "U": 0.1793954455091047
+  },
+  "mean_gap": 0.0,
+  "origins": 59,
+  "seeds": 3,
+  "stratum": "later",
+  "upper_vs_free": 0.0029201789326180707,
+  "upper_vs_post": -0.0036168026620463554,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.35239289825610126,
+  "P_MAE": 0.35503552329250354,
+  "U_MAE": 0.41406499667784685,
+  "arm": "Decoder only",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.45061380121305916,
+   "P": 0.0,
+   "U": 0.0
+  },
+  "mean_gap": 0.0,
+  "origins": 59,
+  "seeds": 3,
+  "stratum": "later",
+  "upper_vs_free": 0.0,
+  "upper_vs_post": -0.006536981594664426,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.34984375628008674,
+  "P_MAE": 0.3489144861246605,
+  "U_MAE": 0.4032721002939366,
+  "arm": "Published v4",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.44330245256534795,
+   "P": 0.4112577594266895,
+   "U": 0.29153387940282904
+  },
+  "mean_gap": 0.0,
+  "origins": 59,
+  "seeds": 3,
+  "stratum": "later",
+  "upper_vs_free": -0.010792896383910197,
+  "upper_vs_post": -0.01732987797857462,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.33884165087700796,
+  "P_MAE": 0.3489144861246605,
+  "U_MAE": 0.4032721002939366,
+  "arm": "Unclosed v4",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.3100739921304907,
+   "P": 0.4112577594266895,
+   "U": 0.29153387940282904
+  },
+  "mean_gap": 0.039395345504791686,
+  "origins": 59,
+  "seeds": 3,
+  "stratum": "later",
+  "upper_vs_free": -0.010792896383910197,
+  "upper_vs_post": -0.01732987797857462,
+  "violation_share": 0.9790831244778614
+ },
+ {
+  "E_MAE": 0.34279152842150123,
+  "P_MAE": 0.34242113904791704,
+  "U_MAE": 0.40163834154428407,
+  "arm": "v4 post",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.31492684602410037,
+   "P": 0.40838178371602396,
+   "U": 0.2960291331695135
+  },
+  "mean_gap": 0.0,
+  "origins": 59,
+  "seeds": 3,
+  "stratum": "later",
+  "upper_vs_free": -0.01242665513356278,
+  "upper_vs_post": -0.018963636728227207,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.35040179747264605,
+  "P_MAE": 0.3489144861246605,
+  "U_MAE": 0.4044506430397197,
+  "arm": "Fixed-anchor training",
+  "encoder": "attention",
+  "max_change": {
+   "E": 0.4278829644015474,
+   "P": 0.4112577594266895,
+   "U": 0.29153387940282904
+  },
+  "mean_gap": 0.0,
+  "origins": 59,
+  "seeds": 3,
+  "stratum": "later",
+  "upper_vs_free": -0.00961435363812709,
+  "upper_vs_post": -0.016151335232791515,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.4483996339485164,
+  "P_MAE": 0.4692522676194116,
+  "U_MAE": 0.436124390570948,
+  "arm": "Previous same quarter",
+  "encoder": "attention",
+  "max_change": null,
+  "mean_gap": 3.9827790188658245e-15,
+  "origins": 59,
+  "seeds": 1,
+  "stratum": "later",
+  "upper_vs_free": null,
+  "upper_vs_post": null,
+  "violation_share": 0.0
+ },
+ {
+  "E_MAE": 0.41251464858023995,
+  "P_MAE": 0.3716084966975872,
+  "U_MAE": 0.40728545172507546,
+  "arm": "SARIMA regression",
+  "encoder": "attention",
+  "max_change": null,
+  "mean_gap": 0.12471416758827669,
+  "origins": 59,
+  "seeds": 1,
+  "stratum": "later",
+  "upper_vs_free": null,
+  "upper_vs_post": null,
+  "violation_share": 0.9987468671679198
+ },
+ {
+  "E_MAE": 0.33884165087700796,
+  "P_MAE": 0.3489144861246605,
+  "U_MAE": 0.4064629363568267,
+  "arm": "Observable OLS",
+  "encoder": "attention",
+  "max_change": null,
+  "mean_gap": 0.035970279708795856,
+  "origins": 59,
+  "seeds": 1,
+  "stratum": "later",
+  "upper_vs_free": null,
+  "upper_vs_post": null,
+  "violation_share": 0.9793233082706766
+ }
+]
