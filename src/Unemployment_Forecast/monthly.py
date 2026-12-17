@@ -187,8 +187,12 @@ class Additive(nn.Module):
         return t.stack([p, a * p, u], 1), terms
 
 
-def fit(train, val, blind, seed, arm, epochs=SETTINGS["epochs"]):
-    """Full-batch AdamW; the validation triplet MSE selects the earliest best epoch."""
+def fit(train, val, blind, seed, arm, epochs=SETTINGS["epochs"], keep=None):
+    """Full-batch AdamW; the validation triplet MSE selects the earliest best epoch.
+
+    `keep`, when a list, receives the selected model so its weights can be
+    stored; it does not change the fit.
+    """
     if arm not in ARMS:
         raise ValueError(f"arm must be one of {ARMS}")
     with t.random.fork_rng(devices=[]):
@@ -215,33 +219,59 @@ def fit(train, val, blind, seed, arm, epochs=SETTINGS["epochs"]):
             best, chosen, state = value, epoch, deepcopy(model.state_dict())
     log[chosen - 1]["selected"] = True
     model.load_state_dict(state)
+    if keep is not None:
+        keep.append(model)
     with t.no_grad():
         out, terms = model(t.as_tensor(blind["x"], dtype=t.float64), t.as_tensor(blind["b"], dtype=t.float64), arm)
     return out.numpy(), terms.numpy(), log
 
 
-def run(z, context, seeds=SETTINGS["seeds"], epochs=SETTINGS["epochs"]):
+def _references(preds, split):
+    preds["regression"] = [split["raw"]]
+    preds["protected"] = [split["b"]]
+    preds["prior_year"] = [split["seasonal"]]
+
+
+def run(z, context, seeds=SETTINGS["seeds"], epochs=SETTINGS["epochs"], development=False, models=None):
     """All E9 forecasts from the same fitted free network, plus the references.
 
     Returns forecasts [methods -> list per seed of (n, 3)], per-epoch logs and the
     ordered test months. Post-processing is applied to the stored free forecast.
+    `development=True` also returns the same fitted networks' forecasts on the
+    training and validation months (`development`, `development_months`,
+    `development_y`), for design power; `models`, a list, receives
+    (arm, seed, model) per fit.
     """
     train, val, test = splits(z, context)
     blind = {k: test[k] for k in ("x", "b")}
-    preds = defaultdict(list)
+    preds, dev = defaultdict(list), defaultdict(list)
     logs = []
     for arm in ARMS:
         for seed in seeds:
-            pred, _, log = fit(train, val, blind, seed, arm, epochs)
+            keep = [] if (development or models is not None) else None
+            pred, _, log = fit(train, val, blind, seed, arm, epochs, keep=keep)
             logs.extend(dict(arm=arm, seed=seed, **row) for row in log)
             preds[arm].append(pred)
             if arm == "free":
                 preds["post"].append(reconcile(pred))
                 preds["fixed_free"].append(close(pred, pred[:, 2]))
-    preds["regression"] = [test["raw"]]
-    preds["protected"] = [test["b"]]
-    preds["prior_year"] = [test["seasonal"]]
-    return dict(forecasts=dict(preds), logs=logs, months=test["keys"], y=test["y"], train=train, val=val)
+            if models is not None:
+                models.append((arm, seed, keep[0]))
+            if development:
+                with t.no_grad():
+                    values = [keep[0](t.as_tensor(s["x"], dtype=t.float64), t.as_tensor(s["b"], dtype=t.float64),
+                                      arm)[0].numpy() for s in (train, val)]
+                dev[arm].append(np.concatenate(values))
+                if arm == "free":
+                    dev["post"].append(reconcile(dev[arm][-1]))
+    _references(preds, test)
+    out = dict(forecasts=dict(preds), logs=logs, months=test["keys"], y=test["y"], train=train, val=val)
+    if development:
+        joined = {k: np.concatenate([train[k], val[k]]) for k in ("raw", "b", "seasonal", "y")}
+        _references(dev, joined)
+        out.update(development=dict(dev), development_months=list(train["keys"]) + list(val["keys"]),
+                   development_y=joined["y"])
+    return out
 
 
 def score(forecasts, y):

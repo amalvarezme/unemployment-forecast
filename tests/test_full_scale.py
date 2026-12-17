@@ -63,3 +63,21 @@ def test_full_product_is_separate_from_the_pilot():
     assert not (REPO / "Unemployment-Forecast/Experimental_AGREED.md").exists()
     with pytest.raises(ValueError):
         steps.output("e10")
+
+
+def test_every_full_step_runs_its_own_module_and_e9_reads_e8(tmp_path, monkeypatch):
+    import Unemployment_Forecast_Full as full
+    from Unemployment_Forecast_Full import steps
+
+    assert full.__steps__["e9"]["reads"] == ["Results/e8"]
+    assert all(full.__steps__[n]["reads"] == [] for n in ("e5", "e6", "e7", "e8"))
+    monkeypatch.setattr(steps, "RESULTS", tmp_path)
+    calls = []
+    for name in ("e5", "e6", "e7", "e8", "e9"):
+        module = __import__(f"Unemployment_Forecast_Full.{name}", fromlist=["run"])
+        monkeypatch.setattr(module, "run", lambda out, scale, name=name, **kw: calls.append((name, out, scale["label"])))
+        steps.compute(name)
+    assert calls == [(n, tmp_path / n, "full") for n in ("e5", "e6", "e7", "e8", "e9")]
+    (tmp_path / "e5").mkdir()
+    (tmp_path / "e5/summary.json").write_text(json.dumps(dict(experiment="E5", scale="full", gate=True)))
+    assert steps.summary()["claim"].startswith("descriptive: retrospective development lane D")

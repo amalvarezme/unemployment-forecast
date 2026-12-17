@@ -23,8 +23,7 @@ REPO = Path(__file__).resolve().parents[2]
 PRODUCT = REPO / "Unemployment-Forecast-Full"
 RESULTS = PRODUCT / "Results"
 SCALE = experiments.FULL
-#: Experiments whose full-run module exists in this package.
-COMPLETED = ("e5", "e6", "e7", "e8")
+CLAIM = "descriptive: retrospective development lane D at the protocol scale; no prospective verdict"
 
 
 def output(name):
@@ -35,16 +34,14 @@ def output(name):
 
 def compute(name, scale=None, **sources):
     """Run one experiment at the protocol scale (or `scale`) and return its summary."""
-    scale = {**SCALE, **(scale or {})}
-    if name not in COMPLETED:   # not yet completed beyond the pilot computation
-        return getattr(experiments, name)(output(name), scale=scale, **sources)
-    return import_module(f"{__package__}.{name}").run(output(name), scale, **sources)
+    output(name)
+    return import_module(f"{__package__}.{name}").run(output(name), {**SCALE, **(scale or {})}, **sources)
 
 
 def summary():
     records = {n: json.loads((output(n) / "summary.json").read_text())
                for n in benchmark.EXPERIMENTS if (output(n) / "summary.json").is_file()}
-    return benchmark.reduce(records)
+    return benchmark.reduce(records, claim=CLAIM)
 
 
 def e5():

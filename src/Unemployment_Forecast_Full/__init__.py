@@ -31,7 +31,8 @@ __implementation__ = {
 __levels__ = ["full"]
 
 # One computing-and-reporting notebook per experiment, each placed locally (operator
-# decision, 2026-12-17: "Todo local"). Every step reads only the frozen workspace inputs.
+# decision, 2026-12-17: "Todo local"). Every step reads the frozen workspace inputs; E9 also
+# reads E8's family-J inputs, because family J spans both experiments (v04 Inference).
 __steps__ = {
     "e5": {"module": "Unemployment_Forecast_Full.steps", "function": "e5", "advances": 1, "reads": [],
            "produces": ["Results/e5", "Notebooks/e5.ipynb"], "placement": "local"},
@@ -41,7 +42,7 @@ __steps__ = {
            "produces": ["Results/e7", "Notebooks/e7.ipynb"], "placement": "local"},
     "e8": {"module": "Unemployment_Forecast_Full.steps", "function": "e8", "advances": 4, "reads": [],
            "produces": ["Results/e8", "Notebooks/e8.ipynb"], "placement": "local"},
-    "e9": {"module": "Unemployment_Forecast_Full.steps", "function": "e9", "advances": 5, "reads": [],
+    "e9": {"module": "Unemployment_Forecast_Full.steps", "function": "e9", "advances": 5, "reads": ["Results/e8"],
            "produces": ["Results/e9", "Notebooks/e9.ipynb"], "placement": "local"},
 }
 
