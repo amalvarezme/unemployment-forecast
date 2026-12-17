@@ -153,3 +153,50 @@ def test_e9_draws_one_labelled_example_per_distinct_month(tmp_path, same_month):
         label = ax.get_xlabel()
         assert ("First evaluation origin" in label) == (item["key"] == "first_origin")
         assert ("First eligible post-break origin" in label) == (same_month or item["key"] == "first_post_break_origin")
+
+
+def _render(results, item):
+    pytest.importorskip("matplotlib")
+    from matplotlib.figure import Figure
+    from Unemployment_Forecast_Benchmark import ps_figures
+
+    fig = Figure()
+    figures._draw(fig.subplots(), item, results, ps_figures)
+    return fig.axes
+
+
+def test_linked_forecast_panels_use_paired_seeds_history_controls_and_targets(results):
+    items = {item["figure"]: item for item in figures.plan(results)}
+    for name in ("e7-pair-forecast-gru", "e8-window-forecast-gru"):
+        axes = _render(results, items[name])
+        labels = [line.get_label() for ax in axes for line in ax.lines]
+        assert {"801", "802", "Seed range", "Target"} <= set(labels)
+        assert axes[0].get_ylabel() == "History (%)"
+        ticks = [tick.get_text() for ax in axes for tick in ax.get_yticklabels()]
+        assert "Observable OLS" in ticks
+        if name.startswith("e7"):
+            assert {"Proposed", "Predecessor"} <= set(ticks)
+            assert {"Partial U (%)", "Complete U (%)"} <= {ax.get_xlabel() for ax in axes}
+        else:
+            assert {"Free", "Published v4", "Exact training", "Previous same quarter"} <= set(ticks)
+    assert any("Cycle" in ax.get_xlabel() for ax in _render(results, items["e7-pair-gru"]))
+
+
+def test_national_triplet_uses_seed_paths_not_a_mean_and_pairs_projection_displacements(tmp_path):
+    source = tmp_path / "e9/illustrative/origins.json"
+    source.parent.mkdir(parents=True)
+    # Synthetic renderer fixture: deliberately different seed forecasts; no invented national observations.
+    paths = {"Free network": [dict(seed=801, triplet=[60, 51, 9]), dict(seed=802, triplet=[63, 53, 12])],
+             "Reconciled forecast": [dict(seed=802, triplet=[62, 54, 11]), dict(seed=801, triplet=[61, 52, 10])]}
+    row = dict(month="test", history=[dict(rates=[60, 54, 10])], reference=[60, 54, 10],
+               forecasts={"Regression": [59, 55, 11], "Free network": [61.5, 52, 10.5]}, seed_forecasts=paths)
+    source.write_text(json.dumps(dict(first_origin=row, first_post_break_origin=row)))
+    item, = figures.plan(tmp_path)
+    axes = _render(tmp_path, item)
+    labels = {a.get_xlabel(): a for a in axes}
+    for rate in "PEU":
+        assert f"{rate} (%)" in labels
+    plotted = {line.get_label(): line.get_xdata() for line in labels["U (%)"].lines}
+    assert 9 in plotted["801"] and 12 in plotted["802"]
+    delta = {line.get_label(): line.get_xdata() for line in labels["ΔU (pp)"].lines}
+    assert 1 in delta["801"] and -1 in delta["802"]

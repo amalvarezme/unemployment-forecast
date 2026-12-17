@@ -106,3 +106,19 @@ def test_doubled_block_at_or_beyond_the_calendar_is_undefined_with_its_reason():
     assert national["block"] == 24 and national["n"] == 24 and "24" in national["reason"]
     linked = rows["J1-GRU-MAE-U-vs-free-doubled-block"]
     assert linked["block"] == 8 and linked["verdict"] == "descriptive" and linked["p_value"] is not None
+
+
+def test_structural_selection_mae_is_not_validation_of_loss_or_its_terms():
+    logs = [dict(model=name, seed=seed, epoch=1, loss=3., loss_point=1., loss_endpoint=2., val_loss=.7)
+            for name in ("v4-gru", "v3-primary-attention", "fixed-anchor-gru") for seed in (801, 802)]
+    rows = significance.loss_trajectory(logs, ("loss", "loss_point", "loss_endpoint"))
+    assert len(rows) == 9 and all(r["validation_mean"] is None and r["validation_sd"] is None for r in rows)
+
+
+def test_missing_validation_channel_never_borrows_the_aggregate():
+    logs = [dict(model="free-gru", epoch=1, seed=s, loss_data=5., loss_P=4., loss_E=9.,
+                 val_loss=3., val_loss_P=p) for s, p in ((801, 2.), (802, 4.))]
+    rows = {r["component"]: r for r in significance.loss_trajectory(logs, ("loss_data", "loss_P", "loss_E"))}
+    assert rows["loss_data"]["validation_mean"] == 3.
+    assert rows["loss_P"]["validation_sd"] == np.std([2., 4.], ddof=1)
+    assert rows["loss_E"]["validation_mean"] is None and rows["loss_E"]["validation_sd"] is None

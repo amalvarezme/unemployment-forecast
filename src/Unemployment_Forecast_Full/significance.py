@@ -169,14 +169,20 @@ def loss_trajectory(logs, components, validation="val_loss"):
     table = []
     for (model, epoch), rows in sorted(groups.items()):
         for component in components:
-            key = f"val_{component}" if f"val_{component}" in rows[0] else validation
-            val = np.array([r[key] for r in rows if key in r], dtype=float)
+            # Only the triplet MSE corresponds to the aggregate validation loss. The
+            # structural trial's val_loss is a U MAE checkpoint score, not its objective.
+            key = f"val_{component}"
+            if component == "loss_data" and not any(key in r for r in rows):
+                key = validation
+            elif component == "loss" and "loss_point" in rows[0]:
+                key = None
+            val = np.array([r[key] for r in rows if key and r.get(key) is not None], dtype=float)
             values = np.array([r[component] for r in rows if component in r], dtype=float)
             if not len(values):
                 continue
             table.append(dict(arm=model, epoch=epoch, component=component, training_mean=float(values.mean()),
                               training_sd=float(values.std(ddof=1)) if len(values) > 1 else 0.0,
                               validation_mean=float(val.mean()) if len(val) else None,
-                              validation_sd=float(val.std(ddof=1)) if len(val) > 1 else 0.0,
+                              validation_sd=float(val.std(ddof=1)) if len(val) > 1 else None,
                               selected_checkpoint=sorted(selected[model])))
     return table
