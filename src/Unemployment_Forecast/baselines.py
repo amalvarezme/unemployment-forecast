@@ -41,8 +41,12 @@ V3 = dict(seeds=(801, 802, 803), epochs=24, learning_rate=0.005, row_slack_thous
 
 
 # ---------------------------------------------------------------- v3 comparator
-def inputs(history, visible, quarter=None, slack=1.):
-    """All counts in thousands. No labels, true current margins or latent cells."""
+def inputs(history, visible, quarter=None, slack=1., band=None):
+    """All counts in thousands. No labels, true current margins or latent cells.
+
+    `band` (E, U and fractional total tolerances, `joint.calibrate`) replaces the
+    fixed v3 slack by the same calibrated pre-2015 box the proposed model sees.
+    """
     h, v = t.as_tensor(history), t.as_tensor(visible)
     previous = h[:, -1]
     proxy = previous.sum(1)
@@ -57,6 +61,9 @@ def inputs(history, visible, quarter=None, slack=1.):
     totals = total[:, None] * v.new_tensor([1 - tol, 1 + tol])
     lower, upper = (proxy - delta).clamp_min(0), proxy + delta
     lower[:, 2], upper[:, 2] = 0., totals[:, 1]
+    if band is not None:
+        from .joint import limits
+        lower, upper, totals = (t.as_tensor(x).clone() for x in limits(previous.numpy(), np.asarray(band)))
     lower[complete] = upper[complete] = fixed[complete].sum(2)
     totals[complete] = lower[complete].sum(1, keepdim=True)
     _, _, valid = edge_support(t.zeros_like(v), v, lower, upper, totals)
@@ -153,8 +160,8 @@ def loss(o, y, arm):
     return ((1 - alpha) * observed + alpha * worst).mean()
 
 
-def build(clean, partial, keys, masks, mode, beta=None, slack=1.):
-    """Mask-aware v3 batch; `mode` is mixed, partial, full, none or natural."""
+def build(clean, partial, keys, masks, mode, beta=None, slack=1., band=None):
+    """Mask-aware v3 batch; `mode` is mixed, fit, partial, full, none or natural."""
     h, v, y = releases.examples(clean, partial, keys)
     n = len(keys)
     if mode == "mixed":
@@ -165,7 +172,7 @@ def build(clean, partial, keys, masks, mode, beta=None, slack=1.):
     idx = np.arange(n).repeat(hide.shape[1])
     shown = releases.mask_release(v[idx], hide.reshape(-1, 3, 3))
     expanded = [keys[i] for i in idx]
-    d = inputs(h[idx], shown, [k[1] for k in expanded], slack)
+    d = inputs(h[idx], shown, [k[1] for k in expanded], slack, band)
     if beta is not None:
         d["base"] = anchor(d, beta=beta)
     d.update(keys=expanded, y=y[idx], truth=t.tensor(v[idx]))

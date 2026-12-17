@@ -24,7 +24,7 @@ PRODUCT = REPO / "Unemployment-Forecast-Full"
 RESULTS = PRODUCT / "Results"
 SCALE = experiments.FULL
 #: Experiments whose full-run module exists in this package.
-COMPLETED = ("e5",)
+COMPLETED = ("e5", "e6")
 
 
 def output(name):

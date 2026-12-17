@@ -86,6 +86,30 @@ def _signed_upper(weights, hidden, fixed, mandatory, capacity, mass, lower, uppe
     return np.maximum(0, bottleneck) + np.minimum(0, single)
 
 
+def diagnose(visible, lower, upper, totals) -> dict:
+    """Which condition of Eq. 1's box fails, per release: the reason codes of an incompatible case.
+
+    The same conditions `interval` checks, named; a release is feasible exactly
+    when none of them holds.
+    """
+    visible, lower, upper, totals = (np.asarray(x, dtype=float) for x in (visible, lower, upper, totals))
+    hidden = np.isnan(visible)
+    fixed_rows = np.where(hidden, 0, visible).sum(axis=2)
+    open_rows = hidden.any(axis=2)
+    row_min = np.where(open_rows, np.maximum(fixed_rows, lower), fixed_rows)
+    row_max = np.where(open_rows, upper, fixed_rows)
+    total_lower, total_upper = totals.T
+    return {
+        "reversed_row_bounds": ~(lower <= upper).all(axis=1),
+        "row_floor_above_ceiling": ~_within_roundoff(row_min, upper).all(axis=1),
+        "row_ceiling_below_floor": ~_within_roundoff(lower, row_max).all(axis=1),
+        "nonpositive_total": ~(total_lower > 0),
+        "reversed_total": ~(total_lower <= total_upper),
+        "mass_above_total": ~_within_roundoff(row_min.sum(axis=1), total_upper),
+        "total_above_capacity": ~_within_roundoff(total_lower, row_max.sum(axis=1)),
+    }
+
+
 def interval(visible: np.ndarray, lower: np.ndarray, upper: np.ndarray,
              totals: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Return (sharp lower, sharp upper, feasible) vectors, each shaped [n].

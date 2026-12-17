@@ -123,6 +123,19 @@ def ols_forecasts(clean, keys, period=4, min_length=8):
 
 
 # ------------------------------------------------------------------------------- E6
+def direct_check(n=200, seed=9201):
+    """Closed-form response range (Eq. 5) against the direct midpoint solve on seeded random systems."""
+    rng = np.random.default_rng(seed)
+    system = (t.tensor(rng.normal(size=(n, 2))), t.tensor(rng.normal(size=(n, 2))), t.tensor(rng.normal(size=(n, 2))),
+              t.tensor(rng.uniform(.1, 2, (n, 2))), t.tensor(rng.normal(size=n)), t.tensor(rng.uniform(.2, 2, n)))
+    lo = t.tensor(rng.uniform(-2, 0, n))
+    hi = lo + t.tensor(rng.uniform(.1, 3, n))
+    low, high = cayley.envelope(lo, hi, *system)
+    direct = refinement.direct_range(lo, hi, system)
+    gap = float(max((direct[0] - low).abs().max(), (direct[1] - high).abs().max()))
+    return dict(gap=gap, system=system, lo=lo, hi=hi)
+
+
 def e6(out, source=None, scale=None):
     """Nested disclosure: refinement audit and the direct midpoint solve against the closed form."""
     scale = _scale(scale)
@@ -135,15 +148,7 @@ def e6(out, source=None, scale=None):
         for seed in scale["seeds"]:
             net, chosen = joint.fit(train, val, encoder, "joint", seed, scale["epochs"])
             rows.append(dict(encoder=encoder, seed=seed, selected=chosen, **refinement.audit(net, test)))
-    rng = np.random.default_rng(9201)
-    n = 200
-    system = (t.tensor(rng.normal(size=(n, 2))), t.tensor(rng.normal(size=(n, 2))), t.tensor(rng.normal(size=(n, 2))),
-              t.tensor(rng.uniform(.1, 2, (n, 2))), t.tensor(rng.normal(size=n)), t.tensor(rng.uniform(.2, 2, n)))
-    lo = t.tensor(rng.uniform(-2, 0, n))
-    hi = lo + t.tensor(rng.uniform(.1, 3, n))
-    low, high = cayley.envelope(lo, hi, *system)
-    direct = refinement.direct_range(lo, hi, system)
-    gap = float(max((direct[0] - low).abs().max(), (direct[1] - high).abs().max()))
+    gap = direct_check()["gap"]
     summary = dict(experiment="E6", scale=scale["label"], fits=len(rows), non_nested=sum(r["non_nested"] for r in rows),
                    reversals=sum(r["reversals"] for r in rows), erasures=sum(r["erasures"] for r in rows),
                    strict=sum(r["strict"] for r in rows), inside_retractions=sum(r["inside_retractions"] for r in rows),
