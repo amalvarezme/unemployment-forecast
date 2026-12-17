@@ -1,0 +1,289 @@
+{
+  "schema": 1,
+  "reviewer": "experiments-reviewer",
+  "date": "2026-12-17",
+  "target": "implementations/unemployment-forecast",
+  "branch": "feat/r13-full",
+  "base": "db8699c",
+  "head": "772342e",
+  "protocol": "experiments v04",
+  "proposal": "r13",
+  "status": "open",
+  "summary": {
+    "blockers": 1,
+    "blockers_resolved": 0,
+    "major": 11,
+    "minor": 12,
+    "remote_gpu": "no findings: every step local, torch CPU build, float64 single thread"
+  },
+  "checks": {
+    "pytest": "117 passed in 75.13s",
+    "verify": "structure ok, fidelity ok, report drift (inert conclusion), validation incomplete, admissibility stale"
+  },
+  "findings": [
+    {
+      "id": 1,
+      "dimension": "code-quality",
+      "severity": "blocker",
+      "location": "src/Unemployment_Forecast_Full/e6.py:227",
+      "protocol_quote": "Count any violation of interval nesting, structural-map invariance or either retained strict sign within the verified set.",
+      "evidence": "Gate checks only proposed_non_nested == 0 and strict > 0; refinement.audit's inside_retractions (refinement.py:111) is dropped by the full summary (pilot had it, experiments.py:154).",
+      "effect": "H5 gate can pass while a strict sign flips inside the verified box.",
+      "suggested_change": "Add inside_retractions == 0 (proposed model) to the gate and report table.",
+      "status": "open"
+    },
+    {
+      "id": 2,
+      "dimension": "statistics",
+      "severity": "major",
+      "location": "e7.py:149,107-114,253; experiments.py:112-122",
+      "protocol_quote": "The same observable OLS forecast underlies both, using only the training partition ... / OLS is a separate, training-only anchor.",
+      "evidence": "H6-MAE uses a per-origin rolling OLS (>= 8 quarters): 19 of 240 primary windows missing (all 2023 Q1); E8 calls the training-only d['base'] 'Observable OLS'.",
+      "effect": "Both H6-MAE endpoints test a different comparator on 221 windows vs H6-risk on 240.",
+      "suggested_change": "Settle the reading in /experimental-deliberation; if training-only anchor, use d['base'] on all 240 windows.",
+      "status": "open"
+    },
+    {
+      "id": 3,
+      "dimension": "statistics",
+      "severity": "major",
+      "location": "e8.py:231-232",
+      "protocol_quote": "Reproduce on all 59 later windows / Never substitute OLS for that regression.",
+      "evidence": "SARIMA rows filtered to keys in B2 for every stratum; later stratum SARIMA has 0 origins though all 59 meet the 8-quarter rule.",
+      "effect": "SARIMA control silently disappears from the later stratum.",
+      "suggested_change": "Apply the B2 filter only to the primary stratum.",
+      "status": "open"
+    },
+    {
+      "id": 4,
+      "dimension": "statistics",
+      "severity": "major",
+      "location": "e7.py:295-296; significance.py:79",
+      "protocol_quote": "unexplained missing comparisons make the affected verdict inconclusive / Save the reason for an untestable claim",
+      "evidence": "Every missing H6 comparison gets one generic reason, so the missing-comparison gate can never fire; failed fits (e7.py:167) get a false reason.",
+      "effect": "One inconclusive rule is inert in family H.",
+      "suggested_change": "Record the actual cause; leave unexplained gaps to the gate.",
+      "status": "open"
+    },
+    {
+      "id": 5,
+      "dimension": "statistics",
+      "severity": "major",
+      "location": "evaluation.py:105; e9.py:127; tests/test_e9_full.py:44",
+      "protocol_quote": "Sensitivity uses doubled block length.",
+      "evidence": "National doubled block 24 = n: zero-width interval [-0.0057,-0.0057], p ~ 1e-4; test locks block in (8,24).",
+      "effect": "Descriptive doubled-block J2 rows are degenerate.",
+      "suggested_change": "When block >= n mark the row undefined with a reason.",
+      "status": "open"
+    },
+    {
+      "id": 6,
+      "dimension": "code-quality",
+      "severity": "major",
+      "location": "e6.py:178-180,199,215",
+      "protocol_quote": "Check storage balance including supply, cycle bounds and response bounds; absolute response and storage discrepancies at most 1e-9",
+      "evidence": "storage_error is computed on 200 seeded random systems, not on the fitted networks, yet written into the re-encoded proposed row.",
+      "effect": "Storage column does not measure the trained model.",
+      "suggested_change": "Compute storage residual on each fitted network at the eligible cases' bounds.",
+      "status": "open"
+    },
+    {
+      "id": 7,
+      "dimension": "code-quality",
+      "severity": "major",
+      "location": "refinement.py:44-58",
+      "protocol_quote": "Compare the initial certificate against each admissible single-cell refinement, a fixed row-major sequence, its reverse, and full disclosure.",
+      "evidence": "Only single-cell refinements are audited.",
+      "effect": "Order-dependent nesting violations untested.",
+      "suggested_change": "Add row-major, reverse and full-disclosure sequences to the audit.",
+      "status": "open"
+    },
+    {
+      "id": 8,
+      "dimension": "code-quality",
+      "severity": "major",
+      "location": "e5.py:307-313",
+      "protocol_quote": "never exceed the independent outer box beyond tolerance",
+      "evidence": "outside_outer_box computed (298) but in no gate.",
+      "effect": "A fixture outside the outer box would still pass E5.",
+      "suggested_change": "Add outside_outer_box == 0 to the gates.",
+      "status": "open"
+    },
+    {
+      "id": 9,
+      "dimension": "statistics",
+      "severity": "major",
+      "location": "evaluation.aggregate (no template= caller)",
+      "protocol_quote": "Publish separate equally weighted distinct-template sensitivity results / Report zero and doubled tolerance as sensitivity",
+      "evidence": "Neither sensitivity exists in src/.",
+      "effect": "Two declared sensitivities missing.",
+      "suggested_change": "Add both as descriptive rows on E7 and E8.",
+      "status": "open"
+    },
+    {
+      "id": 10,
+      "dimension": "statistics-illustrative",
+      "severity": "major",
+      "location": "e7.py:365-381; e8.py:327-335",
+      "protocol_quote": "show the first eligible real window and the fixed toy witness with identical masks for each comparator / Use the common published count fixture ...",
+      "evidence": "No fixture witness in E7/E8; pairs.json lacks v3 and OLS; each seed picks its own window.",
+      "effect": "Results open without declared witness and comparators.",
+      "suggested_change": "Record fixture witness and every comparator on one shared window per encoder.",
+      "status": "open"
+    },
+    {
+      "id": 11,
+      "dimension": "statistics-illustrative",
+      "severity": "major",
+      "location": "monthly.py:217; e9.py:190",
+      "protocol_quote": "Inspect projection displacement and loss components.",
+      "evidence": "National fits log only total loss.",
+      "effect": "Loss-component artefact has no raw material.",
+      "suggested_change": "Log P, E and U terms per epoch.",
+      "status": "open"
+    },
+    {
+      "id": 12,
+      "dimension": "statistics-illustrative",
+      "severity": "major",
+      "location": "e9.py:225-226",
+      "protocol_quote": "the first available Colombian origin and first post-break eligible origin",
+      "evidence": "Breaks 2007, 2010, 2022; code picks 2009-01, a training month.",
+      "effect": "Post-break example is in-sample.",
+      "suggested_change": "Settle the reading; never illustrate with a training month.",
+      "status": "open"
+    },
+    {
+      "id": 13,
+      "dimension": "statistics",
+      "severity": "minor",
+      "location": "e6.py:227",
+      "protocol_quote": "at most 1e-9",
+      "evidence": "Threshold 1e-6; measured gap 1.3e-15.",
+      "effect": "Latent.",
+      "suggested_change": "Use 1e-9.",
+      "status": "open"
+    },
+    {
+      "id": 14,
+      "dimension": "statistics",
+      "severity": "minor",
+      "location": "evaluation.py:116",
+      "protocol_quote": "fewer than six complete primary blocks",
+      "evidence": "Partial trailing block counted.",
+      "effect": "Latent (e.g. n = 22).",
+      "suggested_change": "Use n // block.",
+      "status": "open"
+    },
+    {
+      "id": 15,
+      "dimension": "statistics",
+      "severity": "minor",
+      "location": "power.py:133,142",
+      "protocol_quote": "Use the same multiplicity and coverage rules in the power study.",
+      "evidence": "Holm padded with p = 1; coverage checks only half-nonempty dates.",
+      "effect": "Power understated; precision budget biased.",
+      "suggested_change": "Apply the real coverage rules; state padding in power.json.",
+      "status": "open"
+    },
+    {
+      "id": 16,
+      "dimension": "statistics",
+      "severity": "minor",
+      "location": "linked.py:49; monthly.py development=True",
+      "protocol_quote": "Estimate precision from training and validation dates only.",
+      "evidence": "Literal, but those dates are in-sample for the networks.",
+      "effect": "Precision budget optimistic.",
+      "suggested_change": "Label as in-sample in power.json and discussion.",
+      "status": "open"
+    },
+    {
+      "id": 17,
+      "dimension": "statistics",
+      "severity": "minor",
+      "location": "families H and J",
+      "protocol_quote": "fewer than six complete primary blocks ... inconclusive",
+      "evidence": "12 quarterly dates (3 blocks), 24 months (2 blocks).",
+      "effect": "Every confirmatory verdict in D is inconclusive by construction.",
+      "suggested_change": "State it up front in the discussion.",
+      "status": "open"
+    },
+    {
+      "id": 18,
+      "dimension": "code-quality",
+      "severity": "minor",
+      "location": "e8.py:231-233",
+      "protocol_quote": "Never compare this subset against the 240-origin average.",
+      "evidence": "Primary table puts 220-origin SARIMA beside 240-origin arms.",
+      "effect": "Misleading side-by-side.",
+      "suggested_change": "Show SARIMA only in B2 rows.",
+      "status": "open"
+    },
+    {
+      "id": 19,
+      "dimension": "statistics",
+      "severity": "minor",
+      "location": "e9.py:131",
+      "protocol_quote": "paired differences against the best statistical control",
+      "evidence": "'Best' chosen on test-month MAE.",
+      "effect": "Post-hoc selection in a descriptive row.",
+      "suggested_change": "Label the rule or fix 'best' on validation months.",
+      "status": "open"
+    },
+    {
+      "id": 20,
+      "dimension": "code-quality",
+      "severity": "minor",
+      "location": "manifest.py:45,125",
+      "protocol_quote": "compute time and peak memory",
+      "evidence": "ru_maxrss is a process high-water mark.",
+      "effect": "Per-fit peak memory wrong.",
+      "suggested_change": "Rename or measure per fit.",
+      "status": "open"
+    },
+    {
+      "id": 21,
+      "dimension": "optimisation",
+      "severity": "minor",
+      "location": "e6/e7/e8 linked.fit_v4",
+      "protocol_quote": "using the same fits as the next experiment",
+      "evidence": "12 redundant v4 fits, 6 redundant v3 fits; 'same fits' asserted, not shown.",
+      "effect": "Wasted compute.",
+      "suggested_change": "Cache fits or check checkpoint_sha256 equality across manifests.",
+      "status": "open"
+    },
+    {
+      "id": 22,
+      "dimension": "code-quality",
+      "severity": "minor",
+      "location": "figures.py:65-122",
+      "protocol_quote": "Plot the lower envelope and optimizer / before and after each disclosure ... skew ... dissipation",
+      "evidence": "Recorded data not drawn.",
+      "effect": "Figures incomplete.",
+      "suggested_change": "Extend drawers.",
+      "status": "open"
+    },
+    {
+      "id": 23,
+      "dimension": "statistics",
+      "severity": "minor",
+      "location": "releases.bank",
+      "protocol_quote": "(manuscript-facing)",
+      "evidence": "Test masks repeat the 28 training templates.",
+      "effect": "H6 measures robustness to seen mask patterns.",
+      "suggested_change": "State it in protocol and paper.",
+      "status": "open"
+    },
+    {
+      "id": 24,
+      "dimension": "code-quality",
+      "severity": "minor",
+      "location": "pyproject.toml",
+      "protocol_quote": "-",
+      "evidence": "No linter configured.",
+      "effect": "Nothing linted.",
+      "suggested_change": "Optionally add ruff.",
+      "status": "open"
+    }
+  ]
+}
