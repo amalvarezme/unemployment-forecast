@@ -126,3 +126,15 @@ def test_sequences_nest_on_a_fitted_network(source):
     counts = e6.sequences(net, d)
     assert counts["full"]["steps"] == counts["full"]["cases"] > 0
     assert all(c["non_nested"] == 0 and c["cycle_non_nested"] == 0 for c in counts.values())
+
+
+def test_disclosure_plot_keeps_the_selected_cases_own_refinements(source):
+    ctx = linked.setup(source, TINY)
+    d = linked.v4(ctx, "primary")
+    net, _ = joint.fit(linked.v4(ctx, "train"), linked.v4(ctx, "val"), "gru", "joint", 801, 2)
+    refined = e6.refinement.refine_batch(d)
+    i = int(refined["old"][-1])
+    with t.no_grad():
+        bounds = t.stack(net(refined), dim=1).numpy()
+    case = e6.disclosure(net, d, i, "last eligible")
+    np.testing.assert_allclose([r["response"] for r in case["disclosures"]], bounds[refined["old"] == i])

@@ -158,6 +158,8 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
     ladder = controls(ctx["clean"], [k for s in ("primary", "later", "dev") if batches[s] is not None
                                      for k in keys[s]])
     b2 = set(keys["b2"])
+    replay = {name: d for name, d, _ in linked.sensitivity_batches(ctx) if d is not None}
+    toy, _, _ = linked.witness(ctx)
     preds = defaultdict(lambda: defaultdict(list))    # (encoder, stratum) -> arm -> [per seed]
     logs, failed, illustrative = [], [], []
     for encoder in experiments.ENCODERS:
@@ -185,10 +187,18 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
                                            [(*k, i) for i, k in enumerate(d["keys"])], matrix,
                                            target=d["y"].numpy(), source=f"{encoder}-{seed}", fmt="npz")
                 if stratum == "primary":   # every paired seed path (v04: the seed range, not a CI)
-                    illustrative.append(dict(_illustrate(encoder, d, variants), seed=seed))
+                    example = _illustrate(encoder, d, variants, ladder, len(ctx["masks"]))
+                    projection = neural(toy, nets)
+                    projection["Observable OLS"] = toy["base"].numpy()
+                    if example is not None:
+                        illustrative.append(dict(example, seed=seed, witness=linked.witness_record(toy, projection)))
+                    for name, batch in replay.items():
+                        for arm, matrix in neural(batch, nets).items():
+                            preds[encoder, name][arm].append(matrix)
     # ---------------------------------------------------------------- arm table, J inputs, descriptive rows
     table, comparisons, supplementary, dev_specs = [], [], {}, {}
     decoder_gap = 0.0
+    sensitivities = []
     for encoder in experiments.ENCODERS:
         for stratum in ("primary", "later", "dev"):
             d = batches[stratum]
@@ -208,6 +218,15 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
             subsets = {stratum: list(range(len(k)))}
             if stratum == "primary":
                 subsets["b2"] = [i for i, key in enumerate(k) if key in b2]
+                for name, batch in {"distinct-template": d, **replay}.items():
+                    distinct = name == "distinct-template"
+                    subset = linked.distinct_rows(ctx["masks"], k) if distinct else None
+                    matrices = dict(p if distinct else preds[encoder, name])
+                    matrices["Observable OLS"] = [batch["base"].numpy()]
+                    for arm, values in matrices.items():
+                        row = metrics(arm, k, values, y, rows=subset)
+                        sensitivities.append(dict(row, encoder=encoder, stratum="primary", sensitivity=name,
+                                                  seeds=len(values)))
             for sub, rows in subsets.items():
                 if stratum == "dev":
                     continue
@@ -224,12 +243,13 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
                                                                 reps=scale["reps"], seed=evaluation.SEED)["upper"]
                         table.append(dict(row, encoder=encoder, stratum=sub, seeds=seeds_n))
                 for name in CONTROLS:
+                    if name == "SARIMA regression" and sub == "primary":
+                        continue  # Show this control beside its B2 peers only; later is a separate calendar.
                     if name == "Observable OLS":
                         matrices, ok = control[name], rows
                     else:
-                        matrices, ok = control[name][0], [i for i in rows if i in set(control[name][1])]
-                    if name == "SARIMA regression":   # v04: only on origins with 8 quarters in segment (B2)
-                        ok = [i for i in ok if k[i] in b2]
+                        available = set(control[name][1])
+                        matrices, ok = control[name][0], [i for i in rows if i in available]
                     table.append(dict(metrics(name, k, matrices, y, None, ok), encoder=encoder, stratum=sub,
                                       seeds=1, upper_vs_free=None, upper_vs_post=None))
             # Family J (E8 part) and its descriptive companions, on the primary stratum.
@@ -308,6 +328,7 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
                    fits=sum(r["status"] == "ok" for r in record.record["runs"]),
                    failed_fits=sum(r["status"] == "failed" for r in record.record["runs"]), reps=scale["reps"])
     experiments.publish(out / "tables/arms.json", table)
+    experiments.publish(out / "tables/sensitivities.json", sensitivities)
     experiments.publish(out / "illustrative/window.json", illustrative)
     significance.history(out, "e8", logs)
     experiments.publish(out / "tables/loss-trajectory.json", significance.loss_trajectory(
@@ -324,12 +345,16 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
     return summary
 
 
-def _illustrate(encoder, d, variants):
+def _illustrate(encoder, d, variants, ladder, m):
     """The first eligible window under every variant, with its displacement from the free triplet."""
-    order = sorted(range(len(d["keys"])), key=lambda i: (d["keys"][i][1], d["keys"][i][0], i))
-    i = order[0]
+    i = linked.first_pair(d)
+    if i is None:
+        return None
+    controls = {name: values[d["keys"][i]] for name, values in ladder.items()}
+    controls["Observable OLS"] = d["base"][i]
     free = variants["Free"][i]
-    return dict(encoder=encoder, country=d["keys"][i][0], quarter=strata.quarter_label(d["keys"][i][1]), row=i,
+    return dict(encoder=encoder, country=d["keys"][i][0], quarter=strata.quarter_label(d["keys"][i][1]), row=int(i),
+                mask=int(i % m), controls={k: v.tolist() if v is not None else None for k, v in controls.items()},
                 actual=d["y"][i].tolist(), anchor=d["base"][i].tolist(),
                 variants={arm: dict(triplet=m[i].tolist(), displacement=(m[i] - free).tolist(),
                                     gap=float(accounting.gap(m[i:i + 1])[0])) for arm, m in variants.items()})

@@ -89,3 +89,44 @@ def test_figures_extra_pins_the_installed_matplotlib():
         assert pins[0] == f"matplotlib=={version('matplotlib')}"
     except PackageNotFoundError:
         pytest.skip("matplotlib is not installed in this interpreter")
+
+
+def test_linked_examples_match_the_real_and_toy_masks_across_all_fits(results):
+    pairs = json.loads((results / "e7/illustrative/pairs.json").read_text())
+    windows = json.loads((results / "e8/illustrative/window.json").read_text())
+    for row in pairs:
+        pair = row["earliest_pair"]
+        assert {"Predecessor", "Observable OLS", "Proposed"} <= pair["forecasts"].keys()
+    common = {(r["country"], r["quarter"], r["mask"]) for r in windows + [p["earliest_pair"] for p in pairs]}
+    assert len(common) == 1
+    for row in pairs + windows:
+        toy = row["witness"]
+        assert toy["mask"] == (~np.eye(3, dtype=bool)).tolist()
+        assert toy["cycle"] == pytest.approx(100 * 10 / 900)
+        assert "Observable OLS" in toy["forecasts"]
+
+
+def test_linked_sensitivities_are_descriptive_and_separate_from_primary(results):
+    for step, minimum in (("e7", {"Predecessor", "Proposed"}), ("e8", {"Free", "Published v4"})):
+        rows = json.loads((results / step / "tables/sensitivities.json").read_text())
+        for encoder in ("gru", "attention"):
+            for variant in ("distinct-template", "zero-tolerance", "double-tolerance"):
+                selected = [r for r in rows if r["encoder"] == encoder and r["sensitivity"] == variant]
+                assert minimum <= {r["arm"] for r in selected}
+                assert all(np.isfinite(r["U_MAE"]) for r in selected)
+                if step == "e7":
+                    assert all("matched" in r for r in selected)
+
+
+def test_nested_figures_cover_the_disclosure_envelopes_and_dynamics(results):
+    plan = {r["figure"] for r in figures.plan(results)}
+    assert {"e6-cycle-gru-801", "e6-response-gru-801", "e6-terms-gru-801"} <= plan
+
+
+def test_jury_witness_links_the_nested_diagram_to_the_projection(results):
+    nested = json.loads((results / "e6/illustrative/disclosures.json").read_text())
+    projection = json.loads((results / "e8/illustrative/window.json").read_text())
+    for fit, row in zip(nested["fits"], projection, strict=True):
+        witness = next(c for c in fit["cases"] if c["label"] == "jury witness")
+        assert witness["full"]["cycle"] == row["witness"]["cycle"]
+        assert witness["masked"]["cycle"] == row["witness"]["cycle_bounds"]

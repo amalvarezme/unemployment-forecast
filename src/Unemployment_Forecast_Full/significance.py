@@ -168,8 +168,9 @@ def loss_trajectory(logs, components, validation="val_loss"):
             selected[row["model"]].append(row["epoch"])
     table = []
     for (model, epoch), rows in sorted(groups.items()):
-        val = np.array([r[validation] for r in rows if validation in r], dtype=float)
         for component in components:
+            key = f"val_{component}" if f"val_{component}" in rows[0] else validation
+            val = np.array([r[key] for r in rows if key in r], dtype=float)
             values = np.array([r[component] for r in rows if component in r], dtype=float)
             if not len(values):
                 continue

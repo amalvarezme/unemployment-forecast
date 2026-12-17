@@ -97,7 +97,7 @@ def disclosure(net, d, i, label, grid=41):
                 masked=dict(cycle=[float(d["lo"][i]), float(d["hi"][i])], response=[float(lo), float(hi)],
                             correction=correction),
                 disclosures=[dict(cycle=[float(refined["lo"][j]), float(refined["hi"][j])],
-                                  response=[float(r_lo[n]), float(r_hi[n])]) for n, j in enumerate(rows)],
+                                  response=[float(r_lo[j]), float(r_hi[j])]) for j in rows],
                 full=dict(cycle=float(truth) if known else None,
                           response=complete),
                 zero_cycle=dict(response=0.0, anchor_U=float(d["base"][i, 2]), correction=correction),
@@ -112,8 +112,8 @@ def illustrate(net, d, encoder, seed):
     with t.no_grad():
         delta = joint.decision(d, *net(d))
     order = sorted(range(len(d["keys"])), key=lambda i: (d["keys"][i][1], d["keys"][i][0], i))
-    valid, known, inside = (d[k].numpy() for k in ("valid", "known", "inside"))
-    first = next((i for i in order if valid[i] and known[i]), None)
+    known, inside = (d[k].numpy() for k in ("known", "inside"))
+    first = linked.first_pair(d)
     out_of_box = next((i for i in order if abs(float(delta[i])) > TOL and known[i] and not inside[i]), None)
     rows = [disclosure(net, d, i, label) for i, label in ((first, "first eligible"), (out_of_box, "first out-of-box"))
             if i is not None]
@@ -251,6 +251,7 @@ def run(out, scale=None, source=None):
     train, val = linked.v4(ctx, "train"), linked.v4(ctx, "val")
     scored = {s: linked.v4(ctx, s) for s in ("primary", "later", "natural")}
     v3 = linked.v3(ctx, "primary")
+    toy, _, _ = linked.witness(ctx)
     m = len(ctx["masks"])
     check = experiments.direct_check()
     state, drive, _, decay, offset, gain = check["system"]
@@ -270,7 +271,10 @@ def run(out, scale=None, source=None):
                 common = dict(encoder=encoder, seed=seed, stratum=stratum)
                 if fitted is not None:
                     if stratum == "primary":
-                        pictures.append(illustrate(fitted[0], d, encoder, seed))
+                        picture = illustrate(fitted[0], d, encoder, seed)
+                        case = disclosure(fitted[0], toy, 0, "jury witness")
+                        picture["cases"].append(dict(case, quarter="synthetic Q1"))
+                        pictures.append(picture)
                     audit = refinement.audit(fitted[0], d)
                     reasons = _reasons(d["shown"], *d["box"], ~d["valid"].numpy())
                     storage, cases = fitted_storage(fitted[0], d)

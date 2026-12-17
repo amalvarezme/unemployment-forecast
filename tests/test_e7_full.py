@@ -63,3 +63,37 @@ def test_full_e7_reports_counts_strata_and_parameters(result):
     manifest = json.loads((out / "manifest.json").read_text())
     assert {r["arm"] for r in manifest["runs"]} == {"v4-joint", "v3-primary", "v3-fixed-band", "v3-archived-mixture"}
     assert manifest["predictions"] and all(p.endswith(".npz") for p in manifest["predictions"])
+
+
+def test_failed_primary_fit_is_explained_but_an_unexplained_absence_gates_the_family(tmp_path, monkeypatch):
+    source = tmp_path / "source.csv.gz"
+    write_source(source)
+    fit = e7.linked.fit_v4
+
+    def fail_gru(run, train, val, encoder, seed, epochs):
+        if encoder == "gru":
+            def fail():
+                raise ValueError("synthetic structural failure")
+            return run.fit("v4-joint-gru-801", fail, encoder=encoder, arm="v4-joint", seed=seed)
+        return fit(run, train, val, encoder, seed, epochs)
+
+    monkeypatch.setattr(e7.linked, "fit_v4", fail_gru)
+    monkeypatch.setattr(e7, "_mae_spec", lambda *args: None)
+    e7.run(tmp_path, TINY, source=source, power_trials=2, power_reps=30)
+    rows = {r["comparison"]: r for r in json.loads((tmp_path / "significance.json").read_text())}
+    for name in ("H6-risk-GRU", "H6-MAE-GRU"):
+        assert "synthetic structural failure" in rows[name]["reason"]
+    assert rows["H6-risk-attention"]["verdict"] == "inconclusive"
+    assert "unexplained missing comparison(s): H6-MAE-attention" in rows["H6-risk-attention"]["reason"]
+
+
+def test_sensitivity_replay_shares_anchors_and_drops_only_duplicate_templates(result):
+    ctx = e7.linked.setup(result[0].parent / "cells.csv.gz", TINY)
+    masks = ctx["masks"][[0, 0, 1]]
+    assert e7.linked.distinct_rows(masks, [("AUT", 8092)] * 3 + [("BEL", 8092)] * 3) == [0, 2, 3, 5]
+    for name, d, old in e7.linked.sensitivity_batches(ctx):
+        assert d["keys"] == old["keys"]
+        np.testing.assert_array_equal(d["shown"], old["visible"].numpy())
+        np.testing.assert_array_equal(d["base"].numpy(), old["base"].numpy())
+        band = ctx["band"] * (0 if name == "zero-tolerance" else 2)
+        np.testing.assert_array_equal(d["box"][2], e7.joint.limits(d["last"], band)[2])

@@ -20,6 +20,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import numpy as np
+
 from Unemployment_Forecast import baselines, joint, releases
 
 from Unemployment_Forecast_Full import strata
@@ -114,3 +116,61 @@ def calendar(ctx):
     """Release calendar rows (country, quarter, state) of every table the extract kept."""
     rows = [(c, q, "complete") for c, q in ctx["clean"]] + [(c, q, "genuine partial") for c, q in ctx["partial"]]
     return sorted(rows)
+
+
+def sensitivity_batches(ctx):
+    """Replay the primary windows with frozen weights, anchor coefficients and ordered masks."""
+    keys = ctx["keys"]["primary"]
+    if not keys:
+        return
+    for label, scale in (("zero-tolerance", 0.), ("double-tolerance", 2.)):
+        band = scale * ctx["band"]
+        d = v4(dict(ctx, band=band), "primary")
+        old = baselines.build(ctx["clean"], ctx["partial"], keys, ctx["masks"], "partial",
+                              beta=ctx["beta"], band=band)
+        # joint.data uses the legacy slack for its carry fallback. Here both versions
+        # must discard exactly the releases incompatible with the replayed box.
+        d["base"] = old["base"]
+        yield label, d, old
+
+
+def distinct_rows(masks, keys):
+    """Retain the first occurrence of each identical template within every country-date."""
+    _, first = np.unique(masks, axis=0, return_index=True)
+    keep = set(first)
+    return [i for i in range(len(keys)) if i % len(masks) in keep]
+
+
+def first_pair(d):
+    """Choose before seeing any model's declaration or loss."""
+    rows = np.flatnonzero(d["valid"].numpy() & d["known"].numpy())
+    return min(rows, key=lambda i: (d["keys"][i][1], d["keys"][i][0], i), default=None)
+
+
+def witness(ctx):
+    """JOINT.md jury witness: fixed diagonal, rows 300, mass 900, clockwise shift five.
+
+    Use a stationary all-100 history and a neutral unseen country in season Q1.
+    The adapter requires a target table, so remove its placeholder label before scoring.
+    """
+    neutral = np.full((3, 3), 100.)
+    clean = {("toy", q): neutral for q in range(-4, 1)}
+    clean["toy", -1] = neutral + 5 * joint.RING
+    partial = {("toy", -1): np.where(np.eye(3, dtype=bool), 100., np.nan)}
+    keys = [("toy", 0)]
+    masks = releases.bank(partial)
+    band = np.zeros(3)
+    d = joint.data(clean, partial, keys, "partial", band, beta=ctx["beta"])
+    old = [baselines.build(clean, partial, keys, masks, mode, beta=ctx["beta"], band=band)
+           for mode in ("partial", "full")]
+    d["base"] = old[0]["base"]
+    for batch in (d, *old):
+        del batch["y"]
+    return d, *old
+
+
+def witness_record(d, forecasts):
+    return dict(source="JOINT.md: jury witness", history="three all-100 tables; unseen country; Q1",
+                mask=np.isnan(d["shown"][0]).tolist(), counts=d["actual"][0].tolist(),
+                cycle=float(d["truth"][0]), cycle_bounds=[float(d["lo"][0]), float(d["hi"][0])],
+                forecasts={name: values[0].tolist() for name, values in forecasts.items()})

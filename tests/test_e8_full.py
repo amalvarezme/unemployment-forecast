@@ -81,3 +81,14 @@ def test_full_e8_hands_family_j_inputs_to_e9(result):
     assert {"J1-GRU-MAE-U-vs-fixed-U", "J1-GRU-MAE-U-vs-seasonal", "J1-GRU-MAE-U-vs-SARIMA-B2"} <= extra
     assert (out / "history-e8.json").is_file() and (out / "illustrative/window.json").is_file()
     assert summary["family"] == "J" and summary["family_completed_in"] == "E9"
+
+
+def test_sarima_has_its_balanced_primary_rows_and_all_eligible_later_windows(result):
+    rows = json.loads((result[0] / "tables/arms.json").read_text())
+    for encoder in ("gru", "attention"):
+        arms = {(r["arm"], r["stratum"]): r["origins"] for r in rows if r["encoder"] == encoder}
+        assert ("SARIMA regression", "primary") not in arms
+        assert arms["SARIMA regression", "b2"] == arms["Free", "b2"] > 0
+        # The fixture has one AUT gap in 2024 Q2; the first two 2026 origins lack eight quarters.
+        assert arms["SARIMA regression", "later"] == 4
+        assert arms["Free", "later"] == 6
