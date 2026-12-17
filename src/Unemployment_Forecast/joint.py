@@ -169,23 +169,39 @@ def forecast(d, delta):
     return decode(d["base"], delta, "exact")
 
 
-def structural_loss(err, delta, lo, hi, deviation, alpha):
+def employment_error(employment, shift):
+    """E error through the identity at a U shift: P (1 - (u0 + shift) / 100) - y_E, P and u0 at the anchor."""
+    p, u0, target = employment
+    return p * (1 - (u0 + shift) / 100) - target
+
+
+def structural_loss(err, delta, lo, hi, deviation, alpha, employment=None):
     """Eq. 7 with fixed weights: (1-a)(u0+c-y)^2 + a max{(u0+l-y)^2, (u0+h-y)^2} + 0.01 |dev|^2.
 
     `err` is `u0 - y` in percentage points; the country penalty is the mean
-    squared embedding weight.
+    squared embedding weight. `employment` = (P, u0, y_E) adds the squared
+    employment error through E = P (1 - U / 100) to the selected and to each
+    worst-endpoint term: the fixed-anchor training sensitivity, in which P and
+    raw E stay the fitted regression channels (v04 E8).
     """
     mse = (err + delta).square()
-    worst = t.maximum((err + lo).square(), (err + hi).square())
+    low, high = (err + lo).square(), (err + hi).square()
+    if employment is not None:
+        mse = mse + employment_error(employment, delta).square()
+        low = low + employment_error(employment, lo).square()
+        high = high + employment_error(employment, hi).square()
+    worst = t.maximum(low, high)
     return ((1 - alpha) * mse + alpha * worst).mean() + COUNTRY_PENALTY * deviation.square().mean()
 
 
-def fit(tr, val, encoder, arm, seed, epochs=CFG["epochs"], log=None):
+def fit(tr, val, encoder, arm, seed, epochs=CFG["epochs"], log=None, employment=False):
     """Fit one arm; the earliest best validation U MAE wins. Returns (net, selected epoch).
 
     `log`, when a list, receives one row per epoch with the loss components of
     Eq. 7 -- point, worst endpoint and country embedding penalty -- their total
     and the validation score; recording them does not change the fit.
+    `employment` adds the identity's employment error to the loss
+    (`structural_loss`); selection stays on validation U MAE.
     """
     t.manual_seed(seed)
     net = Head(encoder, arm)
@@ -198,13 +214,19 @@ def fit(tr, val, encoder, arm, seed, epochs=CFG["epochs"], log=None):
         lo, hi = net(tr)
         err = tr["base"][:, 2] - tr["y"][:, 2]
         delta = decision(tr, lo, hi)
-        risk = structural_loss(err, delta, lo, hi, net.deviation.weight, alpha)
+        extra = (tr["base"][:, 0].clamp(0, 100), tr["base"][:, 2], tr["y"][:, 1]) if employment else None
+        if extra is None:
+            risk = structural_loss(err, delta, lo, hi, net.deviation.weight, alpha)
+        else:
+            risk = structural_loss(err, delta, lo, hi, net.deviation.weight, alpha, employment=extra)
         if log is not None:
             with t.no_grad():
                 worst = t.maximum((err + lo).square(), (err + hi).square())
                 parts = dict(loss_point=((1 - alpha) * (err + delta).square()).mean().item(),
                              loss_endpoint=(alpha * worst).mean().item(),
                              loss_embedding=(COUNTRY_PENALTY * net.deviation.weight.square().mean()).item())
+                if extra is not None:
+                    parts["loss_employment"] = employment_error(extra, delta).square().mean().item()
         risk.backward()
         opt.step()
         net.eval()

@@ -1,0 +1,83 @@
+"""E8 at full scale: control ladder, four neural variants, fixed-anchor sensitivity and family J inputs."""
+
+import json
+
+import numpy as np
+import pytest
+import torch as t
+
+from fixtures import write_source
+from Unemployment_Forecast import accounting, joint
+from Unemployment_Forecast_Full import e8, power
+
+TINY = dict(label="full", stride=3, seeds=(801,), epochs=2, reps=60, per_seed=1)
+
+
+def test_fixed_anchor_sensitivity_adds_the_employment_error():
+    err, delta, lo, hi = (t.tensor([.1, -.2]), t.tensor([.05, 0.]), t.tensor([0., -.1]), t.tensor([.1, .1]))
+    dev = t.zeros(3, 8)
+    p, u0, e = t.tensor([60., 62.]), t.tensor([8., 9.]), t.tensor([55., 56.])
+    plain = joint.structural_loss(err, delta, lo, hi, dev, .25)
+    full = joint.structural_loss(err, delta, lo, hi, dev, .25, (p, u0, e))
+    ee = lambda s: p * (1 - (u0 + s) / 100) - e
+    worst = t.maximum((err + lo) ** 2 + ee(lo) ** 2, (err + hi) ** 2 + ee(hi) ** 2)
+    expected = (.75 * ((err + delta) ** 2 + ee(delta) ** 2) + .25 * worst).mean()
+    assert float(full) == pytest.approx(float(expected)) and float(full) > float(plain)
+
+
+def test_channel_log_splits_the_triplet_loss_without_changing_the_fit():
+    g = t.Generator().manual_seed(3)
+    d = dict(x=t.randn(12, 3, 5, generator=g, dtype=t.float64), country=t.zeros(12, dtype=t.long),
+             base=t.full((12, 3), 50., dtype=t.float64), y=50 + t.randn(12, 3, generator=g, dtype=t.float64))
+    plain, chosen, log = accounting.fit(d, d, "gru", "free", 801, 1, epochs=2)
+    split, chosen2, log2 = accounting.fit(d, d, "gru", "free", 801, 1, epochs=2, channels=True)
+    assert chosen == chosen2 and all(t.equal(a, b) for a, b in zip(plain.state_dict().values(),
+                                                                   split.state_dict().values()))
+    assert np.mean([log2[0][f"loss_{c}"] for c in "PEU"]) == pytest.approx(log2[0]["loss_data"])
+
+
+def test_padded_family_is_never_more_powerful():
+    rng = np.random.default_rng(5)
+    spec = {"x": dict(kind="mean", differences=rng.normal(-.05, .02, 48), alternative=0.0, boundary=.02)}
+    common = dict(seasons=np.arange(48) % 4, planned=24, block=4, period=4, trials=20, reps=200)
+    alone = power.family(spec, **common)["x"]["power"]
+    padded = power.family(spec, family_size=10, **common)["x"]
+    assert padded["power"] <= alone and padded["family_size"] == 10
+
+
+@pytest.fixture(scope="module")
+def result(tmp_path_factory):
+    path = tmp_path_factory.mktemp("e8")
+    source = path / "cells.csv.gz"
+    write_source(source)
+    out = path / "e8"
+    return out, e8.run(out, TINY, source=source, power_trials=4, power_reps=50)
+
+
+def test_full_e8_reports_the_ladder_and_every_arm(result):
+    out, summary = result
+    table = json.loads((out / "tables/arms.json").read_text())
+    arms = {r["arm"] for r in table}
+    assert {"Free", "Nonlinear post", "Immutable U", "Exact training", "Fixed-U training", "Decoder only",
+            "Published v4", "Unclosed v4", "v4 post", "Fixed-anchor training", "Previous same quarter",
+            "Observable OLS"} <= arms
+    for r in table:
+        for key in ("origins", "P_MAE", "E_MAE", "U_MAE", "violation_share", "mean_gap", "max_change"):
+            assert key in r
+    assert summary["decoder_only_U_equal"]
+    assert {r["stratum"] for r in table} >= {"primary", "b2"}
+
+
+def test_full_e8_hands_family_j_inputs_to_e9(result):
+    out, summary = result
+    j = json.loads((out / "family-j-inputs.json").read_text())
+    names = {c["comparison"] for c in j["comparisons"]}
+    assert names == {f"J1-{e}-{k}" for e in ("GRU", "attention")
+                     for k in ("violation-vs-free", "MAE-U-vs-free", "MAE-U-vs-post")}
+    assert all(c["block"] == 4 and len(c["difference"]) == len(c["dates"]) for c in j["comparisons"])
+    assert set(j["power"]) == names and all(p["family_size"] == 10 for p in j["power"].values()
+                                            if "family_size" in p)
+    extra = {r["comparison"] for r in json.loads((out / "significance-supplementary.json").read_text())}
+    assert {"J1-GRU-MAE-U-vs-fixed-U", "J1-GRU-MAE-U-vs-seasonal", "J1-GRU-MAE-U-vs-SARIMA-B2"} <= extra
+    assert (out / "history-e8.json").is_file() and (out / "illustrative/window.json").is_file()
+    assert summary["family"] == "J" and summary["family_completed_in"] == "E9"

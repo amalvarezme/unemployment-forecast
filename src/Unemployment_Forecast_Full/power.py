@@ -72,7 +72,7 @@ def _base(spec, **design):
 
 
 def family(specs, *, seasons, planned, block, period, trials=TRIALS, seed=SEED, reps=evaluation.REPETITIONS,
-           alpha=evaluation.ALPHA, estimate=True, season0=0):
+           alpha=evaluation.ALPHA, estimate=True, season0=0, family_size=None):
     """Simulated power of one declared family; returns name -> result with its status.
 
     A spec is `kind="mean"` with per-date development `differences` (NaN where
@@ -81,11 +81,13 @@ def family(specs, *, seasons, planned, block, period, trials=TRIALS, seed=SEED, 
     is `passed` (power at least 0.80), `failed`, `withheld` (too few development
     dates), `unattainable` (a binary-rate shift below zero) or
     `implementation-check` (`estimate=False`: a pilot subset, never a power).
+    `family_size` larger than `specs` pads Holm with p = 1 for the declared
+    comparisons simulated on another calendar, which is conservative.
     """
     seasons = np.asarray(seasons)
     n = len(seasons)
     design = dict(trials=trials, seed=seed, reps=reps, planned=planned, block=block, period=period,
-                  development_dates=n, season0=season0)
+                  development_dates=n, season0=season0, family_size=family_size or len(specs))
     results, live = {}, {}
     for name, spec in specs.items():
         base = _base(spec, **design)
@@ -136,7 +138,8 @@ def family(specs, *, seasons, planned, block, period, trials=TRIALS, seed=SEED, 
                 tests[name] = evaluation.paired_test(sample[np.isfinite(sample)], spec["boundary"], block=block,
                                                      reps=reps, seed=inner)
                 covered[name] = True
-        adjusted, _ = evaluation.holm([tests[name]["raw_p"] for name in tests], alpha)
+        raw = [tests[name]["raw_p"] for name in tests]
+        adjusted, _ = evaluation.holm(raw + [1.0] * max(0, (family_size or 0) - len(raw)), alpha)
         for (name, test), adj in zip(tests.items(), adjusted):
             label, _ = evaluation.verdict(test, adj)
             wins[name] += label == "supported" and covered[name]

@@ -144,11 +144,13 @@ def forecast(net, d, arm):
     raise ValueError(f"arm must be one of {ARMS}")
 
 
-def fit(train, val, encoder, arm, seed, countries, epochs=SETTINGS["epochs"], features=None):
+def fit(train, val, encoder, arm, seed, countries, epochs=SETTINGS["epochs"], features=None, channels=False):
     """Full-batch AdamW with validation triplet MSE; the earliest epoch wins ties.
 
     `train` and `val` are dicts with `x` [n, steps, features], `country`
     [n], `base` [n, 3] and `y` [n, 3]. Returns (net, selected epoch, log).
+    `channels` adds the three supervised terms (P, E and U squared error) to
+    each log row; recording them does not change the fit.
     """
     if arm not in ARMS:
         raise ValueError(f"arm must be one of {ARMS}")
@@ -159,7 +161,8 @@ def fit(train, val, encoder, arm, seed, countries, epochs=SETTINGS["epochs"], fe
     for epoch in range(1, epochs + 1):
         net.train()
         optimizer.zero_grad()
-        fit_loss = (forecast(net, train, arm) - train["y"]).square().mean(1).mean()
+        squared = (forecast(net, train, arm) - train["y"]).square()
+        fit_loss = squared.mean(1).mean()
         penalty = SETTINGS["country_penalty"] * net.deviation.weight.square().mean()
         (fit_loss + penalty).backward()
         optimizer.step()
@@ -170,6 +173,8 @@ def fit(train, val, encoder, arm, seed, countries, epochs=SETTINGS["epochs"], fe
             raise ValueError("Invalid validation forecast")
         log.append(dict(epoch=epoch, loss_data=fit_loss.item(), loss_penalty=penalty.item(),
                         val_loss=score, selected=False))
+        if channels:
+            log[-1].update({f"loss_{c}": squared[:, k].mean().item() for k, c in enumerate("PEU")})
         if score < best:
             best, chosen, state = score, epoch, deepcopy(net.state_dict())
     log[chosen - 1]["selected"] = True
