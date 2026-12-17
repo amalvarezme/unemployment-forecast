@@ -113,7 +113,8 @@ def paired_test(difference, boundary=0.0, *, block=BLOCK_QUARTERS, reps=REPETITI
     undefined = float(1 - defined.mean())
     e = resampled[defined] - observed
     p = (1 + np.sum(e <= observed - boundary)) / (len(e) + 1)
-    return dict(n=n, blocks=-(-n // block), block=block, reps=reps, seed=seed, effect=observed,
+    # v04 "fewer than six complete primary blocks": a partial trailing block is not complete.
+    return dict(n=n, blocks=n // block, block=block, reps=reps, seed=seed, effect=observed,
                 raw_p=float(p), upper=float(observed - np.quantile(e, alpha)),
                 lower_basic=float(observed - np.quantile(e, 1 - alpha / 2)),
                 upper_basic=float(observed - np.quantile(e, alpha / 2)),

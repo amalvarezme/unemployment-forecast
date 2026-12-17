@@ -49,7 +49,7 @@ def test_bootstrap_resamples_date_blocks():
     res = evaluation.paired_test(a - b, 0.0, block=block, reps=200, seed=5)
     resampled = (a[idx[:200]] - b[idx[:200]]).mean(1)
     np.testing.assert_allclose(resampled, a[idx[:200]].mean(1) - b[idx[:200]].mean(1))
-    assert res["n"] == n and res["blocks"] == 4 and res["reps"] == 200
+    assert res["n"] == n and res["blocks"] == 3 and res["reps"] == 200  # 14 // 4 complete blocks
     # Inference: a clear gain is supported, noise is not, and the one-sided bound is below the mean's upper tail.
     gain = -0.1 + 0.01 * rng.normal(size=24)
     tested = evaluation.paired_test(gain, 0.0, reps=2000)
@@ -63,7 +63,7 @@ def test_bootstrap_resamples_date_blocks():
     assert margin["upper"] < evaluation.MARGIN and margin["raw_p"] < 0.01
     # Verdict rules: too few blocks or undefined replicates give no verdict.
     few = evaluation.paired_test(gain[:10], 0.0, reps=500)
-    assert few["blocks"] == 3 and evaluation.verdict(few, 0.001)[0] == "inconclusive"
+    assert few["blocks"] == 2 and evaluation.verdict(few, 0.001)[0] == "inconclusive"
     assert evaluation.verdict(tested, 0.001)[0] == "supported"
     assert evaluation.verdict(dict(tested, undefined_share=.2), 0.001)[0] == "inconclusive"
     bad = evaluation.paired_test(np.full(24, 0.5), 0.02, reps=500)
@@ -101,3 +101,14 @@ def test_holm_monotone():
     bh = evaluation.benjamini_hochberg([0.01, 0.04, 0.03, 0.2])
     np.testing.assert_allclose(bh, [0.04, 0.0533333333, 0.0533333333, 0.2])
     assert (bh <= evaluation.holm([0.01, 0.04, 0.03, 0.2])[0] + 1e-12).all()
+
+
+def test_fewer_than_six_complete_primary_blocks_counts_only_complete_blocks():
+    """v04 Inference: "fewer than six complete primary blocks" make the verdict inconclusive; a partial
+    trailing block is not a complete block."""
+    gain = -0.1 + 0.01 * np.random.default_rng(3).normal(size=24)
+    assert evaluation.paired_test(gain, 0.0, reps=500)["blocks"] == 6
+    short = evaluation.paired_test(gain[:23], 0.0, reps=500)
+    assert short["blocks"] == 5
+    label, reason = evaluation.verdict(short, 0.001)
+    assert label == "inconclusive" and "complete blocks (5)" in reason

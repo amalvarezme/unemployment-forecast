@@ -93,3 +93,16 @@ def test_history_and_loss_trajectory(tmp_path):
     assert row["arm"] == "free-gru" and row["component"] == "loss_data"
     assert abs(row["training_mean"] - (1.0 + 0.0005)) < 1e-12 and row["training_sd"] > 0
     assert row["validation_mean"] == 2.0 and row["selected_checkpoint"] == [2, 2]
+
+
+def test_doubled_block_at_or_beyond_the_calendar_is_undefined_with_its_reason():
+    """v04 Inference: "Sensitivity uses doubled block length." A doubled block that covers the whole calendar
+    resamples nothing, so the row is undefined with its reason and carries no number."""
+    specs = {"J2-network-MAE-U-vs-free": dict(difference=clear_win(), boundary=evaluation.MARGIN, block=12),
+             "J1-GRU-MAE-U-vs-free": dict(difference=clear_win(), boundary=evaluation.MARGIN, block=4)}
+    rows = {r["comparison"]: r for r in significance.doubled(specs, reps=200, hypothesis="J", experiment="E9")}
+    national = rows["J2-network-MAE-U-vs-free-doubled-block"]
+    assert national["verdict"] == "undefined" and national["p_value"] is None and national["ci_low"] is None
+    assert national["block"] == 24 and national["n"] == 24 and "24" in national["reason"]
+    linked = rows["J1-GRU-MAE-U-vs-free-doubled-block"]
+    assert linked["block"] == 8 and linked["verdict"] == "descriptive" and linked["p_value"] is not None

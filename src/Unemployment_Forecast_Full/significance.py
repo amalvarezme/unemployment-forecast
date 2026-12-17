@@ -105,12 +105,33 @@ def primary(inputs, *, reps, hypothesis, experiment, family, power=None, expecte
 def supplementary(inputs, *, reps, hypothesis, experiment, factor=1, suffix="", seed=evaluation.SEED,
                   reason="supplementary comparison; descriptive (v04 Inference)"):
     """Descriptive rows with Benjamini-Hochberg-adjusted p-values, reported apart from the family."""
-    tests = {name: _run(spec, reps=reps, seed=seed, factor=factor) for name, spec in inputs.items()}
+    # A block at or beyond the calendar length resamples the whole calendar every time: the interval
+    # collapses and the p-value is an artefact, so that row is undefined with its reason, never a number.
+    spans = {name: (spec["block"] * factor, _length(spec)) for name, spec in inputs.items()}
+    tests = {name: _run(spec, reps=reps, seed=seed, factor=factor) for name, spec in inputs.items()
+             if spans[name][0] < spans[name][1]}
     names = list(tests)
-    adjusted = evaluation.benjamini_hochberg([tests[n]["raw_p"] for n in names]) if names else []
-    return [_row(name + suffix, tests[name], inputs[name], p_adjusted=adj, correction="Benjamini-Hochberg",
-                 verdict="descriptive", reason=reason, hypothesis=hypothesis, experiment=experiment,
-                 family="descriptive") for name, adj in zip(names, adjusted)]
+    adjusted = dict(zip(names, evaluation.benjamini_hochberg([tests[n]["raw_p"] for n in names]))) if names else {}
+    rows = []
+    for name, spec in inputs.items():
+        if name in tests:
+            rows.append(_row(name + suffix, tests[name], spec, p_adjusted=adjusted[name],
+                             correction="Benjamini-Hochberg", verdict="descriptive", reason=reason,
+                             hypothesis=hypothesis, experiment=experiment, family="descriptive"))
+            continue
+        block, n = spans[name]
+        rows.append(dict(comparison=name + suffix, test=f"{TEST} (block {block})", statistic=None, p_value=None,
+                         p_adjusted=None, correction="Benjamini-Hochberg", effect_size=None,
+                         effect_size_name=spec.get("effect_size_name", EFFECT), ci_low=None, ci_high=None, n=n,
+                         alpha=evaluation.ALPHA, hypothesis=hypothesis, experiment=experiment, family="descriptive",
+                         boundary=spec["boundary"], block=block, verdict="undefined",
+                         reason=f"block length {block} is not shorter than the {n} target dates: every resample "
+                                "is the whole calendar, so the interval and p-value are undefined"))
+    return rows
+
+
+def _length(spec):
+    return int(spec["n"]) if "statistic" in spec else len(spec["difference"])
 
 
 def doubled(inputs, *, reps, hypothesis, experiment, seed=evaluation.SEED):

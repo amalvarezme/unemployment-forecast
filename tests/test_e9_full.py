@@ -42,6 +42,8 @@ def test_family_j_holds_all_ten_comparisons_under_one_holm(tmp_path, toy):
     assert all(r["family"] == "J" and r["correction"] == "Holm" and r["verdict"] == "inconclusive" for r in rows)
     doubled = json.loads((tmp_path / "e9/significance-doubled-block.json").read_text())
     assert len(doubled) == 10 and all(r["block"] in (8, 24) for r in doubled)
+    # v04 "Sensitivity uses doubled block length": a doubled block that spans the calendar is undefined.
+    assert all((r["verdict"] == "undefined" and r["p_value"] is None) == (r["block"] >= r["n"]) for r in doubled)
     assert summary["scale"] == "full" and summary["family_size"] == 10
 
 
