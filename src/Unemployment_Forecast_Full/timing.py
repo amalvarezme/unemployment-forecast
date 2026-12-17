@@ -8,25 +8,32 @@ labels the row):
         --entry Unemployment_Forecast_Full.timing:epoch --arm v4-joint-gru \
         --out Unemployment-Forecast-Full/Results/timing.json --scales "$(... SCALES ...)"
 
-The fits are full-batch: one epoch is one pass over the training windows, and
-the test windows add scoring, never epochs. So a stage's training work is
-(fits per seed) x seeds x epochs x seconds per epoch, with one chronological
-split (`folds` = 1). `SCALES` counts the fits each stage runs per seed
-(the pilot's E6-E9: 2 + 4 + 6 + 2; the full run's: 4 + 8 + 10 + 2), with the
-protocol's linked seeds and epochs; the national arms' five seeds and forty
-epochs are counted at the linked values. Scoring, the exact oracle, the
-bootstrap and the design-power simulation are not epochs and are not in this
-record.
+Use a new record for a new design: the probe reads scales from existing
+records rather than updating them. EPOCH_COUNTS gives the actual weight of
+each distinct fit type, including repeated fits in different experiments:
+pilot (2 + 4 + 6) × 3 × 24 linked plus 2 × 3 × 40 national = 1,104 epochs;
+full (4 + 18 + 10) × 3 × 24 linked plus 2 × 5 × 40 national = 2,704 epochs.
+
+The shared CLI multiplies one unweighted mean epoch time by a homogeneous
+scale. Its integer SCALES round work up to 16 and 38 linked-arm equivalents
+(72 epochs each), NOT counts of distinct probes or a bound on wall time.
+Only the workload is rounded up: differing arm speeds can bias time either
+way. For a weighted training estimate multiply each arm's own measured
+seconds per epoch by its EPOCH_COUNTS entry and sum. Do not infer full-job
+time: scoring, the exact oracle, bootstrap and power simulation are not
+covered by an epoch probe.
 """
 from __future__ import annotations
 
 import os
+from collections import Counter
 from functools import lru_cache
+from math import ceil
 
 from Unemployment_Forecast import accounting, baselines, joint, monthly
 from Unemployment_Forecast_Benchmark import experiments
 
-from Unemployment_Forecast_Full import linked
+from Unemployment_Forecast_Full import e7, e8, linked
 
 __provenance__ = {
     "revision": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v04.md",
@@ -35,23 +42,41 @@ __provenance__ = {
     "invariants": ["timing_epoch_runs_one_epoch_of_the_named_arm"],
 }
 
-SCALES = {"poc": dict(arms=14, folds=1, seeds=3, epochs=24), "full": dict(arms=24, folds=1, seeds=3, epochs=24)}
 ENV = "FULL_TIMING_ARM"
+ACCOUNTING = tuple(f"linked-{arm}" for arm in accounting.ARMS)
+PILOT_FITS = ("v4-joint", "v4-joint", "v3-archived-mixture", *ACCOUNTING)
+FULL_FITS = (
+    "v4-joint", "v3-primary",  # E6
+    "v4-joint", *(f"v3-{config}" for config in linked.V3_CONFIGS), *(f"v4-{arm}" for arm in e7.ABLATIONS),  # E7
+    *ACCOUNTING, "v4-joint", "v4-fixed-anchor",  # E8
+)
+
+
+def _epoch_counts(scale, fits):
+    linked_epochs = len(scale["seeds"]) * scale["epochs"]
+    national_epochs = len(scale.get("national_seeds", scale["seeds"])) * monthly.SETTINGS["epochs"]
+    counts = Counter(fits)
+    return {f"{kind}-{enc}": count * linked_epochs for enc in experiments.ENCODERS for kind, count in counts.items()} | {
+        f"national-{arm}": national_epochs for arm in monthly.ARMS}
+
+
+STAGES = {"poc": experiments.POC, "full": experiments.FULL}
+EPOCH_COUNTS = {"poc": _epoch_counts(experiments.POC, PILOT_FITS), "full": _epoch_counts(experiments.FULL, FULL_FITS)}
+SCALES = {stage: dict(arms=ceil(sum(EPOCH_COUNTS[stage].values()) / (len(scale["seeds"]) * scale["epochs"])),
+                      folds=1, seeds=len(scale["seeds"]), epochs=scale["epochs"])
+          for stage, scale in STAGES.items()}
 
 
 def arms():
     """Every arm id the full run fits (linked per encoder, then the two national arms)."""
-    ids = [f"{kind}-{encoder}" for encoder in experiments.ENCODERS
-           for kind in ("v4-joint", "v4-fixed-anchor", "v3-primary", "v3-fixed-band", "v3-archived-mixture",
-                        "linked-free", "linked-exact", "linked-fixed_u")]
-    return ids + [f"national-{arm}" for arm in monthly.ARMS]
+    return list(EPOCH_COUNTS["full"])
 
 
 @lru_cache(maxsize=None)
 def _linked(source=None):
     ctx = linked.setup(source, experiments.FULL)
-    train, val = linked.v4(ctx, "train"), linked.v4(ctx, "val")
-    return ctx, train, val, experiments.expand(train), experiments.expand(val)
+    train, val = e8.batch(ctx, "train"), e8.batch(ctx, "val")
+    return ctx, train, val, train["matched"], val["matched"]
 
 
 @lru_cache(maxsize=None)
@@ -71,17 +96,19 @@ def run_arm(arm, source=None):
         raise ValueError(f"unknown arm {arm!r}; one of {', '.join(arms())}")
     if arm.startswith("national-"):
         train, val, test = _national()
-        return monthly.fit(train, val, test, 801, arm.split("-", 1)[1], 1)
+        return monthly.fit(train, val, {k: test[k] for k in ("x", "b")}, 801, arm.split("-", 1)[1], 1, channels=True)
     kind, encoder = arm.rsplit("-", 1)
     ctx, train, val, tr, va = _linked(source)
-    if kind == "v4-joint":
-        return joint.fit(train, val, encoder, "joint", 801, 1)
     if kind == "v4-fixed-anchor":
-        return joint.fit(train, val, encoder, "joint", 801, 1, employment=True)
+        return joint.fit(dict(train, base=tr["base"]), dict(val, base=va["base"]), encoder, "joint", 801, 1,
+                         log=[], employment=True)
+    if kind.startswith("v4-"):
+        return joint.fit(train, val, encoder, kind[3:], 801, 1, log=[])
     if kind.startswith("v3-"):
         batches = _v3(kind[3:], source)
-        return baselines.train(batches["train"], batches["val"], encoder, "ph", 801, 1)
-    return accounting.fit(tr, va, encoder, kind.split("-", 1)[1], 801, len(joint.IDS), 1)
+        fit = baselines.train if kind == "v3-archived-mixture" else baselines.train_matched
+        return fit(batches["train"], batches["val"], encoder, "ph", 801, 1, log=[])
+    return accounting.fit(tr, va, encoder, kind.split("-", 1)[1], 801, len(joint.IDS), 1, channels=True)
 
 
 def epoch(settings, wrap):
