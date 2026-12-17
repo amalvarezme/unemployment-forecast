@@ -1,0 +1,31 @@
+{
+ "all_certified": true,
+ "cases": 607,
+ "checksum": "b304acc136552e544a5479c769c4ccbfadd4511410ac6118ddfd81050818cb46",
+ "distinct_masks": 12,
+ "endpoint_total_misses": 1101,
+ "experiment": "E5",
+ "false_feasibility": 0,
+ "fixture_gate": true,
+ "gate": true,
+ "gates": {
+  "fixture_gate": true,
+  "outer_box_gate": true,
+  "published_gate": true,
+  "shared_mass_strict_improvement": true,
+  "stock_gate": true
+ },
+ "max_endpoint_discrepancy_pp": 7.105427357601002e-15,
+ "median_signed_outer_minus_sharp": 0.0,
+ "outer_box_gate": true,
+ "outside_outer_box": 0,
+ "published_cases": 2885,
+ "published_disagreements": 0,
+ "published_gate": true,
+ "ratio_first_contains_all": true,
+ "scale": "full",
+ "shared_mass_strict_improvement": true,
+ "stock_five_unit_tables": 441,
+ "stock_gate": true,
+ "stock_pairs": 24
+}

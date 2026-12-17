@@ -1,0 +1,482 @@
+[
+ {
+  "agree": true,
+  "analytic_high_pp": 4.166666666666667,
+  "analytic_low_pp": -4.166666666666667,
+  "columns": [
+   13,
+   2,
+   9
+  ],
+  "destination": "2024-01",
+  "enumerated_high_pp": 4.166666666666667,
+  "enumerated_low_pp": -4.166666666666667,
+  "origin": "2023-12",
+  "rows": [
+   14,
+   1,
+   9
+  ],
+  "units": 24
+ },
+ {
+  "agree": true,
+  "analytic_high_pp": 8.333333333333334,
+  "analytic_low_pp": -8.333333333333334,
+  "columns": [
+   13,
+   2,
+   9
+  ],
+  "destination": "2024-02",
+  "enumerated_high_pp": 8.333333333333334,
+  "enumerated_low_pp": -8.333333333333334,
+  "origin": "2024-01",
+  "rows": [
+   13,
+   2,
+   9
+  ],
+  "units": 24
+ },
+ {
+  "agree": true,
+  "analytic_high_pp": 8.333333333333334,
+  "analytic_low_pp": -8.333333333333334,
+  "columns": [
+   13,
+   2,
+   9
+  ],
+  "destination": "2024-03",
+  "enumerated_high_pp": 8.333333333333334,
+  "enumerated_low_pp": -8.333333333333334,
+  "origin": "2024-02",
+  "rows": [
+   13,
+   2,
+   9
+  ],
+  "units": 24
+ },
+ {
+  "agree": true,
+  "analytic_high_pp": 4.166666666666667,
+  "analytic_low_pp": -4.166666666666667,
+  "columns": [
+   14,
+   1,
+   9
+  ],
+  "destination": "2024-04",
+  "enumerated_high_pp": 4.166666666666667,
+  "enumerated_low_pp": -4.166666666666667,
+  "origin": "2024-03",
+  "rows": [
+   13,
+   2,
+   9
+  ],
+  "units": 24
+ },
+ {
+  "agree": true,
+  "analytic_high_pp": 4.166666666666667,
+  "analytic_low_pp": -4.166666666666667,
+  "columns": [
+   14,
+   1,
+   9
+  ],
+  "destination": "2024-05",
+  "enumerated_high_pp": 4.166666666666667,
+  "enumerated_low_pp": -4.166666666666667,
+  "origin": "2024-04",
+  "rows": [
+   14,
+   1,
+   9
+  ],
+  "units": 24
+ },
+ {
+  "agree": true,
+  "analytic_high_pp": 4.166666666666667,
+  "analytic_low_pp": -4.166666666666667,
+  "columns": [
+   14,
+   1,
+   9
+  ],
+  "destination": "2024-06",
+  "enumerated_high_pp": 4.166666666666667,
+  "enumerated_low_pp": -4.166666666666667,
+  "origin": "2024-05",
+  "rows": [
+   14,
+   1,
+   9
+  ],
+  "units": 24
+ },
+ {
+  "agree": true,
+  "analytic_high_pp": 4.166666666666667,
+  "analytic_low_pp": -4.166666666666667,
+  "columns": [
+   14,
+   1,
+   9
+  ],
+  "destination": "2024-07",
+  "enumerated_high_pp": 4.166666666666667,
+  "enumerated_low_pp": -4.166666666666667,
+  "origin": "2024-06",
+  "rows": [
+   14,
+   1,
+   9
+  ],
+  "units": 24
+ },
+ {
+  "agree": true,
+  "analytic_high_pp": 4.166666666666667,
+  "analytic_low_pp": -4.166666666666667,
+  "columns": [
+   14,
+   1,
+   9
+  ],
+  "destination": "2024-08",
+  "enumerated_high_pp": 4.166666666666667,
+  "enumerated_low_pp": -4.166666666666667,
+  "origin": "2024-07",
+  "rows": [
+   14,
+   1,
+   9
+  ],
+  "units": 24
+ },
+ {
+  "agree": true,
+  "analytic_high_pp": 4.166666666666667,
+  "analytic_low_pp": -4.166666666666667,
+  "columns": [
+   14,
+   1,
+   9
+  ],
+  "destination": "2024-09",
+  "enumerated_high_pp": 4.166666666666667,
+  "enumerated_low_pp": -4.166666666666667,
+  "origin": "2024-08",
+  "rows": [
+   14,
+   1,
+   9
+  ],
+  "units": 24
+ },
+ {
+  "agree": true,
+  "analytic_high_pp": 4.166666666666667,
+  "analytic_low_pp": -4.166666666666667,
+  "columns": [
+   14,
+   1,
+   9
+  ],
+  "destination": "2024-10",
+  "enumerated_high_pp": 4.166666666666667,
+  "enumerated_low_pp": -4.166666666666667,
+  "origin": "2024-09",
+  "rows": [
+   14,
+   1,
+   9
+  ],
+  "units": 24
+ },
+ {
+  "agree": true,
+  "analytic_high_pp": 4.166666666666667,
+  "analytic_low_pp": -4.166666666666667,
+  "columns": [
+   14,
+   1,
+   9
+  ],
+  "destination": "2024-11",
+  "enumerated_high_pp": 4.166666666666667,
+  "enumerated_low_pp": -4.166666666666667,
+  "origin": "2024-10",
+  "rows": [
+   14,
+   1,
+   9
+  ],
+  "units": 24
+ },
+ {
+  "agree": true,
+  "analytic_high_pp": 4.166666666666667,
+  "analytic_low_pp": -4.166666666666667,
+  "columns": [
+   14,
+   1,
+   9
+  ],
+  "destination": "2024-12",
+  "enumerated_high_pp": 4.166666666666667,
+  "enumerated_low_pp": -4.166666666666667,
+  "origin": "2024-11",
+  "rows": [
+   14,
+   1,
+   9
+  ],
+  "units": 24
+ },
+ {
+  "agree": true,
+  "analytic_high_pp": 4.166666666666667,
+  "analytic_low_pp": -4.166666666666667,
+  "columns": [
+   13,
+   2,
+   9
+  ],
+  "destination": "2025-01",
+  "enumerated_high_pp": 4.166666666666667,
+  "enumerated_low_pp": -4.166666666666667,
+  "origin": "2024-12",
+  "rows": [
+   14,
+   1,
+   9
+  ],
+  "units": 24
+ },
+ {
+  "agree": true,
+  "analytic_high_pp": 4.166666666666667,
+  "analytic_low_pp": -4.166666666666667,
+  "columns": [
+   14,
+   1,
+   9
+  ],
+  "destination": "2025-02",
+  "enumerated_high_pp": 4.166666666666667,
+  "enumerated_low_pp": -4.166666666666667,
+  "origin": "2025-01",
+  "rows": [
+   13,
+   2,
+   9
+  ],
+  "units": 24
+ },
+ {
+  "agree": true,
+  "analytic_high_pp": 4.166666666666667,
+  "analytic_low_pp": -4.166666666666667,
+  "columns": [
+   14,
+   1,
+   9
+  ],
+  "destination": "2025-03",
+  "enumerated_high_pp": 4.166666666666667,
+  "enumerated_low_pp": -4.166666666666667,
+  "origin": "2025-02",
+  "rows": [
+   14,
+   1,
+   9
+  ],
+  "units": 24
+ },
+ {
+  "agree": true,
+  "analytic_high_pp": 4.166666666666667,
+  "analytic_low_pp": -4.166666666666667,
+  "columns": [
+   14,
+   1,
+   9
+  ],
+  "destination": "2025-04",
+  "enumerated_high_pp": 4.166666666666667,
+  "enumerated_low_pp": -4.166666666666667,
+  "origin": "2025-03",
+  "rows": [
+   14,
+   1,
+   9
+  ],
+  "units": 24
+ },
+ {
+  "agree": true,
+  "analytic_high_pp": 4.166666666666667,
+  "analytic_low_pp": -4.166666666666667,
+  "columns": [
+   14,
+   1,
+   9
+  ],
+  "destination": "2025-05",
+  "enumerated_high_pp": 4.166666666666667,
+  "enumerated_low_pp": -4.166666666666667,
+  "origin": "2025-04",
+  "rows": [
+   14,
+   1,
+   9
+  ],
+  "units": 24
+ },
+ {
+  "agree": true,
+  "analytic_high_pp": 4.166666666666667,
+  "analytic_low_pp": -4.166666666666667,
+  "columns": [
+   14,
+   1,
+   9
+  ],
+  "destination": "2025-06",
+  "enumerated_high_pp": 4.166666666666667,
+  "enumerated_low_pp": -4.166666666666667,
+  "origin": "2025-05",
+  "rows": [
+   14,
+   1,
+   9
+  ],
+  "units": 24
+ },
+ {
+  "agree": true,
+  "analytic_high_pp": 4.166666666666667,
+  "analytic_low_pp": -4.166666666666667,
+  "columns": [
+   14,
+   1,
+   9
+  ],
+  "destination": "2025-07",
+  "enumerated_high_pp": 4.166666666666667,
+  "enumerated_low_pp": -4.166666666666667,
+  "origin": "2025-06",
+  "rows": [
+   14,
+   1,
+   9
+  ],
+  "units": 24
+ },
+ {
+  "agree": true,
+  "analytic_high_pp": 4.166666666666667,
+  "analytic_low_pp": -4.166666666666667,
+  "columns": [
+   14,
+   1,
+   9
+  ],
+  "destination": "2025-08",
+  "enumerated_high_pp": 4.166666666666667,
+  "enumerated_low_pp": -4.166666666666667,
+  "origin": "2025-07",
+  "rows": [
+   14,
+   1,
+   9
+  ],
+  "units": 24
+ },
+ {
+  "agree": true,
+  "analytic_high_pp": 4.166666666666667,
+  "analytic_low_pp": -4.166666666666667,
+  "columns": [
+   14,
+   1,
+   9
+  ],
+  "destination": "2025-09",
+  "enumerated_high_pp": 4.166666666666667,
+  "enumerated_low_pp": -4.166666666666667,
+  "origin": "2025-08",
+  "rows": [
+   14,
+   1,
+   9
+  ],
+  "units": 24
+ },
+ {
+  "agree": true,
+  "analytic_high_pp": 4.166666666666667,
+  "analytic_low_pp": -4.166666666666667,
+  "columns": [
+   14,
+   1,
+   9
+  ],
+  "destination": "2025-10",
+  "enumerated_high_pp": 4.166666666666667,
+  "enumerated_low_pp": -4.166666666666667,
+  "origin": "2025-09",
+  "rows": [
+   14,
+   1,
+   9
+  ],
+  "units": 24
+ },
+ {
+  "agree": true,
+  "analytic_high_pp": 4.166666666666667,
+  "analytic_low_pp": -4.166666666666667,
+  "columns": [
+   14,
+   1,
+   9
+  ],
+  "destination": "2025-11",
+  "enumerated_high_pp": 4.166666666666667,
+  "enumerated_low_pp": -4.166666666666667,
+  "origin": "2025-10",
+  "rows": [
+   14,
+   1,
+   9
+  ],
+  "units": 24
+ },
+ {
+  "agree": true,
+  "analytic_high_pp": 4.166666666666667,
+  "analytic_low_pp": -4.166666666666667,
+  "columns": [
+   14,
+   1,
+   9
+  ],
+  "destination": "2025-12",
+  "enumerated_high_pp": 4.166666666666667,
+  "enumerated_low_pp": -4.166666666666667,
+  "origin": "2025-11",
+  "rows": [
+   14,
+   1,
+   9
+  ],
+  "units": 24
+ }
+]

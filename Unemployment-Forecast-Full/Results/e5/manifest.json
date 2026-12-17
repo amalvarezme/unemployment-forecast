@@ -1,0 +1,570 @@
+{
+ "abstention": "not applicable: E5 certifies intervals, it issues no forecast",
+ "controls": [
+  "exact rational oracle",
+  "outer edgewise box",
+  "total held at its endpoints",
+  "each ratio optimised before the minimum",
+  "exhaustive small-table enumeration"
+ ],
+ "environment": {
+  "commit": "8e3e96fdf91e5ca33596d8b426bc7897b68b922b",
+  "device": "cpu",
+  "dirty": false,
+  "dtype": "torch.float64",
+  "numpy": "2.5.5",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "python": "3.14.10",
+  "sources_sha256": "02a59e60cbf9aa0e37adb1d959ff5c84c182eeaf100c48849dd0ed54e0910124",
+  "statsmodels": "0.15.0",
+  "threads": 1,
+  "torch": "2.15.0+cpu"
+ },
+ "experiment": "E5",
+ "failed_runs": 0,
+ "inputs": [
+  {
+   "name": "releases",
+   "path": "/home/andresmarino/Documents/hamiltonianEconomia/datasets/international-labour-flows/cells.csv.gz",
+   "sha256": "a49644d965676367db2d6cbc6491b05ef5ffbdc88455599a32acde58da4a4356"
+  }
+ ],
+ "memory_scope": "process high-water mark through each observation",
+ "model_versions": {
+  "experiments": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v04.md",
+  "proposal": "research-concept-hamiltonian-informed-neural-forecasting-of-unemployment-r13.md"
+ },
+ "national_seeds": [
+  801,
+  802,
+  803,
+  804,
+  805
+ ],
+ "ordered_masks": {
+  "count": 28,
+  "masks": [
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  "sha256": "196a5690cc9611ebee71fad5b15f2f3f96732135cf944722bcd7f532b56e3779"
+ },
+ "peak_rss_mb": 359.78515625,
+ "release_calendar": [],
+ "runs": [],
+ "scale": {
+  "epochs": 24,
+  "label": "full",
+  "national_seeds": [
+   801,
+   802,
+   803,
+   804,
+   805
+  ],
+  "per_seed": 100,
+  "reps": 10000,
+  "seeds": [
+   801,
+   802,
+   803
+  ],
+  "stride": 1
+ },
+ "seconds": 295.02674157498404,
+ "seeds": [
+  801,
+  802,
+  803
+ ],
+ "shared_checkpoints": {},
+ "split_hashes": {
+  "monthly": {
+   "count": 24,
+   "sha256": "601d239f93dffa4958b5b21d7b839169fd197032cbc41cffcfbabaa04ed7f9cf"
+  },
+  "natural": {
+   "count": 5,
+   "sha256": "b3fd1cde9192f86c789d12fc9889289c34b14f924ca9e84458eb65318834037e"
+  },
+  "primary": {
+   "count": 240,
+   "sha256": "e12881ec9121193ed939c288e4f38415e980b0362bcae1ba0a63fe76376e2c4b"
+  }
+ },
+ "started_at": "2026-12-17T19:19:50.533750+00:00"
+}
