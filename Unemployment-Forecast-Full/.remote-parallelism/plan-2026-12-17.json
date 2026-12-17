@@ -1,0 +1,159 @@
+{
+  "timing": "implementations/unemployment-forecast/Unemployment-Forecast-Full/Results/timing.json",
+  "plans": {
+    "full": {
+      "units": 3,
+      "unit": "one fold x seed pair, every arm on the same machine",
+      "options": [
+        {
+          "option": "local-cpu-1",
+          "kind": "local",
+          "candidates": [
+            "local-cpu-1"
+          ],
+          "device": "cpu",
+          "settings": {
+            "threads": 1
+          },
+          "processes": 1,
+          "unitSeconds": 3.6,
+          "setupSeconds": 0,
+          "accounts": [],
+          "status": "eligible",
+          "reason": "",
+          "makespanSeconds": {
+            "seconds": 10.81,
+            "low": 8.65,
+            "high": 12.97
+          },
+          "slots": 1,
+          "quotaWeeks": 1,
+          "acceleratorHours": 0,
+          "perAccount": [
+            {
+              "account": "local",
+              "units": 3,
+              "acceleratorHours": 0,
+              "quotaHours": null,
+              "overQuota": null,
+              "quotaWeeks": null,
+              "quotaWaitSeconds": 0
+            }
+          ]
+        },
+        {
+          "option": "local-cpu-12",
+          "kind": "local",
+          "candidates": [
+            "local-cpu-12"
+          ],
+          "device": "cpu",
+          "settings": {
+            "threads": 1
+          },
+          "processes": 12,
+          "unitSeconds": 4.26,
+          "setupSeconds": 0,
+          "accounts": [],
+          "status": "eligible",
+          "reason": "",
+          "makespanSeconds": {
+            "seconds": 4.26,
+            "low": 3.4,
+            "high": 5.11
+          },
+          "slots": 12,
+          "quotaWeeks": 1,
+          "acceleratorHours": 0,
+          "perAccount": [
+            {
+              "account": "local",
+              "units": 3,
+              "acceleratorHours": 0,
+              "quotaHours": null,
+              "overQuota": null,
+              "quotaWeeks": null,
+              "quotaWaitSeconds": 0
+            }
+          ]
+        }
+      ],
+      "status": "recommended",
+      "recommended": {
+        "option": "local-cpu-12",
+        "kind": "local",
+        "candidates": [
+          "local-cpu-12"
+        ],
+        "device": "cpu",
+        "settings": {
+          "threads": 1
+        },
+        "processes": 12,
+        "unitSeconds": 4.26,
+        "setupSeconds": 0,
+        "accounts": [],
+        "status": "eligible",
+        "reason": "local-cpu-12 has the smallest measured makespan upper bound (5.11 s)",
+        "makespanSeconds": {
+          "seconds": 4.26,
+          "low": 3.4,
+          "high": 5.11
+        },
+        "slots": 12,
+        "quotaWeeks": 1,
+        "acceleratorHours": 0,
+        "perAccount": [
+          {
+            "account": "local",
+            "units": 3,
+            "acceleratorHours": 0,
+            "quotaHours": null,
+            "overQuota": null,
+            "quotaWeeks": null,
+            "quotaWaitSeconds": 0
+          }
+        ]
+      },
+      "measureFirst": [],
+      "lost": [
+        {
+          "option": "local-cpu-1",
+          "status": "eligible",
+          "reason": "slower: makespan upper bound 12.97 s against local-cpu-12's 5.11 s"
+        }
+      ],
+      "reason": "local-cpu-12 has the smallest measured makespan upper bound (5.11 s)",
+      "unmeasured": [
+        {
+          "candidate": "colab:andresalvarez/gpu",
+          "measureWith": "a rehearsal on colab:andresalvarez that runs the timing probe there (generate-job, submit --smoke, fetch --smoke) and appends its own row"
+        }
+      ]
+    }
+  },
+  "representationAdvice": [],
+  "dataSourceComparisons": [],
+  "accounts": [],
+  "ignoredAccounts": [],
+  "excludedAccounts": [],
+  "rules": {
+    "localLimitSeconds": 1200,
+    "pocBudgetSeconds": 18000,
+    "bound": "high",
+    "range": "\u00b120%, single-probe extrapolation",
+    "loadShareThreshold": 0.4,
+    "minSpeedup": 1.5,
+    "minSavedMinutes": 30,
+    "sessionMarginPercent": 80,
+    "resumable": false,
+    "checkpointMinutes": null,
+    "quotaWeekMinutes": 10080,
+    "makespan": "the stage's units (one fold x seed pair, every arm on the same machine) packed onto the option's slots (processes locally, sessions x processes per account), each slot paying its setup once per session, from each candidate's own rows at its fastest measured setting",
+    "order": "smallest makespan upper bound, then fewest accelerator hours, then CPU, then local"
+  },
+  "unmeasuredMeans": "no row of that candidate: it is never extrapolated from another host or device",
+  "readOnly": true,
+  "launchAuthorization": false,
+  "recordedOn": "2026-12-17"
+}
