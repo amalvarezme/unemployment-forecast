@@ -1,0 +1,234 @@
+{
+  "estimates": {
+    "poc": {
+      "local": {
+        "seconds": 5.92,
+        "low": 4.74,
+        "high": 7.1,
+        "formula": "mean secondsPerUnit per arm 0.01 s x 24 epochs x 1 folds x 3 seeds x 16 arms + setupSeconds 0 s x 1 folds x 3 seeds = 5.92 s; \u00b120%, single-probe extrapolation",
+        "measurements": 28,
+        "device": "cpu",
+        "secondsPerUnit": 0.01,
+        "perArm": {
+          "linked-exact-attention": 0.01,
+          "linked-exact-gru": 0,
+          "linked-fixed_u-attention": 0.01,
+          "linked-fixed_u-gru": 0,
+          "linked-free-attention": 0.01,
+          "linked-free-gru": 0,
+          "national-exact": 0,
+          "national-free": 0,
+          "v3-archived-mixture-attention": 0.01,
+          "v3-archived-mixture-gru": 0.01,
+          "v3-fixed-band-attention": 0.01,
+          "v3-fixed-band-gru": 0.01,
+          "v3-primary-attention": 0.01,
+          "v3-primary-gru": 0.01,
+          "v4-erm-attention": 0,
+          "v4-erm-gru": 0,
+          "v4-fixed-anchor-attention": 0,
+          "v4-fixed-anchor-gru": 0,
+          "v4-joint-attention": 0,
+          "v4-joint-gru": 0,
+          "v4-linear-attention": 0,
+          "v4-linear-gru": 0,
+          "v4-pooled-attention": 0,
+          "v4-pooled-gru": 0,
+          "v4-rational-attention": 0,
+          "v4-rational-gru": 0,
+          "v4-static-attention": 0,
+          "v4-static-gru": 0
+        },
+        "setupSeconds": 0,
+        "candidate": "local-cpu-1",
+        "processes": 1,
+        "settings": {
+          "threads": 1
+        },
+        "settingsMeasured": 1,
+        "loadShare": 0
+      }
+    },
+    "full": {
+      "local": {
+        "seconds": 14.06,
+        "low": 11.25,
+        "high": 16.87,
+        "formula": "mean secondsPerUnit per arm 0.01 s x 24 epochs x 1 folds x 3 seeds x 38 arms + setupSeconds 0 s x 1 folds x 3 seeds = 14.06 s; \u00b120%, single-probe extrapolation",
+        "measurements": 28,
+        "device": "cpu",
+        "secondsPerUnit": 0.01,
+        "perArm": {
+          "linked-exact-attention": 0.01,
+          "linked-exact-gru": 0,
+          "linked-fixed_u-attention": 0.01,
+          "linked-fixed_u-gru": 0,
+          "linked-free-attention": 0.01,
+          "linked-free-gru": 0,
+          "national-exact": 0,
+          "national-free": 0,
+          "v3-archived-mixture-attention": 0.01,
+          "v3-archived-mixture-gru": 0.01,
+          "v3-fixed-band-attention": 0.01,
+          "v3-fixed-band-gru": 0.01,
+          "v3-primary-attention": 0.01,
+          "v3-primary-gru": 0.01,
+          "v4-erm-attention": 0,
+          "v4-erm-gru": 0,
+          "v4-fixed-anchor-attention": 0,
+          "v4-fixed-anchor-gru": 0,
+          "v4-joint-attention": 0,
+          "v4-joint-gru": 0,
+          "v4-linear-attention": 0,
+          "v4-linear-gru": 0,
+          "v4-pooled-attention": 0,
+          "v4-pooled-gru": 0,
+          "v4-rational-attention": 0,
+          "v4-rational-gru": 0,
+          "v4-static-attention": 0,
+          "v4-static-gru": 0
+        },
+        "setupSeconds": 0,
+        "candidate": "local-cpu-1",
+        "processes": 1,
+        "settings": {
+          "threads": 1
+        },
+        "settingsMeasured": 1,
+        "loadShare": 0
+      }
+    }
+  },
+  "placement": {
+    "poc": {
+      "where": "local",
+      "host": "local",
+      "reason": "local upper bound 7.1 s is within 20 minutes",
+      "pocBudget": "within"
+    },
+    "full": {
+      "where": "local",
+      "host": "local",
+      "reason": "local upper bound 16.87 s is within 20 minutes"
+    }
+  },
+  "placementRules": {
+    "localLimitSeconds": 1200,
+    "pocBudgetSeconds": 18000,
+    "bound": "high"
+  },
+  "timing": "Unemployment-Forecast-Full/Results/timing.json",
+  "range": "\u00b120%, single-probe extrapolation",
+  "unmeasuredMeans": "no measurement on that host; a remote host is never estimated from local timings",
+  "launchAuthorization": false,
+  "candidateEstimates": {
+    "poc": {
+      "local-cpu-1": {
+        "seconds": 5.92,
+        "low": 4.74,
+        "high": 7.1,
+        "formula": "mean secondsPerUnit per arm 0.01 s x 24 epochs x 1 folds x 3 seeds x 16 arms + setupSeconds 0 s x 1 folds x 3 seeds = 5.92 s; \u00b120%, single-probe extrapolation",
+        "measurements": 28,
+        "device": "cpu",
+        "secondsPerUnit": 0.01,
+        "perArm": {
+          "linked-exact-attention": 0.01,
+          "linked-exact-gru": 0,
+          "linked-fixed_u-attention": 0.01,
+          "linked-fixed_u-gru": 0,
+          "linked-free-attention": 0.01,
+          "linked-free-gru": 0,
+          "national-exact": 0,
+          "national-free": 0,
+          "v3-archived-mixture-attention": 0.01,
+          "v3-archived-mixture-gru": 0.01,
+          "v3-fixed-band-attention": 0.01,
+          "v3-fixed-band-gru": 0.01,
+          "v3-primary-attention": 0.01,
+          "v3-primary-gru": 0.01,
+          "v4-erm-attention": 0,
+          "v4-erm-gru": 0,
+          "v4-fixed-anchor-attention": 0,
+          "v4-fixed-anchor-gru": 0,
+          "v4-joint-attention": 0,
+          "v4-joint-gru": 0,
+          "v4-linear-attention": 0,
+          "v4-linear-gru": 0,
+          "v4-pooled-attention": 0,
+          "v4-pooled-gru": 0,
+          "v4-rational-attention": 0,
+          "v4-rational-gru": 0,
+          "v4-static-attention": 0,
+          "v4-static-gru": 0
+        },
+        "setupSeconds": 0,
+        "candidate": "local-cpu-1",
+        "processes": 1,
+        "settings": {
+          "threads": 1
+        },
+        "settingsMeasured": 1,
+        "loadShare": 0
+      }
+    },
+    "full": {
+      "local-cpu-1": {
+        "seconds": 14.06,
+        "low": 11.25,
+        "high": 16.87,
+        "formula": "mean secondsPerUnit per arm 0.01 s x 24 epochs x 1 folds x 3 seeds x 38 arms + setupSeconds 0 s x 1 folds x 3 seeds = 14.06 s; \u00b120%, single-probe extrapolation",
+        "measurements": 28,
+        "device": "cpu",
+        "secondsPerUnit": 0.01,
+        "perArm": {
+          "linked-exact-attention": 0.01,
+          "linked-exact-gru": 0,
+          "linked-fixed_u-attention": 0.01,
+          "linked-fixed_u-gru": 0,
+          "linked-free-attention": 0.01,
+          "linked-free-gru": 0,
+          "national-exact": 0,
+          "national-free": 0,
+          "v3-archived-mixture-attention": 0.01,
+          "v3-archived-mixture-gru": 0.01,
+          "v3-fixed-band-attention": 0.01,
+          "v3-fixed-band-gru": 0.01,
+          "v3-primary-attention": 0.01,
+          "v3-primary-gru": 0.01,
+          "v4-erm-attention": 0,
+          "v4-erm-gru": 0,
+          "v4-fixed-anchor-attention": 0,
+          "v4-fixed-anchor-gru": 0,
+          "v4-joint-attention": 0,
+          "v4-joint-gru": 0,
+          "v4-linear-attention": 0,
+          "v4-linear-gru": 0,
+          "v4-pooled-attention": 0,
+          "v4-pooled-gru": 0,
+          "v4-rational-attention": 0,
+          "v4-rational-gru": 0,
+          "v4-static-attention": 0,
+          "v4-static-gru": 0
+        },
+        "setupSeconds": 0,
+        "candidate": "local-cpu-1",
+        "processes": 1,
+        "settings": {
+          "threads": 1
+        },
+        "settingsMeasured": 1,
+        "loadShare": 0
+      }
+    }
+  },
+  "hostInfo": {
+    "local": {
+      "cpuCount": 24,
+      "ramGB": 30.5,
+      "mps": false,
+      "cuda": false
+    }
+  },
+  "candidateNote": "each candidate is estimated from its own rows at its fastest measured setting; the estimate is serial work (processes and accounts are counted by plan)",
+  "recordedOn": "2026-12-17"
+}
