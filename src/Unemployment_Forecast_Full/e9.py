@@ -186,7 +186,7 @@ def run(out, scale=None, raw=None, context=None, linked=None, power_trials=power
     experiments.publish(out / "tables/methods.json", table)
     experiments.publish(out / "tables/scores.json", scores)
     experiments.publish(out / "tables/breakdown.json", {k: dict(v) for k, v in breakdown.items()})
-    experiments.publish(out / "illustrative/origins.json", illustrate(z, result))
+    experiments.publish(out / "illustrative/origins.json", illustrate(z, result, seeds))
     logs = [dict(model=f"{r['arm']}-national", **r) for r in result["logs"]]
     significance.history(out, "e9", logs)
     experiments.publish(out / "tables/loss-trajectory.json", significance.loss_trajectory(
@@ -209,19 +209,25 @@ def run(out, scale=None, raw=None, context=None, linked=None, power_trials=power
 
 def record_run(record, z, ctx, seeds, epochs, models):
     """monthly.run with development forecasts, each fit stored in the manifest with its checkpoint."""
-    result = monthly.run(z, ctx, seeds=seeds, epochs=epochs, development=True, models=models, channels=True)
-    logs = defaultdict(list)
-    for row in result["logs"]:
-        logs[row["arm"], row["seed"]].append(row)
-    for arm, seed, model in models:
-        rows = logs[arm, seed]
-        record.fit(f"national-{arm}-{seed}", lambda model=model, rows=rows: (model, rows), encoder="additive",
-                   arm=f"national-{arm}", seed=seed, model=lambda r: r[0],
-                   selected=lambda r: next(x["epoch"] for x in r[1] if x["selected"]), log=lambda r: r[1])
-    return result
+    def run_fit(arm, seed, call):
+        name = f"national-{arm}-{seed}"
+        result = record.fit(name, call, encoder="additive", arm=f"national-{arm}", seed=seed,
+                            model=lambda r: r["model"], log=lambda r: r["log"],
+                            selected=lambda r: next(x["epoch"] for x in r["log"] if x["selected"]))
+        if result is None:
+            # A missing seed breaks the matched comparison. Never score a partial panel.
+            raise RuntimeError(f"{name} failed: {record.record['runs'][-1]['error']}")
+        return result
+
+    try:
+        return monthly.run(z, ctx, seeds=seeds, epochs=epochs, development=True, models=models, channels=True,
+                           run_fit=run_fit)
+    finally:
+        # Keep the fit evidence even if training or subsequent scoring fails.
+        record.write()
 
 
-def illustrate(z, result):
+def illustrate(z, result, seeds=None):
     """Select both examples from evaluated months, relative to the latest observed break."""
     months = list(result["months"])
     eligible = sorted(m for m in months if monthly.eligible(z, m))
@@ -239,6 +245,12 @@ def illustrate(z, result):
         i = months.index(m)
         row["forecasts"] = {METHODS[k]: [float(v) for v in np.mean([x[i] for x in result["forecasts"][k]], 0)]
                             for k in METHODS}
+        if seeds is not None:
+            row["seed_forecasts"] = {
+                label: [dict(seed=int(seed), triplet=matrix[i].tolist())
+                        for seed, matrix in zip(seeds, result["forecasts"][k], strict=True)]
+                for k, label in METHODS.items() if k not in STATISTICAL
+            }
         return row
 
     example = origin(first)

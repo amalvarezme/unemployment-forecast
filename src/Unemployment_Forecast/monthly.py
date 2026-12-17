@@ -239,7 +239,7 @@ def _references(preds, split):
 
 
 def run(z, context, seeds=SETTINGS["seeds"], epochs=SETTINGS["epochs"], development=False, models=None,
-        *, channels=False):
+        *, channels=False, run_fit=None):
     """All E9 forecasts from the same fitted free network, plus the references.
 
     Returns forecasts [methods -> list per seed of (n, 3)], per-epoch logs and the
@@ -248,6 +248,8 @@ def run(z, context, seeds=SETTINGS["seeds"], epochs=SETTINGS["epochs"], developm
     training and validation months (`development`, `development_months`,
     `development_y`), for design power; `models`, a list, receives
     (arm, seed, model) per fit. Set channels=True for per-rate training and validation losses.
+    Optional `run_fit(arm, seed, call)` wraps each training call synchronously and
+    returns its result (prediction, selected model and labeled epoch log).
     """
     train, val, test = splits(z, context)
     blind = {k: test[k] for k in ("x", "b")}
@@ -255,19 +257,25 @@ def run(z, context, seeds=SETTINGS["seeds"], epochs=SETTINGS["epochs"], developm
     logs = []
     for arm in ARMS:
         for seed in seeds:
-            keep = [] if (development or models is not None) else None
-            pred, _, log = fit(train, val, blind, seed, arm, epochs, keep=keep, channels=channels)
-            logs.extend(dict(arm=arm, seed=seed, **row) for row in log)
+            def fit_once():
+                keep = [] if development or models is not None or run_fit is not None else None
+                pred, _, log = fit(train, val, blind, seed, arm, epochs, keep=keep, channels=channels)
+                return dict(prediction=pred, model=keep[0] if keep else None,
+                            log=[dict(arm=arm, seed=seed, **row) for row in log])
+
+            result = fit_once() if run_fit is None else run_fit(arm, seed, fit_once)
+            pred, model = result["prediction"], result["model"]
+            logs.extend(result["log"])
             preds[arm].append(pred)
             if arm == "free":
                 preds["post"].append(reconcile(pred))
                 preds["fixed_free"].append(close(pred, pred[:, 2]))
             if models is not None:
-                models.append((arm, seed, keep[0]))
+                models.append((arm, seed, model))
             if development:
                 with t.no_grad():
-                    values = [keep[0](t.as_tensor(s["x"], dtype=t.float64), t.as_tensor(s["b"], dtype=t.float64),
-                                      arm)[0].numpy() for s in (train, val)]
+                    values = [model(t.as_tensor(s["x"], dtype=t.float64), t.as_tensor(s["b"], dtype=t.float64),
+                                    arm)[0].numpy() for s in (train, val)]
                 dev[arm].append(np.concatenate(values))
                 if arm == "free":
                     dev["post"].append(reconcile(dev[arm][-1]))

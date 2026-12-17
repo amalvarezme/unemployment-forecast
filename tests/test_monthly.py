@@ -169,3 +169,23 @@ def test_opt_in_monthly_channels_reject_nonfinite_targets():
     train["y"][:] = np.nan
     with pytest.raises(ValueError, match="^Nonfinite objective$"):
         monthly.fit(train, val, test, 801, "free", 2, channels=True)
+
+
+def test_observing_each_monthly_fit_preserves_logs_predictions_and_model_selection():
+    z, ctx = toy_series(), toy_context()
+    controls = dict(seeds=(812,), epochs=2, development=True, channels=True)
+    default = monthly.run(z, ctx, **controls)
+    observed, models = [], []
+
+    def record(arm, seed, call):
+        result = call()
+        observed.append((arm, seed, result["model"]))
+        return result
+
+    instrumented = monthly.run(z, ctx, models=models, run_fit=record, **controls)
+    assert observed == models and [(arm, seed) for arm, seed, _ in models] == [("free", 812), ("exact", 812)]
+    assert instrumented["logs"] == default["logs"]
+    for split in ("forecasts", "development"):
+        assert instrumented[split].keys() == default[split].keys()
+        for arm, matrices in default[split].items():
+            np.testing.assert_array_equal(instrumented[split][arm], matrices)

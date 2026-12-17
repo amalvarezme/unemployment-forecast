@@ -74,6 +74,67 @@ def test_full_e9_reports_methods_breakdowns_and_illustration(tmp_path, toy):
     assert summary["power"] and (tmp_path / "e9/history-e9.json").is_file()
 
 
+def test_e9_illustrates_the_recorded_neural_triplets_in_seed_order(tmp_path, toy):
+    seeds = (814, 807)
+    e9.run(tmp_path, dict(TINY, national_seeds=seeds, cap=True), power_trials=2, power_reps=30)
+    figure = json.loads((tmp_path / "illustrative/origins.json").read_text())
+    example = figure["first_origin"]
+    assert example == figure["first_post_break_origin"]
+    neural = ("free", "post", "fixed_free", "exact")
+    assert set(example["seed_forecasts"]) == {e9.METHODS[k] for k in neural}
+    for arm in neural:
+        label = e9.METHODS[arm]
+        triplets = example["seed_forecasts"][label]
+        assert [r["seed"] for r in triplets] == list(seeds)
+        for n, row in enumerate(triplets):
+            predictions = json.loads((tmp_path / f"runs/predictions/{arm}-{n}.json").read_text())
+            observed = next(r for r in predictions if r["id"] == example["month"])
+            assert observed["source"] == f"{arm}-seed{row['seed']}"
+            assert row["triplet"] == [observed[k] for k in "PEU"]
+        np.testing.assert_array_equal(example["forecasts"][label], np.mean([r["triplet"] for r in triplets], 0))
+
+
+@pytest.mark.parametrize("fail", [False, True])
+def test_manifest_measures_the_actual_national_fits_and_keeps_failures(tmp_path, toy, monkeypatch, fail):
+    class Clock:
+        now = 0
+
+        def perf_counter(self):
+            return self.now
+
+    clock = Clock()
+    fit = monthly.fit
+    calls = []
+
+    def timed_fit(*args, **kwargs):
+        calls.append(len(calls) + 1)
+        clock.now += calls[-1]
+        if fail and len(calls) == 2:
+            raise ValueError("injected training failure")
+        return fit(*args, **kwargs)
+
+    monkeypatch.setattr(monthly, "fit", timed_fit)
+    monkeypatch.setattr(e9.manifest, "time", clock)
+    if fail:
+        with pytest.raises((RuntimeError, ValueError), match="injected training failure"):
+            e9.run(tmp_path, dict(TINY, cap=True), power_trials=2, power_reps=30)
+        assert not (tmp_path / "summary.json").exists() and not (tmp_path / "tables/scores.json").exists()
+    else:
+        e9.run(tmp_path, dict(TINY, cap=True), power_trials=2, power_reps=30)
+    manifest = json.loads((tmp_path / "manifest.json").read_text())
+    runs = manifest["runs"]
+    assert [r["seconds"] for r in runs] == calls == ([1, 2] if fail else [1, 2, 3, 4])
+    assert manifest["failed_runs"] == int(fail)
+    if fail:
+        assert runs[-1]["name"] == "national-free-802" and runs[-1]["status"] == "failed"
+        assert "injected training failure" in runs[-1]["error"] and "checkpoint" not in runs[-1]
+    for run in runs[:-1] if fail else runs:
+        assert run["status"] == "ok" and run["parameters"] > 0 and (tmp_path / run["checkpoint"]).is_file()
+        rows = json.loads((tmp_path / run["log"]).read_text())
+        assert {(r["seed"], "national-" + r["arm"]) for r in rows} == {(run["seed"], run["arm"])}
+        assert [r["epoch"] for r in rows if r["selected"]] == [run["selected_epoch"]]
+
+
 def test_e9_declares_best_control_rule_and_records_channel_losses(tmp_path, toy):
     summary = e9.run(tmp_path, dict(TINY, cap=True), power_trials=2, power_reps=30)
     assert "test-month" in summary["best_statistical_rule"]
