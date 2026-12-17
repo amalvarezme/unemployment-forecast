@@ -34,3 +34,11 @@ def test_full_entry_runs_the_named_steps_and_reduces_them(tmp_path, monkeypatch)
     monkeypatch.setattr(steps, "compute", compute)
     record = benchmark.run(["e5", "e6"])
     assert ran == ["e5", "e6"] and record["experiments"] == ["e5", "e6"] and record["scale"] == "full"
+
+
+def test_full_harness_names_every_part_of_the_run_it_drives():
+    from Unemployment_Forecast_Full import e5, e6, e7, e8, e9, figures, steps, timing
+
+    assert steps.MODULES == {"e5": e5, "e6": e6, "e7": e7, "e8": e8, "e9": e9}
+    assert benchmark.probe is timing.epoch
+    assert verdict.draw is figures.draw

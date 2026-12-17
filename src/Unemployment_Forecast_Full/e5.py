@@ -30,7 +30,7 @@ from scipy.optimize import linprog, minimize_scalar
 from Unemployment_Forecast import bottleneck, joint, monthly, releases
 from Unemployment_Forecast_Benchmark import experiments, fixtures
 
-from . import manifest, strata
+from Unemployment_Forecast_Full import manifest, strata
 
 __provenance__ = {
     "revision": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v04.md",

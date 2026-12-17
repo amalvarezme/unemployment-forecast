@@ -7,10 +7,10 @@ the protocol scale in the full product's own results folder (`output(name)`);
 from __future__ import annotations
 
 import json
-from importlib import import_module
 from pathlib import Path
 
 from Unemployment_Forecast_Benchmark import benchmark, experiments, runner
+from Unemployment_Forecast_Full import e5 as _e5, e6 as _e6, e7 as _e7, e8 as _e8, e9 as _e9
 from Unemployment_Forecast_Full_Benchmark import benchmark as full_benchmark
 
 __provenance__ = {
@@ -24,6 +24,7 @@ REPO = Path(__file__).resolve().parents[2]
 PRODUCT = REPO / "Unemployment-Forecast-Full"
 RESULTS = PRODUCT / "Results"
 SCALE = experiments.FULL
+MODULES = {"e5": _e5, "e6": _e6, "e7": _e7, "e8": _e8, "e9": _e9}
 
 
 def output(name):
@@ -35,7 +36,7 @@ def output(name):
 def compute(name, scale=None, **sources):
     """Run one experiment at the protocol scale (or `scale`) and return its summary."""
     output(name)
-    return import_module(f"{__package__}.{name}").run(output(name), {**SCALE, **(scale or {})}, **sources)
+    return MODULES[name].run(output(name), {**SCALE, **(scale or {})}, **sources)
 
 
 def summary():

@@ -28,7 +28,7 @@ import torch as t
 from Unemployment_Forecast import accounting, baselines, evaluation, joint
 from Unemployment_Forecast_Benchmark import experiments
 
-from . import linked, manifest, power, significance, strata
+from Unemployment_Forecast_Full import linked, manifest, power, significance, strata
 
 __provenance__ = {
     "revision": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v04.md",

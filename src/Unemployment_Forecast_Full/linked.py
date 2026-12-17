@@ -22,7 +22,7 @@ from pathlib import Path
 
 from Unemployment_Forecast import baselines, joint, releases
 
-from . import strata
+from Unemployment_Forecast_Full import strata
 
 __provenance__ = {
     "revision": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v04.md",

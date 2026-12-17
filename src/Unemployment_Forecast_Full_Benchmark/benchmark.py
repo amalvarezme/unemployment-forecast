@@ -3,7 +3,9 @@ from __future__ import annotations
 
 from Unemployment_Forecast_Benchmark.benchmark import EXPERIMENTS, MODULES, reduce as _reduce
 
-__all__ = ["EXPERIMENTS", "MODULES", "CLAIM", "reduce", "run"]
+from Unemployment_Forecast_Full.timing import epoch as probe
+
+__all__ = ["EXPERIMENTS", "MODULES", "CLAIM", "probe", "reduce", "run"]
 
 CLAIM = "descriptive: retrospective development lane D at the protocol scale; no prospective verdict"
 

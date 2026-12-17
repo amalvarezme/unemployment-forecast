@@ -27,7 +27,7 @@ from Unemployment_Forecast import baselines, evaluation, joint, retraction
 from Unemployment_Forecast.joint import TOL
 from Unemployment_Forecast_Benchmark import experiments
 
-from . import linked, manifest, power, significance, strata
+from Unemployment_Forecast_Full import linked, manifest, power, significance, strata
 
 __provenance__ = {
     "revision": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v04.md",

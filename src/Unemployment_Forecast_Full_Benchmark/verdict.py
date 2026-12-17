@@ -2,8 +2,9 @@
 from __future__ import annotations
 
 from Unemployment_Forecast_Benchmark.verdict import conclusion, conclusions, render
+from Unemployment_Forecast_Full.figures import draw
 
-__all__ = ["objective", "render", "conclusions", "conclusion"]
+__all__ = ["objective", "render", "conclusions", "conclusion", "draw"]
 
 
 def objective():

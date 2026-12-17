@@ -26,7 +26,7 @@ from functools import lru_cache
 from Unemployment_Forecast import accounting, baselines, joint, monthly
 from Unemployment_Forecast_Benchmark import experiments
 
-from . import linked
+from Unemployment_Forecast_Full import linked
 
 __provenance__ = {
     "revision": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v04.md",

@@ -26,7 +26,7 @@ from pathlib import Path
 import numpy as np
 import torch as t
 
-from . import __implementation__, report_digest
+from Unemployment_Forecast_Full import __implementation__, report_digest
 
 __provenance__ = {
     "revision": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v04.md",
