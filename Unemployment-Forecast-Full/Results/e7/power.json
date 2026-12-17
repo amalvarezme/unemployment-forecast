@@ -1,0 +1,103 @@
+{
+ "assumptions": {
+  "alternatives": {
+   "mae_excess": 0.0,
+   "retraction_risk": -0.02,
+   "violation": -0.05
+  },
+  "coverage": "H: 5% per seed, half the dates and every full annual block",
+  "development": "training and validation dates only; in-sample fitted networks",
+  "multiplicity": "Holm, padding unavailable comparisons with p = 1",
+  "planned": {
+   "monthly": 72,
+   "quarterly": 24
+  },
+  "seed": 43001,
+  "target": 0.8,
+  "trials": 2000
+ },
+ "results": {
+  "H6-MAE-GRU": {
+   "alternative": 0.0,
+   "block": 4,
+   "boundary": 0.02,
+   "coverage_failures": 1127,
+   "development_dates": 32,
+   "family_size": 4,
+   "holm_padding": 1,
+   "kind": "mean",
+   "period": 4,
+   "planned": 24,
+   "power": 0.4365,
+   "precision_budget_pp": 0.0003393161466304673,
+   "reason": "simulated power 0.436 against the 80% requirement",
+   "reps": 10000,
+   "season0": 0,
+   "seed": 43001,
+   "status": "failed",
+   "target": 0.8,
+   "trials": 2000
+  },
+  "H6-MAE-attention": {
+   "alternative": 0.0,
+   "block": 4,
+   "boundary": 0.02,
+   "coverage_failures": 1127,
+   "development_dates": 32,
+   "family_size": 4,
+   "holm_padding": 1,
+   "kind": "mean",
+   "period": 4,
+   "planned": 24,
+   "power": 0.4365,
+   "precision_budget_pp": 0.0006745583477143185,
+   "reason": "simulated power 0.436 against the 80% requirement",
+   "reps": 10000,
+   "season0": 0,
+   "seed": 43001,
+   "status": "failed",
+   "target": 0.8,
+   "trials": 2000
+  },
+  "H6-risk-GRU": {
+   "alternative": -0.02,
+   "block": 4,
+   "boundary": 0.0,
+   "comparator_rate": 0.0,
+   "development_dates": 32,
+   "family_size": 4,
+   "kind": "rate",
+   "period": 4,
+   "planned": 24,
+   "power": null,
+   "reason": "a shift of -0.02 from a comparator rate of 0.0000 leaves the unit interval; flagged, never clipped to an easier effect",
+   "reps": 10000,
+   "season0": 0,
+   "seed": 43001,
+   "status": "unattainable",
+   "target": 0.8,
+   "trials": 2000
+  },
+  "H6-risk-attention": {
+   "alternative": -0.02,
+   "block": 4,
+   "boundary": 0.0,
+   "coverage_failures": 1127,
+   "development_dates": 32,
+   "family_size": 4,
+   "holm_padding": 1,
+   "kind": "rate",
+   "period": 4,
+   "planned": 24,
+   "power": 0.1335,
+   "precision_budget_pp": 0.024714726234362955,
+   "reason": "simulated power 0.134 against the 80% requirement",
+   "reps": 10000,
+   "season0": 0,
+   "seed": 43001,
+   "status": "failed",
+   "target": 0.8,
+   "trials": 2000
+  }
+ }
+}

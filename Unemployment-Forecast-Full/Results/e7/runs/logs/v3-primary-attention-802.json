@@ -1,0 +1,242 @@
+[
+ {
+  "epoch": 1,
+  "loss": 0.47237486853695587,
+  "loss_endpoint": 0.11847808209597954,
+  "loss_point": 0.35389678644097633,
+  "model": "v3-primary-attention",
+  "seed": 802,
+  "selected": false,
+  "val_loss": 0.3498825299619844
+ },
+ {
+  "epoch": 2,
+  "loss": 0.4705019047168988,
+  "loss_endpoint": 0.11797925583959874,
+  "loss_point": 0.35252264887730006,
+  "model": "v3-primary-attention",
+  "seed": 802,
+  "selected": false,
+  "val_loss": 0.34970673818965986
+ },
+ {
+  "epoch": 3,
+  "loss": 0.46946727531069865,
+  "loss_endpoint": 0.1177683986396529,
+  "loss_point": 0.35169887667104577,
+  "model": "v3-primary-attention",
+  "seed": 802,
+  "selected": false,
+  "val_loss": 0.34953558598264745
+ },
+ {
+  "epoch": 4,
+  "loss": 0.46851796008327246,
+  "loss_endpoint": 0.11760479748038677,
+  "loss_point": 0.3509131626028857,
+  "model": "v3-primary-attention",
+  "seed": 802,
+  "selected": false,
+  "val_loss": 0.3491295277979405
+ },
+ {
+  "epoch": 5,
+  "loss": 0.4674330630631297,
+  "loss_endpoint": 0.11740421674963102,
+  "loss_point": 0.3500288463134987,
+  "model": "v3-primary-attention",
+  "seed": 802,
+  "selected": false,
+  "val_loss": 0.3486091878738491
+ },
+ {
+  "epoch": 6,
+  "loss": 0.4662797843452515,
+  "loss_endpoint": 0.11718193479363502,
+  "loss_point": 0.3490978495516165,
+  "model": "v3-primary-attention",
+  "seed": 802,
+  "selected": false,
+  "val_loss": 0.34807247678561265
+ },
+ {
+  "epoch": 7,
+  "loss": 0.465155656667629,
+  "loss_endpoint": 0.11695947089241221,
+  "loss_point": 0.3481961857752168,
+  "model": "v3-primary-attention",
+  "seed": 802,
+  "selected": false,
+  "val_loss": 0.34762225689629767
+ },
+ {
+  "epoch": 8,
+  "loss": 0.4641173571751917,
+  "loss_endpoint": 0.11675416676466327,
+  "loss_point": 0.34736319041052843,
+  "model": "v3-primary-attention",
+  "seed": 802,
+  "selected": false,
+  "val_loss": 0.34729422649054636
+ },
+ {
+  "epoch": 9,
+  "loss": 0.4631373673701782,
+  "loss_endpoint": 0.11656158412453217,
+  "loss_point": 0.3465757832456461,
+  "model": "v3-primary-attention",
+  "seed": 802,
+  "selected": false,
+  "val_loss": 0.34701803055432473
+ },
+ {
+  "epoch": 10,
+  "loss": 0.46214731248052326,
+  "loss_endpoint": 0.11636466890372636,
+  "loss_point": 0.34578264357679683,
+  "model": "v3-primary-attention",
+  "seed": 802,
+  "selected": false,
+  "val_loss": 0.3467480211906809
+ },
+ {
+  "epoch": 11,
+  "loss": 0.46107297874879516,
+  "loss_endpoint": 0.1161474835190033,
+  "loss_point": 0.3449254952297919,
+  "model": "v3-primary-attention",
+  "seed": 802,
+  "selected": false,
+  "val_loss": 0.3464125192676514
+ },
+ {
+  "epoch": 12,
+  "loss": 0.4598991543304874,
+  "loss_endpoint": 0.11590726103095925,
+  "loss_point": 0.3439918932995281,
+  "model": "v3-primary-attention",
+  "seed": 802,
+  "selected": false,
+  "val_loss": 0.346082578214615
+ },
+ {
+  "epoch": 13,
+  "loss": 0.45863593630966026,
+  "loss_endpoint": 0.11564886396314508,
+  "loss_point": 0.3429870723465152,
+  "model": "v3-primary-attention",
+  "seed": 802,
+  "selected": false,
+  "val_loss": 0.345720656109393
+ },
+ {
+  "epoch": 14,
+  "loss": 0.4573433584586994,
+  "loss_endpoint": 0.11538473872109938,
+  "loss_point": 0.34195861973759994,
+  "model": "v3-primary-attention",
+  "seed": 802,
+  "selected": false,
+  "val_loss": 0.3453266223639307
+ },
+ {
+  "epoch": 15,
+  "loss": 0.4560042958987415,
+  "loss_endpoint": 0.11510756241630775,
+  "loss_point": 0.3408967334824337,
+  "model": "v3-primary-attention",
+  "seed": 802,
+  "selected": false,
+  "val_loss": 0.34488053988501943
+ },
+ {
+  "epoch": 16,
+  "loss": 0.45457119147609093,
+  "loss_endpoint": 0.11480435083993312,
+  "loss_point": 0.33976684063615786,
+  "model": "v3-primary-attention",
+  "seed": 802,
+  "selected": false,
+  "val_loss": 0.3443771518146488
+ },
+ {
+  "epoch": 17,
+  "loss": 0.4529593166248129,
+  "loss_endpoint": 0.11445143181407848,
+  "loss_point": 0.3385078848107344,
+  "model": "v3-primary-attention",
+  "seed": 802,
+  "selected": false,
+  "val_loss": 0.3439216643997502
+ },
+ {
+  "epoch": 18,
+  "loss": 0.4511157413958412,
+  "loss_endpoint": 0.1140352945189734,
+  "loss_point": 0.33708044687686783,
+  "model": "v3-primary-attention",
+  "seed": 802,
+  "selected": false,
+  "val_loss": 0.34345622689927297
+ },
+ {
+  "epoch": 19,
+  "loss": 0.44904795480382054,
+  "loss_endpoint": 0.11355782965875517,
+  "loss_point": 0.3354901251450654,
+  "model": "v3-primary-attention",
+  "seed": 802,
+  "selected": false,
+  "val_loss": 0.3429255250923501
+ },
+ {
+  "epoch": 20,
+  "loss": 0.4467558491250206,
+  "loss_endpoint": 0.11302270197025946,
+  "loss_point": 0.3337331471547611,
+  "model": "v3-primary-attention",
+  "seed": 802,
+  "selected": false,
+  "val_loss": 0.3423253436526953
+ },
+ {
+  "epoch": 21,
+  "loss": 0.4442651492956444,
+  "loss_endpoint": 0.11243747188230632,
+  "loss_point": 0.3318276774133381,
+  "model": "v3-primary-attention",
+  "seed": 802,
+  "selected": false,
+  "val_loss": 0.341723845100119
+ },
+ {
+  "epoch": 22,
+  "loss": 0.4416283270440356,
+  "loss_endpoint": 0.11181264427043545,
+  "loss_point": 0.32981568277360007,
+  "model": "v3-primary-attention",
+  "seed": 802,
+  "selected": false,
+  "val_loss": 0.34114556958864256
+ },
+ {
+  "epoch": 23,
+  "loss": 0.43887337099384766,
+  "loss_endpoint": 0.11115667557759767,
+  "loss_point": 0.32771669541625,
+  "model": "v3-primary-attention",
+  "seed": 802,
+  "selected": false,
+  "val_loss": 0.3406947895726413
+ },
+ {
+  "epoch": 24,
+  "loss": 0.4358995614708395,
+  "loss_endpoint": 0.11043938815129722,
+  "loss_point": 0.3254601733195423,
+  "model": "v3-primary-attention",
+  "seed": 802,
+  "selected": true,
+  "val_loss": 0.34060343343845156
+ }
+]

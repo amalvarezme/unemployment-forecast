@@ -1,0 +1,60 @@
+{
+ "attention": {
+  "801": {
+   "coverage": 0.0936936936936937,
+   "eligible": 6660,
+   "empty_years": [],
+   "matched": 624.0,
+   "nonempty_dates": 1.0,
+   "passed": true,
+   "reason": null
+  },
+  "802": {
+   "coverage": 0.0942942942942943,
+   "eligible": 6660,
+   "empty_years": [],
+   "matched": 628.0,
+   "nonempty_dates": 1.0,
+   "passed": true,
+   "reason": null
+  },
+  "803": {
+   "coverage": 0.0942942942942943,
+   "eligible": 6660,
+   "empty_years": [],
+   "matched": 628.0,
+   "nonempty_dates": 1.0,
+   "passed": true,
+   "reason": null
+  }
+ },
+ "gru": {
+  "801": {
+   "coverage": 0.0942942942942943,
+   "eligible": 6660,
+   "empty_years": [],
+   "matched": 628.0,
+   "nonempty_dates": 1.0,
+   "passed": true,
+   "reason": null
+  },
+  "802": {
+   "coverage": 0.0936936936936937,
+   "eligible": 6660,
+   "empty_years": [],
+   "matched": 624.0,
+   "nonempty_dates": 1.0,
+   "passed": true,
+   "reason": null
+  },
+  "803": {
+   "coverage": 0.09474474474474474,
+   "eligible": 6660,
+   "empty_years": [],
+   "matched": 631.0,
+   "nonempty_dates": 1.0,
+   "passed": true,
+   "reason": null
+  }
+ }
+}

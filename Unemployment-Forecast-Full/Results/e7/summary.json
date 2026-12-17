@@ -1,0 +1,38 @@
+{
+ "comparisons": 4,
+ "coverage": {
+  "attention": {
+   "passed": true,
+   "reason": null
+  },
+  "gru": {
+   "passed": true,
+   "reason": null
+  }
+ },
+ "experiment": "E7",
+ "failed_fits": 0,
+ "family": "H",
+ "fits": 54,
+ "joint_H6": "inconclusive",
+ "joint_H6_note": "D is retrospective development; it never receives a prospective verdict (v04)",
+ "lane": "D",
+ "ols_absent": 0,
+ "ols_reference": "fixed training-only OLS",
+ "ols_windows": 240,
+ "power": {
+  "H6-MAE-GRU": "failed",
+  "H6-MAE-attention": "failed",
+  "H6-risk-GRU": "unattainable",
+  "H6-risk-attention": "failed"
+ },
+ "reps": 10000,
+ "scale": "full",
+ "seed": 1732,
+ "verdicts": {
+  "H6-MAE-GRU": "inconclusive",
+  "H6-MAE-attention": "inconclusive",
+  "H6-risk-GRU": "inconclusive",
+  "H6-risk-attention": "inconclusive"
+ }
+}

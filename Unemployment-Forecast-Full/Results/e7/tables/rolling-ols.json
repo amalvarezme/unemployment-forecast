@@ -1,0 +1,350 @@
+[
+ {
+  "absent": 19,
+  "dates": [
+   8092,
+   8093,
+   8094,
+   8095,
+   8096,
+   8097,
+   8098,
+   8099,
+   8100,
+   8101,
+   8102,
+   8103
+  ],
+  "decisions": 18564,
+  "encoder": "gru",
+  "excluded": [
+   [
+    "AUT",
+    8092
+   ],
+   [
+    "BEL",
+    8092
+   ],
+   [
+    "CHE",
+    8092
+   ],
+   [
+    "CYP",
+    8092
+   ],
+   [
+    "CZE",
+    8092
+   ],
+   [
+    "DEU",
+    8092
+   ],
+   [
+    "FIN",
+    8092
+   ],
+   [
+    "GRC",
+    8092
+   ],
+   [
+    "HUN",
+    8092
+   ],
+   [
+    "ITA",
+    8092
+   ],
+   [
+    "LTU",
+    8092
+   ],
+   [
+    "NLD",
+    8092
+   ],
+   [
+    "NOR",
+    8092
+   ],
+   [
+    "POL",
+    8092
+   ],
+   [
+    "ROU",
+    8092
+   ],
+   [
+    "SRB",
+    8092
+   ],
+   [
+    "SVN",
+    8092
+   ],
+   [
+    "SWE",
+    8092
+   ],
+   [
+    "TUR",
+    8092
+   ]
+  ],
+  "method": "Rolling OLS (descriptive)",
+  "origins": 221,
+  "proposed_u_mae": 0.3994973081293262,
+  "reason": "fewer than eight consecutive quarters at origin",
+  "rolling_u_mae": 0.6906450329375565,
+  "stratum": "primary"
+ },
+ {
+  "absent": 0,
+  "dates": [
+   8093,
+   8094,
+   8095,
+   8096,
+   8097,
+   8098,
+   8099,
+   8100,
+   8101,
+   8102,
+   8103
+  ],
+  "decisions": 18480,
+  "encoder": "gru",
+  "excluded": [],
+  "method": "Rolling OLS (descriptive)",
+  "origins": 220,
+  "proposed_u_mae": 0.36351611614842594,
+  "reason": null,
+  "rolling_u_mae": 0.5995997554418259,
+  "stratum": "b2"
+ },
+ {
+  "absent": 0,
+  "dates": [
+   8104,
+   8105,
+   8106
+  ],
+  "decisions": 4956,
+  "encoder": "gru",
+  "excluded": [],
+  "method": "Rolling OLS (descriptive)",
+  "origins": 59,
+  "proposed_u_mae": 0.40282423547952523,
+  "reason": null,
+  "rolling_u_mae": 0.47419555899403143,
+  "stratum": "later"
+ },
+ {
+  "absent": 3,
+  "dates": [
+   8095,
+   8102
+  ],
+  "decisions": 6,
+  "encoder": "gru",
+  "excluded": [
+   [
+    "HRV",
+    8094
+   ],
+   [
+    "HRV",
+    8103
+   ],
+   [
+    "MKD",
+    8094
+   ]
+  ],
+  "method": "Rolling OLS (descriptive)",
+  "origins": 2,
+  "proposed_u_mae": 0.9905326142844282,
+  "reason": "fewer than eight consecutive quarters at origin",
+  "rolling_u_mae": 0.3293330511072261,
+  "stratum": "natural"
+ },
+ {
+  "absent": 19,
+  "dates": [
+   8092,
+   8093,
+   8094,
+   8095,
+   8096,
+   8097,
+   8098,
+   8099,
+   8100,
+   8101,
+   8102,
+   8103
+  ],
+  "decisions": 18564,
+  "encoder": "attention",
+  "excluded": [
+   [
+    "AUT",
+    8092
+   ],
+   [
+    "BEL",
+    8092
+   ],
+   [
+    "CHE",
+    8092
+   ],
+   [
+    "CYP",
+    8092
+   ],
+   [
+    "CZE",
+    8092
+   ],
+   [
+    "DEU",
+    8092
+   ],
+   [
+    "FIN",
+    8092
+   ],
+   [
+    "GRC",
+    8092
+   ],
+   [
+    "HUN",
+    8092
+   ],
+   [
+    "ITA",
+    8092
+   ],
+   [
+    "LTU",
+    8092
+   ],
+   [
+    "NLD",
+    8092
+   ],
+   [
+    "NOR",
+    8092
+   ],
+   [
+    "POL",
+    8092
+   ],
+   [
+    "ROU",
+    8092
+   ],
+   [
+    "SRB",
+    8092
+   ],
+   [
+    "SVN",
+    8092
+   ],
+   [
+    "SWE",
+    8092
+   ],
+   [
+    "TUR",
+    8092
+   ]
+  ],
+  "method": "Rolling OLS (descriptive)",
+  "origins": 221,
+  "proposed_u_mae": 0.3988118484076632,
+  "reason": "fewer than eight consecutive quarters at origin",
+  "rolling_u_mae": 0.6906450329375565,
+  "stratum": "primary"
+ },
+ {
+  "absent": 0,
+  "dates": [
+   8093,
+   8094,
+   8095,
+   8096,
+   8097,
+   8098,
+   8099,
+   8100,
+   8101,
+   8102,
+   8103
+  ],
+  "decisions": 18480,
+  "encoder": "attention",
+  "excluded": [],
+  "method": "Rolling OLS (descriptive)",
+  "origins": 220,
+  "proposed_u_mae": 0.3627683419066117,
+  "reason": null,
+  "rolling_u_mae": 0.5995997554418259,
+  "stratum": "b2"
+ },
+ {
+  "absent": 0,
+  "dates": [
+   8104,
+   8105,
+   8106
+  ],
+  "decisions": 4956,
+  "encoder": "attention",
+  "excluded": [],
+  "method": "Rolling OLS (descriptive)",
+  "origins": 59,
+  "proposed_u_mae": 0.4032721002939366,
+  "reason": null,
+  "rolling_u_mae": 0.47419555899403143,
+  "stratum": "later"
+ },
+ {
+  "absent": 3,
+  "dates": [
+   8095,
+   8102
+  ],
+  "decisions": 6,
+  "encoder": "attention",
+  "excluded": [
+   [
+    "HRV",
+    8094
+   ],
+   [
+    "HRV",
+    8103
+   ],
+   [
+    "MKD",
+    8094
+   ]
+  ],
+  "method": "Rolling OLS (descriptive)",
+  "origins": 2,
+  "proposed_u_mae": 0.9905326142844282,
+  "reason": "fewer than eight consecutive quarters at origin",
+  "rolling_u_mae": 0.3293330511072261,
+  "stratum": "natural"
+ }
+]
