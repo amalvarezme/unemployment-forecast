@@ -177,8 +177,13 @@ def blind(d):
     return {k: v for k, v in d.items() if k not in ("truth", "y", "keys", "beta")}
 
 
-def train(d, val, encoder, arm, seed, epochs=V3["epochs"]):
-    """Re-estimate v3 (never reuse pilot weights); earliest best validation U MAE."""
+def train(d, val, encoder, arm, seed, epochs=V3["epochs"], log=None):
+    """Re-estimate v3 (never reuse pilot weights); earliest best validation U MAE.
+
+    `log`, when a list, receives one row per epoch: the point and worst-endpoint
+    parts of the v3 loss, their total and the validation score; recording them
+    does not change the fit.
+    """
     t.manual_seed(seed)
     net = Model(encoder, arm)
     optimizer = t.optim.Adam(net.parameters(), lr=V3["learning_rate"])
@@ -186,7 +191,16 @@ def train(d, val, encoder, arm, seed, epochs=V3["epochs"]):
     for epoch in range(1, epochs + 1):
         net.train()
         optimizer.zero_grad()
-        loss(net(blind(d)), d["y"], arm).backward()
+        out = net(blind(d))
+        value = loss(out, d["y"], arm)
+        if log is not None:
+            with t.no_grad():
+                alpha = 0 if arm == "plain" else V3["worst_weight"]
+                worst = t.maximum(*(((decode(out["raw"], out[k], "exact") - d["y"]).square().mean(1))
+                                    for k in ("lo", "hi")))
+                parts = dict(loss_point=((1 - alpha) * (out["pred"] - d["y"]).square().mean(1)).mean().item(),
+                             loss_endpoint=(alpha * worst).mean().item())
+        value.backward()
         optimizer.step()
         net.eval()
         with t.no_grad():
@@ -196,6 +210,10 @@ def train(d, val, encoder, arm, seed, epochs=V3["epochs"]):
             raise ValueError("Nonfinite validation score")
         if score < best:
             best, selected, state = score, epoch, deepcopy(net.state_dict())
+        if log is not None:
+            log.append(dict(epoch=epoch, **parts, loss=value.item(), val_loss=score, selected=False))
+    if log is not None:
+        log[len(log) - epochs + selected - 1]["selected"] = True
     net.load_state_dict(state)
     return net, selected
 

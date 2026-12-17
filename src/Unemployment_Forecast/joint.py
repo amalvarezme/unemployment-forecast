@@ -180,7 +180,13 @@ def structural_loss(err, delta, lo, hi, deviation, alpha):
     return ((1 - alpha) * mse + alpha * worst).mean() + COUNTRY_PENALTY * deviation.square().mean()
 
 
-def fit(tr, val, encoder, arm, seed, epochs=CFG["epochs"]):
+def fit(tr, val, encoder, arm, seed, epochs=CFG["epochs"], log=None):
+    """Fit one arm; the earliest best validation U MAE wins. Returns (net, selected epoch).
+
+    `log`, when a list, receives one row per epoch with the loss components of
+    Eq. 7 -- point, worst endpoint and country embedding penalty -- their total
+    and the validation score; recording them does not change the fit.
+    """
     t.manual_seed(seed)
     net = Head(encoder, arm)
     opt = t.optim.AdamW(net.parameters(), lr=CFG["lr"], weight_decay=.01)
@@ -191,7 +197,14 @@ def fit(tr, val, encoder, arm, seed, epochs=CFG["epochs"]):
         opt.zero_grad()
         lo, hi = net(tr)
         err = tr["base"][:, 2] - tr["y"][:, 2]
-        risk = structural_loss(err, decision(tr, lo, hi), lo, hi, net.deviation.weight, alpha)
+        delta = decision(tr, lo, hi)
+        risk = structural_loss(err, delta, lo, hi, net.deviation.weight, alpha)
+        if log is not None:
+            with t.no_grad():
+                worst = t.maximum((err + lo).square(), (err + hi).square())
+                parts = dict(loss_point=((1 - alpha) * (err + delta).square()).mean().item(),
+                             loss_endpoint=(alpha * worst).mean().item(),
+                             loss_embedding=(COUNTRY_PENALTY * net.deviation.weight.square().mean()).item())
         risk.backward()
         opt.step()
         net.eval()
@@ -203,5 +216,9 @@ def fit(tr, val, encoder, arm, seed, epochs=CFG["epochs"]):
             if score < best:
                 best, chosen = score, epoch
                 weights = {k: v.clone() for k, v in net.state_dict().items()}
+        if log is not None:
+            log.append(dict(epoch=epoch, **parts, loss=risk.item(), val_loss=score, selected=False))
+    if log is not None:
+        log[len(log) - epochs + chosen - 1]["selected"] = True
     net.load_state_dict(weights)
     return net, chosen
