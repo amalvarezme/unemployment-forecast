@@ -80,6 +80,7 @@ class Run:
         self.record = dict(experiment=experiment, scale={k: list(v) if isinstance(v, tuple) else v
                                                          for k, v in dict(scale).items()},
                            seeds=list(scale.get("seeds", ())), national_seeds=list(scale.get("national_seeds", ())),
+                           memory_scope="process high-water mark through each observation",
                            started_at=datetime.now(timezone.utc).isoformat(), environment=environment(),
                            model_versions=dict(__implementation__["revision"]), inputs=[], split_hashes={},
                            release_calendar=[], ordered_masks=None, controls=[], abstention=None, runs=[])
@@ -179,7 +180,31 @@ class Run:
 
         publish(self.out / relative, payload)
 
+    def _shared_checkpoints(self):
+        """Verify repeated linked fits against already recorded upstream steps, never future runs."""
+        upstream = {"E7": ("e6",), "E8": ("e6", "e7")}
+        verified = {}
+        for step in upstream.get(self.record["experiment"], ()):
+            path = self.out.parent / step / "manifest.json"
+            if not path.is_file():
+                continue  # standalone run: no matching claim
+            previous = {r["name"]: r for r in json.loads(path.read_text())["runs"]}
+            verified[step] = {}
+            for entry in self.record["runs"]:
+                name = entry["name"]
+                if entry["arm"] not in ("v4-joint", "v3-primary") or entry["status"] != "ok":
+                    continue
+                old = previous.get(name)
+                if not old or old["status"] != "ok":
+                    continue
+                digest = entry["checkpoint_sha256"]
+                if old["checkpoint_sha256"] != digest or file_sha256(path.parent / old["checkpoint"]) != digest:
+                    raise ValueError(f"Shared checkpoint mismatch: {step}/{name}")
+                verified[step][name] = digest
+        return verified
+
     def write(self):
+        self.record["shared_checkpoints"] = self._shared_checkpoints()
         self.record.update(seconds=time.perf_counter() - self.started, peak_rss_mb=_peak_rss_mb(),
                            failed_runs=sum(r["status"] == "failed" for r in self.record["runs"]))
         self._publish("manifest.json", self.record)

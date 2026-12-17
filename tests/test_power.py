@@ -66,3 +66,20 @@ def test_power_feeds_the_verdict_gate():
     rows = significance.primary({"noisy": dict(difference=win, boundary=evaluation.MARGIN, block=4)}, reps=200,
                                 hypothesis="J1", experiment="E8", family="J", power=checked)
     assert rows[0]["statistical_verdict"] == "supported" and rows[0]["verdict"] == "inconclusive"
+
+
+def test_every_h_endpoint_requires_coverage_on_each_resampled_seed_and_reports_padding(tmp_path):
+    import json
+    # Even with ample pooled quotas, a sparse seed fails the 5% gate on every sampled calendar.
+    panel = dict(eligible=np.full(32, 100), quotas=np.array([np.full(32, 10), np.full(32, 1)]))
+    specs = {"mae": dict(kind="mean", differences=dev(sd=0.001), alternative=0., boundary=.02,
+                         coverage=panel)}
+    result = power.family(specs, seasons=np.arange(32) % 4, planned=24, block=4, period=4, family_size=4, **QUICK)
+    assert result["mae"]["power"] == 0 and result["mae"]["coverage_failures"] == QUICK["trials"]
+    assert result["mae"]["holm_padding"] == 3
+    info = json.loads(power.write(tmp_path, result).read_text())["assumptions"]
+    assert "in-sample" in info["development"] and "p = 1" in info["multiplicity"]
+    # One empty year fails even with enough matched cases and nonempty dates overall.
+    quotas = np.full((1, 24), 10)
+    quotas[0, 8:12] = 0
+    assert not power.covered(dict(eligible=np.full(24, 100), quotas=quotas), np.arange(24))

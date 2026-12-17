@@ -77,3 +77,17 @@ def test_linked_predictions_can_be_written_as_npz(tmp_path):
                            target=np.array([[60.0, 55.0, 7.0]]), fmt="npz")
     data = np.load(tmp_path / path)
     assert data["U"][0] == value and str(data["id"][0]) == "AUT 8092" and data["error_U"][0] == pytest.approx(value - 7)
+
+
+def test_process_memory_and_cross_step_checkpoint_identity(tmp_path):
+    net = t.nn.Linear(3, 2)
+    for step in ("e6", "e7"):
+        run = manifest.Run(step.upper(), tmp_path / step, scale={})
+        run.fit("v4-joint-gru-801", lambda: net, model=lambda x: x, arm="v4-joint")
+        record = json.loads(run.write().read_text())
+        assert record["memory_scope"] == "process high-water mark through each observation"
+    assert record["shared_checkpoints"]["e6"]["v4-joint-gru-801"] == record["runs"][0]["checkpoint_sha256"]
+    run = manifest.Run("E8", tmp_path / "e8", scale={})
+    run.fit("v4-joint-gru-801", lambda: t.nn.Linear(3, 2), model=lambda x: x, arm="v4-joint")
+    with pytest.raises(ValueError, match="v4-joint-gru-801"):
+        run.write()
