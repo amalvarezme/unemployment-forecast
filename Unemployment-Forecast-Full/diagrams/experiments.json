@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "kind": "experiments",
+  "claim": "Certified signs held under compatible disclosures. Retractions differed by encoder.",
+  "focal": "e7",
+  "nodes": [
+    {
+      "id": "e5",
+      "label": "Bound the cycle",
+      "row": "spine",
+      "role": "operator"
+    },
+    {
+      "id": "re5",
+      "label": "E5: 2885 cases, no disagreement",
+      "row": "evidence",
+      "role": "evidence",
+      "under": "e5"
+    },
+    {
+      "id": "e6",
+      "label": "Reveal cells",
+      "row": "spine",
+      "role": "operator"
+    },
+    {
+      "id": "re6",
+      "label": "E6: 0 in-set retractions",
+      "row": "evidence",
+      "role": "evidence",
+      "under": "e6"
+    },
+    {
+      "id": "e7",
+      "label": "Count retractions",
+      "row": "spine",
+      "role": "focal"
+    },
+    {
+      "id": "re7",
+      "label": "E7: fewer with attention, more with GRU",
+      "row": "evidence",
+      "role": "evidence",
+      "under": "e7"
+    },
+    {
+      "id": "e8",
+      "label": "Compare training",
+      "row": "spine",
+      "role": "operator"
+    },
+    {
+      "id": "re8",
+      "label": "E8: both methods restore coherence",
+      "row": "evidence",
+      "role": "evidence",
+      "under": "e8"
+    },
+    {
+      "id": "e9",
+      "label": "Check Colombia",
+      "row": "spine",
+      "role": "operator"
+    },
+    {
+      "id": "re9",
+      "label": "E9: regression has lower error",
+      "row": "evidence",
+      "role": "evidence",
+      "under": "e9"
+    }
+  ],
+  "edges": [
+    {
+      "from": "e5",
+      "to": "re5",
+      "semantics": "data",
+      "prominence": "secondary"
+    },
+    {
+      "from": "e5",
+      "to": "e6",
+      "semantics": "data",
+      "prominence": "primary"
+    },
+    {
+      "from": "e6",
+      "to": "re6",
+      "semantics": "data",
+      "prominence": "secondary"
+    },
+    {
+      "from": "e6",
+      "to": "e7",
+      "semantics": "data",
+      "prominence": "primary"
+    },
+    {
+      "from": "e7",
+      "to": "re7",
+      "semantics": "data",
+      "prominence": "secondary"
+    },
+    {
+      "from": "e7",
+      "to": "e8",
+      "semantics": "data",
+      "prominence": "primary"
+    },
+    {
+      "from": "e8",
+      "to": "re8",
+      "semantics": "data",
+      "prominence": "secondary"
+    },
+    {
+      "from": "e8",
+      "to": "e9",
+      "semantics": "data",
+      "prominence": "primary"
+    },
+    {
+      "from": "e9",
+      "to": "re9",
+      "semantics": "data",
+      "prominence": "secondary"
+    }
+  ],
+  "sources": [
+    "Experimental_AGREED.md",
+    "experiments/experiments-retrospective-unemployment-forecasting-and-selective-shapley-v04.md"
+  ]
+}

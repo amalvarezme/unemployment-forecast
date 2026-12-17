@@ -1,0 +1,99 @@
+{
+  "kind": "experiments",
+  "verdict": "pass",
+  "failures": [],
+  "messages": [],
+  "png_sha256": "837ba16ec98c21184f808efad749056b60f6cb6726f4592e96d9c126e27f5818",
+  "pdf_sha256": "c06e13d39a4a29c183f626e70867f3a18e51d85176017ff6b6332c19eb34e427",
+  "print": {
+    "body_pt": 10.0,
+    "body_source": "main.tex:fallback",
+    "text_width_pt": 345.0,
+    "width_fraction": 1.0,
+    "printed_width_pdf_pt": 343.71108343711086,
+    "fonts": {
+      "claim": 8.8,
+      "spine": 8.2,
+      "note": 7.6
+    }
+  },
+  "audited_at": "2026-12-17T19:33:31+00:00",
+  "report": {
+    "verdict": "pass",
+    "failures": [],
+    "body_pt": 10.0,
+    "printed_width_pt": 343.711,
+    "min_printed_pt": 7.0,
+    "max_printed_pt": 10.0,
+    "checks": {
+      "overfull": {
+        "verdict": "pass",
+        "reason": null,
+        "lines": []
+      },
+      "size_switches": {
+        "verdict": "pass",
+        "reason": null,
+        "found": []
+      },
+      "text_overlap": {
+        "verdict": "pass",
+        "reason": null,
+        "span_count": 47,
+        "shape_count": 19,
+        "span_collisions": [],
+        "boundary_crossings": [],
+        "background_shape": null
+      },
+      "font_range": {
+        "verdict": "pass",
+        "reason": null,
+        "scale": 1.006206,
+        "mediabox_width_pt": 341.591,
+        "printed_width_pt": 343.711,
+        "body_pt": 10.0,
+        "min_printed_pt": 7.0,
+        "min_printed_pdf_pt": 6.9738,
+        "max_printed_pt": 10.0,
+        "max_printed_pdf_pt": 9.9626,
+        "smallest_printed_pt": 7.619,
+        "largest_printed_pt": 8.821,
+        "span_count": 47,
+        "offending": []
+      },
+      "margins": {
+        "verdict": "pass",
+        "reason": null,
+        "mediabox": [
+          0.0,
+          0.0,
+          341.591,
+          128.654
+        ],
+        "bbox": [
+          1.474,
+          1.345,
+          340.118,
+          126.763
+        ],
+        "margins": {
+          "left": 1.474,
+          "bottom": 1.345,
+          "right": 1.473,
+          "top": 1.891
+        },
+        "full_page_background": false,
+        "counts": {
+          "text": 28,
+          "image": 0,
+          "path": 28,
+          "other": 0
+        },
+        "background_shape": null,
+        "max_margin_pt": 4.0,
+        "wide_sides": {},
+        "clipped_sides": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+\documentclass[border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.misc,shapes.geometric,positioning,fit,backgrounds,calc}
+\renewcommand{\familydefault}{\sfdefault}
+\hyphenpenalty=10000 \exhyphenpenalty=10000
+\newcommand{\psClaimFont}{\fontsize{8.80}{10.56}\selectfont\bfseries}
+\newcommand{\psSpineFont}{\fontsize{8.20}{9.84}\selectfont}
+\newcommand{\psFocalFont}{\fontsize{8.20}{9.84}\selectfont\bfseries}
+\newcommand{\psNoteFont}{\fontsize{7.60}{9.12}\selectfont}
+\definecolor{psCanvas}{HTML}{F7F3E8}
+\definecolor{psInk}{HTML}{20252B}
+\definecolor{psCool}{HTML}{4F7CAC}
+\definecolor{psWarm}{HTML}{E09F3E}
+\definecolor{psAlert}{HTML}{D96855}
+\tikzset{
+  ps base/.style={align=center, text=psInk, font=\psSpineFont, inner sep=4pt},
+  ps operator/.style={ps base, rectangle, rounded corners=3pt, draw=psCool,
+    fill=psCool!14, line width=1.5pt},
+  ps state/.style={ps base, rectangle, rounded corners=8pt, draw=psInk!60, fill=psInk!7,
+    line width=1.3pt},
+  ps focal/.style={ps base, rectangle, rounded corners=5pt, draw=psAlert, fill=psWarm!32,
+    line width=1.8pt, font=\psFocalFont},
+  ps evidence/.style={ps base, rectangle, draw=psInk!45, fill=white,
+    line width=1.3pt, font=\psNoteFont},
+  ps context/.style={ps base, font=\psNoteFont, text=psInk!75, align=left, inner sep=2pt},
+  ps group/.style={rectangle, rounded corners=6pt, fill=psCool!7, draw=psCool!30,
+    line width=0.8pt, inner sep=5pt},
+  ps claim/.style={font=\psClaimFont, text=psInk, align=left, inner sep=0pt},
+  ps primary/.style={draw=psInk, line width=1.9pt, -{Stealth[length=3.0mm, width=2.6mm]}},
+  ps secondary/.style={draw=psInk!50, line width=1.4pt, -{Stealth[length=2.4mm, width=2.1mm]}},
+  ps data/.style={},
+  ps supervision/.style={dash pattern=on 5pt off 3pt},
+  ps feedback/.style={bend left=40},
+  ps inhibition/.style={-{Bar[width=3.4mm]}},
+  ps edge label/.style={font=\psNoteFont, text=psInk!80, fill=white, inner sep=1.5pt},
+}
+\begin{document}
+\begin{tikzpicture}
+% figure claim: Certified signs held under compatible disclosures. Retractions differed by encoder.
+% printed width: 345.0pt of a 10pt body (main.tex:fallback); fonts {'claim': 8.8, 'spine': 8.2, 'note': 7.6}
+\node[ps operator, text width=1.55cm, minimum height=1.04cm, anchor=center] (e5) at (0.95,0.00) {Bound the cycle};
+\node[ps evidence, text width=1.55cm, anchor=north] (re5) at (0.95,-1.42) {E5: 2885 cases, no disagreement};
+\node[ps operator, text width=1.55cm, minimum height=1.04cm, anchor=center] (e6) at (3.45,0.00) {Reveal cells};
+\node[ps evidence, text width=1.55cm, anchor=north] (re6) at (3.45,-1.42) {E6: 0 in-set retractions};
+\node[ps focal, text width=1.55cm, minimum height=1.04cm, anchor=center] (e7) at (5.96,0.00) {Count retractions};
+\node[ps evidence, text width=1.55cm, anchor=north] (re7) at (5.96,-1.42) {E7: fewer with attention, more with GRU};
+\node[ps operator, text width=1.55cm, minimum height=1.04cm, anchor=center] (e8) at (8.46,0.00) {Compare training};
+\node[ps evidence, text width=1.55cm, anchor=north] (re8) at (8.46,-1.42) {E8: both methods restore coherence};
+\node[ps operator, text width=1.55cm, minimum height=1.04cm, anchor=center] (e9) at (10.96,0.00) {Check Colombia};
+\node[ps evidence, text width=1.55cm, anchor=north] (re9) at (10.96,-1.42) {E9: regression has lower error};
+\coordinate (ps top) at (current bounding box.north);
+\node[ps claim, anchor=south west, text width=11.91cm] at ($(0,0 |- ps top)+(0,0.35)$) {Certified signs held under compatible disclosures. Retractions differed by encoder.};
+\draw[ps secondary, ps data] (e5.south) -- (re5.north);
+\draw[ps primary, ps data] (e5.east) -- (e6.west);
+\draw[ps secondary, ps data] (e6.south) -- (re6.north);
+\draw[ps primary, ps data] (e6.east) -- (e7.west);
+\draw[ps secondary, ps data] (e7.south) -- (re7.north);
+\draw[ps primary, ps data] (e7.east) -- (e8.west);
+\draw[ps secondary, ps data] (e8.south) -- (re8.north);
+\draw[ps primary, ps data] (e8.east) -- (e9.west);
+\draw[ps secondary, ps data] (e9.south) -- (re9.north);
+\coordinate (ps sw) at (current bounding box.south west);
+\coordinate (ps ne) at (current bounding box.north east);
+\pgfresetboundingbox
+\path[use as bounding box] (0,0 |- ps sw) rectangle (11.91,0 |- ps ne);
+\end{tikzpicture}
+\end{document}
