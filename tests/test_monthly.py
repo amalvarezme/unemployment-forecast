@@ -149,3 +149,23 @@ def test_arms_share_a_start_and_exact_training_closes_the_identity():
     assert result["train"]["x"][:, 6:].any()
     with pytest.raises(ValueError):
         monthly.fit(result["train"], result["val"], result["val"], 801, "soft", 1)
+
+
+def test_opt_in_monthly_channels_do_not_change_the_fitted_forecasts():
+    z, ctx = toy_series(), toy_context()
+    default = monthly.run(z, ctx, seeds=(801,), epochs=2)
+    split = monthly.run(z, ctx, seeds=(801,), epochs=2, channels=True)
+    for name, matrices in default["forecasts"].items():
+        np.testing.assert_array_equal(matrices, split["forecasts"][name])
+    for plain, row in zip(default["logs"], split["logs"], strict=True):
+        assert row.keys() - plain.keys() == {"loss_P", "loss_E", "loss_U", "val_loss_P", "val_loss_E", "val_loss_U"}
+        assert all(row[k] == v for k, v in plain.items())
+        for total in ("loss", "val_loss"):
+            assert np.mean([row[f"{total}_{c}"] for c in "PEU"]) == pytest.approx(row[total])
+
+
+def test_opt_in_monthly_channels_reject_nonfinite_targets():
+    train, val, test = monthly.splits(toy_series(), toy_context())
+    train["y"][:] = np.nan
+    with pytest.raises(ValueError, match="^Nonfinite objective$"):
+        monthly.fit(train, val, test, 801, "free", 2, channels=True)

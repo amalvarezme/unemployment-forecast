@@ -187,11 +187,12 @@ class Additive(nn.Module):
         return t.stack([p, a * p, u], 1), terms
 
 
-def fit(train, val, blind, seed, arm, epochs=SETTINGS["epochs"], keep=None):
+def fit(train, val, blind, seed, arm, epochs=SETTINGS["epochs"], keep=None, *, channels=False):
     """Full-batch AdamW; the validation triplet MSE selects the earliest best epoch.
 
     `keep`, when a list, receives the selected model so its weights can be
-    stored; it does not change the fit.
+    stored; it does not change the fit. Optional channel logs use the same
+    weighted errors as the scalar loss, without changing optimization.
     """
     if arm not in ARMS:
         raise ValueError(f"arm must be one of {ARMS}")
@@ -207,14 +208,19 @@ def fit(train, val, blind, seed, arm, epochs=SETTINGS["epochs"], keep=None):
     for epoch in range(1, epochs + 1):
         optimizer.zero_grad()
         pred, _ = model(tz, tb, arm)
-        objective = w @ (pred - y).square().mean(1)
+        errors = (pred - y).square()
+        objective = w @ errors.mean(1)
         objective.backward()
         optimizer.step()
         with t.no_grad():
-            value = (vw @ (model(vz, vb, arm)[0] - vy).square().mean(1)).item()
+            validation = (model(vz, vb, arm)[0] - vy).square()
+            value = (vw @ validation.mean(1)).item()
         if not np.isfinite([value, objective.item()]).all():
             raise ValueError("Nonfinite objective")
         log.append(dict(epoch=epoch, loss=objective.item(), val_loss=value, selected=False))
+        if channels:
+            for key, terms in (("loss", w @ errors.detach()), ("val_loss", vw @ validation)):
+                log[-1].update({f"{key}_{c}": float(v) for c, v in zip("PEU", terms)})
         if value < best:
             best, chosen, state = value, epoch, deepcopy(model.state_dict())
     log[chosen - 1]["selected"] = True
@@ -232,7 +238,8 @@ def _references(preds, split):
     preds["prior_year"] = [split["seasonal"]]
 
 
-def run(z, context, seeds=SETTINGS["seeds"], epochs=SETTINGS["epochs"], development=False, models=None):
+def run(z, context, seeds=SETTINGS["seeds"], epochs=SETTINGS["epochs"], development=False, models=None,
+        *, channels=False):
     """All E9 forecasts from the same fitted free network, plus the references.
 
     Returns forecasts [methods -> list per seed of (n, 3)], per-epoch logs and the
@@ -240,7 +247,7 @@ def run(z, context, seeds=SETTINGS["seeds"], epochs=SETTINGS["epochs"], developm
     `development=True` also returns the same fitted networks' forecasts on the
     training and validation months (`development`, `development_months`,
     `development_y`), for design power; `models`, a list, receives
-    (arm, seed, model) per fit.
+    (arm, seed, model) per fit. Set channels=True for per-rate training and validation losses.
     """
     train, val, test = splits(z, context)
     blind = {k: test[k] for k in ("x", "b")}
@@ -249,7 +256,7 @@ def run(z, context, seeds=SETTINGS["seeds"], epochs=SETTINGS["epochs"], developm
     for arm in ARMS:
         for seed in seeds:
             keep = [] if (development or models is not None) else None
-            pred, _, log = fit(train, val, blind, seed, arm, epochs, keep=keep)
+            pred, _, log = fit(train, val, blind, seed, arm, epochs, keep=keep, channels=channels)
             logs.extend(dict(arm=arm, seed=seed, **row) for row in log)
             preds[arm].append(pred)
             if arm == "free":

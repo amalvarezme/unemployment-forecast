@@ -70,3 +70,14 @@ def test_full_e9_reports_methods_breakdowns_and_illustration(tmp_path, toy):
     manifest = json.loads((tmp_path / "e9/manifest.json").read_text())
     assert {r["seed"] for r in manifest["runs"]} == {801, 802} and all(r.get("checkpoint") for r in manifest["runs"])
     assert summary["power"] and (tmp_path / "e9/history-e9.json").is_file()
+
+
+def test_e9_declares_best_control_rule_and_records_channel_losses(tmp_path, toy):
+    summary = e9.run(tmp_path, dict(TINY, cap=True), power_trials=2, power_reps=30)
+    assert "test-month" in summary["best_statistical_rule"]
+    rows = json.loads((tmp_path / "tables/loss-trajectory.json").read_text())
+    assert {r["component"] for r in rows} == {"loss", "loss_P", "loss_E", "loss_U"}
+    history = json.loads((tmp_path / "history-e9.json").read_text())
+    for r in rows:
+        logs = [h for h in history if h["model"] == r["arm"] and h["epoch"] == r["epoch"]]
+        assert r["validation_mean"] == pytest.approx(np.mean([h["val_" + r["component"]] for h in logs]))

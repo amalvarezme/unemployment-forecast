@@ -129,11 +129,12 @@ def run(out, scale=None, raw=None, context=None, linked=None, power_trials=power
     # ---------------------------------------------------------------- descriptive rows
     mae = {m: float(np.mean([np.abs(x[:, 2] - y[:, 2]) for x in forecasts[m]])) for m in STATISTICAL}
     best = min(mae, key=mae.get)
+    rule = "lowest test-month U MAE among statistical controls; post hoc, descriptive only"
     exact_u = _per_month(forecasts["exact"], y, 2)
     extra = {
         "J2-network-MAE-U-vs-best-statistical": dict(
             difference=exact_u - _per_month(forecasts[best], y, 2), boundary=evaluation.MARGIN,
-            block=evaluation.BLOCK_MONTHS, effect_size_name=f"U MAE difference, training projection minus {best}"),
+            block=evaluation.BLOCK_MONTHS, effect_size_name=f"U MAE difference, training projection minus {best} ({rule})"),
         "J2-network-MAE-U-vs-immutable-U": dict(
             difference=exact_u - _per_month(forecasts["fixed_free"], y, 2), boundary=evaluation.MARGIN,
             block=evaluation.BLOCK_MONTHS, effect_size_name="U MAE difference, training projection minus immutable U"),
@@ -177,6 +178,7 @@ def run(out, scale=None, raw=None, context=None, linked=None, power_trials=power
     verdicts = {r["comparison"]: r["verdict"] for r in rows}
     summary = dict(experiment="E9", scale=scale["label"], family="J", family_size=FAMILY_J_SIZE, lane="D",
                    months=len(months), seeds=list(seeds), verdicts=verdicts, best_statistical=METHODS[best],
+                   best_statistical_rule=rule,
                    mae_u={METHODS[s["method"]]: s["mae_u"] for s in scores if s["method"] in METHODS},
                    linked_inputs="absent" if absent else "read", power={n: r["status"] for n, r in designed.items()},
                    note="the 24-month historical evaluation has two annual blocks and is descriptive (v04)",
@@ -187,7 +189,8 @@ def run(out, scale=None, raw=None, context=None, linked=None, power_trials=power
     experiments.publish(out / "illustrative/origins.json", illustrate(z, result))
     logs = [dict(model=f"{r['arm']}-national", **r) for r in result["logs"]]
     significance.history(out, "e9", logs)
-    experiments.publish(out / "tables/loss-trajectory.json", significance.loss_trajectory(logs, ("loss",)))
+    experiments.publish(out / "tables/loss-trajectory.json", significance.loss_trajectory(
+        logs, ("loss_P", "loss_E", "loss_U", "loss")))
     for arm, matrices in forecasts.items():
         for n, matrix in enumerate(matrices):
             record.predictions(f"{arm}-{n}", [monthly.month_label(m) for m in months], matrix, target=y,
@@ -206,7 +209,7 @@ def run(out, scale=None, raw=None, context=None, linked=None, power_trials=power
 
 def record_run(record, z, ctx, seeds, epochs, models):
     """monthly.run with development forecasts, each fit stored in the manifest with its checkpoint."""
-    result = monthly.run(z, ctx, seeds=seeds, epochs=epochs, development=True, models=models)
+    result = monthly.run(z, ctx, seeds=seeds, epochs=epochs, development=True, models=models, channels=True)
     logs = defaultdict(list)
     for row in result["logs"]:
         logs[row["arm"], row["seed"]].append(row)
