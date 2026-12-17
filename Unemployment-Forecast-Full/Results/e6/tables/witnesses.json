@@ -1,0 +1,28 @@
+{
+ "identity_zero": true,
+ "interior_direct": [
+  0.8,
+  1.0
+ ],
+ "interior_endpoint_only": [
+  0.8,
+  0.8
+ ],
+ "interior_extremum": true,
+ "interior_range": [
+  0.8,
+  1.0
+ ],
+ "narrow_separates": true,
+ "wide_tie": true,
+ "worst_squared": {
+  "narrow": [
+   0.27375887824644546,
+   0.7336631897850409
+  ],
+  "wide": [
+   1.0,
+   1.0
+  ]
+ }
+}

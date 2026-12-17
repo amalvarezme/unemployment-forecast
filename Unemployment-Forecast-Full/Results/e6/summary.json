@@ -1,0 +1,26 @@
+{
+ "closed_form_vs_direct_pp": 1.3322676295501878e-15,
+ "experiment": "E6",
+ "failed_fits": 0,
+ "fits": 12,
+ "gate": true,
+ "gates": {
+  "closed_form_vs_direct": true,
+  "inside_retractions": true,
+  "non_nested": true,
+  "sequences": true,
+  "single_cell": true,
+  "storage": true,
+  "strict_issued": true,
+  "witnesses": true
+ },
+ "proposed_erasures": 60,
+ "proposed_inside_retractions": 0,
+ "proposed_non_nested": 0,
+ "proposed_reversals": 0,
+ "proposed_strict": 5505,
+ "scale": "full",
+ "storage_error": 1.1102230246251565e-15,
+ "storage_error_seeded_systems": 3.1086244689504383e-15,
+ "witnesses_gate": true
+}
