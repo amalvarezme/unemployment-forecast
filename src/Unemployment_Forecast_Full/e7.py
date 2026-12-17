@@ -237,8 +237,7 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
                         mae[encoder, "b2", name] += sub_new
                         if name == "Proposed":
                             mae[encoder, "b2", "Observable regression"] += sub_ols
-                    if seed == scale["seeds"][0]:
-                        illustrative.append(_illustrate(encoder, d, new, m))
+                    illustrative.append(dict(_illustrate(encoder, d, new, m), seed=seed))
         primary_eligible = events[encoder, "primary", "Proposed"]["eligible"] / max(len(scale["seeds"]), 1)
         checks = [coverage(sorted(acc[encoder]["primary"]["primary"]["quota"]), seed_quota[encoder, s],
                            int(primary_eligible)) for s in scale["seeds"]]

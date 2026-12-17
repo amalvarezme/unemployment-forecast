@@ -25,7 +25,7 @@ from itertools import product
 from pathlib import Path
 
 import numpy as np
-from scipy.optimize import linprog
+from scipy.optimize import linprog, minimize_scalar
 
 from Unemployment_Forecast import bottleneck, joint, monthly, releases
 from Unemployment_Forecast_Benchmark import experiments, fixtures
@@ -187,6 +187,45 @@ def published_cases(clean, partial, band):
     return cases, len(distinct)
 
 
+# ------------------------------------------------------------------------------- illustration
+def envelope(case, points=101):
+    """Raw material of the declared E5 plot: the sharp interval at each fixed total over [T-, T+].
+
+    The lower (upper) envelope is the minimum (maximum) over the grid; the
+    optimizer is the total that attains it. The interval is a set, never a
+    probability band.
+    """
+    visible, lower, upper, totals = (np.asarray(case[k], dtype=float) for k in ("visible", "lower", "upper", "totals"))
+
+    def at(total, side):
+        low, high, ok = bottleneck.interval(visible[None], lower[None], upper[None], np.array([[total, total]]))
+        if not np.asarray(ok)[0]:
+            return np.inf
+        return float(np.asarray(low)[0]) if side == 0 else -float(np.asarray(high)[0])
+
+    grid = np.linspace(totals[0], totals[1], points)
+    if totals[1] > totals[0]:   # the optimizers themselves, so an interior extremum is on the curve
+        extra = [minimize_scalar(at, bounds=tuple(totals), args=(side,), method="bounded",
+                                 options=dict(xatol=1e-10)).x for side in (0, 1)]
+        grid = np.unique(np.r_[grid, extra])
+    n = len(grid)
+    low, high, ok = bottleneck.interval(np.repeat(visible[None], n, 0), np.repeat(lower[None], n, 0),
+                                        np.repeat(upper[None], n, 0), np.column_stack((grid, grid)))
+    sharp = bottleneck.interval(visible[None], lower[None], upper[None], totals[None])
+    outer = bottleneck.outer_interval(visible[None], lower[None], upper[None], totals[None])
+    shortcut = endpoint_total(visible[None], lower[None], upper[None], totals[None])
+    feasible = np.asarray(ok, dtype=bool)
+    pick = lambda values, f: float(grid[feasible][f(np.asarray(values)[feasible])]) if feasible.any() else None
+    return dict(case=case["name"], totals=grid.tolist(), low=np.where(feasible, low, np.nan).tolist(),
+                high=np.where(feasible, high, np.nan).tolist(), feasible=feasible.tolist(),
+                sharp=[float(np.asarray(sharp[0])[0]), float(np.asarray(sharp[1])[0])],
+                outer=[float(np.asarray(outer[0])[0]), float(np.asarray(outer[1])[0])],
+                endpoint_total=[float(shortcut[0][0]), float(shortcut[1][0])],
+                lower_optimizer=pick(low, np.argmin), upper_optimizer=pick(high, np.argmax),
+                visible=np.where(np.isnan(visible), None, visible).tolist(), lower=lower.tolist(),
+                upper=upper.tolist(), total_range=totals.tolist())
+
+
 def _shortcuts(cases):
     args = fixtures.stack(cases)
     lo, hi, feasible = bottleneck.interval(*args)
@@ -276,6 +315,10 @@ def run(out, scale=None, source=None, raw=None):
     experiments.publish(out / "tables/published.json", table)
     experiments.publish(out / "runs/published-all.json", real_rows)
     experiments.publish(out / "tables/stocks.json", stock_rows)
+    interior = next(c for c in keep if c["name"] == "interior_total")
+    first_real = next((c for c in real if c["stratum"] == "primary"), None)
+    experiments.publish(out / "illustrative/envelopes.json",
+                        [envelope(interior)] + ([envelope(first_real)] if first_real is not None else []))
     strata.record(out, {k: v for k, v in linked.items() if k in ("counts", "excluded", "primary", "natural")},
                   national)
     record.splits({"primary": linked["primary"], "natural": linked["natural"], "monthly": national["monthly"]})

@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 import torch as t
 
-from Unemployment_Forecast import baselines, bottleneck, cayley, refinement
+from Unemployment_Forecast import baselines, bottleneck, cayley, joint, refinement
 from Unemployment_Forecast.joint import TOL
 from Unemployment_Forecast_Benchmark import experiments
 
@@ -70,6 +70,61 @@ def witnesses():
                 identity_zero=identity <= TOL, worst_squared=worst,
                 wide_tie=abs(worst["wide"][0] - worst["wide"][1]) <= TOL,
                 narrow_separates=worst["narrow"][1] > worst["narrow"][0] + TOL)
+
+
+def disclosure(net, d, i, label, grid=41):
+    """Raw material of the nested diagram for row `i`: cycle and response envelopes before and after
+    each disclosure, the skew and dissipation terms, the zero-cycle comparison and the full re-encoding."""
+    with t.no_grad():
+        args = tuple(v[d["index"]][i:i + 1] for v in net.context(d))
+        state, drive, read, decay, offset, gain = args
+        lo, hi = (x[i] for x in net(d))
+        refined = refinement.refine_batch(d)
+        rows = [j for j, old in enumerate(refined["old"].tolist()) if old == i]
+        r_lo, r_hi = net(refined) if rows else (t.zeros(0), t.zeros(0))
+        truth = d["truth"][i]
+        known = bool(t.isfinite(truth))
+        span = [float(d["lo"][i]), float(d["hi"][i]), 0.0] + ([float(truth)] if known else [])
+        k = t.linspace(min(span), max(span), grid, dtype=t.float64)
+        curve = cayley.response(k, *(a.expand(grid, *a.shape[1:]) for a in args))
+        ends = t.stack([d["lo"][i], d["hi"][i]])
+        residual = refinement.storage_residual(ends, *(a.expand(2, *a.shape[1:]) for a in
+                                                       (state, drive, decay, offset, gain)))
+        complete = float(net(d, d["truth"])[i]) if known else None
+        correction = float(joint.decision({k_: v[i:i + 1] for k_, v in d.items()
+                                               if k_ in ("lo", "hi", "valid")}, lo[None], hi[None])[0])
+    return dict(label=label, country=d["keys"][i][0], quarter=strata.quarter_label(d["keys"][i][1]),
+                masked=dict(cycle=[float(d["lo"][i]), float(d["hi"][i])], response=[float(lo), float(hi)],
+                            correction=correction),
+                disclosures=[dict(cycle=[float(refined["lo"][j]), float(refined["hi"][j])],
+                                  response=[float(r_lo[n]), float(r_hi[n])]) for n, j in enumerate(rows)],
+                full=dict(cycle=float(truth) if known else None,
+                          response=complete),
+                zero_cycle=dict(response=0.0, anchor_U=float(d["base"][i, 2]), correction=correction),
+                terms=dict(skew_gain=float(gain[0]), dissipation=decay[0].tolist(), offset=float(offset[0]),
+                           state=state[0].tolist(), drive=drive[0].tolist(), readout=read[0].tolist(),
+                           storage_residual_at_endpoints=residual.tolist()),
+                curve=dict(k=k.tolist(), response=curve.tolist()))
+
+
+def illustrate(net, d, encoder, seed):
+    """The first eligible country-date and the first out-of-box case, if any, for one fit."""
+    with t.no_grad():
+        delta = joint.decision(d, *net(d))
+    order = sorted(range(len(d["keys"])), key=lambda i: (d["keys"][i][1], d["keys"][i][0], i))
+    valid, known, inside = (d[k].numpy() for k in ("valid", "known", "inside"))
+    first = next((i for i in order if valid[i] and known[i]), None)
+    out_of_box = next((i for i in order if abs(float(delta[i])) > TOL and known[i] and not inside[i]), None)
+    rows = [disclosure(net, d, i, label) for i, label in ((first, "first eligible"), (out_of_box, "first out-of-box"))
+            if i is not None]
+    return dict(encoder=encoder, seed=seed, cases=rows, out_of_box_found=out_of_box is not None)
+
+
+def interior_curve(points=61):
+    """The interior-extremum fixture's response over [0.5, 2] (JOINT.md), for the same diagram."""
+    k = t.linspace(.5, 2., points, dtype=t.float64)
+    args = _system(2)
+    return dict(k=k.tolist(), response=cayley.response(k, *(a.expand(points, *a.shape[1:]) for a in args)).tolist())
 
 
 def _reasons(visible, lower, upper, totals, invalid):
@@ -124,7 +179,7 @@ def run(out, scale=None, source=None):
     state, drive, _, decay, offset, gain = check["system"]
     storage = max(float(refinement.storage_residual(k, state, drive, decay, offset, gain).max())
                   for k in (check["lo"], check["hi"], (check["lo"] + check["hi"]) / 2))
-    rows, logs = [], []
+    rows, logs, pictures = [], [], []
     for encoder in experiments.ENCODERS:
         for seed in scale["seeds"]:
             fitted = linked.fit_v4(record, train, val, encoder, seed, scale["epochs"])
@@ -137,6 +192,8 @@ def run(out, scale=None, source=None):
                     continue
                 common = dict(encoder=encoder, seed=seed, stratum=stratum)
                 if fitted is not None:
+                    if stratum == "primary":
+                        pictures.append(illustrate(fitted[0], d, encoder, seed))
                     audit = refinement.audit(fitted[0], d)
                     reasons = _reasons(d["shown"], *d["box"], ~d["valid"].numpy())
                     rows.append(dict(common, method="Re-encoded proposed model", storage_error=storage,
@@ -172,6 +229,7 @@ def run(out, scale=None, source=None):
     experiments.publish(out / "tables/audit.json", rows)
     experiments.publish(out / "tables/report.json", report)
     experiments.publish(out / "tables/witnesses.json", w)
+    experiments.publish(out / "illustrative/disclosures.json", dict(fits=pictures, interior_extremum=interior_curve()))
     significance.history(out, "e6", logs)
     experiments.publish(out / "tables/loss-trajectory.json", significance.loss_trajectory(
         logs, ("loss_point", "loss_endpoint", "loss_embedding", "loss")))

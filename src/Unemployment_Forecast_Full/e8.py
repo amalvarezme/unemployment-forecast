@@ -184,8 +184,8 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
                         record.predictions(f"{arm.replace(' ', '-')}-{encoder}-{seed}-{stratum}",
                                            [(*k, i) for i, k in enumerate(d["keys"])], matrix,
                                            target=d["y"].numpy(), source=f"{encoder}-{seed}", fmt="npz")
-                if stratum == "primary" and seed == scale["seeds"][0]:
-                    illustrative.append(_illustrate(encoder, d, variants))
+                if stratum == "primary":   # every paired seed path (v04: the seed range, not a CI)
+                    illustrative.append(dict(_illustrate(encoder, d, variants), seed=seed))
     # ---------------------------------------------------------------- arm table, J inputs, descriptive rows
     table, comparisons, supplementary, dev_specs = [], [], {}, {}
     decoder_gap = 0.0

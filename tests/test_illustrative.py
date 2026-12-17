@@ -1,0 +1,77 @@
+"""v04's declared illustrative artefacts: raw material recorded by the run, and the figures drawn from it."""
+
+import json
+
+import numpy as np
+import pytest
+
+from fixtures import write_source
+from test_monthly import toy_context, toy_series
+from Unemployment_Forecast import monthly
+from Unemployment_Forecast_Benchmark import fixtures
+from Unemployment_Forecast_Full import e5, e6, e7, e8, e9, figures
+
+TINY = dict(label="full", stride=3, seeds=(801, 802), national_seeds=(801, 802), epochs=2, reps=60, per_seed=1)
+
+
+@pytest.fixture(scope="module")
+def results(tmp_path_factory):
+    root = tmp_path_factory.mktemp("illustrative")
+    source = root / "cells.csv.gz"
+    write_source(source)
+    patch = pytest.MonkeyPatch()
+    patch.setattr(monthly, "series", lambda raw=None: toy_series())
+    patch.setattr(monthly, "quarterly_context", lambda root=None, country="COL": toy_context())
+    e5.run(root / "e5", TINY, source=source)
+    e6.run(root / "e6", TINY, source=source)
+    e7.run(root / "e7", TINY, source=source, power_trials=2, power_reps=30)
+    e8.run(root / "e8", TINY, source=source, power_trials=2, power_reps=30)
+    e9.run(root / "e9", TINY, power_trials=2, power_reps=30)
+    patch.undo()
+    return root
+
+
+def test_e5_envelope_shows_the_interior_optimizer(results):
+    rows = json.loads((results / "e5/illustrative/envelopes.json").read_text())
+    interior = rows[0]
+    assert interior["case"] == "interior_total" and len(rows) == 2
+    assert np.nanmax(interior["high"]) == pytest.approx(interior["sharp"][1], abs=1e-6)
+    assert interior["total_range"][0] < interior["upper_optimizer"] < interior["total_range"][1]
+    assert interior["endpoint_total"][1] < interior["sharp"][1]
+
+
+def test_e6_records_nested_disclosures_terms_and_the_interior_fixture(results):
+    data = json.loads((results / "e6/illustrative/disclosures.json").read_text())
+    assert {(f["encoder"], f["seed"]) for f in data["fits"]} == {(e, s) for e in ("gru", "attention") for s in (801, 802)}
+    case = data["fits"][0]["cases"][0]
+    assert case["label"] == "first eligible" and {"skew_gain", "dissipation"} <= set(case["terms"])
+    assert case["full"]["cycle"] is not None and len(case["curve"]["k"]) == len(case["curve"]["response"])
+    assert max(data["interior_extremum"]["response"]) == pytest.approx(1.0, abs=1e-3)
+
+
+def test_neural_illustrations_keep_every_seed_path(results):
+    pairs = json.loads((results / "e7/illustrative/pairs.json").read_text())
+    window = json.loads((results / "e8/illustrative/window.json").read_text())
+    for rows in (pairs, window):
+        assert {(r["encoder"], r["seed"]) for r in rows} == {(e, s) for e in ("gru", "attention") for s in (801, 802)}
+    assert {"Free", "Nonlinear post", "Immutable U", "Published v4", "Exact training"} <= set(window[0]["variants"])
+    origins = json.loads((results / "e9/illustrative/origins.json").read_text())
+    assert origins["first_origin"]["forecasts"]["Free network"]
+
+
+def test_figure_plan_names_every_declared_artefact(results):
+    plan = figures.plan(results)
+    assert {p["figure"] for p in plan} >= {"e5-envelope-interior_total", "e6-disclosure-gru-801", "e7-pair-gru",
+                                           "e8-window-gru", "e8-loss-terms", "e9-origin-first", "e7-loss-terms"}
+    assert all((results / p["source"]).is_file() for p in plan)
+
+
+def test_figures_draw_with_the_kit_or_say_what_is_missing(results, tmp_path):
+    try:
+        import matplotlib  # noqa: F401
+    except ModuleNotFoundError:
+        with pytest.raises(RuntimeError, match="matplotlib"):
+            figures.draw(results, tmp_path)
+        return
+    written = figures.draw(results, tmp_path)
+    assert written and all(p.suffix == ".pdf" and p.is_file() for p in written)
