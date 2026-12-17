@@ -11,6 +11,7 @@ from importlib import import_module
 from pathlib import Path
 
 from Unemployment_Forecast_Benchmark import benchmark, experiments, runner
+from Unemployment_Forecast_Full_Benchmark import benchmark as full_benchmark
 
 __provenance__ = {
     "revision": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v04.md",
@@ -23,7 +24,6 @@ REPO = Path(__file__).resolve().parents[2]
 PRODUCT = REPO / "Unemployment-Forecast-Full"
 RESULTS = PRODUCT / "Results"
 SCALE = experiments.FULL
-CLAIM = "descriptive: retrospective development lane D at the protocol scale; no prospective verdict"
 
 
 def output(name):
@@ -41,7 +41,7 @@ def compute(name, scale=None, **sources):
 def summary():
     records = {n: json.loads((output(n) / "summary.json").read_text())
                for n in benchmark.EXPERIMENTS if (output(n) / "summary.json").is_file()}
-    return benchmark.reduce(records, claim=CLAIM)
+    return full_benchmark.reduce(records)
 
 
 def e5():
