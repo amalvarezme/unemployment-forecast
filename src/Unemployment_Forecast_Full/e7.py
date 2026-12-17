@@ -11,7 +11,8 @@ Adds to the pilot computation what v04 declares for E7:
 * the coverage gates (5% matched coverage per encoder and seed, nonempty quotas
   on half the dates, a declaration in every full annual block), unmatched and
   shared cases, the zero-correction share, out-of-box failures, the B2,
-  later-date and natural strata, parameter counts and the anchor-only MAE;
+  later-date and natural strata, parameter counts, training-only OLS on all targets
+  and origin-refitted OLS as a descriptive robustness check only;
 * design power on development dates and the doubled-block sensitivity;
 * per-epoch histories, predictions and the illustrative pair per encoder.
 """
@@ -23,7 +24,7 @@ from pathlib import Path
 import numpy as np
 import torch as t
 
-from Unemployment_Forecast import baselines, evaluation, joint, retraction
+from Unemployment_Forecast import baselines, evaluation, joint, releases, retraction
 from Unemployment_Forecast.joint import TOL
 from Unemployment_Forecast_Benchmark import experiments
 
@@ -88,14 +89,34 @@ def _parameters(net):
     return int(sum(p.numel() for p in net.parameters()))
 
 
-def _mae_rows(keys, pred, y, seed, ols):
-    rows, base = [], []
-    for i, (country, q) in enumerate(keys):
-        if ols.get((country, q)) is None:
+def rolling_ols(clean, masked):
+    """Descriptive one-quarter forecasts with only the observable q-1 carry, never its completion."""
+    previous, visible = masked["previous"], masked["visible"]
+    shown = t.where(visible.isnan(), previous, visible)
+    carry = t.where(masked["active"][:, None, None], shown, previous)
+    rates = releases.linked_rates(carry).numpy()
+    forecasts = np.full_like(rates, np.nan)
+    prefixes = {}
+    for i, key in enumerate(masked["keys"]):
+        country, q = key
+        if key not in prefixes:
+            history = {(c, k): v for (c, k), v in clean.items() if c == country and k < q - 1}
+            prefixes[key] = experiments._linked_series(history, country)
+        prefix = prefixes[key]
+        if not all(lag in prefix for lag in range(q - strata.MIN_SEGMENT, q - 1)):
             continue
-        rows.append((q, country, seed, i, abs(float(pred[i, 2]) - float(y[i, 2]))))
-        base.append((q, country, seed, i, abs(ols[country, q] - float(y[i, 2]))))
-    return rows, base
+        series = {**prefix, q - 1: (rates[i], False)}
+        forecasts[i] = baselines.lagged_ols(series, q, 4, min_length=strata.MIN_SEGMENT)
+    return forecasts
+
+
+def _mae_rows(d, pred, seed, rows):
+    errors = np.abs(pred[:, 2] - d["y"].numpy()[:, 2])
+    return [(d["keys"][i][1], d["keys"][i][0], seed, i, float(errors[i])) for i in rows]
+
+
+def _roster(rows):
+    return dict(dates=sorted({r[0] for r in rows}), origins=len({r[:2] for r in rows}), decisions=len(rows))
 
 
 def _rate_spec(acc, block):
@@ -116,7 +137,7 @@ def _mae_spec(new, old, boundary=evaluation.MARGIN):
     dates, a = evaluation.aggregate(*zip(*new))
     _, b = evaluation.aggregate(*zip(*old))
     return dict(difference=a - b, boundary=boundary, block=evaluation.BLOCK_QUARTERS, dates=dates,
-                effect_size_name="U MAE difference, v4 minus OLS (pp)")
+                effect_size_name="U MAE difference, v4 minus fixed training-only OLS (pp)")
 
 
 def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=evaluation.REPETITIONS):
@@ -130,8 +151,21 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
     keys = dict(ctx["keys"])
     batches = {s: linked.v4(ctx, s) for s in ("primary", "later", "natural", "dev")}
     v3 = {c: linked.v3(ctx, c, ("val", "primary", "later", "natural", "dev")) for c in linked.V3_CONFIGS}
-    ols = experiments.ols_forecasts(ctx["clean"], sorted(set(keys["primary"]) | set(keys["later"])
-                                                         | set(keys["dev"])))
+    rolling, ids = {}, {}
+    for stratum, d in batches.items():
+        if d is None:
+            continue
+        if not t.isfinite(d["base"]).all():
+            raise ValueError(f"Nonfinite training-only OLS forecast in {stratum}")
+        ids[stratum] = [(*key, i % m if stratum != "natural" else 0) for i, key in enumerate(d["keys"])]
+        record.predictions(f"fixed-ols-{stratum}", ids[stratum], d["base"].numpy(), target=d["y"].numpy(),
+                           source="fixed training-only OLS", fmt="npz")
+        if stratum != "dev":
+            rolling[stratum] = rolling_ols(ctx["clean"], v3["primary"][stratum])
+            present = np.flatnonzero(np.isfinite(rolling[stratum][:, 2]))
+            record.predictions(f"rolling-ols-{stratum}", [ids[stratum][i] for i in present], rolling[stratum][present],
+                               target=d["y"].numpy()[present], source="rolling OLS (descriptive)", fmt="npz")
+    fixed_roster = {(c, q) for c, q, _ in ids.get("primary", [])}
     b2 = set(keys["b2"])
     replay = {name: (d, old) for name, d, old in linked.sensitivity_batches(ctx)}
     toy, toy_masked, toy_full = linked.witness(ctx)
@@ -169,7 +203,7 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
                 if d is None:
                     continue
                 new = score_v4(fitted[0], d)
-                record.predictions(f"v4-{encoder}-{seed}-{stratum}", [(*k, i % m) for i, k in enumerate(d["keys"])],
+                record.predictions(f"v4-{encoder}-{seed}-{stratum}", ids[stratum],
                                    new["pred"], target=d["y"].numpy(), source=f"v4-joint-{encoder}-{seed}", fmt="npz")
                 comparators = {}
                 new_rows = _issue_rows(d["keys"], new["correction"], new["effect"], m if stratum != "natural" else 1)
@@ -181,8 +215,6 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
                     variants = {c: old["effect"]}
                     if c == "primary":
                         variants["frozen"] = old["frozen"]
-                        mae_new, mae_ols = _mae_rows(d["keys"], old["pred"], d["y"].numpy(), seed, ols)
-                        mae[encoder, stratum, "Predecessor"] += mae_new
                     for label, effect in variants.items():
                         old_rows = _issue_rows(v3[c][stratum]["keys"], old["correction"], effect,
                                                m if stratum != "natural" else 1)
@@ -222,25 +254,25 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
                                 p = events[encoder, sub, "Predecessor"]
                                 p["rows"] += len(rows)
                                 p["zero"] += int((np.abs(old["correction"][list(rows)]) <= TOL).sum()) if len(rows) else 0
-                mae_new, mae_ols = _mae_rows(d["keys"], new["pred"], d["y"].numpy(), seed, ols)
-                anchor_rows, _ = _mae_rows(d["keys"], d["base"].numpy(), d["y"].numpy(), seed, ols)
-                mae[encoder, stratum, "Proposed"] += mae_new
-                mae[encoder, stratum, "Observable regression"] += mae_ols
-                mae[encoder, stratum, "Anchor only"] += anchor_rows
+                subsets = {stratum: range(len(d["keys"]))}
                 if stratum == "primary":
-                    rows_b2 = [i for i, k in enumerate(d["keys"]) if k in b2]
-                    for name, values in (("Proposed", new["pred"]), ("Anchor only", d["base"].numpy())):
-                        sub_new, sub_ols = _mae_rows([d["keys"][i] for i in rows_b2], values[rows_b2],
-                                                     d["y"].numpy()[rows_b2], seed, ols)
-                        mae[encoder, "b2", name] += sub_new
-                        if name == "Proposed":
-                            mae[encoder, "b2", "Observable regression"] += sub_ols
+                    subsets["b2"] = [i for i, k in enumerate(d["keys"]) if k in b2]
+                for sub, rows in subsets.items():
+                    for method, values in (("Proposed", new["pred"]), ("Observable regression", d["base"].numpy()),
+                                           ("Predecessor", comparators["Predecessor"]["pred"])):
+                        mae[encoder, sub, method] += _mae_rows(d, values, seed, rows)
+                    if stratum in rolling:
+                        peer = rolling[stratum]
+                        paired = [i for i in rows if np.isfinite(peer[i, 2])]
+                        mae[encoder, sub, "Proposed on rolling roster"] += _mae_rows(d, new["pred"], seed, paired)
+                        mae[encoder, sub, "Rolling OLS"] += _mae_rows(d, peer, seed, paired)
+                if stratum == "primary":
                     toy_old = score_v3(olds["primary"][0], toy_masked, toy_full, 1)
                     toy_new = score_v4(fitted[0], toy)
                     witness = linked.witness_record(toy, {"Proposed": toy_new["pred"],
                                                           "Predecessor": toy_old["pred"],
                                                           "Observable OLS": toy["base"].numpy()})
-                    illustrative.append(dict(_illustrate(encoder, d, new, m, comparators, ols),
+                    illustrative.append(dict(_illustrate(encoder, d, new, m, comparators, rolling[stratum]),
                                              seed=seed, witness=witness))
                     subset = linked.distinct_rows(ctx["masks"], d["keys"])
                     sensitivities += _sensitivity(encoder, seed, "distinct-template", d, new,
@@ -271,8 +303,6 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
         if not quota and (not keys["primary"] or fit_errors[encoder]):
             for kind in ("risk", "MAE"):
                 untestable[f"H6-{kind}-{name}"] = fit_errors[encoder] or "no primary windows"
-        elif keys["primary"] and all(k in ols and ols[k] is None for k in keys["primary"]):
-            untestable[f"H6-MAE-{name}"] = "no primary windows with the required OLS history"
         spec = _mae_spec(mae[encoder, "primary", "Proposed"], mae[encoder, "primary", "Observable regression"])
         if spec:
             inputs[f"H6-MAE-{name}"] = spec
@@ -288,9 +318,10 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
             spec = _mae_spec(mae[encoder, sub, "Proposed"], mae[encoder, sub, "Observable regression"])
             if spec:
                 supplementary[f"H6-MAE-{name}-{sub}"] = spec
-        spec = _mae_spec(mae[encoder, "primary", "Anchor only"], mae[encoder, "primary", "Observable regression"])
+        spec = _mae_spec(mae[encoder, "primary", "Proposed on rolling roster"], mae[encoder, "primary", "Rolling OLS"])
         if spec:
-            supplementary[f"H6-MAE-{name}-anchor-only"] = dict(spec, effect_size_name="U MAE, anchor minus OLS (pp)")
+            supplementary[f"H6-MAE-{name}-vs-rolling-OLS"] = dict(
+                spec, effect_size_name="U MAE difference, v4 minus origin-refitted rolling OLS (pp; descriptive)")
         dev = acc[encoder]["dev"]["primary"]
         if dev["quota"]:
             r = _rate_spec(dev, evaluation.BLOCK_QUARTERS)
@@ -335,24 +366,36 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
     power.write(out, designed)
     # ---------------------------------------------------------------- report table
     by_name = {r["comparison"]: r for r in rows}
-    table = []
+    table, robustness = [], []
     for encoder in experiments.ENCODERS:
         for stratum in STRATA:
+            paired = mae[encoder, stratum, "Proposed on rolling roster"]
+            peer = mae[encoder, stratum, "Rolling OLS"]
+            roster = _roster(peer)
+            absent = sorted(set(keys[stratum]) - {(r[1], r[0]) for r in peer})
+            reason = (fit_errors[encoder] if not paired else None) or (
+                "fewer than eight consecutive quarters at origin" if absent else None)
+            robustness.append(dict(encoder=encoder, stratum=stratum, method="Rolling OLS (descriptive)", **roster,
+                                   absent=len(absent), excluded=absent, reason=reason,
+                                   rolling_u_mae=float(evaluation.aggregate(*zip(*peer))[1].mean()) if peer else None,
+                                   proposed_u_mae=float(evaluation.aggregate(*zip(*paired))[1].mean()) if paired else None))
             for method in ("Predecessor", "Proposed", "Observable regression"):
                 e = events.get((encoder, stratum, method), {})
-                losses = [x[-1] for x in mae.get((encoder, stratum, method), [])]
+                losses = mae[encoder, stratum, method]
                 test = by_name.get(f"H6-risk-{tag(encoder)}") if method == "Proposed" and stratum == "primary" else None
                 mae_test = by_name.get(f"H6-MAE-{tag(encoder)}") if method == "Proposed" and stratum == "primary" else None
                 eligible = events.get((encoder, stratum, "Proposed"), {}).get("eligible", 0)
                 table.append(dict(
-                    method=method, encoder=encoder, stratum=stratum,
+                    method=method, encoder=encoder, stratum=stratum, **_roster(losses),
+                    reference="fixed training-only OLS",
                     matched=e.get("matched"), coverage=(e["matched"] / eligible) if e.get("matched") is not None
                     and eligible else None,
                     reversals=e.get("reversals"), erasures=e.get("erasures"), unknown=e.get("unknown"),
                     unmatched=e.get("unmatched"), shared=events.get((encoder, stratum, "Proposed"), {}).get("shared")
                     if method != "Observable regression" else None,
                     zero_correction_share=(e["zero"] / e["rows"]) if e.get("rows") else None,
-                    out_of_box=e.get("out_of_box"), u_mae=float(np.mean(losses)) if losses else None,
+                    out_of_box=e.get("out_of_box"),
+                    u_mae=float(evaluation.aggregate(*zip(*losses))[1].mean()) if losses else None,
                     upper=None if test is None else dict(risk=test.get("upper_one_sided"),
                                                          mae=(mae_test or {}).get("upper_one_sided")),
                     decision=None if test is None else dict(risk=test["verdict"], mae=(mae_test or {}).get("verdict")),
@@ -367,11 +410,13 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
                    verdicts=verdicts, joint_H6=joint_h6,
                    joint_H6_note="D is retrospective development; it never receives a prospective verdict (v04)",
                    coverage={e: dict(passed=g[0], reason=g[1]) for e, g in gates.items()},
-                   power={n: r["status"] for n, r in designed.items()}, ols_windows=sum(v is not None for v in ols.values()),
-                   ols_absent=sum(v is None for v in ols.values()), reps=scale["reps"], seed=evaluation.SEED,
+                   power={n: r["status"] for n, r in designed.items()}, ols_reference="fixed training-only OLS",
+                   ols_windows=len(fixed_roster), ols_absent=len(set(keys["primary"]) - fixed_roster),
+                   reps=scale["reps"], seed=evaluation.SEED,
                    fits=sum(r["status"] == "ok" for r in record.record["runs"]),
                    failed_fits=sum(r["status"] == "failed" for r in record.record["runs"]))
     experiments.publish(out / "tables/counts.json", table)
+    experiments.publish(out / "tables/rolling-ols.json", robustness)
     experiments.publish(out / "tables/sensitivities.json", sensitivities)
     experiments.publish(out / "tables/coverage.json",
                         {e: events[e, "primary", "coverage_checks"] for e in experiments.ENCODERS})
@@ -385,7 +430,7 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
     record.masks(ctx["masks"])
     record.controls(["v3 re-estimated, calibrated box (primary)", "v3 fixed band (sensitivity)",
                      "v3 archived mixture (historical check)", "v3 frozen masked effect (sensitivity)",
-                     "observable OLS (training partition only)", "anchor-only prediction"])
+                     "observable OLS (training partition only)", "rolling OLS (descriptive robustness only)"])
     record.abstention("every abstention keeps its anchor-only prediction in the U MAE denominator")
     record.write()
     experiments.publish(out / "summary.json", summary)
@@ -414,7 +459,7 @@ def _sensitivity(encoder, seed, label, d, new, old, m, rows):
     return out
 
 
-def _illustrate(encoder, d, new, m, comparators, ols):
+def _illustrate(encoder, d, new, m, comparators, rolling):
     """Raw material for the earliest admissible partial/complete pair and the first reversal or erasure."""
     valid = d["valid"].numpy() & d["known"].numpy()
     order = sorted(np.flatnonzero(valid), key=lambda i: (d["keys"][i][1], d["keys"][i][0], i % m))
@@ -428,7 +473,8 @@ def _illustrate(encoder, d, new, m, comparators, ols):
         return dict(country=d["keys"][i][0], quarter=strata.quarter_label(d["keys"][i][1]), mask=int(i % m),
                     forecasts={"Proposed": new["pred"][i].tolist(), "Observable OLS": d["base"][i].tolist(),
                                **{name: values["pred"][i].tolist() for name, values in comparators.items()}},
-                    observable_regression_U=ols.get(d["keys"][i]),
+                    observable_regression_U=float(d["base"][i, 2]),
+                    rolling_ols_U=float(rolling[i, 2]) if np.isfinite(rolling[i, 2]) else None,
                     predecessor_correction=float(comparators["Predecessor"]["correction"][i]),
                     predecessor_complete=float(comparators["Predecessor"]["effect"][i]),
                     cycle_low=float(d["lo"][i]), cycle_high=float(d["hi"][i]), measured_cycle=float(d["truth"][i]),

@@ -43,7 +43,7 @@ def test_full_e7_writes_family_h_with_every_gate(result):
     assert {r["comparison"] for r in doubled} == {f"{n}-doubled-block" for n in H}
     extra = {r["comparison"] for r in json.loads((out / "significance-supplementary.json").read_text())}
     assert {"H6-risk-GRU-vs-v3-fixed-band", "H6-risk-GRU-vs-v3-archived-mixture", "H6-risk-GRU-frozen-v3-effect",
-            "H6-MAE-GRU-anchor-only"} <= extra
+            "H6-MAE-GRU-vs-rolling-OLS"} <= extra
     assert summary["scale"] == "full" and set(summary["verdicts"]) == H
 
 
@@ -97,3 +97,70 @@ def test_sensitivity_replay_shares_anchors_and_drops_only_duplicate_templates(re
         np.testing.assert_array_equal(d["base"].numpy(), old["base"].numpy())
         band = ctx["band"] * (0 if name == "zero-tolerance" else 2)
         np.testing.assert_array_equal(d["box"][2], e7.joint.limits(d["last"], band)[2])
+
+
+def test_h6_mae_uses_the_training_anchor_on_every_target_even_without_rolling_ols(result, tmp_path, monkeypatch):
+    out, summary = result
+    source = out.parent / "cells.csv.gz"
+    ctx = e7.linked.setup(source, TINY)
+    rows = json.loads((out / "tables/counts.json").read_text())
+    for r in rows:
+        keys = ctx["keys"][r["stratum"]]
+        assert r["origins"] == len(keys)
+        assert r["dates"] == sorted({q for _, q in keys})
+        assert r["decisions"] == len(keys) * (1 if r["stratum"] == "natural" else len(ctx["masks"]))
+    assert summary["ols_windows"] == len(ctx["keys"]["primary"]) and summary["ols_absent"] == 0
+    d = e7.linked.v4(ctx, "primary")
+    new = np.load(out / "runs/predictions/v4-gru-801-primary.npz")
+    baseline = np.load(out / "runs/predictions/fixed-ols-primary.npz")
+    np.testing.assert_array_equal(baseline["U"], d["base"][:, 2].numpy())
+    assert np.any(new["U"] == baseline["U"])  # abstentions still contribute
+    diff = np.abs(new["error_U"]) - np.abs(baseline["error_U"])
+    dates, scores = e7.evaluation.aggregate(*zip(*[(q, c, 801, i, diff[i]) for i, (c, q) in enumerate(d["keys"])]))
+    primary = json.loads((out / "significance.json").read_text())
+    row = next(r for r in primary if r["comparison"] == "H6-MAE-GRU")
+    assert row["n"] == len(dates) and row["effect_size"] == pytest.approx(scores.mean())
+    assert "training-only" in row["effect_size_name"]
+    assert not any("anchor-only" in r["comparison"] for r in
+                   json.loads((out / "significance-supplementary.json").read_text()))
+
+    # Only the rolling reference is unavailable; no change to H or power.
+    monkeypatch.setattr(e7, "rolling_ols", lambda clean, masked: np.full((len(masked["keys"]), 3), np.nan))
+    e7.run(tmp_path, TINY, source=source, power_trials=4, power_reps=50)
+    for filename in ("significance.json", "power.json"):
+        assert (tmp_path / filename).read_bytes() == (out / filename).read_bytes()
+    robustness = json.loads((tmp_path / "tables/rolling-ols.json").read_text())
+    assert all(r["origins"] == 0 and r["reason"] for r in robustness)
+    assert all(r["absent"] == len(ctx["keys"][r["stratum"]]) for r in robustness)
+
+
+def test_rolling_ols_sees_only_published_cells_and_the_origin_prefix(result):
+    ctx = e7.linked.setup(result[0].parent / "cells.csv.gz", TINY)
+    masked = e7.linked.v3(ctx, "primary", ("primary",))["primary"]
+    c, q = masked["keys"][0]
+    expected = e7.rolling_ols(ctx["clean"], masked)[0]
+    assert np.isfinite(expected).all()
+    leaked = dict(ctx["clean"])
+    for key in list(leaked):
+        if key[0] == c and key[1] >= q - 1:
+            leaked[key] = np.full((3, 3), 1e6)
+    np.testing.assert_array_equal(e7.rolling_ols(leaked, masked)[0], expected)
+    # A masked release incompatible with the box must fall back to q-2, not use its visible cells.
+    masked["active"][0] = False
+    fallback = e7.rolling_ols(ctx["clean"], masked)[0]
+    masked["visible"][0] = 1e6
+    np.testing.assert_array_equal(e7.rolling_ols(ctx["clean"], masked)[0], fallback)
+    assert not np.array_equal(expected, fallback)
+
+
+def test_primary_ols_and_calibrated_fallback_match_between_encoders_and_versions(result):
+    ctx = e7.linked.setup(result[0].parent / "cells.csv.gz", TINY)
+    ctx["band"] = np.zeros(3)
+    ctx["trained"].clear()
+    predecessor = e7.linked.v3(ctx, "primary", ("val", "primary", "later", "natural", "dev"))
+    ctx["beta"] = predecessor["train"]["beta"]
+    for name in ("train", "val", "primary", "later", "natural", "dev"):
+        if name in predecessor:
+            batch = e7.linked.v4(ctx, name)
+            np.testing.assert_array_equal(batch["base"].numpy(), predecessor[name]["base"].numpy())
+    assert (~predecessor["primary"]["active"]).any()

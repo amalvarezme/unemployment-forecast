@@ -74,7 +74,15 @@ def v4(ctx, stratum, mode=None):
     keys = ctx["keys"][stratum]
     if not keys:
         return None
-    return joint.data(ctx["clean"], ctx["partial"], keys, mode or MODES[stratum], ctx["band"], beta=ctx["beta"])
+    return _aligned(ctx, keys, mode or MODES[stratum], ctx["band"])[0]
+
+
+def _aligned(ctx, keys, mode, band):
+    """Share v3's calibrated carry/fallback design, not joint.data's legacy fixed-slack anchor."""
+    old = baselines.build(ctx["clean"], ctx["partial"], keys, ctx["masks"], mode, beta=ctx["beta"], band=band)
+    d = joint.data(ctx["clean"], ctx["partial"], keys, mode, band)
+    d["base"] = old["base"]
+    return d, old
 
 
 def v3(ctx, config, strata_=("val", "primary", "later", "natural")):
@@ -125,12 +133,7 @@ def sensitivity_batches(ctx):
         return
     for label, scale in (("zero-tolerance", 0.), ("double-tolerance", 2.)):
         band = scale * ctx["band"]
-        d = v4(dict(ctx, band=band), "primary")
-        old = baselines.build(ctx["clean"], ctx["partial"], keys, ctx["masks"], "partial",
-                              beta=ctx["beta"], band=band)
-        # joint.data uses the legacy slack for its carry fallback. Here both versions
-        # must discard exactly the releases incompatible with the replayed box.
-        d["base"] = old["base"]
+        d, old = _aligned(ctx, keys, "partial", band)
         yield label, d, old
 
 
