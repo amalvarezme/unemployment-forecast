@@ -92,3 +92,19 @@ def test_exact_training_zero_violation(encoder):
     t.testing.assert_close(accounting.LinkedHead(6, "gru", 3).head.weight, first)
     with pytest.raises(ValueError):
         accounting.fit(train, val, "gru", "soft", 801, 3)
+
+
+def test_validation_channels_are_post_step_errors_and_opt_in_only():
+    train, val = toy_split(32, 15), toy_split(15, 17)
+    plain, chosen, default = accounting.fit(train, val, "gru", "free", 801, 3, epochs=3)
+    net, selected, history = accounting.fit(train, val, "gru", "free", 801, 3, epochs=3, channels=True)
+    assert selected == chosen
+    for previous, row in zip(default, history, strict=True):
+        assert row.keys() - previous.keys() == {f"{stage}_{c}" for stage in ("loss", "val_loss") for c in "PEU"}
+        assert all(previous[k] == row[k] for k in previous)
+        assert np.mean([row[f"val_loss_{c}"] for c in "PEU"]) == pytest.approx(row["val_loss"])
+    with t.no_grad():
+        observed = accounting.forecast(net, val, "free")
+        assert t.equal(observed, accounting.forecast(plain, val, "free"))
+        expected = (observed - val["y"]).square().mean(0).tolist()
+    assert [history[selected - 1][f"val_loss_{c}"] for c in "PEU"] == pytest.approx(expected)

@@ -92,3 +92,78 @@ def test_sarima_has_its_balanced_primary_rows_and_all_eligible_later_windows(res
         # The fixture has one AUT gap in 2024 Q2; the first two 2026 origins lack eight quarters.
         assert arms["SARIMA regression", "later"] == 4
         assert arms["Free", "later"] == 6
+
+
+def test_matched_arms_start_at_raw_training_only_ols_not_the_published_decoder(result):
+    ctx = e8.linked.setup(result[0].parent / "cells.csv.gz", TINY)
+    d = e8.batch(ctx, "primary")
+    matched = d["matched"]
+    old = e8.linked.v3(ctx, "primary", ("primary",))["primary"]
+    raw = old["ref"] + old["design"] @ ctx["beta"]
+    assert t.equal(matched["base"], raw)
+    assert t.equal(d["base"], old["base"])
+    assert accounting.gap(raw).max() > 1e-9 and accounting.gap(d["base"]).max() < 1e-9
+    assert t.equal(matched["x"], old["x"]) and matched["x"].shape[1] == 4
+    assert t.equal(matched["country"], d["country"][d["index"]])
+    model = accounting.LinkedHead(matched["x"].shape[-1], "gru", len(joint.IDS))
+    with t.no_grad():
+        model.head.weight.zero_()
+        model.head.bias.zero_()
+    values = e8.neural(d, {arm: model for arm in accounting.ARMS})
+    free = raw.clamp(0, 100).numpy()
+    np.testing.assert_array_equal(values["Free"], free)
+    np.testing.assert_allclose(values["Immutable U"], accounting.close(free, free[:, 2]))
+    np.testing.assert_allclose(values["Fixed-U training"], values["Immutable U"])
+    np.testing.assert_allclose(values["Nonlinear post"], accounting.reconcile(free))
+    np.testing.assert_allclose(values["Exact training"], accounting.decoder_only(free))
+
+
+def test_masked_sarima_and_neural_inputs_ignore_hidden_cells_and_future_targets(result):
+    ctx = e8.linked.setup(result[0].parent / "cells.csv.gz", TINY)
+    key = country, q = ctx["keys"]["primary"][0]
+    ctx["keys"]["primary"] = [key]
+    ctx["band"] = np.array([100., 100., .5])
+    previous = country, q - 1
+
+    def read():
+        data = e8.batch(ctx, "primary")
+        values = e8.controls(ctx["clean"], data)["SARIMA regression"]
+        return data["matched"]["x"][0], data["matched"]["base"][0], values[0]
+
+    x, base, forecast = read()
+    hidden = ctx["masks"][0]
+    assert np.isfinite(forecast).all()
+    np.testing.assert_array_equal(x[-1, -9:].numpy(), hidden.ravel())
+    history = {(c, k): v for (c, k), v in ctx["clean"].items() if c == country and k < q - 1}
+    history[previous] = np.where(hidden, ctx["clean"][country, q - 2], ctx["clean"][previous])
+    series = e8.experiments._linked_series(history, country)
+    np.testing.assert_allclose(10 * x[-1, :3].numpy() + [60, 55, 10], series[q - 1][0])
+    np.testing.assert_array_equal(forecast, e8.baselines.sarima_regression(series, q, 4, min_length=8))
+    ctx["clean"][previous][hidden] += 3.
+    ctx["clean"][key] += 9.
+    for actual, expected in zip(read(), (x, base, forecast)):
+        np.testing.assert_array_equal(actual, expected)
+    ctx["clean"][previous][0, 0] += 1.
+    visible_x, _, visible_forecast = read()
+    assert not t.equal(visible_x, x) and not np.array_equal(visible_forecast, forecast)
+    ctx["clean"][previous][0, 0] += 1e5
+    incompatible = read()
+    ctx["clean"][previous][1, 1] += 1e5
+    for actual, expected in zip(read(), incompatible):
+        np.testing.assert_array_equal(actual, expected)
+    assert t.equal(incompatible[0][-1, :3], incompatible[0][-2, :3])
+    assert t.all(incompatible[0][-1, -9:] == 1.)
+
+
+def test_e8_examples_include_the_observed_window_target_and_each_control(result):
+    out, _ = result
+    examples = json.loads((out / "illustrative/window.json").read_text())
+    for row in examples:
+        assert len(row["history"]) == 4 and all(len(h["rates"]) == 3 for h in row["history"])
+        assert set(row["controls"]) == set(e8.CONTROLS)
+        assert row["anchor"] == row["controls"]["Observable OLS"]
+        assert set(row["variants"]) == set(e8.NEURAL)
+        assert len(row["actual"]) == 3 and row["seed"] == 801
+        for method in ("Observable OLS", "SARIMA regression"):
+            pred = np.load(out / f"runs/predictions/{method.replace(' ', '-')}-primary.npz")
+            assert row["controls"][method] == pytest.approx([pred[c][row["row"]] for c in "PEU"])

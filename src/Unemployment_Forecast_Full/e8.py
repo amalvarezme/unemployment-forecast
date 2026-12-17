@@ -25,7 +25,7 @@ from pathlib import Path
 import numpy as np
 import torch as t
 
-from Unemployment_Forecast import accounting, baselines, evaluation, joint
+from Unemployment_Forecast import accounting, baselines, evaluation, joint, releases
 from Unemployment_Forecast_Benchmark import experiments
 
 from Unemployment_Forecast_Full import linked, manifest, power, significance, strata
@@ -50,20 +50,52 @@ def tag(encoder):
     return encoder.upper() if encoder == "gru" else encoder
 
 
-def controls(clean, keys):
-    """Seasonal persistence, the SARIMA-error regression (8 quarters in segment) and nothing substituted."""
-    out = {"Previous same quarter": {}, "SARIMA regression": {}}
-    for country, q in sorted(set(keys)):
-        series = experiments._linked_series(clean, country)
-        try:
-            out["Previous same quarter"][country, q] = baselines.seasonal_persistence(series, q, 4)
-        except KeyError:
-            out["Previous same quarter"][country, q] = None
-        try:
-            out["SARIMA regression"][country, q] = baselines.sarima_regression(series, q, 4, min_length=8)
-        except (ValueError, IndexError, np.linalg.LinAlgError):
-            out["SARIMA regression"][country, q] = None
-    return out
+def _matched(d, masked, beta):
+    """Append the accounting design without changing the published structural model's inputs."""
+    # baselines.inputs supplies three historical tokens, mask-aware carry, release flags and season.
+    # Its decoded base replaces E; keep the untouched regression channels for the paired heads.
+    matched = dict(x=masked["x"], country=d["country"][d["index"]], base=masked["ref"] + masked["design"] @ beta)
+    if "y" in d:
+        matched["y"] = d["y"]
+    visible, previous = masked["visible"], masked["previous"]
+    filled = t.where(visible.isnan(), previous, visible)
+    carry = t.where(masked["active"][:, None, None], filled, previous)
+    return dict(d, matched=matched, carry=releases.linked_rates(carry).numpy())
+
+
+def batch(ctx, stratum):
+    """Matched and structural inputs for the same ordered country, quarter and mask rows."""
+    keys = ctx["keys"][stratum]
+    if not keys:
+        return None
+    d, masked = linked._aligned(ctx, keys, linked.MODES[stratum], ctx["band"])
+    return _matched(d, masked, ctx["beta"])
+
+
+def controls(clean, d):
+    """Use history through q-2 plus the observable q-1 carry, not its hidden completion."""
+    ols = d["matched"]["base"].numpy()
+    seasonal, sarima = np.full_like(ols, np.nan), np.full_like(ols, np.nan)
+    rows = defaultdict(list)
+    for i, key in enumerate(d["keys"]):
+        rows[key].append(i)
+    for (country, q), indices in rows.items():
+        history = {(c, k): v for (c, k), v in clean.items() if c == country and k < q - 1}
+        prefix = experiments._linked_series(history, country)
+        seasonal[indices] = baselines.seasonal_persistence(prefix, q, 4)
+        if not all(k in prefix for k in range(q - strata.MIN_SEGMENT, q - 1)):
+            continue
+        # Repeated templates and incompatible releases can produce the same observable triplet.
+        # Fit once per distinct carry at this origin; retain every row and its original weight.
+        cache = {}
+        for i in indices:
+            current = d["carry"][i]
+            key = tuple(current)
+            if key not in cache:
+                series = {**prefix, q - 1: (current, False)}
+                cache[key] = baselines.sarima_regression(series, q, 4, min_length=strata.MIN_SEGMENT)
+            sarima[i] = cache[key]
+    return {"Previous same quarter": seasonal, "SARIMA regression": sarima, "Observable OLS": ols}
 
 
 def fit_linked(run, train, val, encoder, arm, seed, epochs):
@@ -87,8 +119,8 @@ def fit_anchor(run, train, val, encoder, seed, epochs):
 
 
 def neural(d, nets):
-    """Every neural variant's triplet on one batch (`d` is the joint batch; linked arms see it expanded)."""
-    ex = experiments.expand(d)
+    """Matched arms see the same raw anchor; the published decoder keeps its own inputs."""
+    ex = d["matched"]
     with t.no_grad():
         free = accounting.forecast(nets["free"], ex, "free").numpy()
         out = {"Free": free, "Nonlinear post": accounting.reconcile(free), "Immutable U": accounting.close(free, free[:, 2]),
@@ -98,10 +130,11 @@ def neural(d, nets):
         if nets.get("v4") is not None:
             delta = joint.decision(d, *nets["v4"](d))
             out["Published v4"] = joint.forecast(d, delta).numpy()
-            out["Unclosed v4"] = accounting.decode(d["base"], delta, "unclosed").numpy()
+            out["Unclosed v4"] = accounting.decode(ex["base"], delta, "unclosed").numpy()
             out["v4 post"] = accounting.reconcile(out["Unclosed v4"])
         if nets.get("anchor") is not None:
-            out["Fixed-anchor training"] = joint.forecast(d, joint.decision(d, *nets["anchor"](d))).numpy()
+            delta = joint.decision(d, *nets["anchor"](d))
+            out["Fixed-anchor training"] = accounting.decode(ex["base"], delta).numpy()
     return out
 
 
@@ -152,14 +185,23 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
     ctx = linked.setup(source, scale)
     record.inputs(releases=ctx["source"])
     keys = ctx["keys"]
-    train, val = linked.v4(ctx, "train"), linked.v4(ctx, "val")
-    tr, va = experiments.expand(train), experiments.expand(val)
-    batches = {s: linked.v4(ctx, s) for s in ("primary", "later", "dev")}
-    ladder = controls(ctx["clean"], [k for s in ("primary", "later", "dev") if batches[s] is not None
-                                     for k in keys[s]])
+    train, val = batch(ctx, "train"), batch(ctx, "val")
+    tr, va = train["matched"], val["matched"]
+    batches = {s: batch(ctx, s) for s in ("primary", "later", "dev")}
+    m = len(ctx["masks"])
+    ladder = {}
+    for stratum in ("primary", "later"):
+        d = batches[stratum]
+        if d is None:
+            continue
+        ladder[stratum] = controls(ctx["clean"], d)
+        for name, matrix in ladder[stratum].items():
+            record.predictions(f"{name.replace(' ', '-')}-{stratum}", [(*k, i % m) for i, k in enumerate(d["keys"])],
+                               matrix, target=d["y"].numpy(), source=name, fmt="npz")
     b2 = set(keys["b2"])
-    replay = {name: d for name, d, _ in linked.sensitivity_batches(ctx) if d is not None}
-    toy, _, _ = linked.witness(ctx)
+    replay = {name: _matched(d, old, ctx["beta"]) for name, d, old in linked.sensitivity_batches(ctx)}
+    toy, masked, _ = linked.witness(ctx)
+    toy = _matched(toy, masked, ctx["beta"])
     preds = defaultdict(lambda: defaultdict(list))    # (encoder, stratum) -> arm -> [per seed]
     logs, failed, illustrative = [], [], []
     for encoder in experiments.ENCODERS:
@@ -170,7 +212,8 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
                 nets[arm] = None if fitted is None else fitted[0]
                 logs += [] if fitted is None else fitted[2]
             for label, fitted in (("v4", linked.fit_v4(record, train, val, encoder, seed, scale["epochs"])),
-                                  ("anchor", fit_anchor(record, train, val, encoder, seed, scale["epochs"]))):
+                                  ("anchor", fit_anchor(record, dict(train, base=tr["base"]), dict(val, base=va["base"]),
+                                                        encoder, seed, scale["epochs"]))):
                 nets[label] = None if fitted is None else fitted[0]
                 logs += [] if fitted is None else fitted[2]
             if any(nets[a] is None for a in accounting.ARMS):
@@ -184,16 +227,16 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
                     preds[encoder, stratum][arm].append(matrix)
                     if stratum != "dev":
                         record.predictions(f"{arm.replace(' ', '-')}-{encoder}-{seed}-{stratum}",
-                                           [(*k, i) for i, k in enumerate(d["keys"])], matrix,
+                                           [(*k, i % m) for i, k in enumerate(d["keys"])], matrix,
                                            target=d["y"].numpy(), source=f"{encoder}-{seed}", fmt="npz")
                 if stratum == "primary":   # every paired seed path (v04: the seed range, not a CI)
-                    example = _illustrate(encoder, d, variants, ladder, len(ctx["masks"]))
+                    example = _illustrate(encoder, d, variants, ladder[stratum], ctx)
                     projection = neural(toy, nets)
-                    projection["Observable OLS"] = toy["base"].numpy()
+                    projection["Observable OLS"] = toy["matched"]["base"].numpy()
                     if example is not None:
                         illustrative.append(dict(example, seed=seed, witness=linked.witness_record(toy, projection)))
-                    for name, batch in replay.items():
-                        for arm, matrix in neural(batch, nets).items():
+                    for name, replay_batch in replay.items():
+                        for arm, matrix in neural(replay_batch, nets).items():
                             preds[encoder, name][arm].append(matrix)
     # ---------------------------------------------------------------- arm table, J inputs, descriptive rows
     table, comparisons, supplementary, dev_specs = [], [], {}, {}
@@ -209,20 +252,17 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
             decoder_gap = max([decoder_gap] + [float(np.abs(a[:, 2] - b[:, 2]).max())
                                                for a, b in zip(p["Decoder only"], p["Free"])])
             seeds_n = len(p["Free"])
-            control = {"Observable OLS": [d["base"].numpy()] * 1}
-            for name in ("Previous same quarter", "SARIMA regression"):
-                values = [ladder[name].get(key) for key in k]
-                ok = [i for i, v in enumerate(values) if v is not None]
-                matrix = np.array([v if v is not None else [np.nan] * 3 for v in values], dtype=float)
-                control[name] = ([matrix], ok)
+            control = ladder.get(stratum, {})
+            available = {name: np.flatnonzero(np.isfinite(matrix).all(axis=1)).tolist()
+                         for name, matrix in control.items()}
             subsets = {stratum: list(range(len(k)))}
             if stratum == "primary":
                 subsets["b2"] = [i for i, key in enumerate(k) if key in b2]
-                for name, batch in {"distinct-template": d, **replay}.items():
+                for name, replay_batch in {"distinct-template": d, **replay}.items():
                     distinct = name == "distinct-template"
                     subset = linked.distinct_rows(ctx["masks"], k) if distinct else None
                     matrices = dict(p if distinct else preds[encoder, name])
-                    matrices["Observable OLS"] = [batch["base"].numpy()]
+                    matrices["Observable OLS"] = [replay_batch["matched"]["base"].numpy()]
                     for arm, values in matrices.items():
                         row = metrics(arm, k, values, y, rows=subset)
                         sensitivities.append(dict(row, encoder=encoder, stratum="primary", sensitivity=name,
@@ -245,12 +285,9 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
                 for name in CONTROLS:
                     if name == "SARIMA regression" and sub == "primary":
                         continue  # Show this control beside its B2 peers only; later is a separate calendar.
-                    if name == "Observable OLS":
-                        matrices, ok = control[name], rows
-                    else:
-                        available = set(control[name][1])
-                        matrices, ok = control[name][0], [i for i in rows if i in available]
-                    table.append(dict(metrics(name, k, matrices, y, None, ok), encoder=encoder, stratum=sub,
+                    included = set(available[name])
+                    ok = [i for i in rows if i in included]
+                    table.append(dict(metrics(name, k, [control[name]], y, None, ok), encoder=encoder, stratum=sub,
                                       seeds=1, upper_vs_free=None, upper_vs_post=None))
             # Family J (E8 part) and its descriptive companions, on the primary stratum.
             if stratum in ("primary", "dev"):
@@ -270,15 +307,15 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
                                                 if "violation" in name else "U MAE difference (pp)"))
                     rival_rows = {
                         "vs-fixed-U": ("Immutable U", None), "vs-fixed-U-training": ("Fixed-U training", None),
-                        "vs-seasonal": ("Previous same quarter", control["Previous same quarter"][1]),
-                        "vs-SARIMA-B2": ("SARIMA regression", [i for i in control["SARIMA regression"][1]
+                        "vs-seasonal": ("Previous same quarter", available["Previous same quarter"]),
+                        "vs-SARIMA-B2": ("SARIMA regression", [i for i in available["SARIMA regression"]
                                                                if k[i] in b2]),
                         "vs-OLS": ("Observable OLS", None)}
                     for suffix, (rival, ok) in rival_rows.items():
                         if rival in p:
                             other = err[rival]
                         else:
-                            matrix = control[rival][0][0] if rival != "Observable OLS" else control[rival][0]
+                            matrix = control[rival]
                             other = [np.abs(matrix[:, 2] - y[:, 2])] * len(err["Exact training"])
                         if ok is not None and not ok:
                             continue
@@ -290,7 +327,7 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
                     supplementary[f"J1-{tag(encoder)}-violation-vs-post"] = dict(
                         difference=diff, boundary=0.0, block=evaluation.BLOCK_QUARTERS,
                         effect_size_name="violation-share difference, exact minus post (equal zeros are a tie)")
-                    if "Fixed-anchor training" in err:
+                    if "Fixed-anchor training" in err and "Published v4" in err:
                         dates, diff = _difference(k, err["Fixed-anchor training"], err["Published v4"])
                         supplementary[f"J1-{tag(encoder)}-MAE-U-fixed-anchor-vs-published"] = dict(
                             difference=diff, boundary=evaluation.MARGIN, block=evaluation.BLOCK_QUARTERS,
@@ -345,16 +382,21 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
     return summary
 
 
-def _illustrate(encoder, d, variants, ladder, m):
+def _illustrate(encoder, d, variants, ladder, ctx):
     """The first eligible window under every variant, with its displacement from the free triplet."""
     i = linked.first_pair(d)
     if i is None:
         return None
-    controls = {name: values[d["keys"][i]] for name, values in ladder.items()}
-    controls["Observable OLS"] = d["base"][i]
+    country, q = d["keys"][i]
+    observed = releases.history(ctx["clean"], [(country, q)])[0]
+    rates = releases.linked_rates(t.as_tensor(observed)).numpy()
+    history = [dict(quarter=strata.quarter_label(q - 4 + j), rates=row.tolist())
+               for j, row in enumerate([*rates, d["carry"][i]])]
+    controls = {name: values[i].tolist() if np.isfinite(values[i]).all() else None for name, values in ladder.items()}
     free = variants["Free"][i]
-    return dict(encoder=encoder, country=d["keys"][i][0], quarter=strata.quarter_label(d["keys"][i][1]), row=int(i),
-                mask=int(i % m), controls={k: v.tolist() if v is not None else None for k, v in controls.items()},
-                actual=d["y"][i].tolist(), anchor=d["base"][i].tolist(),
+    return dict(encoder=encoder, country=country, quarter=strata.quarter_label(q), row=int(i),
+                mask=int(i % len(ctx["masks"])), history=history, controls=controls,
+                release_mask=np.isnan(d["shown"][i]).tolist(), actual=d["y"][i].tolist(),
+                anchor=controls["Observable OLS"], published_anchor=d["base"][i].tolist(),
                 variants={arm: dict(triplet=m[i].tolist(), displacement=(m[i] - free).tolist(),
                                     gap=float(accounting.gap(m[i:i + 1])[0])) for arm, m in variants.items()})

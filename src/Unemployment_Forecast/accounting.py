@@ -150,7 +150,7 @@ def fit(train, val, encoder, arm, seed, countries, epochs=SETTINGS["epochs"], fe
     `train` and `val` are dicts with `x` [n, steps, features], `country`
     [n], `base` [n, 3] and `y` [n, 3]. Returns (net, selected epoch, log).
     `channels` adds the three supervised terms (P, E and U squared error) to
-    each log row; recording them does not change the fit.
+    each log row for training and post-step validation; recording them does not change the fit.
     """
     if arm not in ARMS:
         raise ValueError(f"arm must be one of {ARMS}")
@@ -168,13 +168,15 @@ def fit(train, val, encoder, arm, seed, countries, epochs=SETTINGS["epochs"], fe
         optimizer.step()
         net.eval()
         with t.no_grad():
-            score = (forecast(net, val, arm) - val["y"]).square().mean().item()
+            validation = (forecast(net, val, arm) - val["y"]).square()
+            score = validation.mean().item()
         if not np.isfinite(score):
             raise ValueError("Invalid validation forecast")
         log.append(dict(epoch=epoch, loss_data=fit_loss.item(), loss_penalty=penalty.item(),
                         val_loss=score, selected=False))
         if channels:
             log[-1].update({f"loss_{c}": squared[:, k].mean().item() for k, c in enumerate("PEU")})
+            log[-1].update({f"val_loss_{c}": validation[:, k].mean().item() for k, c in enumerate("PEU")})
         if score < best:
             best, chosen, state = score, epoch, deepcopy(net.state_dict())
     log[chosen - 1]["selected"] = True
