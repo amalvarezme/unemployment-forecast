@@ -65,5 +65,7 @@ def test_full_e5_records_published_masks_shortcuts_and_stocks(tmp_path, source, 
                for r in cases)
     assert summary["shared_mass_strict_improvement"] and summary["stock_gate"]
     assert summary["gates"] == {k: summary[k] for k in ("fixture_gate", "published_gate", "stock_gate",
-                                                         "shared_mass_strict_improvement")}
+                                                         "shared_mass_strict_improvement", "outer_box_gate")}
+    # v04 E5: the sharp interval must "never exceed the independent outer box beyond tolerance".
+    assert summary["outer_box_gate"] == (summary["outside_outer_box"] == 0)
     assert (tmp_path / "manifest.json").is_file() and (tmp_path / "tables/exclusions.json").is_file()

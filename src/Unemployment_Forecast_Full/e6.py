@@ -127,6 +127,82 @@ def interior_curve(points=61):
     return dict(k=k.tolist(), response=cayley.response(k, *(a.expand(points, *a.shape[1:]) for a in args)).tolist())
 
 
+SEQUENCES = ("row-major", "reverse", "full")
+
+
+@t.no_grad()
+def sequences(net, d):
+    """v04 E6's disclosure sequences beyond the single-cell refinements: "a fixed row-major sequence, its
+    reverse, and full disclosure", each step checked against the step before it.
+
+    For every compatible case with hidden compatible answers, the answers are revealed one cell at a time in
+    row-major order, in the reverse order, and all at once. At each step the cycle interval and the fitted
+    response range must nest inside the previous step's, and an issued strict correction must keep its sign.
+    A step that turns an inside-box case infeasible is counted; it ends that case's sequence.
+    """
+    net.eval()
+    lo, hi = net(d)
+    initial = np.sign(joint.decision(d, lo, hi).numpy())
+    hidden = np.isnan(d["shown"]) & np.isfinite(d["actual"])
+    cases = np.nonzero(d["valid"].numpy() & hidden.reshape(len(hidden), -1).any(1))[0]
+    inside = d["inside"].numpy()
+    out = {}
+    for name in SEQUENCES:
+        cells = [[tuple(c) for c in np.argwhere(hidden[i])] for i in cases]
+        orders = ([[c] for c in row] for row in cells) if name == "row-major" else \
+            ([[c] for c in reversed(row)] for row in cells) if name == "reverse" else ([row] for row in cells)
+        orders = list(map(list, orders))
+        counts = dict(cases=len(cases), steps=0, infeasible=0, infeasible_inside=0, cycle_non_nested=0,
+                      non_nested=0, lost_signs=0)
+        visible = d["shown"][cases].copy()
+        prev = [d["lo"].numpy()[cases].copy(), d["hi"].numpy()[cases].copy(),
+                lo.numpy()[cases].copy(), hi.numpy()[cases].copy()]
+        alive = np.ones(len(cases), dtype=bool)
+        for step in range(max((len(o) for o in orders), default=0)):
+            sub = np.array([j for j in range(len(cases)) if alive[j] and step < len(orders[j])], dtype=int)
+            if not len(sub):
+                break
+            for j in sub:
+                for r, c in orders[j][step]:
+                    visible[j, r, c] = d["actual"][cases[j], r, c]
+            idx = cases[sub]
+            c_lo, c_hi, ok = bottleneck.interval(visible[sub], *[x[idx] for x in d["box"]])
+            counts["steps"] += len(sub)
+            counts["infeasible"] += int((~ok).sum())
+            counts["infeasible_inside"] += int((~ok & inside[idx]).sum())
+            alive[sub[~ok]] = False
+            sub, c_lo, c_hi = sub[ok], c_lo[ok], c_hi[ok]
+            if not len(sub):
+                continue
+            batch = dict(x=d["x"], country=d["country"], index=d["index"][cases[sub]], lo=t.tensor(c_lo),
+                         hi=t.tensor(c_hi), valid=t.ones(len(sub), dtype=t.bool))
+            r_lo, r_hi = (v.numpy() for v in net(batch))
+            sign = np.sign(joint.decision(batch, t.tensor(r_lo), t.tensor(r_hi)).numpy())
+            counts["cycle_non_nested"] += int(((c_lo < prev[0][sub] - TOL) | (c_hi > prev[1][sub] + TOL)).sum())
+            counts["non_nested"] += int(((r_lo < prev[2][sub] - TOL) | (r_hi > prev[3][sub] + TOL)).sum())
+            was = initial[cases[sub]]
+            counts["lost_signs"] += int(((was != 0) & (sign != was)).sum())
+            for k, value in enumerate((c_lo, c_hi, r_lo, r_hi)):
+                prev[k][sub] = value
+        out[name] = counts
+    return out
+
+
+@t.no_grad()
+def fitted_storage(net, d):
+    """v04 E6 storage balance on a fitted network: |H(z') - H(z) - (-m'Dm + m'u)| at each compatible case's
+    cycle bounds and midpoint, with the network's own state, supply, dissipation and skew gain."""
+    net.eval()
+    eligible = d["valid"].numpy()
+    if not eligible.any():
+        return 0.0, 0
+    state, drive, _, decay, offset, gain = (v[d["index"]][eligible] for v in net.context(d))
+    low, high = d["lo"][eligible], d["hi"][eligible]
+    worst = max(float(refinement.storage_residual(k, state, drive, decay, offset, gain).max())
+                for k in (low, high, (low + high) / 2))
+    return worst, int(eligible.sum())
+
+
 def _reasons(visible, lower, upper, totals, invalid):
     if not invalid.any():
         return {}
@@ -149,7 +225,8 @@ def predecessor(net, masked, full, m):
     correction = np.where(sh["active"], sh["effect"], 0.)
     reasons = _reasons(masked["visible"].numpy(), masked["lower"].numpy(), masked["upper"].numpy(),
                        masked["totals"].numpy(), ~masked["feasible"].numpy())
-    base = dict(compatible=int(masked["feasible"].sum()), out_of_box=None, storage_error=None, reasons=reasons)
+    base = dict(compatible=int(masked["feasible"].sum()), out_of_box=None, storage_error=None, reasons=reasons,
+                inside_retractions=None)
     frozen = dict(base, method="Frozen masked context", **_events(correction, sh["frozen_shift"]),
                   non_nested=None, largest_expansion=None)
     if full is None:
@@ -177,8 +254,8 @@ def run(out, scale=None, source=None):
     m = len(ctx["masks"])
     check = experiments.direct_check()
     state, drive, _, decay, offset, gain = check["system"]
-    storage = max(float(refinement.storage_residual(k, state, drive, decay, offset, gain).max())
-                  for k in (check["lo"], check["hi"], (check["lo"] + check["hi"]) / 2))
+    seeded = max(float(refinement.storage_residual(k, state, drive, decay, offset, gain).max())
+                 for k in (check["lo"], check["hi"], (check["lo"] + check["hi"]) / 2))
     rows, logs, pictures = [], [], []
     for encoder in experiments.ENCODERS:
         for seed in scale["seeds"]:
@@ -196,7 +273,9 @@ def run(out, scale=None, source=None):
                         pictures.append(illustrate(fitted[0], d, encoder, seed))
                     audit = refinement.audit(fitted[0], d)
                     reasons = _reasons(d["shown"], *d["box"], ~d["valid"].numpy())
+                    storage, cases = fitted_storage(fitted[0], d)
                     rows.append(dict(common, method="Re-encoded proposed model", storage_error=storage,
+                                     storage_cases=cases, sequences=sequences(fitted[0], d),
                                      reasons=reasons, unknown=None, **audit))
                 if old is not None and stratum in v3:
                     rows += [dict(common, **r) for r in predecessor(old[0], v3[stratum], v3.get(stratum + "_full"),
@@ -209,10 +288,15 @@ def run(out, scale=None, source=None):
                 continue
             total = {k: sum(r[k] for r in mine if r.get(k) is not None)
                      for k in ("compatible", "strict", "reversals", "erasures", "non_nested", "out_of_box")}
+            if method == "Re-encoded proposed model":
+                total["inside_retractions"] = sum(r["inside_retractions"] for r in mine)
+                total["sequences"] = {name: {k: sum(r["sequences"][name][k] for r in mine)
+                                             for k in mine[0]["sequences"][name]} for name in SEQUENCES}
             expansions = [r["largest_expansion"] for r in mine if r.get("largest_expansion") is not None]
+            storages = [r["storage_error"] for r in mine if r.get("storage_error") is not None]
             report.append(dict(method=method, stratum=stratum, fits=len(mine), **total,
                                largest_expansion=max(expansions) if expansions else None,
-                               storage_error=storage if method == "Re-encoded proposed model" else None))
+                               storage_error=max(storages) if storages else None))
     w = witnesses()
     proposed = [r for r in rows if r["method"] == "Re-encoded proposed model" and r["stratum"] == "primary"]
     summary = dict(experiment="E6", scale=scale["label"], fits=sum(r["status"] == "ok" for r in record.record["runs"]),
@@ -221,11 +305,22 @@ def run(out, scale=None, source=None):
                    proposed_strict=sum(r["strict"] for r in proposed),
                    proposed_reversals=sum(r["reversals"] for r in proposed),
                    proposed_erasures=sum(r["erasures"] for r in proposed),
-                   closed_form_vs_direct_pp=check["gap"], storage_error=storage,
+                   proposed_inside_retractions=sum(r["inside_retractions"] for r in proposed),
+                   closed_form_vs_direct_pp=check["gap"],
+                   storage_error=max([r["storage_error"] for r in proposed] or [0.0]),
+                   storage_error_seeded_systems=seeded,
                    witnesses_gate=bool(w["wide_tie"] and w["narrow_separates"] and w["interior_extremum"]
                                        and w["identity_zero"]))
-    summary["gate"] = bool(summary["proposed_non_nested"] == 0 and summary["proposed_strict"] > 0
-                           and check["gap"] <= 1e-6 and storage <= TOL and summary["witnesses_gate"])
+    # v04 E6: "Count any violation of interval nesting, structural-map invariance or either retained strict
+    # sign within the verified set"; absolute response and storage discrepancies "at most 1e-9".
+    summary["gates"] = dict(
+        non_nested=summary["proposed_non_nested"] == 0, strict_issued=summary["proposed_strict"] > 0,
+        inside_retractions=summary["proposed_inside_retractions"] == 0,
+        sequences=all(c["non_nested"] == 0 and c["lost_signs"] == 0 and c["cycle_non_nested"] == 0
+                      and c["infeasible_inside"] == 0 for r in proposed for c in r["sequences"].values()),
+        closed_form_vs_direct=check["gap"] <= TOL, storage=summary["storage_error"] <= TOL
+        and seeded <= TOL, witnesses=summary["witnesses_gate"])
+    summary["gate"] = all(summary["gates"].values())
     experiments.publish(out / "tables/audit.json", rows)
     experiments.publish(out / "tables/report.json", report)
     experiments.publish(out / "tables/witnesses.json", w)

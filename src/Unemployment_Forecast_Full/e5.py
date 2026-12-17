@@ -308,8 +308,10 @@ def run(out, scale=None, source=None, raw=None):
                           and not any(r["feasible"] != r["solver_feasible"] for r in fixture_rows)),
         published_gate=bool(not disagreements and all(r["contained"] for r in real_rows if r["feasible"])),
         stock_gate=bool(five_agree and all(r["agree"] for r in stock_rows)))
+    # v04 E5: "never exceed the independent outer box beyond tolerance", fixtures and published cases alike.
+    summary["outer_box_gate"] = summary["outside_outer_box"] == 0
     summary["gates"] = {k: summary[k] for k in ("fixture_gate", "published_gate", "stock_gate",
-                                                "shared_mass_strict_improvement")}
+                                                "shared_mass_strict_improvement", "outer_box_gate")}
     summary["gate"] = all(summary["gates"].values())
     experiments.publish(out / "tables/cases.json", fixture_rows)
     experiments.publish(out / "tables/published.json", table)
