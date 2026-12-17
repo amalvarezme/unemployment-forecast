@@ -76,11 +76,74 @@ def test_gate_counts_inside_retractions(e6_run):
     out, summary = e6_run
     rows = json.loads((out / "tables/audit.json").read_text())
     report = json.loads((out / "tables/report.json").read_text())
-    proposed = [r for r in rows if r["method"] == "Re-encoded proposed model" and r["stratum"] == "primary"]
+    proposed = [r for r in rows if r["method"] == "Re-encoded proposed model"]
     assert summary["proposed_inside_retractions"] == sum(r["inside_retractions"] for r in proposed)
     assert all("inside_retractions" in r for r in report if r["method"] == "Re-encoded proposed model")
     assert summary["gates"]["inside_retractions"] == (summary["proposed_inside_retractions"] == 0)
     assert summary["gate"] == all(summary["gates"].values())
+
+
+def test_later_violation_refutes_the_gate(tmp_path, source, monkeypatch):
+    audit = e6.refinement.audit
+
+    def later_counterexample(net, d, refined=None):
+        result = audit(net, d, refined)
+        if d["keys"][0][1] >= releases.SPLITS["later"][0]:
+            assert result["admissible"] > 0
+            result.update(inside_retractions=1, non_nested=1)
+        return result
+
+    monkeypatch.setattr(e6.refinement, "audit", later_counterexample)
+    summary = e6.run(tmp_path, TINY, source=source)
+    assert not summary["gates"]["inside_retractions"] and not summary["gates"]["non_nested"]
+    assert not summary["gate"]
+
+
+def test_natural_unknown_is_not_an_observed_retraction(e6_run):
+    out, _ = e6_run
+    rows = [r for r in json.loads((out / "tables/audit.json").read_text())
+            if r["method"] == "Re-encoded proposed model" and r["stratum"] == "natural"]
+    assert rows
+    for row in rows:
+        assert row["unknown"] == row["strict"]
+        assert row["admissible"] == row["reversals"] == row["erasures"] == 0
+        assert all(c["steps"] == 0 for c in row["sequences"].values())
+
+
+def test_strict_reports_without_an_eligible_disclosure_do_not_certify(tmp_path, source, monkeypatch):
+    v4 = linked.v4
+
+    def only_natural(ctx, stratum):
+        if stratum not in ("primary", "later"):
+            return v4(ctx, stratum)
+
+    monkeypatch.setattr(linked, "v4", only_natural)
+    summary = e6.run(tmp_path, TINY, source=source)
+    assert summary["proposed_strict"] > 0
+    assert not summary["gates"]["strict_issued"] and not summary["gate"]
+
+
+def test_known_refinement_of_a_natural_table_can_refute_the_gate(tmp_path, source, monkeypatch):
+    v4, forward = linked.v4, joint.Head.forward
+    natural = v4(linked.setup(source, TINY), "natural")
+    # Withhold one published cell. The genuine EU gap remains unknown throughout.
+    natural["shown"][:, 1, 1] = np.nan
+    bounds = bottleneck.interval(natural["shown"], *natural["box"])
+    natural["lo"], natural["hi"], natural["valid"] = map(t.tensor, bounds)
+    assert natural["lo"].item() > 0 and not natural["known"].any()
+
+    def counterexample(net, d, point=None):
+        if d["x"] is not natural["x"]:
+            return forward(net, d, point)
+        assert point is None
+        value = t.full_like(d["lo"], 1.1e-9 if d is natural else 0.9e-9)
+        return value, value
+
+    monkeypatch.setattr(linked, "v4", lambda ctx, s: natural if s == "natural" else v4(ctx, s))
+    monkeypatch.setattr(joint.Head, "forward", counterexample)
+    summary = e6.run(tmp_path, TINY, source=source)
+    assert not summary["gates"]["sequences"] and not summary["gates"]["single_cell"]
+    assert not summary["gate"]
 
 
 def test_closed_form_gate_uses_the_declared_tolerance(e6_run):
@@ -97,7 +160,7 @@ def test_storage_residual_is_measured_on_the_fitted_networks(e6_run):
             if r["method"] == "Re-encoded proposed model"]
     assert rows and all(r["storage_error"] is not None and r["storage_cases"] == r["compatible"] for r in rows)
     assert len({r["storage_error"] for r in rows}) > 1 or len(rows) == 1
-    assert summary["storage_error"] == max(r["storage_error"] for r in rows if r["stratum"] == "primary")
+    assert summary["storage_error"] == max(r["storage_error"] for r in rows)
     assert "storage_error_seeded_systems" in summary
 
 
@@ -115,7 +178,34 @@ def test_refinement_audit_runs_the_three_declared_sequences(e6_run):
     assert any(r["sequences"]["row-major"]["steps"] > r["sequences"]["row-major"]["cases"] for r in rows)
     assert summary["gates"]["sequences"] == all(
         c["non_nested"] == 0 and c["lost_signs"] == 0 and c["cycle_non_nested"] == 0 and c["infeasible_inside"] == 0
-        for r in rows if r["stratum"] == "primary" for c in r["sequences"].values())
+        for r in rows for c in r["sequences"].values())
+
+
+@pytest.mark.parametrize("last,event", [(0.9e-9, "erasures"), (-1., "reversals")])
+def test_sequences_retain_a_newly_strict_intermediate_sign(last, event):
+    actual = np.array([[[1., 2., 1.], [1., 1., 2.], [2., 1., 1.]]])
+    shown = actual.copy()
+    shown[0, (0, 1), (0, 1)] = np.nan
+    box = (np.full((1, 3), 3.), np.full((1, 3), 5.), np.array([[9., 15.]]))
+    lo, hi, valid = bottleneck.interval(shown, *box)
+    d = dict(shown=shown, actual=actual, box=box, inside=t.tensor([True]), valid=t.tensor(valid),
+             lo=t.tensor(lo), hi=t.tensor(hi), index=t.tensor([0]), country=None, x=None)
+
+    class Counterexample(t.nn.Module):
+        def forward(self, batch):
+            # The minimum cycle rises from 100/14 to 100/13 to 100/12.
+            # The erasure crosses the sign threshold without expanding beyond tolerance.
+            cycle = batch["lo"]
+            lower = t.where(cycle < 7.5, -1., t.where(cycle < 8., 1.1e-9, last))
+            return lower, t.where(cycle < 8., 1., last)
+
+    counts = e6.sequences(Counterexample(), d)
+    for name in ("row-major", "reverse"):
+        assert counts[name]["steps"] == 2 and counts[name]["lost_signs"] == 1
+        assert counts[name][event] == counts[name]["strict_checked"] == 1
+        if event == "erasures":
+            assert counts[name]["non_nested"] == 0
+    assert counts["full"]["lost_signs"] == counts["full"]["strict_checked"] == 0
 
 
 def test_sequences_nest_on_a_fitted_network(source):

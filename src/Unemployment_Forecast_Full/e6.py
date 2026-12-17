@@ -130,6 +130,44 @@ def interior_curve(points=61):
 SEQUENCES = ("row-major", "reverse", "full")
 
 
+def _retention(delta, cycle_lo, next_delta, next_lo, next_hi):
+    """Compare both signs of a strict joint declaration on feasible transitions only."""
+    events = _events(delta, next_delta)
+    issued = np.abs(delta) > TOL
+    # A strict correction implies that the previous cycle interval excluded zero.
+    cycle_lost = np.where(cycle_lo > TOL, next_lo <= TOL, next_hi >= -TOL)
+    lost = issued & (cycle_lost | (np.sign(delta) != np.sign(next_delta)))
+    return dict(strict_checked=events["strict"], reversals=events["reversals"], erasures=events["erasures"],
+                cycle_lost_signs=int((issued & cycle_lost).sum()), lost_signs=int(lost.sum()))
+
+
+@t.no_grad()
+def _proposed_audit(net, d):
+    """Audit single-cell transitions even when no complete reference table exists."""
+    net.eval()
+    refined = refinement.refine_batch(d)
+    ix = refined["old"]
+    lo, hi = net(d)
+    delta = joint.decision(d, lo, hi)
+    new_lo, new_hi = net(refined)
+    batch = dict(refined, valid=t.ones(len(ix), dtype=t.bool))
+    next_delta = joint.decision(batch, new_lo, new_hi)
+    single = _retention(delta[ix].numpy(), d["lo"][ix].numpy(), next_delta.numpy(),
+                        refined["lo"].numpy(), refined["hi"].numpy())
+    if d["known"].any():
+        audit = refinement.audit(net, d, refined)
+    else:
+        # Natural releases have no observed full cycle. Do not evaluate the point
+        # response at NaN or substitute a completion for an unpublished cell.
+        expansion = t.maximum(lo[ix] - new_lo, new_hi - hi[ix])
+        audit = dict(compatible=int(d["valid"].sum()), strict=int((delta.abs() > TOL).sum()),
+                     reversals=0, erasures=0, inside_retractions=0, out_of_box=0,
+                     non_nested=int((expansion > TOL).sum()),
+                     largest_expansion=max(0., float(expansion.max())) if len(ix) else 0.,
+                     incompatible=refined["incompatible"], admissible=len(ix))
+    return dict(audit, unknown=int(((delta.abs() > TOL) & ~d["known"]).sum()), single_cell=single)
+
+
 @t.no_grad()
 def sequences(net, d):
     """v04 E6's disclosure sequences beyond the single-cell refinements: "a fixed row-major sequence, its
@@ -142,7 +180,7 @@ def sequences(net, d):
     """
     net.eval()
     lo, hi = net(d)
-    initial = np.sign(joint.decision(d, lo, hi).numpy())
+    initial = joint.decision(d, lo, hi).numpy()
     hidden = np.isnan(d["shown"]) & np.isfinite(d["actual"])
     cases = np.nonzero(d["valid"].numpy() & hidden.reshape(len(hidden), -1).any(1))[0]
     inside = d["inside"].numpy()
@@ -153,7 +191,8 @@ def sequences(net, d):
             ([[c] for c in reversed(row)] for row in cells) if name == "reverse" else ([row] for row in cells)
         orders = list(map(list, orders))
         counts = dict(cases=len(cases), steps=0, infeasible=0, infeasible_inside=0, cycle_non_nested=0,
-                      non_nested=0, lost_signs=0)
+                      non_nested=0, strict_checked=0, reversals=0, erasures=0, cycle_lost_signs=0, lost_signs=0)
+        previous_delta = initial[cases].copy()
         visible = d["shown"][cases].copy()
         prev = [d["lo"].numpy()[cases].copy(), d["hi"].numpy()[cases].copy(),
                 lo.numpy()[cases].copy(), hi.numpy()[cases].copy()]
@@ -176,12 +215,14 @@ def sequences(net, d):
                 continue
             batch = dict(x=d["x"], country=d["country"], index=d["index"][cases[sub]], lo=t.tensor(c_lo),
                          hi=t.tensor(c_hi), valid=t.ones(len(sub), dtype=t.bool))
-            r_lo, r_hi = (v.numpy() for v in net(batch))
-            sign = np.sign(joint.decision(batch, t.tensor(r_lo), t.tensor(r_hi)).numpy())
+            response = net(batch)
+            delta = joint.decision(batch, *response).numpy()
+            r_lo, r_hi = (v.numpy() for v in response)
             counts["cycle_non_nested"] += int(((c_lo < prev[0][sub] - TOL) | (c_hi > prev[1][sub] + TOL)).sum())
             counts["non_nested"] += int(((r_lo < prev[2][sub] - TOL) | (r_hi > prev[3][sub] + TOL)).sum())
-            was = initial[cases[sub]]
-            counts["lost_signs"] += int(((was != 0) & (sign != was)).sum())
+            for key, count in _retention(previous_delta[sub], prev[0][sub], delta, c_lo, c_hi).items():
+                counts[key] += count
+            previous_delta[sub] = delta
             for k, value in enumerate((c_lo, c_hi, r_lo, r_hi)):
                 prev[k][sub] = value
         out[name] = counts
@@ -275,12 +316,12 @@ def run(out, scale=None, source=None):
                         case = disclosure(fitted[0], toy, 0, "jury witness")
                         picture["cases"].append(dict(case, quarter="synthetic Q1"))
                         pictures.append(picture)
-                    audit = refinement.audit(fitted[0], d)
+                    audit = _proposed_audit(fitted[0], d)
                     reasons = _reasons(d["shown"], *d["box"], ~d["valid"].numpy())
                     storage, cases = fitted_storage(fitted[0], d)
                     rows.append(dict(common, method="Re-encoded proposed model", storage_error=storage,
                                      storage_cases=cases, sequences=sequences(fitted[0], d),
-                                     reasons=reasons, unknown=None, **audit))
+                                     reasons=reasons, **audit))
                 if old is not None and stratum in v3:
                     rows += [dict(common, **r) for r in predecessor(old[0], v3[stratum], v3.get(stratum + "_full"),
                                                                     m if stratum != "natural" else 1)]
@@ -294,6 +335,8 @@ def run(out, scale=None, source=None):
                      for k in ("compatible", "strict", "reversals", "erasures", "non_nested", "out_of_box")}
             if method == "Re-encoded proposed model":
                 total["inside_retractions"] = sum(r["inside_retractions"] for r in mine)
+                total["unknown"] = sum(r["unknown"] for r in mine)
+                total["single_cell"] = {k: sum(r["single_cell"][k] for r in mine) for k in mine[0]["single_cell"]}
                 total["sequences"] = {name: {k: sum(r["sequences"][name][k] for r in mine)
                                              for k in mine[0]["sequences"][name]} for name in SEQUENCES}
             expansions = [r["largest_expansion"] for r in mine if r.get("largest_expansion") is not None]
@@ -302,7 +345,7 @@ def run(out, scale=None, source=None):
                                largest_expansion=max(expansions) if expansions else None,
                                storage_error=max(storages) if storages else None))
     w = witnesses()
-    proposed = [r for r in rows if r["method"] == "Re-encoded proposed model" and r["stratum"] == "primary"]
+    proposed = [r for r in rows if r["method"] == "Re-encoded proposed model"]
     summary = dict(experiment="E6", scale=scale["label"], fits=sum(r["status"] == "ok" for r in record.record["runs"]),
                    failed_fits=sum(r["status"] == "failed" for r in record.record["runs"]),
                    proposed_non_nested=sum(r["non_nested"] for r in proposed),
@@ -318,7 +361,10 @@ def run(out, scale=None, source=None):
     # v04 E6: "Count any violation of interval nesting, structural-map invariance or either retained strict
     # sign within the verified set"; absolute response and storage discrepancies "at most 1e-9".
     summary["gates"] = dict(
-        non_nested=summary["proposed_non_nested"] == 0, strict_issued=summary["proposed_strict"] > 0,
+        non_nested=summary["proposed_non_nested"] == 0,
+        strict_issued=any(c["strict_checked"] > 0 for r in proposed
+                          for c in (r["single_cell"], *r["sequences"].values())),
+        single_cell=all(r["single_cell"]["lost_signs"] == 0 for r in proposed),
         inside_retractions=summary["proposed_inside_retractions"] == 0,
         sequences=all(c["non_nested"] == 0 and c["lost_signs"] == 0 and c["cycle_non_nested"] == 0
                       and c["infeasible_inside"] == 0 for r in proposed for c in r["sequences"].values()),
