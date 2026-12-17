@@ -61,7 +61,8 @@ def test_full_e7_reports_counts_strata_and_parameters(result):
                                    for r in power.values())
     assert (out / "history-e7.json").is_file() and (out / "tables/loss-trajectory.json").is_file()
     manifest = json.loads((out / "manifest.json").read_text())
-    assert {r["arm"] for r in manifest["runs"]} == {"v4-joint", "v3-primary", "v3-fixed-band", "v3-archived-mixture"}
+    assert {r["arm"] for r in manifest["runs"]} == {
+        "v4-joint", "v3-primary", "v3-fixed-band", "v3-archived-mixture", *(f"v4-{arm}" for arm in ARMS)}
     assert manifest["predictions"] and all(p.endswith(".npz") for p in manifest["predictions"])
 
 
@@ -70,12 +71,12 @@ def test_failed_primary_fit_is_explained_but_an_unexplained_absence_gates_the_fa
     write_source(source)
     fit = e7.linked.fit_v4
 
-    def fail_gru(run, train, val, encoder, seed, epochs):
-        if encoder == "gru":
+    def fail_gru(run, train, val, encoder, seed, epochs, arm="joint"):
+        if encoder == "gru" and arm == "joint":
             def fail():
                 raise ValueError("synthetic structural failure")
             return run.fit("v4-joint-gru-801", fail, encoder=encoder, arm="v4-joint", seed=seed)
-        return fit(run, train, val, encoder, seed, epochs)
+        return fit(run, train, val, encoder, seed, epochs, arm)
 
     monkeypatch.setattr(e7.linked, "fit_v4", fail_gru)
     monkeypatch.setattr(e7, "_mae_spec", lambda *args: None)
@@ -164,3 +165,118 @@ def test_primary_ols_and_calibrated_fallback_match_between_encoders_and_versions
             batch = e7.linked.v4(ctx, name)
             np.testing.assert_array_equal(batch["base"].numpy(), predecessor[name]["base"].numpy())
     assert (~predecessor["primary"]["active"]).any()
+
+
+ARMS = {"pooled": "Pooled effects", "static": "Static regime", "erm": "No robust term",
+        "rational": "Free rational response", "linear": "Linear slope"}
+
+
+def test_controls_have_distinct_fits_and_descriptive_counts_and_paths(result):
+    out, summary = result
+    manifest = json.loads((out / "manifest.json").read_text())
+    rows = json.loads((out / "tables/counts.json").read_text())
+    history = json.loads((out / "history-e7.json").read_text())
+    assert not summary["failed_fits"]
+    assert len(history) == len({(r["model"], r["seed"], r["epoch"]) for r in history})
+    assert len(manifest["predictions"]) == len(set(manifest["predictions"]))
+    for encoder in ("gru", "attention"):
+        for arm, label in ARMS.items():
+            name = f"v4-{arm}-{encoder}-801"
+            fit = next(r for r in manifest["runs"] if r["name"] == name)
+            assert (out / fit["checkpoint"]).exists()
+            log = json.loads((out / fit["log"]).read_text())
+            assert len(log) == TINY["epochs"] and all(r in history for r in log)
+            assert all(r["model"] == f"v4-{arm}-{encoder}" for r in log)
+            if arm == "erm":
+                assert all(r["loss_endpoint"] == 0. for r in log)
+            for stratum in ("primary", "later", "natural"):
+                pred = np.load(out / f"runs/predictions/{name}-{stratum}.npz")
+                fixed = np.load(out / f"runs/predictions/fixed-ols-{stratum}.npz")
+                np.testing.assert_array_equal(pred["id"], fixed["id"])
+                assert pred["source"] == name
+            controls = [r for r in rows if r["encoder"] == encoder and r["method"] == label]
+            assert {r["stratum"] for r in controls} == set(e7.STRATA)
+            assert all(not r["decision"] and r["parameters"] == fit["parameters"] for r in controls)
+            primary = next(r for r in controls if r["stratum"] == "primary")
+            assert primary["effective_parameters"] < primary["parameters"]
+            assert primary["u_mae"] is not None and primary["matched"] is not None
+            natural = next(r for r in controls if r["stratum"] == "natural")
+            assert natural["direction_scored"] == 0 and natural["direction_accuracy"] is None
+        selected = {r["method"]: r for r in rows if r["encoder"] == encoder and r["stratum"] == "primary"}
+        assert selected["No structural flow"]["u_mae"] == selected["Observable regression"]["u_mae"]
+        assert selected["No structural flow"]["zero_correction_share"] == 1.
+        assert selected["No structural flow"]["direction_accuracy"] is None
+        assert selected["Proposed"]["effective_parameters"] > selected["Free rational response"]["effective_parameters"]
+        assert selected["Free rational response"]["effective_parameters"] > selected["Linear slope"]["effective_parameters"]
+        assert selected["Proposed"]["effective_parameters"] > selected["Pooled effects"]["effective_parameters"]
+
+
+def test_direction_uses_certified_cycle_not_response_or_future_unemployment():
+    # Three issued with known cycles (two correct, one realised zero), one unknown and one silent.
+    t = e7.t
+    d = dict(lo=t.tensor([1., -3., 1., 1., -1.]), hi=t.tensor([2., -2., 2., 2., 1.]),
+             truth=t.tensor([1.5, -2.5, 0., np.nan, 1.]), known=t.tensor([True, True, True, False, True]))
+    counts = e7.direction_counts(d, np.array([-1., 1., 1., -1., 0.]), range(5))
+    assert counts == dict(direction_correct=2, direction_scored=3, direction_unknown=1)
+
+
+def test_real_and_toy_controls_are_paired_on_the_same_history_across_seeds(tmp_path):
+    source = tmp_path / "cells.csv.gz"
+    write_source(source)
+    scale = dict(TINY, seeds=(801, 802))
+    e7.run(tmp_path, scale, source=source, power_trials=2, power_reps=30)
+    ctx = e7.linked.setup(source, scale)
+    d = e7.linked.v4(ctx, "primary")
+    i = e7.linked.first_pair(d)
+    full = e7.linked.v4(ctx, "primary", "full")
+    j = full["keys"].index(d["keys"][i])
+    pairs = json.loads((tmp_path / "illustrative/pairs.json").read_text())
+    assert len(pairs) == 4
+    for row in pairs:
+        first = row["earliest_pair"]
+        assert first["target"] == d["y"][i].tolist() and first["anchor"] == d["base"][i].tolist()
+        assert first["complete_anchor"] == full["base"][j].tolist()
+        assert set(first["forecasts"]) == set(first["complete_forecasts"])
+        assert first["complete_forecasts"]["No structural flow"] == first["complete_anchor"]
+        expected = e7.releases.history(ctx["clean"], [d["keys"][i]])[0]
+        np.testing.assert_allclose([h["rates"] for h in first["history"]], e7.releases.linked_rates(e7.t.tensor(expected)))
+        np.testing.assert_array_equal(np.array(first["visible"], dtype=float), d["shown"][i])
+        for example in (first, row["witness"]):
+            assert {*ARMS.values(), "No structural flow"} <= set(example["forecasts"])
+            assert example["forecasts"]["No structural flow"] == example["forecasts"]["Observable OLS"]
+        for arm, label in ARMS.items():
+            name = f"v4-{arm}-{row['encoder']}-{row['seed']}"
+            pred = np.load(tmp_path / f"runs/predictions/{name}-primary.npz")
+            assert first["forecasts"][label] == [pred[c][i] for c in "PEU"]
+            net = e7.joint.Head(row["encoder"], arm)
+            net.load_state_dict(e7.t.load(tmp_path / f"runs/checkpoints/{name}.pt", weights_only=True))
+            assert first["complete_forecasts"][label] == e7.score_v4(net.eval(), full)["pred"][j].tolist()
+    for encoder in ("gru", "attention"):
+        flips = [r["first_reversal_or_erasure"] for r in pairs if r["encoder"] == encoder]
+        assert len({(r["country"], r["quarter"], r["mask"]) if r else None for r in flips}) == 1
+
+
+def test_full_matched_v3_uses_v4_budget_but_archived_and_pilot_keep_adam(tmp_path, monkeypatch):
+    source = tmp_path / "cells.csv.gz"
+    write_source(source)
+    ctx = e7.linked.setup(source, TINY)
+    record = e7.manifest.Run("E7", tmp_path, TINY)
+    seen = []
+
+    def observe(name, factory):
+        def make(*args, **kwargs):
+            optimizer = factory(*args, **kwargs)
+            seen.append((name, optimizer.defaults["lr"], optimizer.defaults["weight_decay"]))
+            return optimizer
+        return make
+
+    for name in ("Adam", "AdamW"):
+        monkeypatch.setattr(e7.t.optim, name, observe(name, getattr(e7.t.optim, name)))
+    for config in ("primary", "fixed-band", "archived-mixture"):
+        data = e7.linked.v3(ctx, config, ("val",))
+        fit = e7.linked.fit_v3(record, data, "gru", 801, 1, config)
+        assert fit is not None
+    pilot, chosen = e7.baselines.train(data["train"], data["val"], "gru", "ph", 801, 1)
+    for key, weight in pilot.state_dict().items():
+        e7.t.testing.assert_close(weight, fit[0].state_dict()[key], atol=0, rtol=0)
+    assert seen == [("AdamW", .005, .01)] * 2 + [("Adam", .005, 0.)] * 2

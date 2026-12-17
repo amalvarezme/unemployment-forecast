@@ -14,6 +14,9 @@ Adds to the pilot computation what v04 declares for E7:
   later-date and natural strata, parameter counts, training-only OLS on all targets
   and origin-refitted OLS as a descriptive robustness check only;
 * design power on development dates and the doubled-block sensitivity;
+* the five fitted v4 ablations and the deterministic zero correction. These
+  descriptive rows never enter H. Direction is the certified cycle sign on
+  issued rows, not the latent response sign or a subsequent U movement;
 * per-epoch histories, predictions and the illustrative pair per encoder.
 """
 from __future__ import annotations
@@ -42,6 +45,9 @@ STRATA = ("primary", "b2", "later", "natural")
 SENSITIVITIES = ("fixed-band", "archived-mixture")
 LABELS = {"primary": "Predecessor", "fixed-band": "Predecessor (fixed band)",
           "archived-mixture": "Predecessor (archived mixture)"}
+ABLATIONS = {"pooled": "Pooled effects", "static": "Static regime", "erm": "No robust term",
+             "rational": "Free rational response", "linear": "Linear slope"}
+NO_FLOW = "No structural flow"
 
 
 def tag(encoder):
@@ -87,6 +93,65 @@ def score_v3(net, masked, full, m):
 
 def _parameters(net):
     return int(sum(p.numel() for p in net.parameters()))
+
+
+def _effective_parameters(net, train):
+    """Count active neural coordinates, not a claim of equal functional capacity.
+
+    Exclude unused position slots, untrained or disabled country rows and
+    bypassed output channels. The common regression is counted separately.
+    """
+    linked_head = isinstance(net, joint.Head)
+    steps = 3 if linked_head else 4
+    active = _parameters(net) - net.position[:, :-steps].numel()
+    if linked_head:
+        countries = set(train["country"].tolist()) - {0} if net.arm != "pooled" else set()
+        active -= (net.deviation.num_embeddings - len(countries)) * net.deviation.embedding_dim
+        outputs = {"linear": 1, "rational": 4}.get(net.arm, net.head.out_features)
+        active -= (net.head.out_features - outputs) * (net.head.in_features + 1)
+    return active
+
+
+def direction_counts(d, correction, rows):
+    """Count signed cycle declarations against completed q−1 tables, including out-of-box outcomes."""
+    issued = np.abs(correction[rows]) > TOL
+    truth = d["truth"].numpy()[rows]
+    known = d["known"].numpy()[rows] & np.isfinite(truth)
+    right = ((d["lo"].numpy()[rows] > TOL) & (truth > TOL)) | ((d["hi"].numpy()[rows] < -TOL) & (truth < -TOL))
+    return dict(direction_correct=int((issued & known & right).sum()), direction_scored=int((issued & known).sum()),
+                direction_unknown=int((issued & ~known).sum()))
+
+
+def _controls(d, fits):
+    # Eq. 6 with c=0 is exactly the common coherent OLS anchor, not a neural fit.
+    zero = np.zeros(len(d["keys"]))
+    controls = {NO_FLOW: dict(pred=d["base"].numpy(), correction=zero, effect=zero, out_of_box=zero)}
+    for arm, fit in fits.items():
+        if fit is not None:
+            controls[ABLATIONS[arm]] = score_v4(fit[0], d)
+    return controls
+
+
+def _matched_groups(d, new, old, rows, m):
+    """Re-rank on the selected roster, keeping original mask indices for the tie rule."""
+    keys = [d["keys"][i] for i in rows]
+
+    def grouped(score):
+        issued = _issue_rows(d["keys"], score["correction"], score["effect"], m)
+        return _by_date(keys, [issued[i] for i in rows])
+
+    a, b = grouped(new), grouped(old)
+    return [retraction.compare(b[q], a[q]) for q in sorted(a)]
+
+
+def _matched_counts(events, cmp, side):
+    events["matched"] += cmp["quota"]
+    events["reversals"] += cmp[side + "_flip"]
+    events["erasures"] += cmp[side + "_erased"]
+    events["unknown"] += cmp[side + "_unknown"]
+    events["unmatched"] += cmp[side + "_issued"] - cmp["quota"]
+    if side == "new":
+        events["shared"] += len(set(cmp["new_selection"]) & set(cmp["old_selection"]))
 
 
 def rolling_ols(clean, masked):
@@ -151,6 +216,8 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
     keys = dict(ctx["keys"])
     batches = {s: linked.v4(ctx, s) for s in ("primary", "later", "natural", "dev")}
     v3 = {c: linked.v3(ctx, c, ("val", "primary", "later", "natural", "dev")) for c in linked.V3_CONFIGS}
+    full = linked.v4(ctx, "primary", "full")
+    full_rolling = rolling_ols(ctx["clean"], v3["primary"]["primary_full"]) if full else None
     rolling, ids = {}, {}
     for stratum, d in batches.items():
         if d is None:
@@ -161,6 +228,8 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
         record.predictions(f"fixed-ols-{stratum}", ids[stratum], d["base"].numpy(), target=d["y"].numpy(),
                            source="fixed training-only OLS", fmt="npz")
         if stratum != "dev":
+            record.predictions(f"v4-no-flow-{stratum}", ids[stratum], d["base"].numpy(), target=d["y"].numpy(),
+                               source=f"fixed-ols-{stratum} (zero correction)", fmt="npz")
             rolling[stratum] = rolling_ols(ctx["clean"], v3["primary"][stratum])
             present = np.flatnonzero(np.isfinite(rolling[stratum][:, 2]))
             record.predictions(f"rolling-ols-{stratum}", [ids[stratum][i] for i in present], rolling[stratum][present],
@@ -183,21 +252,25 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
         for (_, date), valid in zip(dev_batch["keys"], dev_batch["valid"].tolist()):
             dev_eligible[date] += int(valid)
     mae = defaultdict(list)
-    params, logs, illustrative, gates = {}, [], [], {}
+    params, effective, logs, illustrative, gates = {}, {}, [], [], {}
     fit_errors = {}
     for encoder in experiments.ENCODERS:
+        examples = []
+        params[encoder, NO_FLOW] = effective[encoder, NO_FLOW] = 0
         for seed in scale["seeds"]:
             fitted = linked.fit_v4(record, train, val, encoder, seed, scale["epochs"])
             olds = {c: linked.fit_v3(record, v3[c], encoder, seed, scale["epochs"], c) for c in linked.V3_CONFIGS}
-            for result in (fitted, *olds.values()):
+            ablated = {arm: linked.fit_v4(record, train, val, encoder, seed, scale["epochs"], arm)
+                       for arm in ABLATIONS}
+            fits = {"Proposed": fitted, **{LABELS[c]: fit for c, fit in olds.items()},
+                    **{ABLATIONS[arm]: fit for arm, fit in ablated.items()}}
+            for method, result in fits.items():
                 if result is not None:
                     logs += result[2]
+                    params[encoder, method] = _parameters(result[0])
+                    effective[encoder, method] = _effective_parameters(result[0], train)
             if fitted is None or olds["primary"] is None:
                 continue
-            params[encoder, "Proposed"] = _parameters(fitted[0])
-            for c, r in olds.items():
-                if r is not None:
-                    params[encoder, LABELS[c]] = _parameters(r[0])
             for stratum in ("primary", "later", "natural", "dev"):
                 d = batches[stratum]
                 if d is None:
@@ -205,6 +278,12 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
                 new = score_v4(fitted[0], d)
                 record.predictions(f"v4-{encoder}-{seed}-{stratum}", ids[stratum],
                                    new["pred"], target=d["y"].numpy(), source=f"v4-joint-{encoder}-{seed}", fmt="npz")
+                controls = _controls(d, ablated) if stratum != "dev" else {}
+                for arm, method in ABLATIONS.items():
+                    if method in controls:
+                        name = f"v4-{arm}-{encoder}-{seed}"
+                        record.predictions(f"{name}-{stratum}", ids[stratum], controls[method]["pred"],
+                                           target=d["y"].numpy(), source=name, fmt="npz")
                 comparators = {}
                 new_rows = _issue_rows(d["keys"], new["correction"], new["effect"], m if stratum != "natural" else 1)
                 for c, r in olds.items():
@@ -212,6 +291,9 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
                         continue
                     old = score_v3(r[0], v3[c][stratum], v3[c].get(stratum + "_full"), m if stratum != "natural" else 1)
                     comparators[LABELS[c]] = old
+                    name = f"v3-{c}-{encoder}-{seed}"
+                    record.predictions(f"{name}-{stratum}", ids[stratum], old["pred"], target=d["y"].numpy(),
+                                       source=name, fmt="npz")
                     variants = {c: old["effect"]}
                     if c == "primary":
                         variants["frozen"] = old["frozen"]
@@ -230,37 +312,34 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
                                 a["quota"][date] += cmp["quota"]
                                 if label == "primary":
                                     for side, name in (("new", "Proposed"), ("old", "Predecessor")):
-                                        e = events[encoder, sub, name]
-                                        e["matched"] += cmp["quota"]
-                                        e["reversals"] += cmp[side + "_flip"]
-                                        e["erasures"] += cmp[side + "_erased"]
-                                        e["unknown"] += cmp[side + "_unknown"]
-                                        e["unmatched"] += cmp[side + "_issued"] - cmp["quota"]
-                                    events[encoder, sub, "Proposed"]["shared"] += len(
-                                        set(cmp["new_selection"]) & set(cmp["old_selection"]))
+                                        _matched_counts(events[encoder, sub, name], cmp, side)
                                     if sub == "dev":
                                         dev_quota[encoder, seed][date] = cmp["quota"]
                                     if sub == "primary":
                                         seed_quota[encoder, seed][date] += cmp["quota"]
-                        if label == "primary":
-                            for sub in [stratum] + (["b2"] if stratum == "primary" else []):
-                                rows = range(len(d["keys"])) if sub != "b2" else \
-                                    [i for i, k in enumerate(d["keys"]) if k in b2]
-                                e = events[encoder, sub, "Proposed"]
-                                e["rows"] += len(rows)
-                                e["eligible"] += int(d["valid"].numpy()[list(rows)].sum()) if len(rows) else 0
-                                e["zero"] += int((np.abs(new["correction"][list(rows)]) <= TOL).sum()) if len(rows) else 0
-                                e["out_of_box"] += int(new["out_of_box"][list(rows)].sum()) if len(rows) else 0
-                                p = events[encoder, sub, "Predecessor"]
-                                p["rows"] += len(rows)
-                                p["zero"] += int((np.abs(old["correction"][list(rows)]) <= TOL).sum()) if len(rows) else 0
                 subsets = {stratum: range(len(d["keys"]))}
                 if stratum == "primary":
                     subsets["b2"] = [i for i, k in enumerate(d["keys"]) if k in b2]
                 for sub, rows in subsets.items():
-                    for method, values in (("Proposed", new["pred"]), ("Observable regression", d["base"].numpy()),
-                                           ("Predecessor", comparators["Predecessor"]["pred"])):
-                        mae[encoder, sub, method] += _mae_rows(d, values, seed, rows)
+                    predecessor = comparators["Predecessor"]
+                    p = events[encoder, sub, "Predecessor"]
+                    p["rows"] += len(rows)
+                    p["zero"] += int((np.abs(predecessor["correction"][rows]) <= TOL).sum())
+                    for method, result in {"Proposed": new, **controls}.items():
+                        e = events[encoder, sub, method]
+                        e["rows"] += len(rows)
+                        e["eligible"] += int(d["valid"].numpy()[rows].sum())
+                        e["zero"] += int((np.abs(result["correction"][rows]) <= TOL).sum())
+                        e["out_of_box"] += int(result["out_of_box"][rows].sum())
+                        for key, count in direction_counts(d, result["correction"], rows).items():
+                            e[key] += count
+                        if method != "Proposed":
+                            masks = m if stratum != "natural" else 1
+                            for cmp in _matched_groups(d, result, predecessor, rows, masks):
+                                _matched_counts(e, cmp, "new")
+                        mae[encoder, sub, method] += _mae_rows(d, result["pred"], seed, rows)
+                    mae[encoder, sub, "Observable regression"] += _mae_rows(d, d["base"].numpy(), seed, rows)
+                    mae[encoder, sub, "Predecessor"] += _mae_rows(d, predecessor["pred"], seed, rows)
                     if stratum in rolling:
                         peer = rolling[stratum]
                         paired = [i for i in rows if np.isfinite(peer[i, 2])]
@@ -271,9 +350,15 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
                     toy_new = score_v4(fitted[0], toy)
                     witness = linked.witness_record(toy, {"Proposed": toy_new["pred"],
                                                           "Predecessor": toy_old["pred"],
-                                                          "Observable OLS": toy["base"].numpy()})
-                    illustrative.append(dict(_illustrate(encoder, d, new, m, comparators, rolling[stratum]),
-                                             seed=seed, witness=witness))
+                                                          "Observable OLS": toy["base"].numpy(),
+                                                          **{method: result["pred"] for method, result in
+                                                             _controls(toy, ablated).items()}})
+                    complete = {"Proposed": score_v4(fitted[0], full)["pred"], "Observable OLS": full["base"].numpy(),
+                                **{name: result["pred"] for name, result in _controls(full, ablated).items()}}
+                    for config, fit in olds.items():
+                        if fit is not None:
+                            complete[LABELS[config]] = baselines.shifts(fit[0], v3[config]["primary_full"])["forecast"]
+                    examples.append((seed, new, {**comparators, **controls}, witness, complete))
                     subset = linked.distinct_rows(ctx["masks"], d["keys"])
                     sensitivities += _sensitivity(encoder, seed, "distinct-template", d, new,
                                                   comparators["Predecessor"], m, subset)
@@ -281,6 +366,9 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
                         previous = score_v3(olds["primary"][0], masked, v3["primary"]["primary_full"], m)
                         sensitivities += _sensitivity(encoder, seed, label, batch, score_v4(fitted[0], batch),
                                                       previous, m, range(len(batch["keys"])))
+        if examples:
+            illustrative.extend(_illustrate(encoder, batches["primary"], m, examples, rolling["primary"],
+                                             full_rolling, ctx["clean"]))
         primary_eligible = int(batches["primary"]["valid"].sum()) if batches["primary"] else 0
         checks = [coverage(sorted(acc[encoder]["primary"]["primary"]["quota"]), seed_quota[encoder, s],
                            int(primary_eligible)) for s in scale["seeds"]]
@@ -379,26 +467,31 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
                                    absent=len(absent), excluded=absent, reason=reason,
                                    rolling_u_mae=float(evaluation.aggregate(*zip(*peer))[1].mean()) if peer else None,
                                    proposed_u_mae=float(evaluation.aggregate(*zip(*paired))[1].mean()) if paired else None))
-            for method in ("Predecessor", "Proposed", "Observable regression"):
+            for method in ("Predecessor", "Proposed", "Observable regression", NO_FLOW, *ABLATIONS.values()):
                 e = events.get((encoder, stratum, method), {})
                 losses = mae[encoder, stratum, method]
                 test = by_name.get(f"H6-risk-{tag(encoder)}") if method == "Proposed" and stratum == "primary" else None
                 mae_test = by_name.get(f"H6-MAE-{tag(encoder)}") if method == "Proposed" and stratum == "primary" else None
-                eligible = events.get((encoder, stratum, "Proposed"), {}).get("eligible", 0)
+                proposed = events.get((encoder, stratum, "Proposed"), {})
+                eligible = e.get("eligible", proposed.get("eligible", 0))
                 table.append(dict(
                     method=method, encoder=encoder, stratum=stratum, **_roster(losses),
                     reference="fixed training-only OLS",
+                    descriptive=method in (NO_FLOW, *ABLATIONS.values()),
+                    direction_scored=e.get("direction_scored"), direction_unknown=e.get("direction_unknown"),
+                    direction_correct=e.get("direction_correct"),
+                    direction_accuracy=e["direction_correct"] / e["direction_scored"] if e.get("direction_scored") else None,
                     matched=e.get("matched"), coverage=(e["matched"] / eligible) if e.get("matched") is not None
                     and eligible else None,
                     reversals=e.get("reversals"), erasures=e.get("erasures"), unknown=e.get("unknown"),
-                    unmatched=e.get("unmatched"), shared=events.get((encoder, stratum, "Proposed"), {}).get("shared")
-                    if method != "Observable regression" else None,
+                    unmatched=e.get("unmatched"), shared=(proposed if method == "Predecessor" else e).get("shared"),
                     zero_correction_share=(e["zero"] / e["rows"]) if e.get("rows") else None,
                     out_of_box=e.get("out_of_box"),
                     u_mae=float(evaluation.aggregate(*zip(*losses))[1].mean()) if losses else None,
                     upper=None if test is None else dict(risk=test.get("upper_one_sided"),
                                                          mae=(mae_test or {}).get("upper_one_sided")),
                     decision=None if test is None else dict(risk=test["verdict"], mae=(mae_test or {}).get("verdict")),
+                    effective_parameters=effective.get((encoder, method)),
                     parameters=params.get((encoder, method)) if method != "Observable regression" else
                     int(ctx["beta"].numel())))
     verdicts = {r["comparison"]: r["verdict"] for r in rows}
@@ -428,8 +521,9 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
     record.splits({k: keys[k] for k in ("train", "val", "primary", "b2", "later", "natural")})
     record.calendar(linked.calendar(ctx))
     record.masks(ctx["masks"])
-    record.controls(["v3 re-estimated, calibrated box (primary)", "v3 fixed band (sensitivity)",
-                     "v3 archived mixture (historical check)", "v3 frozen masked effect (sensitivity)",
+    record.controls(["v3 re-estimated, calibrated box (primary, AdamW)", "v3 fixed band (sensitivity, AdamW)",
+                     "v3 archived mixture (historical check, Adam)", "v3 frozen masked effect (sensitivity)",
+                     NO_FLOW, *ABLATIONS.values(),
                      "observable OLS (training partition only)", "rolling OLS (descriptive robustness only)"])
     record.abstention("every abstention keeps its anchor-only prediction in the U MAE denominator")
     record.write()
@@ -439,14 +533,7 @@ def run(out, scale=None, source=None, power_trials=power.TRIALS, power_reps=eval
 
 def _sensitivity(encoder, seed, label, d, new, old, m, rows):
     """Matched counts and date-weighted errors; re-rank after dropping repeated masks."""
-    keys = [d["keys"][i] for i in rows]
-
-    def grouped(result):
-        issues = _issue_rows(d["keys"], result["correction"], result["effect"], m)
-        return _by_date(keys, [issues[i] for i in rows])
-
-    a, b = grouped(new), grouped(old)
-    groups = [retraction.compare(b[q], a[q]) for q in sorted(a)]
+    groups = _matched_groups(d, new, old, rows, m)
     matched = sum(g["quota"] for g in groups)
     out = []
     for arm, result, count in (("Proposed", new, "new_retracted_high"), ("Predecessor", old, "old_retracted_low")):
@@ -454,25 +541,38 @@ def _sensitivity(encoder, seed, label, d, new, old, m, rows):
         _, values = evaluation.aggregate(*zip(*[(d["keys"][i][1], d["keys"][i][0], seed, i % m, errors[i])
                                                for i in rows]))
         out.append(dict(encoder=encoder, seed=seed, sensitivity=label, stratum="primary", arm=arm,
-                        matched=matched, decisions=len(keys), U_MAE=float(values.mean()),
+                        matched=matched, decisions=len(rows), U_MAE=float(values.mean()),
                         retraction_rate=sum(g[count] for g in groups) / matched if matched else None))
     return out
 
 
-def _illustrate(encoder, d, new, m, comparators, rolling):
-    """Raw material for the earliest admissible partial/complete pair and the first reversal or erasure."""
+def _illustrate(encoder, d, m, examples, rolling, full_rolling, clean):
+    """All paired seeds on the same first window and first v4 reversal/erasure (if any)."""
     valid = d["valid"].numpy() & d["known"].numpy()
     order = sorted(np.flatnonzero(valid), key=lambda i: (d["keys"][i][1], d["keys"][i][0], i % m))
-    issued = [i for i in order if abs(new["correction"][i]) > TOL]
     first = linked.first_pair(d)
-    flips = [i for i in issued if retraction.outcome(new["correction"][i], float(new["effect"][i])) in ("flip", "erased")]
+    flip = next((i for i in order for _, new, _, _, _ in examples if abs(new["correction"][i]) > TOL
+                 and retraction.outcome(new["correction"][i], float(new["effect"][i])) in ("flip", "erased")), None)
 
-    def row(i):
+    def row(i, new, comparators, complete):
         if i is None:
             return None
-        return dict(country=d["keys"][i][0], quarter=strata.quarter_label(d["keys"][i][1]), mask=int(i % m),
-                    forecasts={"Proposed": new["pred"][i].tolist(), "Observable OLS": d["base"][i].tolist(),
-                               **{name: values["pred"][i].tolist() for name, values in comparators.items()}},
+        country, q = d["keys"][i]
+        rates = releases.linked_rates(t.tensor(releases.history(clean, [(country, q)])[0]))
+        forecasts = {"Proposed": new["pred"][i].tolist(), "Observable OLS": d["base"][i].tolist(),
+                     **{name: values["pred"][i].tolist() for name, values in comparators.items()}}
+        if np.isfinite(rolling[i]).all():
+            forecasts["Rolling OLS"] = rolling[i].tolist()
+        j = i // m  # One complete release per origin, after m ordered masked rows.
+        complete_forecasts = {name: values[j].tolist() for name, values in complete.items()}
+        if np.isfinite(full_rolling[j]).all():
+            complete_forecasts["Rolling OLS"] = full_rolling[j].tolist()
+        return dict(country=country, quarter=strata.quarter_label(q), mask=int(i % m),
+                    history=[dict(quarter=strata.quarter_label(lag), rates=r.tolist())
+                             for lag, r in zip(range(q - 4, q - 1), rates)],
+                    visible=np.where(np.isfinite(d["shown"][i]), d["shown"][i], None).tolist(),
+                    target=d["y"][i].tolist(), anchor=d["base"][i].tolist(), forecasts=forecasts,
+                    complete_anchor=complete_forecasts["Observable OLS"], complete_forecasts=complete_forecasts,
                     observable_regression_U=float(d["base"][i, 2]),
                     rolling_ols_U=float(rolling[i, 2]) if np.isfinite(rolling[i, 2]) else None,
                     predecessor_correction=float(comparators["Predecessor"]["correction"][i]),
@@ -481,4 +581,6 @@ def _illustrate(encoder, d, new, m, comparators, rolling):
                     response_low=float(new["lo"][i]), response_high=float(new["hi"][i]),
                     released_correction=float(new["correction"][i]), complete_response=float(new["effect"][i]),
                     anchor_U=float(d["base"][i, 2]), forecast_U=float(new["pred"][i, 2]), actual_U=float(d["y"][i, 2]))
-    return dict(encoder=encoder, earliest_pair=row(first), first_reversal_or_erasure=row(flips[0] if flips else None))
+    return [dict(encoder=encoder, seed=seed, witness=witness, earliest_pair=row(first, new, comparators, complete),
+                 first_reversal_or_erasure=row(flip, new, comparators, complete))
+            for seed, new, comparators, witness, complete in examples]

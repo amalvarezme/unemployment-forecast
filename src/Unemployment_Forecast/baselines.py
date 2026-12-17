@@ -189,11 +189,24 @@ def train(d, val, encoder, arm, seed, epochs=V3["epochs"], log=None):
 
     `log`, when a list, receives one row per epoch: the point and worst-endpoint
     parts of the v3 loss, their total and the validation score; recording them
-    does not change the fit.
+    does not change the fit. Keep the original Adam optimizer for the pilot
+    and historical replay; the matched full comparator uses train_matched.
     """
+    return _train(d, val, encoder, arm, seed, epochs, log,
+                  lambda params: t.optim.Adam(params, lr=V3["learning_rate"]))
+
+
+def train_matched(d, val, encoder, arm, seed, epochs, log=None):
+    """Same v3 estimator and selection rule, with the v04 AdamW budget."""
+    from .joint import matched_optimizer
+
+    return _train(d, val, encoder, arm, seed, epochs, log, matched_optimizer)
+
+
+def _train(d, val, encoder, arm, seed, epochs, log, make_optimizer):
     t.manual_seed(seed)
     net = Model(encoder, arm)
-    optimizer = t.optim.Adam(net.parameters(), lr=V3["learning_rate"])
+    optimizer = make_optimizer(net.parameters())
     best, selected, state = float("inf"), 0, None
     for epoch in range(1, epochs + 1):
         net.train()

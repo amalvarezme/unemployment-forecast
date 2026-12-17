@@ -194,6 +194,11 @@ def structural_loss(err, delta, lo, hi, deviation, alpha, employment=None):
     return ((1 - alpha) * mse + alpha * worst).mean() + COUNTRY_PENALTY * deviation.square().mean()
 
 
+def matched_optimizer(parameters):
+    """Locked v04 optimizer for the structural arms and their matched v3 fits."""
+    return t.optim.AdamW(parameters, lr=CFG["lr"], weight_decay=.01)
+
+
 def fit(tr, val, encoder, arm, seed, epochs=CFG["epochs"], log=None, employment=False):
     """Fit one arm; the earliest best validation U MAE wins. Returns (net, selected epoch).
 
@@ -205,7 +210,7 @@ def fit(tr, val, encoder, arm, seed, epochs=CFG["epochs"], log=None, employment=
     """
     t.manual_seed(seed)
     net = Head(encoder, arm)
-    opt = t.optim.AdamW(net.parameters(), lr=CFG["lr"], weight_decay=.01)
+    opt = matched_optimizer(net.parameters())
     alpha = 0 if arm == "erm" else WORST_WEIGHT
     best = float("inf")
     for epoch in range(1, epochs + 1):

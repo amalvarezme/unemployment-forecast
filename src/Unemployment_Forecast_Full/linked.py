@@ -14,7 +14,8 @@ archived v3 training mixture separately as a historical check." Read here as:
 windows with the calibrated box; `fixed-band` keeps those windows with the
 archived fixed slack; `archived-mixture` replays the archived mixture (full,
 one template, all hidden) with the fixed slack, which is the pilot's
-configuration.
+configuration. Only that historical replay retains Adam. Primary and
+fixed-band fits share the v4 AdamW learning rate and decay.
 """
 from __future__ import annotations
 
@@ -105,7 +106,8 @@ def fit_v4(run, train, val, encoder, seed, epochs, arm="joint"):
     def call():
         log = []
         net, chosen = joint.fit(train, val, encoder, arm, seed, epochs, log=log)
-        return net, chosen, [dict(model=f"v4-{encoder}", seed=seed, **row) for row in log]
+        model = f"v4-{encoder}" if arm == "joint" else f"v4-{arm}-{encoder}"
+        return net, chosen, [dict(model=model, seed=seed, **row) for row in log]
     return run.fit(f"v4-{arm}-{encoder}-{seed}", call, encoder=encoder, arm=f"v4-{arm}", seed=seed,
                    model=lambda r: r[0], selected=lambda r: r[1], log=lambda r: r[2])
 
@@ -114,7 +116,8 @@ def fit_v3(run, batches, encoder, seed, epochs, config="primary"):
     """The re-estimated v3 comparator under one configuration, recorded like any other fit."""
     def call():
         log = []
-        net, chosen = baselines.train(batches["train"], batches["val"], encoder, "ph", seed, epochs, log=log)
+        fit = baselines.train if config == "archived-mixture" else baselines.train_matched
+        net, chosen = fit(batches["train"], batches["val"], encoder, "ph", seed, epochs, log=log)
         return net, chosen, [dict(model=f"v3-{config}-{encoder}", seed=seed, **row) for row in log]
     return run.fit(f"v3-{config}-{encoder}-{seed}", call, encoder=encoder, arm=f"v3-{config}", seed=seed,
                    model=lambda r: r[0], selected=lambda r: r[1], log=lambda r: r[2])
