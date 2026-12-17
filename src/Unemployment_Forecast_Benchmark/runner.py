@@ -35,14 +35,14 @@ def summary():
     return benchmark.reduce(records)
 
 
-def rehearse(name):
-    """Smith local step: execute `Notebooks/<name>.ipynb` with this repository's interpreter."""
+def rehearse(name, product=PRODUCT):
+    """Smith local step: execute `<product>/Notebooks/<name>.ipynb` with this repository's interpreter."""
     env = dict(os.environ, PATH=str(REPO / ".venv/bin") + os.pathsep + os.environ["PATH"],
                OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1",
                PYTHONDONTWRITEBYTECODE="1")
     subprocess.run([sys.executable, "-m", "jupyter", "nbconvert", "--to", "notebook", "--execute",
                     "--inplace", "--ExecutePreprocessor.timeout=1100", f"{name}.ipynb"],
-                   cwd=PRODUCT / "Notebooks", env=env, check=True)
+                   cwd=Path(product) / "Notebooks", env=env, check=True)
 
 
 def e5():

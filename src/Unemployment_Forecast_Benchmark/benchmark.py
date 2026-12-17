@@ -12,7 +12,13 @@ MODULES = dict(e5=(bottleneck, oracle), e6=(cayley, refinement, joint, encoders)
 
 
 def reduce(records):
-    """`records` maps experiment name to its summary.json content; absent ones stay absent."""
+    """`records` maps experiment name to its summary.json content; absent ones stay absent.
+
+    The scale is the one the records report (`pilot` when none carries a label, as
+    the first pilot records did); records run at different scales read `mixed`.
+    """
+    labels = {r["scale"] for r in records.values() if "scale" in r}
+    scale = labels.pop() if len(labels) == 1 else ("mixed" if labels else "pilot")
     missing = [name for name in EXPERIMENTS if name not in records]
     gates = {name: records[name].get("gate") for name in records if "gate" in records[name]}
     verdicts = {}
@@ -31,6 +37,6 @@ def reduce(records):
         return flat
 
     measures = {name: numbers(records[name]) for name in sorted(records)}
-    return dict(scale="pilot", experiments=sorted(records), missing=missing, gates=gates, measures=measures,
+    return dict(scale=scale, experiments=sorted(records), missing=missing, gates=gates, measures=measures,
                 gates_failed=sorted(name for name, ok in gates.items() if ok is False),
                 verdicts=verdicts, claim="descriptive: proof of concept on development data only")

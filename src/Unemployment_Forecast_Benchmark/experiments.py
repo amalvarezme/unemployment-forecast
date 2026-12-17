@@ -26,7 +26,11 @@ t.set_num_threads(1)
 
 REPO = Path(__file__).resolve().parents[2]
 PRODUCT = REPO / "Unemployment-Forecast"
-POC = dict(stride=7, seeds=(801, 802, 803), epochs=24, reps=evaluation.REPETITIONS, per_seed=100)
+POC = dict(label="pilot", stride=7, seeds=(801, 802, 803), epochs=24, reps=evaluation.REPETITIONS, per_seed=100)
+#: Protocol v04 scale: every window, linked seeds 801-803 and national seeds 801-805 (a separate key, so
+#: E9 never takes the linked seeds), 10000 resamples at seed 1732, every generated E5 box.
+FULL = dict(label="full", stride=1, seeds=(801, 802, 803), national_seeds=(801, 802, 803, 804, 805), epochs=24,
+            reps=evaluation.REPETITIONS, per_seed=fixtures.CASES_PER_SEED)
 ENCODERS = ("gru", "attention")
 
 
@@ -72,7 +76,7 @@ def e5(out, scale=None):
                          outer_width=float(outer_high - outer_low), joint_width=float(high - low),
                          residual=float(miss), contained=bool(outer_low - 1e-9 <= low and high <= outer_high + 1e-9),
                          certified=int(exact["certified"]), programs=int(exact["programs"]), runtime=spent))
-    summary = dict(experiment="E5", scale="pilot", cases=len(rows), checksum=digest,
+    summary = dict(experiment="E5", scale=scale["label"], cases=len(rows), checksum=digest,
                    max_endpoint_discrepancy_pp=worst, false_feasibility=sum(r["feasible"] != r["solver_feasible"] for r in rows),
                    outside_outer_box=sum(not r["contained"] for r in rows if r["feasible"]),
                    # oracle.solve raises unless both returned optima carry a checked witness and
@@ -134,7 +138,7 @@ def e6(out, source=None, scale=None):
     low, high = cayley.envelope(lo, hi, *system)
     direct = refinement.direct_range(lo, hi, system)
     gap = float(max((direct[0] - low).abs().max(), (direct[1] - high).abs().max()))
-    summary = dict(experiment="E6", scale="pilot", fits=len(rows), non_nested=sum(r["non_nested"] for r in rows),
+    summary = dict(experiment="E6", scale=scale["label"], fits=len(rows), non_nested=sum(r["non_nested"] for r in rows),
                    reversals=sum(r["reversals"] for r in rows), erasures=sum(r["erasures"] for r in rows),
                    strict=sum(r["strict"] for r in rows), inside_retractions=sum(r["inside_retractions"] for r in rows),
                    closed_form_vs_direct_pp=gap, gate=bool(sum(r["non_nested"] for r in rows) == 0 and gap <= 1e-6))
@@ -217,7 +221,7 @@ def e7(out, source=None, scale=None):
                            ols_absent=sum(v is None for v in ols.values()),
                            new_retracted=float(a.sum()), old_retracted=float(b.sum())))
     rows = evaluation.family(tests)
-    summary = dict(experiment="E7", scale="pilot", family="H", comparisons=len(rows),
+    summary = dict(experiment="E7", scale=scale["label"], family="H", comparisons=len(rows),
                    ols_windows=sum(v is not None for v in ols.values()),
                    ols_absent=sum(v is None for v in ols.values()),
                    verdicts={r["comparison"]: r["verdict"] for r in rows}, reps=scale["reps"], seed=evaluation.SEED)
@@ -274,7 +278,7 @@ def e8(out, source=None, scale=None):
         for rival in ("free", "post"):
             tests[f"J1-{label}-MAE-U-vs-{rival}"] = run(losses("exact", 2) - losses(rival, 2), evaluation.MARGIN)
     rows = evaluation.family(tests)
-    summary = dict(experiment="E8", scale="pilot", family="J", comparisons=len(rows),
+    summary = dict(experiment="E8", scale=scale["label"], family="J", comparisons=len(rows),
                    exact_violation_share=float(np.mean([accounting.violation_share(m) for m in pred["exact"]])),
                    free_violation_share=float(np.mean([accounting.violation_share(m) for m in pred["free"]])),
                    verdicts={r["comparison"]: r["verdict"] for r in rows}, reps=scale["reps"])
@@ -290,7 +294,7 @@ def e9(out, raw=None, context=None, scale=None):
     scale = _scale(scale)
     z = monthly.series(raw)
     ctx = monthly.quarterly_context(context)
-    result = monthly.run(z, ctx, seeds=scale["seeds"], epochs=min(scale["epochs"], monthly.SETTINGS["epochs"]) if scale.get("cap") else monthly.SETTINGS["epochs"])
+    result = monthly.run(z, ctx, seeds=scale.get("national_seeds", scale["seeds"]), epochs=min(scale["epochs"], monthly.SETTINGS["epochs"]) if scale.get("cap") else monthly.SETTINGS["epochs"])
     scores = monthly.score(result["forecasts"], result["y"])
     forecasts, y = result["forecasts"], result["y"]
     tests = {}
@@ -307,7 +311,7 @@ def e9(out, raw=None, context=None, scale=None):
         per_month("protected", 2) - per_month("regression", 2), evaluation.MARGIN, block=block,
         reps=scale["reps"], seed=evaluation.SEED)
     rows = evaluation.family(tests)
-    summary = dict(experiment="E9", scale="pilot", family="J", months=len(result["months"]),
+    summary = dict(experiment="E9", scale=scale["label"], family="J", months=len(result["months"]),
                    verdicts={r["comparison"]: r["verdict"] for r in rows}, reps=scale["reps"],
                    mae_u={s["method"]: s["mae_u"] for s in scores})
     publish(Path(out) / "tables/scores.json", scores)
