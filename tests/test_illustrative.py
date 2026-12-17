@@ -75,3 +75,17 @@ def test_figures_draw_with_the_kit_or_say_what_is_missing(results, tmp_path):
         return
     written = figures.draw(results, tmp_path)
     assert written and all(p.suffix == ".pdf" and p.is_file() for p in written)
+
+
+def test_figures_extra_pins_the_installed_matplotlib():
+    import tomllib
+    from importlib.metadata import PackageNotFoundError, version
+    from pathlib import Path
+
+    extra = tomllib.loads((Path(__file__).resolve().parents[1] / "pyproject.toml").read_text())
+    pins = extra["project"]["optional-dependencies"]["figures"]
+    assert len(pins) == 1 and pins[0].startswith("matplotlib==")
+    try:
+        assert pins[0] == f"matplotlib=={version('matplotlib')}"
+    except PackageNotFoundError:
+        pytest.skip("matplotlib is not installed in this interpreter")
