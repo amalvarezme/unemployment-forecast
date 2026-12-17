@@ -1,8 +1,8 @@
 """Local steps of the full run: one notebook per experiment, executed with this interpreter.
 
 `compute(name)` is what a notebook calls to produce an experiment's records at
-the protocol scale under `Unemployment-Forecast-Full/Results/<name>`; `e5`..`e9`
-are the Smith steps that execute those notebooks in place.
+the protocol scale in the full product's own results folder (`output(name)`);
+`e5`..`e9` are the Smith steps that execute those notebooks in place.
 """
 from __future__ import annotations
 
