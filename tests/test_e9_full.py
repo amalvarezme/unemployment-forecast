@@ -67,6 +67,8 @@ def test_full_e9_reports_methods_breakdowns_and_illustration(tmp_path, toy):
     assert {"J2-network-MAE-U-vs-best-statistical", "J2-protected-vs-regression"} <= extra
     figure = json.loads((tmp_path / "e9/illustrative/origins.json").read_text())
     assert figure["first_origin"]["history"] and "first_post_break_origin" in figure
+    assert figure["first_origin"]["month"] == "2024-01"
+    assert figure["first_post_break_origin"] == figure["first_origin"]
     manifest = json.loads((tmp_path / "e9/manifest.json").read_text())
     assert {r["seed"] for r in manifest["runs"]} == {801, 802} and all(r.get("checkpoint") for r in manifest["runs"])
     assert summary["power"] and (tmp_path / "e9/history-e9.json").is_file()
@@ -81,3 +83,17 @@ def test_e9_declares_best_control_rule_and_records_channel_losses(tmp_path, toy)
     for r in rows:
         logs = [h for h in history if h["model"] == r["arm"] and h["epoch"] == r["epoch"]]
         assert r["validation_mean"] == pytest.approx(np.mean([h["val_" + r["component"]] for h in logs]))
+
+
+def test_post_break_example_uses_only_eligible_evaluation_forecasts_after_the_latest_break():
+    z = toy_series(last=2028)
+    z[2027 * 12] = (z[2027 * 12][0], True)  # after the evaluation period
+    months = [2021 * 12, 2023 * 12, 2024 * 12]
+    result = dict(months=months, forecasts={k: [np.arange(9).reshape(3, 3)] for k in e9.METHODS})
+    examples = e9.illustrate(z, result)
+    assert examples["first_origin"]["month"] == "2021-01"
+    assert examples["first_post_break_origin"]["month"] == "2024-01"
+    assert examples["first_post_break_origin"]["forecasts"]["Free network"] == [6, 7, 8]
+    # Removing the eligible origin leaves no post-break example; never fall back to earlier dates.
+    months.pop()
+    assert e9.illustrate(z, result)["first_post_break_origin"] is None

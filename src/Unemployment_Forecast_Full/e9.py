@@ -222,11 +222,13 @@ def record_run(record, z, ctx, seeds, epochs, models):
 
 
 def illustrate(z, result):
-    """The first Colombian test origin and the first eligible origin after a break: history and forecasts."""
+    """Select both examples from evaluated months, relative to the latest observed break."""
     months = list(result["months"])
-    every = sorted(set(result["development_months"]) | set(months))
-    breaks = sorted(m for m, (_, flag) in z.items() if flag)
-    after = next((m for b in breaks for m in every if m >= b), None)
+    eligible = sorted(m for m in months if monthly.eligible(z, m))
+    first = eligible[0] if eligible else None
+    end = max(months, default=None)
+    breaks = sorted(m for m, (_, flag) in z.items() if flag and end is not None and m <= end)
+    after = next((m for m in eligible if m > breaks[-1]), None) if breaks else None
 
     def origin(m):
         if m is None:
@@ -234,14 +236,11 @@ def illustrate(z, result):
         row = dict(month=monthly.month_label(m), reference=z[m][0].tolist(),
                    history=[dict(month=monthly.month_label(k), rates=z[k][0].tolist())
                             for k in range(m - 8, m) if k in z])
-        if m in months:
-            i = months.index(m)
-            row["forecasts"] = {METHODS[k]: [float(v) for v in np.mean([x[i] for x in result["forecasts"][k]], 0)]
-                                for k in METHODS}
-        else:
-            i = result["development_months"].index(m)
-            row["forecasts"] = {METHODS[k]: [float(v) for v in np.mean([x[i] for x in result["development"][k]], 0)]
-                                for k in ("prior_year", "regression", "protected", "free", "post", "exact")}
+        i = months.index(m)
+        row["forecasts"] = {METHODS[k]: [float(v) for v in np.mean([x[i] for x in result["forecasts"][k]], 0)]
+                            for k in METHODS}
         return row
-    return dict(first_origin=origin(months[0] if months else None), first_post_break_origin=origin(after),
+
+    example = origin(first)
+    return dict(first_origin=example, first_post_break_origin=example if after == first else origin(after),
                 breaks=[monthly.month_label(b) for b in breaks])

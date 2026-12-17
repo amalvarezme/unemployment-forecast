@@ -130,3 +130,26 @@ def test_jury_witness_links_the_nested_diagram_to_the_projection(results):
         witness = next(c for c in fit["cases"] if c["label"] == "jury witness")
         assert witness["full"]["cycle"] == row["witness"]["cycle"]
         assert witness["masked"]["cycle"] == row["witness"]["cycle_bounds"]
+
+
+@pytest.mark.parametrize("same_month", [True, False])
+def test_e9_draws_one_labelled_example_per_distinct_month(tmp_path, same_month):
+    source = tmp_path / "e9/illustrative/origins.json"
+    source.parent.mkdir(parents=True)
+    origin = dict(month="2024-01", history=[{"rates": [60, 54, 10]}], reference=[60, 54, 10],
+                  forecasts={"Free network": [60, 54, 10]})
+    later = origin if same_month else dict(origin, month="2025-01")
+    source.write_text(json.dumps(dict(first_origin=origin, first_post_break_origin=later)))
+    plan = figures.plan(tmp_path)
+    assert [item["figure"] for item in plan] == (["e9-origin-first"] if same_month else
+                                                 ["e9-origin-first", "e9-origin-post-break"])
+    pytest.importorskip("matplotlib")
+    from matplotlib.figure import Figure
+    from Unemployment_Forecast_Benchmark import ps_figures
+
+    for item in plan:
+        ax = Figure().subplots()
+        figures._draw(ax, item, tmp_path, ps_figures)
+        label = ax.get_xlabel()
+        assert ("First evaluation origin" in label) == (item["key"] == "first_origin")
+        assert ("First eligible post-break origin" in label) == (same_month or item["key"] == "first_post_break_origin")

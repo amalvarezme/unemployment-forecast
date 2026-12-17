@@ -66,9 +66,16 @@ def plan(results):
         add(f"{e}-loss-terms", f"{e}/history-{e}.json", "loss")
     if (results / "e9/illustrative/origins.json").is_file():
         data = _read(results / "e9/illustrative/origins.json")
-        for key, label in (("first_origin", "first"), ("first_post_break_origin", "post-break")):
+        origins = {}
+        for key, suffix, label in (("first_origin", "first", "First evaluation origin"),
+                                   ("first_post_break_origin", "post-break", "First eligible post-break origin")):
             if data.get(key):
-                add(f"e9-origin-{label}", "e9/illustrative/origins.json", "origin", key)
+                month = data[key]["month"]
+                if month not in origins:
+                    origins[month] = dict(figure=f"e9-origin-{suffix}", source="e9/illustrative/origins.json",
+                                          kind="origin", key=key, labels=[])
+                origins[month]["labels"].append(label)
+        items.extend(origins.values())
     return items
 
 
@@ -166,7 +173,7 @@ def _draw(ax, item, results, ps):
         history = [h["rates"][2] for h in row["history"]]
         ps.forecast_plot(ax, list(range(-len(history), 0)), history, [0], [row["reference"][2]],
                          {name: [values[2]] for name, values in row["forecasts"].items()})
-        ax.set_xlabel(f"Months from the origin {row['month']}")
+        ax.set_xlabel("\n".join([f"Months from {row['month']}", *item["labels"]]))
         ax.set_ylabel("Unemployment rate (%)")
     else:   # pragma: no cover - plan() only emits the kinds above
         raise ValueError(f"unknown figure kind {kind!r}")
