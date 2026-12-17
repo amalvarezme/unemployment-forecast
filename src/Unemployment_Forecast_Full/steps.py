@@ -7,6 +7,7 @@ the protocol scale in the full product's own results folder (`output(name)`);
 from __future__ import annotations
 
 import json
+from importlib import import_module
 from pathlib import Path
 
 from Unemployment_Forecast_Benchmark import benchmark, experiments, runner
@@ -22,6 +23,8 @@ REPO = Path(__file__).resolve().parents[2]
 PRODUCT = REPO / "Unemployment-Forecast-Full"
 RESULTS = PRODUCT / "Results"
 SCALE = experiments.FULL
+#: Experiments whose full-run module exists in this package.
+COMPLETED = ("e5",)
 
 
 def output(name):
@@ -32,7 +35,10 @@ def output(name):
 
 def compute(name, scale=None, **sources):
     """Run one experiment at the protocol scale (or `scale`) and return its summary."""
-    return getattr(experiments, name)(output(name), scale={**SCALE, **(scale or {})}, **sources)
+    scale = {**SCALE, **(scale or {})}
+    if name not in COMPLETED:   # not yet completed beyond the pilot computation
+        return getattr(experiments, name)(output(name), scale=scale, **sources)
+    return import_module(f"{__package__}.{name}").run(output(name), scale, **sources)
 
 
 def summary():

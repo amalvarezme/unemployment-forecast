@@ -49,6 +49,25 @@ def _finite(value):
 
 
 # ------------------------------------------------------------------------------- E5
+def score_case(case):
+    """One E5 row: the exact rational oracle, the sharp solver and the outer box on the same box."""
+    visible = [[None if np.isnan(v) else v for v in r] for r in case["visible"].tolist()]
+    start = time.perf_counter()
+    exact = oracle.solve(visible, case["lower"].tolist(), case["upper"].tolist(), case["totals"].tolist())
+    spent = time.perf_counter() - start
+    args = (case["visible"][None], case["lower"][None], case["upper"][None], case["totals"][None])
+    low, high, feasible = (np.asarray(x)[0] for x in bottleneck.interval(*args))
+    outer_low, outer_high = (np.asarray(x)[0] for x in bottleneck.outer_interval(*args))
+    agree = bool(feasible) == bool(exact["feasible"])
+    miss = max(abs(float(exact["low"]) - low), abs(float(exact["high"]) - high)) if exact["feasible"] and agree else 0.0
+    return dict(case=case["name"], feasible=bool(exact["feasible"]), solver_feasible=bool(feasible),
+                oracle_low=float(exact["low"]), oracle_high=float(exact["high"]),
+                solver_low=float(low), solver_high=float(high),
+                outer_width=float(outer_high - outer_low), joint_width=float(high - low),
+                residual=float(miss), contained=bool(outer_low - 1e-9 <= low and high <= outer_high + 1e-9),
+                certified=int(exact["certified"]), programs=int(exact["programs"]), runtime=spent)
+
+
 def e5(out, scale=None):
     """Sharp interval against the independent exact rational oracle, plus the outer box."""
     scale = _scale(scale)
@@ -60,22 +79,9 @@ def e5(out, scale=None):
             keep += [c for c in mine if c["name"].split("-")[1] == kind][:scale["per_seed"]]
     rows, worst = [], 0.0
     for case in keep:
-        visible = [[None if np.isnan(v) else v for v in r] for r in case["visible"].tolist()]
-        start = time.perf_counter()
-        exact = oracle.solve(visible, case["lower"].tolist(), case["upper"].tolist(), case["totals"].tolist())
-        spent = time.perf_counter() - start
-        args = (case["visible"][None], case["lower"][None], case["upper"][None], case["totals"][None])
-        low, high, feasible = (np.asarray(x)[0] for x in bottleneck.interval(*args))
-        outer_low, outer_high = (np.asarray(x)[0] for x in bottleneck.outer_interval(*args))
-        agree = bool(feasible) == bool(exact["feasible"])
-        miss = max(abs(float(exact["low"]) - low), abs(float(exact["high"]) - high)) if exact["feasible"] and agree else 0.0
-        worst = max(worst, miss)
-        rows.append(dict(case=case["name"], feasible=bool(exact["feasible"]), solver_feasible=bool(feasible),
-                         oracle_low=float(exact["low"]), oracle_high=float(exact["high"]),
-                         solver_low=float(low), solver_high=float(high),
-                         outer_width=float(outer_high - outer_low), joint_width=float(high - low),
-                         residual=float(miss), contained=bool(outer_low - 1e-9 <= low and high <= outer_high + 1e-9),
-                         certified=int(exact["certified"]), programs=int(exact["programs"]), runtime=spent))
+        row = score_case(case)
+        worst = max(worst, row["residual"])
+        rows.append(row)
     summary = dict(experiment="E5", scale=scale["label"], cases=len(rows), checksum=digest,
                    max_endpoint_discrepancy_pp=worst, false_feasibility=sum(r["feasible"] != r["solver_feasible"] for r in rows),
                    outside_outer_box=sum(not r["contained"] for r in rows if r["feasible"]),
