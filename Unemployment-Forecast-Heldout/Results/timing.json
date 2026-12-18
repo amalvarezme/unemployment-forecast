@@ -4,8 +4,8 @@
  "threads": 1,
  "fold": 2023,
  "cutoff": 8092,
- "seconds_one_seed_data_start": 15.9,
- "seconds_one_seed_zero_start": 20.7,
+ "seconds_one_seed_data_start": 15.7,
+ "seconds_one_seed_zero_start": 20.4,
  "training_samples": 2245,
  "scales": {
   "folds": 3,
@@ -13,11 +13,14 @@
   "starts": 2,
   "mc_dropout_passes": 50
  },
- "replay_fold_2022_seconds": 184.6,
+ "replay_fold_2022_seconds": 320.7,
+ "processes": 3,
+ "cpu_count": 24,
  "estimate_minutes": {
-  "low": 8.2,
-  "high": 12.2,
-  "method": "fold-2022 replay seconds x training-size growth per fold, +-20%"
+  "low": 4.9,
+  "high": 7.4,
+  "sequential_high": 21.3,
+  "method": "fold-2022 replay seconds (hybrid, comparators, factorial arms) x training-size growth; one process per fold, wall time of the largest fold, +-20%"
  },
  "placement": "local"
 }

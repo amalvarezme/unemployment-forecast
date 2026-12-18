@@ -76,7 +76,15 @@ def test_shapley_efficiency_within_tolerance():
     assert np.abs(phi.sum(1) + empty - full).max() <= H.EFFICIENCY_TOL
     assert rec.efficiency <= H.EFFICIENCY_TOL and rec.masking <= H.EFFICIENCY_TOL
     assert np.array_equal(phi, plain[0])
-    assert ns.ph.shapley is rec._shapley and "penalty" not in vars(ns.arch.ArchNet)
+
+
+def test_recorder_restores_every_patched_name():
+    ns = H.pipeline(H.DEV_CUTOFF)
+    before = (ns.arch.fit, ns.m.masked_mae, ns.torch.Tensor.backward, ns.ph.shapley)
+    with H.Recorder(ns):
+        assert ns.arch.fit is not before[0] and "penalty" in vars(ns.arch.ArchNet)
+    assert (ns.arch.fit, ns.m.masked_mae, ns.torch.Tensor.backward, ns.ph.shapley) == before
+    assert "penalty" not in vars(ns.arch.ArchNet)
 
 
 def test_recorder_records_every_loss_term_without_changing_training():
@@ -91,7 +99,9 @@ def test_recorder_records_every_loss_term_without_changing_training():
     for a, b in zip(plain.state_dict().values(), seen.state_dict().values()):
         assert np.array_equal(a.numpy(), b.numpy())
     (fit,) = rec.fits
-    assert fit["phase"] == "refit" and len(fit["epochs"]) == 2
+    assert fit["phase"] == "refit" and len(fit["epochs"]) == 2 and fit["source"] == "hybrid"
+    (seed, start, arm, net), = rec.nets
+    assert (seed, start, arm) == (801, "data", ns.final.ARM) and net is seen
     for e in fit["epochs"]:
         parts = e["squared_error"] + e["embedding"] + e["seasonal_deviation"] + e["group_pattern"]
         assert abs(parts - e["total"]) < 1e-6 and e["squared_error"] > 0
@@ -145,3 +155,52 @@ def test_development_fold_replays_identically():
     for name in ("rows.csv", "predictions final and zero start", "shapley", "LSTNet (pooled)", "pooled ridge",
                  "pooled ridge + country seasonal effects"):
         assert rep["identical"][name]
+
+
+def test_examples_are_fixed_before_the_run():
+    """E10 (c) and E14 example economies: the lower median fold-2022 amplitude per group, pinned as a constant."""
+    H.load_groups()
+    assert H.examples() == H.EXAMPLES
+
+
+def test_seed_mean_forecast_is_scored_inside_the_window(tmp_path, monkeypatch):
+    """v05 validation scheme: the seed-mean forecast is scored; cells outside 2023 Q1-2025 Q4 are never read."""
+    monkeypatch.setattr(H, "RESULTS", tmp_path)
+    fold = tmp_path / "runs" / "2023"
+    fold.mkdir(parents=True)
+    rows = [dict(model="final", seed=s, country="AAA", origin=8091, h=1, y=5.0, pred=p) for s, p in ((801, 4.0), (802, 6.4))]
+    rows.append(dict(model="final", seed=801, country="AAA", origin=8103, h=2, y=5.0, pred=9.0))   # target 2026 Q1
+    H.write_csv(fold / "predictions.csv", rows)
+    assert H.errors("predictions.csv", "final") == {("AAA", 8091, 1): abs(5.2 - 5.0)}
+    other = tmp_path / "runs" / "2019"
+    other.mkdir()
+    H.write_csv(other / "predictions.csv", [dict(model="final", seed=801, country="BBB", origin=8091, h=1, y=1., pred=2.)])
+    assert set(H.errors("predictions.csv", "final")) == {("AAA", 8091, 1)}
+
+
+def test_run_reruns_only_unfinished_folds_with_a_recorded_fault(tmp_path, monkeypatch):
+    monkeypatch.setattr(H, "RESULTS", tmp_path)
+    with pytest.raises(SystemExit, match="HELDOUT_NO_FAULT"):
+        H.run("test", fault="nothing started")
+    for y in H.FOLDS:
+        (tmp_path / "runs" / str(y)).mkdir(parents=True)
+        (tmp_path / "runs" / str(y) / "run.json").write_text("{}")
+    with pytest.raises(SystemExit, match="HELDOUT_NO_FAULT"):
+        H.run("test", fault="all finished")
+
+
+def test_e13_combination_rules():
+    planes = {"a": "meets", "b": "meets", "c": "meets", "d": "inconclusive"}
+    assert H.e13_verdict(planes, "literal") == "inconclusive"
+    assert H.e13_verdict(planes, "per-plane") == "partially_supported"
+    assert H.e13_verdict({k: "meets" for k in planes}, "per-plane") == "supported"
+    assert H.e13_verdict({k: "fails" for k in planes}, "literal") == "not_supported"
+    assert H.e13_verdict(planes, None).startswith("owed")
+
+
+def test_no_claim_contrasts_cover_v05():
+    """Persistence, seasonal naive, SARIMA h1, LSTNet h2-h4 and the four factorial arms at every horizon."""
+    models = {(m, h) for _, _, _, m, h in H.SECONDARY}
+    assert {("persistence", h) for h in (1, 2, 3, 4)} <= models and ("LSTNet (pooled)", 1) not in models
+    assert {(a, h) for a in H.FACTORIAL for h in (1, 2, 3, 4)} <= models
+    assert len(H.SECONDARY) == 28

@@ -10,6 +10,7 @@
   "seasonal naive": true,
   "persistence": true,
   "SARIMA regression, per country (h=1)": true,
+  "architecture factorial arms": true,
   "shapley": true
  },
  "known_differences": {
@@ -22,11 +23,18 @@
   "arm": "LSTNet core + highway",
   "passes": 50,
   "season_init": true,
+  "seeds": [
+   801,
+   802,
+   803
+  ],
   "kappa2": 2.992,
   "efficiency_max_residual": 2.398537617409602e-07,
   "masking_max_residual": 0.0,
-  "seconds_hybrid": 141.5,
-  "seconds_comparators": 43.1,
+  "unrounded_cells_checked": 7524,
+  "seconds_hybrid": 140.2,
+  "seconds_comparators": 41.7,
+  "seconds_factorial": 138.8,
   "code": {
    "arch.py": "fce92d119ece22c308bf5d5fc70bd79336084d5063bbd65551f8f29226d6ff23",
    "archsummary.py": "a100e5df988903edecc156cbfd1cf13d17c65b011cdcd3e6d4c252bea35fd3f4",
@@ -69,7 +77,20 @@
    "test_uncertainty.py": "3642158f4abf438017296cf422ff6d90a2b5336fd1336f5e8c3f2551b517e3db",
    "uncertainty.py": "aae301e6e1521c5227a16e94f609c8423031e9753c3cc3a63c41045f596549eb"
   },
-  "module": "40bfcc54e6c3be6b065807c44bb9d68ab4385372b7a1f12e2f77c5fd367de7c2",
-  "finished_utc": "2026-12-18T21:56:36.050504+00:00"
+  "git": {
+   "target": {
+    "commit": "c753bb0a62f84c0ce53c6e3fa2ad07a1274ccad9",
+    "dirty": [
+     "M src/Unemployment_Forecast/heldout.py",
+     " M tests/test_heldout.py"
+    ]
+   },
+   "workspace": {
+    "commit": "5f87a6da5589c682dc85347634ae100fd42236fd",
+    "dirty": []
+   }
+  },
+  "module": "c9a64bb66e9f08e56638aac8d1500a026defb604499c751a0b6bf97f04e2c6d3",
+  "finished_utc": "2026-12-18T22:19:22.915642+00:00"
  }
 }

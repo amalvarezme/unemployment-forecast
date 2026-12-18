@@ -10,10 +10,14 @@ unchanged (`check_model_code` pins its files to the last development run). This 
   epoch and the Shapley efficiency residual per forecast;
 - writes the runs into the product folder and computes the reports of E10-E15 by the published v05 rules.
 
-Commands (target interpreter, from the repository root):
-    python -m Unemployment_Forecast.heldout replay  OUT        development fold 2022 rerun, compared byte for byte
+Commands (target interpreter, from the repository root, with PYTHONPATH=src):
+    python -m Unemployment_Forecast.heldout check              model-code and frozen-input checks (read-only)
+    python -m Unemployment_Forecast.heldout replay  OUT        development fold 2022 rerun, compared with development
     python -m Unemployment_Forecast.heldout probe              timing probe on fold 2023 (no held-out target built)
-    python -m Unemployment_Forecast.heldout run --authorization "<operator words>"   the single held-out run
+    python -m Unemployment_Forecast.heldout run --authorization "<operator words>" [--jobs 3]
+                                                               the single held-out run (folds in parallel processes)
+    python -m Unemployment_Forecast.heldout run --authorization "<words>" --fault "<cause>"
+                                                               rerun only folds that did not finish, cause recorded
     python -m Unemployment_Forecast.heldout report             E10-E15 tables, significance rows and figures
 """
 from __future__ import annotations
@@ -60,6 +64,11 @@ FROZEN_RUN = PIPELINE / "Results" / "final0-fullweight" / "2022" / "run.json"
 GROUPS = ("Europe", "Balkans", "Pacific Alliance", "Other Latin America")
 FIVE = ("FIN", "COL", "TUR", "PER", "SRB")               # fixed by r25 on development data, never re-chosen
 EFFICIENCY_TOL = 1e-6
+#: Readings v05 leaves to the operator (the protocol contradicts itself or does not order its rules); None until
+#: the operator records them, and a verdict that depends on one is reported as owed.
+DECISIONS = {"h12_model": None,           # "through-2022" (v05 hypothesis, r25) or "fold-2022" (v05 protocol paragraph)
+             "e13_combination": None}     # "literal" (a plane under ten economies makes H10 inconclusive) or
+                                          # "per-plane" (that plane counts as not meeting; all four needed to support)
 #: Development results the committed code does not reproduce, measured by the fold-2022 replay (2026-12-18).
 KNOWN_REPLAY_DIFFERENCES = {
     "local linear, per country": "Results/rolling was written at 22:07 on 2026-12-17 by an uncommitted mixed.py; the "
@@ -80,6 +89,16 @@ CONTRASTS = (  # (comparison, label, comparator file, comparator model, horizon)
      "pooled ridge + country seasonal effects", 4),
     ("E10-H8-lstnet-h1", "Pooled LSTNet h1", "comparators.csv", "LSTNet (pooled)", 1),
 )
+FACTORIAL = ("attention + ridge", "LSTNet core + ridge", "attention + highway", "LSTNet core + highway")
+SECONDARY = tuple([(f"E10-persistence-h{h}", f"Persistence h{h}", "comparators.csv", "persistence", h) for h in (1, 2, 3, 4)] +
+                  [(f"E10-seasonal-naive-h{h}", f"Seasonal naive h{h}", "comparators.csv", "seasonal naive", h) for h in (1, 2, 3, 4)] +
+                  [("E10-sarima-h1", "SARIMA regression h1", "comparators.csv", "SARIMA regression, per country (h=1)", 1)] +
+                  [(f"E10-lstnet-h{h}", f"Pooled LSTNet h{h}", "comparators.csv", "LSTNet (pooled)", h) for h in (2, 3, 4)] +
+                  [(f"E10-factorial-{a.replace(' + ', '-').replace(' ', '-').lower()}-h{h}", f"{a} h{h}", "factorial.csv", a, h)
+                   for a in FACTORIAL for h in (1, 2, 3, 4)])
+#: Example economies of E10 (c) and E14: per group, the lower median of the fold-2022 seasonal amplitude of the
+#: development run, fixed before the held-out run (`examples()` recomputes and a test compares).
+EXAMPLES = {"Europe": "SVN", "Balkans": "MNE", "Pacific Alliance": "CHL", "Other Latin America": "DOM"}
 FORECASTERS = (("Hybrid", "predictions.csv", "final"), ("Pooled LSTNet", "comparators.csv", "LSTNet (pooled)"),
                ("Ridge with country seasonal effects", "comparators.csv", "pooled ridge + country seasonal effects"),
                ("Ridge with country effects", "comparators.csv", "pooled ridge"),
@@ -147,9 +166,10 @@ class Recorder:
     """Observes training and attribution without changing either: per-epoch Ec. 5 terms, inner-validation
     MAE, and per-forecast Shapley efficiency. Restores every patched name on exit."""
 
-    def __init__(self, ns):
-        self.ns, self.fits, self.cur, self.pending = ns, [], None, None
+    def __init__(self, ns, source="hybrid"):
+        self.ns, self.source, self.fits, self.cur, self.pending = ns, source, [], None, None
         self.efficiency, self.masking = 0.0, 0.0
+        self.nets = []                                   # (seed, start, arm, net) of every refit, in call order
 
     def __enter__(self):
         ns, rec = self.ns, self
@@ -158,9 +178,13 @@ class Recorder:
         penalty = arch.ArchNet.penalty
 
         def fit(d, tr, y_tr, va, y_va, stats, seed, W0, epochs, arm, init=True, cw=None):
-            rec.cur = dict(seed=int(seed), phase="inner" if va is not None else "refit", init=bool(init), epochs=[])
+            rec.cur = dict(source=rec.source, arm=str(arm), seed=int(seed), phase="inner" if va is not None else "refit",
+                           init=bool(init), epochs=[])
             try:
-                return rec._fit(d, tr, y_tr, va, y_va, stats, seed, W0, epochs, arm, init=init, cw=cw)
+                out = rec._fit(d, tr, y_tr, va, y_va, stats, seed, W0, epochs, arm, init=init, cw=cw)
+                if va is None:
+                    rec.nets.append((int(seed), "data" if init else "zero", str(arm), out[0]))
+                return out
             finally:
                 rec.fits.append(rec.cur)
                 rec.cur = None
@@ -226,24 +250,78 @@ def targets_in_window(ns, d, year) -> bool:
     return True
 
 
+def loss_rows(year, rec) -> list:
+    return [dict(fold=year, source=f["source"], arm=f["arm"], seed=f["seed"], phase=f["phase"],
+                 start="data" if f["init"] else "zero", epoch=e + 1, **ep) for f in rec.fits for e, ep in enumerate(f["epochs"])]
+
+
+def git_state() -> dict:
+    """Commit and dirty paths of the target repository and of the workspace that holds datasets/mixed-panel."""
+    out = {}
+    for name, where, paths in (("target", Path(__file__).resolve().parents[2], ["src", "tests"]),
+                               ("workspace", ROOT, ["datasets/mixed-panel"])):
+        git = lambda *a: subprocess.run(["git", "-C", str(where), *a], capture_output=True, text=True).stdout.strip()
+        out[name] = dict(commit=git("rev-parse", "HEAD"),
+                         dirty=[l for l in git("status", "--porcelain", "--", *paths).splitlines() if l.strip()])
+    return out
+
+
+def unrounded(ns, d, year, nets, keys) -> dict:
+    """Unrounded seed forecasts of every refit network on the fold's evaluation cells, in eval mode (level scale)."""
+    s = ns.final.setup(d, year)
+    b = ns.ph.tensors(d, s["ev"], s["stats"], d["y"])
+    out = {}
+    for (seed, start, arm, net), key in zip(nets, keys):
+        net.eval()
+        with ns.torch.no_grad():
+            out[key] = net.forward_all(*b[:7]).numpy().astype(np.float64) + d["base"][s["ev"]][:, None]
+    out["__y__"] = s["y_ev"][s["ev"]] + d["base"][s["ev"]][:, None]
+    out["__keys__"] = np.array([f"{d['keys'][k][0]}|{d['keys'][k][1]}" for k in s["ev"]])
+    return out
+
+
+def net_keys(nets, source) -> list:
+    keys, seen = [], set()
+    for seed, start, arm, _ in nets:
+        k = f"{source}|{arm}|{start}|{seed}"
+        if k in seen:                                   # the 2020-21 exclusion arm of folds 2021 and 2022
+            k += "|exclude 2020-21"
+        seen.add(k)
+        keys.append(k)
+    return keys
+
+
+def check_rounding(pred_file: Path, preds: dict, model_of) -> int:
+    """Stored (4-decimal) predictions equal the unrounded ones rounded; returns the number of cells checked."""
+    keys = list(preds["__keys__"])
+    index = {k: i for i, k in enumerate(keys)}
+    n = 0
+    for r in csv.DictReader(open(pred_file)):
+        key = model_of(r)
+        if key is None or key not in preds:
+            continue
+        v = preds[key][index[f"{r['country']}|{r['origin']}"], int(r["h"]) - 1]
+        assert abs(round(float(v), 4) - float(r["pred"])) <= 1.0001e-4, (key, r, v)
+        n += 1
+    return n
+
+
 def run_fold(ns, year: int, out: Path) -> dict:
-    """One fold: the hybrid with both starts (final.evaluate, unchanged) and the comparators, recorded."""
+    """One fold: the hybrid with both starts (final.evaluate, unchanged), the comparators and the architecture
+    factorial arms (arch.evaluate, unchanged), recorded with per-seed checkpoints and unrounded forecasts."""
     out.mkdir(parents=True, exist_ok=False)
     t0 = time.time()
     d = ns.sz.prepare()
     assert all(o + h < ns.m.CUTOFF or np.isnan(d["y"][i, j]) for i, (_, o) in enumerate(d["keys"])
                for j, h in enumerate(ns.m.H)), "a target at or after the cutoff was built"
     assert targets_in_window(ns, d, year) or year < FOLDS[0]
-    with Recorder(ns) as rec:
+    with Recorder(ns, "hybrid") as rec:
         rows_ph, rows, sh, prof, info = ns.final.evaluate(d, year)
     t1 = time.time()
     ns.final.write_csv(out / "rows.csv", rows_ph)
     ns.final.write_csv(out / "predictions.csv", rows)
     np.savez_compressed(out / "shapley.npz", groups=np.array(ns.ph.NAMES), horizons=np.array(ns.m.H), **sh)
     np.savez_compressed(out / "profiles.npz", countries=np.array(list(ns.m.COUNTRY)), **prof)
-    losses = [dict(fold=year, seed=f["seed"], phase=f["phase"], start="data" if f["init"] else "zero", epoch=e + 1, **ep)
-              for f in rec.fits for e, ep in enumerate(f["epochs"])]
-    write_csv(out / "losses.csv", losses)
     panel = ns.m.load()
     dm = ns.m.samples(panel, ns.m.RATES + ns.m.STRUCTURE + ns.m.FLOWS)
     comp = ns.m.evaluate(panel, dm, year, encoders=())          # baselines and ridges, no exploratory networks
@@ -255,13 +333,34 @@ def run_fold(ns, year: int, out: Path) -> dict:
     comp += ns.lstnet.evaluate(d, year)
     write_csv(out / "comparators.csv", comp)
     t2 = time.time()
+    with Recorder(ns, "factorial") as fac:
+        fac_rows = ns.arch.evaluate(d, year)                     # the four architecture factorial arms (no claim)
+    write_csv(out / "factorial.csv", fac_rows)
+    t3 = time.time()
+    write_csv(out / "losses.csv", loss_rows(year, rec) + loss_rows(year, fac))
+    hk, fk = net_keys(rec.nets, "hybrid"), net_keys(fac.nets, "factorial")
+    preds = unrounded(ns, d, year, rec.nets + fac.nets, hk + fk)
+    np.savez_compressed(out / "unrounded.npz", **preds)
+    ns.torch.save({k: {n: v.detach().clone() for n, v in net.state_dict().items()}
+                   for k, (_, _, _, net) in zip(hk + fk, rec.nets + fac.nets)}, out / "checkpoints.pt")
+    start_of = {"final": "data", "zero start": "zero"}
+    checked = check_rounding(out / "predictions.csv", preds,
+                             lambda r: f"hybrid|{ns.final.ARM}|{start_of[r['model']]}|{r['seed']}"
+                             if r["model"] in start_of else None)
+    checked += check_rounding(out / "factorial.csv", preds, lambda r: f"factorial|{r['model']}|data|{r['seed']}")
     meta = dict(fold=year, cutoff=ns.m.CUTOFF, arm=ns.final.ARM, passes=ns.final.PASSES, season_init=ns.final.INIT,
-                kappa2=info["kappa2"], efficiency_max_residual=rec.efficiency, masking_max_residual=rec.masking,
-                seconds_hybrid=round(t1 - t0, 1), seconds_comparators=round(t2 - t1, 1),
-                code={p.name: sha256(p) for p in sorted(PIPELINE.glob("*.py"))},
+                seeds=list(ns.m.SEEDS), kappa2=info["kappa2"], efficiency_max_residual=rec.efficiency,
+                masking_max_residual=rec.masking, unrounded_cells_checked=checked,
+                seconds_hybrid=round(t1 - t0, 1), seconds_comparators=round(t2 - t1, 1), seconds_factorial=round(t3 - t2, 1),
+                code={p.name: sha256(p) for p in sorted(PIPELINE.glob("*.py"))}, git=git_state(),
                 module=sha256(Path(__file__)), finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
     (out / "run.json").write_text(json.dumps(meta, indent=1) + "\n")
     return meta
+
+
+def fold_worker(year: int, out: str) -> dict:
+    """One held-out fold in its own process (spawned), so folds can run in parallel."""
+    return run_fold(pipeline(WINDOW[1]), year, Path(out))
 
 
 # ---------------------------------------------------------------- replay, probe, run
@@ -285,6 +384,10 @@ def replay(out: Path) -> dict:
         ref = {(r["model"], r["seed"], r["country"], r["origin"], r["h"]): r["pred"]
                for r in csv.DictReader(open(dev / folder / "2022/predictions.csv")) if r["model"] == name}
         same[name] = {k: v for k, v in comp.items() if k[0] == name} == ref
+    fac = {(r["model"], r["seed"], r["country"], r["origin"], r["h"]): r["pred"] for r in csv.DictReader(open(out / "factorial.csv"))}
+    ref = {(r["model"], r["seed"], r["country"], r["origin"], r["h"]): r["pred"]
+           for r in csv.DictReader(open(dev / "arch/2022/predictions.csv"))}
+    same["architecture factorial arms"] = fac == ref
     a, b = np.load(out / "shapley.npz"), np.load(dev / "final/2022/shapley.npz")
     same["shapley"] = bool(np.allclose(a["phi"], b["phi"], atol=1e-9) and np.allclose(a["empty"], b["empty"], atol=1e-9))
     known = {name: KNOWN_REPLAY_DIFFERENCES[name] for name, ok in same.items() if not ok and name in KNOWN_REPLAY_DIFFERENCES}
@@ -315,33 +418,65 @@ def probe() -> dict:
                                                                  mc_dropout_passes=ns.final.PASSES))
     if rep:
         r = rep["run"]
-        fold_s = r["seconds_hybrid"] + r["seconds_comparators"]
+        fold_s = r["seconds_hybrid"] + r["seconds_comparators"] + r.get("seconds_factorial", 0.)
         base = len(ns.final.setup(d, 2022)["tr"])                     # the replayed fold's training size
         growth = [(base + 112 * (k + 1)) / base for k in range(len(FOLDS))]   # 28 economies x 4 quarters a year
         out["replay_fold_2022_seconds"] = fold_s
-        out["estimate_minutes"] = dict(low=round(0.8 * fold_s * sum(growth) / 60, 1),
-                                       high=round(1.2 * fold_s * sum(growth) / 60, 1),
-                                       method="fold-2022 replay seconds x training-size growth per fold, +-20%")
+        out["processes"] = len(FOLDS)
+        out["cpu_count"] = os.cpu_count()
+        out["estimate_minutes"] = dict(low=round(0.8 * fold_s * max(growth) / 60, 1),
+                                       high=round(1.2 * fold_s * max(growth) / 60, 1),
+                                       sequential_high=round(1.2 * fold_s * sum(growth) / 60, 1),
+                                       method="fold-2022 replay seconds (hybrid, comparators, factorial arms) x training-size "
+                                              "growth; one process per fold, wall time of the largest fold, +-20%")
         out["placement"] = "local" if out["estimate_minutes"]["high"] <= 20 else "cloud"
     RESULTS.mkdir(parents=True, exist_ok=True)
     (RESULTS / "timing.json").write_text(json.dumps(out, indent=1) + "\n")
     return out
 
 
-def run(authorization: str) -> dict:
-    """The single held-out run of v05. Refuses when any held-out fold already exists."""
+def run(authorization: str, fault: str | None = None, jobs: int = len(FOLDS)) -> dict:
+    """The single held-out run of v05. Refuses when any held-out fold already exists, unless `fault` names the
+    execution fault of a fold that did not finish: then only the unfinished folds are moved to runs/_failed/ and
+    rerun, and the cause is recorded (v05: never after looking at a fold's errors)."""
     runs = RESULTS / "runs"
-    if any((runs / str(y)).exists() for y in FOLDS):
+    finished = [y for y in FOLDS if (runs / str(y) / "run.json").exists()]
+    started = [y for y in FOLDS if (runs / str(y)).exists()]
+    manifest_file = RESULTS / "manifest.json"
+    if fault is None and started:
         raise SystemExit("HELDOUT_ALREADY_RUN: the held-out folds are built once and scored once")
+    if fault is not None and (not started or len(finished) == len(FOLDS)):
+        raise SystemExit("HELDOUT_NO_FAULT: --fault reruns only folds of a started run that did not finish")
     code, inputs = check_model_code(), check_frozen_inputs()
     if not code["ok"] or not (inputs["ilostat_identical"] and inputs["flows_identical"] and inputs["panel_rebuilt_identical"]):
         raise SystemExit(f"HELDOUT_PRECONDITION: code {code['differ']}, inputs {inputs}")
-    ns = pipeline(WINDOW[1])
-    metas = [run_fold(ns, y, runs / str(y)) for y in FOLDS]
-    manifest = dict(protocol="experiments-retrospective-unemployment-forecasting-and-selective-shapley-v05.md",
-                    proposal=__provenance__["revision"], authorization=authorization, folds=list(FOLDS),
-                    window=["2023Q1", "2025Q4"], model_code=code, inputs=inputs, runs=metas)
-    (RESULTS / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
+    now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    manifest = json.loads(manifest_file.read_text()) if manifest_file.exists() else dict(
+        protocol="experiments-retrospective-unemployment-forecasting-and-selective-shapley-v05.md",
+        proposal=__provenance__["revision"], authorization=authorization, folds=list(FOLDS),
+        window=["2023Q1", "2025Q4"], raw_manifest_sha256=inputs["manifest_sha256"], model_code=code, inputs=inputs,
+        git=git_state(), seeds=[801, 802, 803], started_utc=now, faults=[], runs={},
+        notes=["France is not among the 28 economies, so the France 2024 Q1 break of v05 does not apply."])
+    todo = [y for y in FOLDS if y not in finished]
+    if fault is not None:
+        for y in todo:
+            if (runs / str(y)).exists():
+                (runs / "_failed").mkdir(parents=True, exist_ok=True)
+                shutil.move(str(runs / str(y)), str(runs / "_failed" / f"{y}-{now}"))
+        manifest["faults"].append(dict(utc=now, cause=fault, authorization=authorization, rerun=todo))
+    runs.mkdir(parents=True, exist_ok=True)
+    manifest_file.write_text(json.dumps(manifest, indent=1) + "\n")
+    if jobs > 1:
+        import multiprocessing
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(max_workers=min(jobs, len(todo)), mp_context=multiprocessing.get_context("spawn")) as ex:
+            metas = list(ex.map(fold_worker, todo, [str(runs / str(y)) for y in todo]))
+    else:
+        ns = pipeline(WINDOW[1])
+        metas = [run_fold(ns, y, runs / str(y)) for y in todo]
+    manifest["runs"].update({str(m_["fold"]): m_ for m_ in metas})
+    manifest["finished_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    manifest_file.write_text(json.dumps(manifest, indent=1) + "\n")
     return manifest
 
 
@@ -354,24 +489,32 @@ def paired_module():
     return paired
 
 
-def errors(file: str, model: str, squared=False) -> dict:
-    e = defaultdict(list)
-    for f in sorted((RESULTS / "runs").glob(f"*/{file}")):
+def fold_files(file: str) -> list:
+    return [RESULTS / "runs" / str(y) / file for y in FOLDS if (RESULTS / "runs" / str(y) / file).exists()]
+
+
+def forecasts(file: str, model: str) -> dict:
+    """{(country, origin, h): (seed-mean forecast, outcome)} on the v05 test window (validation scheme: the
+    seed-mean forecast is scored)."""
+    p, y = defaultdict(list), {}
+    for f in fold_files(file):
         for r in csv.DictReader(open(f)):
             if r["model"] != model or r["pred"] == "":
                 continue
-            diff = float(r["pred"]) - float(r["y"])
-            e[(r["country"], int(r["origin"]), int(r["h"]))].append(diff * diff if squared else abs(diff))
-    return {k: sum(v) / len(v) for k, v in e.items()}
+            k = (r["country"], int(r["origin"]), int(r["h"]))
+            if WINDOW[0] <= k[1] + k[2] < WINDOW[1]:
+                p[k].append(float(r["pred"]))
+                y[k] = float(r["y"])
+    return {k: (sum(v) / len(v), y[k]) for k, v in p.items()}
+
+
+def errors(file: str, model: str, squared=False) -> dict:
+    """Absolute (or squared) error of the seed-mean forecast per target cell."""
+    return {k: (f - y) ** 2 if squared else abs(f - y) for k, (f, y) in forecasts(file, model).items()}
 
 
 def seed_mean_forecasts(file: str, model: str) -> dict:
-    p = defaultdict(list)
-    for f in sorted((RESULTS / "runs").glob(f"*/{file}")):
-        for r in csv.DictReader(open(f)):
-            if r["model"] == model and r["pred"] != "":
-                p[(r["country"], int(r["origin"]), int(r["h"]))].append(float(r["pred"]))
-    return {k: sum(v) / len(v) for k, v in p.items()}
+    return {k: f for k, (f, _) in forecasts(file, model).items()}
 
 
 def boot_p(draws: list) -> float:
@@ -380,7 +523,9 @@ def boot_p(draws: list) -> float:
 
 
 def cluster_t(cells) -> tuple:
-    """Informative panel test with economies as clusters (Qu, Timmermann and Zhu 2024): t over economy means."""
+    """Informative panel test with economies as clusters, after Qu, Timmermann and Zhu (2024): a t statistic on
+    the economy means of the loss differential with G - 1 degrees of freedom (one-sided, H0: mean >= 0). No
+    verdict depends on it."""
     from scipy.stats import t as student
     by = defaultdict(list)
     for (c, _), v in cells:
@@ -425,7 +570,7 @@ def contrast(paired, a: dict, b: dict, h: int, only=None) -> dict:
                 cells=cells, economies=len({c for (c, _), _ in cells}), quarters=len({o + h for (_, o), _ in cells}))
 
 
-def sig_rows(name, hyp, exp, r, correction="none (intersection-union)") -> list:
+def sig_rows(name, hyp, exp, r, correction="none (intersection-union)", row=None) -> list:
     out = []
     for unit in ("quarter", "economy"):
         out.append(dict(comparison=f"{name}-{unit}", test=f"paired bootstrap over {'target quarters' if unit == 'quarter' else 'economies'}, "
@@ -433,18 +578,34 @@ def sig_rows(name, hyp, exp, r, correction="none (intersection-union)") -> list:
                         p_value=round(r[f"{unit}_p"], 4), p_adjusted=round(r[f"{unit}_p"], 4), correction=correction,
                         effect_size=round(r["mean"], 4), effect_size_name="mean paired absolute-error difference (pp)",
                         ci_low=None, ci_high=round(r[f"{unit}_upper"], 4), n=r["n"], alpha=ALPHA, hypothesis=hyp,
-                        experiment=exp, mae_ratio=round(r["mae_ratio"], 4)))
+                        experiment=exp, mae_ratio=round(r["mae_ratio"], 4), protocol_row=row or name,
+                        resampled_unit="target quarter" if unit == "quarter" else "economy",
+                        quarters=r["quarters"], economies=r["economies"]))
+    return out
+
+
+def two_sided_rows(name, exp, r) -> list:
+    """No-claim contrasts of v05 E10: two-sided 95% intervals of both bootstraps."""
+    out = []
+    for unit in ("quarter", "economy"):
+        lo, hi = r[f"{unit}_two_sided"]
+        out.append(dict(comparison=f"{name}-{unit}", test=f"paired bootstrap over {'target quarters' if unit == 'quarter' else 'economies'}, "
+                        "2,000 draws, seed 0, two-sided 95% interval (no claim)", statistic=round(r["mean"], 4),
+                        p_value=None, p_adjusted=None, correction="none (no claim)", effect_size=round(r["mean"], 4),
+                        effect_size_name="mean paired absolute-error difference (pp)", ci_low=round(lo, 4),
+                        ci_high=round(hi, 4), n=r["n"], alpha=ALPHA, hypothesis=None, experiment=exp,
+                        resampled_unit="target quarter" if unit == "quarter" else "economy",
+                        quarters=r["quarters"], economies=r["economies"]))
     return out
 
 
 def verdict_h8(rs: list, finished: bool) -> str:
-    if not finished:
-        return "inconclusive"
-    if all(r["quarter_upper"] < 0 and r["economy_upper"] < 0 for r in rs):
+    """v05 order: supported, not supported, partially supported, inconclusive (which also takes an unfinished fold)."""
+    if all(r["quarter_upper"] < 0 and r["economy_upper"] < 0 for r in rs) and finished:
         return "supported"
     if any(r["mean"] >= 0 for r in rs):
         return "not_supported"
-    if all(r["quarter_upper"] < 0 or r["economy_upper"] < 0 for r in rs):
+    if all(r["quarter_upper"] < 0 or r["economy_upper"] < 0 for r in rs) and finished:
         return "partially_supported"
     return "inconclusive"
 
@@ -481,9 +642,18 @@ def e10(paired) -> tuple:
                       f"t = {r['panel_t']:+.2f} (p = {r['panel_p']:.3f}, {r['economies']} economies)", fmt(r["block_upper"]),
                       "below zero under both" if r["quarter_upper"] < 0 and r["economy_upper"] < 0 else "not below zero under both"])
     verdict = verdict_h8(list(res.values()), finished)
-    md = "### E10. Confirmatory contrasts, hybrid minus comparator (pp), folds 2023-2025\n\n" + table(
+    md = "### E10. Confirmatory contrasts, hybrid minus comparator (pp), folds 2023-2025 (seed-mean forecasts)\n\n" + table(
         ["Contrast", "Mean difference", "Quarter bootstrap upper bound", "Economy bootstrap upper bound", "Panel test statistic",
          "Block bootstrap upper bound", "Reading"], lines) + f"\nVerdict (v05 order): **{verdict}**.\n\n"
+    second, lines2 = [], []
+    for name, label, file, model, h in SECONDARY:
+        r = contrast(paired, hyb, errors(file, model), h)
+        second += two_sided_rows(name, "E10", r)
+        res[name] = r
+        lines2.append([label, fmt(r["mean"]), "[{:+.3f}, {:+.3f}]".format(*r["quarter_two_sided"]),
+                       "[{:+.3f}, {:+.3f}]".format(*r["economy_two_sided"]), r["n"]])
+    md += "### E10. Contrasts without a claim, hybrid minus comparator (pp), two-sided 95% intervals\n\n" + table(
+        ["Contrast", "Mean difference", "Quarter bootstrap interval", "Economy bootstrap interval", "Cells"], lines2) + "\n"
     scales, perf = mase_scales(), []
     for label, file, model in FORECASTERS:
         ae, se = errors(file, model), errors(file, model, squared=True)
@@ -500,7 +670,11 @@ def e10(paired) -> tuple:
         perf.append(row)
     md += "### E10. Forecasters on the held-out targets (own cells, seed-mean forecasts)\n\n" + table(
         ["Forecaster", "MAE h1", "MAE h2", "MAE h3", "MAE h4", "RMSE h1", "RMSE h4", "MASE h1", "MASE h4"], perf)
-    return md, sig, res, verdict
+    return md, sig, res, verdict, second
+
+
+def finished_folds() -> bool:
+    return all((RESULTS / "runs" / str(y) / "run.json").exists() for y in FOLDS)
 
 
 def e11() -> tuple:
@@ -523,7 +697,8 @@ def e11() -> tuple:
                         effect_size=round(cov, 4), effect_size_name="coverage of the 90% interval", ci_low=0.85, ci_high=0.95,
                         n=len(p), alpha=ALPHA, hypothesis="H13", experiment="E11"))
     n_in = sum(v["inside"] for v in res.values())
-    verdict = "supported" if n_in == 4 else "partially_supported" if n_in == 3 else "not_supported"
+    verdict = ("supported" if n_in == 4 else "partially_supported" if n_in == 3 else "not_supported") \
+        if finished_folds() else "inconclusive"
     md = "### E11. Conformal coverage by group, held-out folds 2023-2025 (calibration: every earlier fold, pandemic included)\n\n" + table(
         ["Group", "Outcomes", "Coverage", "Mean width", "Coverage h1", "Coverage h2", "Coverage h3", "Coverage h4", "Range"], lines)
     md += f"\nVerdict: **{verdict}** ({n_in} of 4 groups inside [0.85, 0.95]).\n\n"
@@ -544,23 +719,30 @@ def e12(paired) -> tuple:
         mins[y] = (seed_pair_min(prof, "final")[0], seed_pair_min(prof, "zero start")[0])
         lines.append([y, f"{mins[y][0]:.3f}", f"{mins[y][1]:.3f}"])
     r = contrast(paired, errors("predictions.csv", "final"), errors("predictions.csv", "zero start"), 1, only=FIVE)
-    dev = PIPELINE / "Results" / "final"
-    p20, p22 = np.load(dev / "2020/profiles.npz"), np.load(dev / "2022/profiles.npz")
+    dev = PIPELINE / "Results"
+    p20 = np.load(dev / "final/2020/profiles.npz")
     mean = lambda p: np.mean([p[f"final|{s}"] for s in (801, 802, 803)], 0).ravel()
-    h12 = {"fold 2020 against fold 2022 (seed means)": float(np.corrcoef(mean(p20), mean(p22))[0, 1])}
-    h12.update({f"fold 2022 seeds {a} and {b}": v for (a, b), v in seed_pair_min(p22, "final")[1].items()})
+    readings = {}
+    for reading, folder, label in (("through-2022", "final-profile2022", "trained through 2022"),
+                                   ("fold-2022", "final/2022", "fold 2022, trained through 2021")):
+        p22 = np.load(dev / folder / "profiles.npz")
+        r12 = {f"fold 2020 (through 2019) against {label} (seed means)": float(np.corrcoef(mean(p20), mean(p22))[0, 1])}
+        r12.update({f"{label}, seeds {a} and {b}": v for (a, b), v in seed_pair_min(p22, "final")[1].items()})
+        readings[reading] = r12
+    h12 = readings[DECISIONS["h12_model"]] if DECISIONS["h12_model"] else {k: v for r12 in readings.values() for k, v in r12.items()}
     h9_corr = all(v[0] >= .9 for v in mins.values())
     both = r["quarter_upper"] < 0 and r["economy_upper"] < 0
     one = r["quarter_upper"] < 0 or r["economy_upper"] < 0
-    if not h9_corr or r["mean"] >= 0:
-        v9 = "not_supported"
-    elif both:
+    if both and h9_corr and finished_folds():
         v9 = "supported"
-    elif one:
+    elif not h9_corr or r["mean"] >= 0:
+        v9 = "not_supported"
+    elif one and finished_folds():
         v9 = "partially_supported"
     else:
         v9 = "inconclusive"
-    v12 = "supported" if all(v >= .9 for v in h12.values()) else "not_supported"
+    v12 = ("supported" if all(v >= .9 for v in h12.values()) else "not_supported") if DECISIONS["h12_model"] \
+        else "owed: operator decision on the H12 model (v05 hypothesis vs protocol paragraph)"
     md = "### E12. Lowest seed-pair correlation of the 28 x 4 seasonal profiles, held-out folds\n\n" + table(
         ["Fold", "Data start", "Zero start"], lines)
     md += "\n### E12. H9 contrast at h1, data start minus zero start (FIN, COL, TUR, PER, SRB)\n\n" + table(
@@ -570,7 +752,8 @@ def e12(paired) -> tuple:
                                                                          [[k, f"{v:.3f}"] for k, v in h12.items()])
     md += f"\nVerdicts: H9 **{v9}**, H12 **{v12}**.\n\n"
     sig = sig_rows("E12-H9-data-minus-zero-start-h1", "H9", "E12", r, correction="none (single contrast)")
-    return md, sig, dict(mins=mins, contrast={k: v for k, v in r.items() if k != "cells"}, h12=h12), (v9, v12)
+    return md, sig, dict(mins=mins, contrast={k: v for k, v in r.items() if k != "cells"}, h12=h12,
+                         h12_readings=readings, h12_model=DECISIONS["h12_model"]), (v9, v12)
 
 
 CHILD = r'''
@@ -591,7 +774,8 @@ for name, pair in e3.PLANES.items():
     A, w, d = e3.fit(Z, DZ)
     out["planes"][name] = dict(A=A.tolist(), Z=Z.tolist(), DZ=DZ.tolist(), own=own.tolist())
 import csv, glob
-rows = [r for f in sorted(glob.glob(sys.argv[1] + "/*/rows.csv")) for r in csv.DictReader(open(f))]
+rows = [r for y in json.loads(sys.argv[4]) for r in csv.DictReader(open(f"{sys.argv[1]}/{y}/rows.csv"))
+        if r["group"] == "Europe"]                       # v05 H11: European economies
 e3.rng = np.random.default_rng(0)
 res = {}
 with contextlib.redirect_stdout(buf):
@@ -615,7 +799,8 @@ def child_lenses() -> dict:
         script, out = Path(tmp) / "child.py", Path(tmp) / "out.json"
         script.write_text(CHILD)
         env = dict(os.environ, MIXED_PANEL_EUROSTAT_RAW=str(RAW / "eurostat"))
-        subprocess.run([sys.executable, str(script), str(RESULTS / "runs"), str(PIPELINE / "Results" / "final"), str(out)],
+        subprocess.run([sys.executable, str(script), str(RESULTS / "runs"), str(PIPELINE / "Results" / "final"), str(out),
+                        json.dumps(list(FOLDS))],
                        cwd=PIPELINE, env=env, check=True)
         return json.loads(out.read_text())
 
@@ -655,21 +840,24 @@ def e13(lens) -> tuple:
                         effect_size=float(main[4].split()[0]), effect_size_name="decay (symmetric part R)", ci_low=lo, ci_high=hi,
                         n=cs, alpha=ALPHA, hypothesis="H10", experiment="E13", psd_share=float(ma[8]),
                         eigenvalues=ma[4], rotation_share=f"{same}/{total}"))
-    judged = [v for v in verdicts.values() if v != "inconclusive"]
-    if any(v == "inconclusive" for v in verdicts.values()) and not all(v == "meets" for v in judged):
-        verdict = "inconclusive" if not judged else ("partially_supported" if any(v == "meets" for v in judged) else "not_supported")
-    elif all(v == "meets" for v in verdicts.values()):
-        verdict = "supported"
-    elif any(v == "meets" for v in verdicts.values()):
-        verdict = "partially_supported"
-    else:
-        verdict = "not_supported"
+    verdict = e13_verdict(verdicts, DECISIONS["e13_combination"])
     md = "### E13. Phase planes through 2022 on the v05 snapshot (moving average judged; two treatments for robustness)\n\n" + table(
         ["Plane", "Treatment", "Eigenvalues of A", "Rotation share", "Decay interval", "PSD share of R", "Reading"], lines)
     c5 = [l for l in text.split("## C5.")[1].splitlines() if l.startswith("|")] if "## C5." in text else []
     md += "\n### E13. Slutsky-Yule surrogates (500 draws)\n\n" + "\n".join(c5) + "\n"
     md += f"\nVerdict: **{verdict}** (per plane: " + ", ".join(f"{k.split(' (')[0]} {v}" for k, v in verdicts.items()) + ").\n\n"
     return md, sig, verdicts, verdict
+
+
+def e13_verdict(planes: dict, rule) -> str:
+    """H10 over the four planes. v05 lists the outcomes without ordering the under-ten rule against the others."""
+    if rule is None:
+        readings = {r: e13_verdict(planes, r) for r in ("literal", "per-plane")}
+        return "owed: operator decision on the E13 combination rule (" + ", ".join(f"{k}: {v}" for k, v in readings.items()) + ")"
+    if rule == "literal" and "inconclusive" in planes.values():
+        return "inconclusive"
+    met = sum(v == "meets" for v in planes.values())
+    return "supported" if met == len(planes) else "partially_supported" if met else "not_supported"
 
 
 def bh(ps: dict) -> dict:
@@ -683,8 +871,10 @@ def bh(ps: dict) -> dict:
 
 
 def two_sided(draws) -> float:
+    """Two-sided bootstrap p-value of a zero correlation: twice the smaller tail share, each tail counted with the
+    usual +1 correction, (k + 1) / (B + 1)."""
     d = np.array(draws)
-    return float(min(1.0, 2 * min((d <= 0).mean(), (d >= 0).mean()) + 1 / (len(d) + 1)))
+    return float(min(1.0, 2 * (min((d <= 0).sum(), (d >= 0).sum()) + 1) / (len(d) + 1)))
 
 
 def e15(lens) -> tuple:
@@ -719,6 +909,8 @@ def e15(lens) -> tuple:
                                                                   "not_supported" if "not_supported" in h14 else "inconclusive")
     md = "### E15. Exploratory lenses (H11 on the held-out folds at h4, H14 on development data through 2022)\n\n" + table(
         ["Comparison", "Spearman", "95% country bootstrap", "Economies", "Raw p", "BH-adjusted p"], rows)
+    md += ("\nIntervals are unadjusted 95% country-bootstrap intervals; the Benjamini-Hochberg adjustment applies to the "
+           "p-values beside them.\n")
     md += "\nVerdicts (exploratory): " + ", ".join(f"H11 {k} **{v}**" for k, v in v11.items()) + f", H14 **{v14}**.\n\n"
     return md, sig, stats, (v11, v14)
 
@@ -753,6 +945,9 @@ def e14() -> tuple:
     lines = [[n] + [pct(shares["all"][i, j]) for j in range(4)] + [pct(dev["all"][i, j]) for j in range(4)]
              for i, n in enumerate(names)]
     ok = eff <= EFFICIENCY_TOL
+    if not ok:                                          # v05: a broken efficiency check stops the reading
+        return (f"### E14. Exact group Shapley\n\nLargest efficiency residual {eff:.2e} pp exceeds {EFFICIENCY_TOL:g}: "
+                "**broken**; the run is not supported as an implementation and no share is read.\n\n"), names, shares, eff, ok, dev
     md = "### E14. Share of absolute group Shapley value by horizon, held-out forecasts beside development folds 2012-2022\n\n" + table(
         ["Input group", "Held-out h1", "Held-out h2", "Held-out h3", "Held-out h4", "Development h1", "Development h2",
          "Development h3", "Development h4"], lines)
@@ -788,7 +983,7 @@ def examples() -> dict:
 def report() -> dict:
     load_groups()
     paired = paired_module()
-    md10, sig10, res10, v10 = e10(paired)
+    md10, sig10, res10, v10, second10 = e10(paired)
     md11, sig11, res11, v11, conformal = e11()
     md12, sig12, res12, v12 = e12(paired)
     lens = child_lenses()
@@ -800,15 +995,17 @@ def report() -> dict:
         (RESULTS / "tables" / f"{k}.md").write_text(md)
     (RESULTS / "tables" / "e13-planes-raw.md").write_text(lens["text"])
     (RESULTS / "significance.json").write_text(json.dumps(sig10 + sig11 + sig12 + sig13 + sig15, indent=1) + "\n")
+    (RESULTS / "significance_no_claim.json").write_text(json.dumps(second10, indent=1) + "\n")
     summary = dict(stage="full", folds=list(FOLDS), window=["2023Q1", "2025Q4"],
                    verdicts=dict(E10_H8=v10, E11_H13=v11, E12_H9=v12[0], E12_H12=v12[1], E13_H10=v13, **{f'E15_H11_{k}': v for k, v in v15[0].items()},
                                  E15_H14=v15[1], E14_efficiency="holds" if eff_ok else "broken"),
                    e10={k: {kk: vv for kk, vv in v.items() if kk != "cells"} for k, v in res10.items()},
                    e11=res11, e12=res12, e13=res13, e14=dict(efficiency_max_residual=eff, development_shares_all={n: dev_shares['all'][i].round(4).tolist() for i, n in enumerate(names)},
                                                            shares_all={n: shares["all"][i].round(4).tolist() for i, n in enumerate(names)}),
-                   e15={k: list(v) for k, v in res15.items()}, examples=examples())
+                   e15={k: list(v) for k, v in res15.items()}, examples=EXAMPLES,
+                   examples_recomputed_equal=examples() == EXAMPLES, decisions=DECISIONS)
     (RESULTS / "summary.json").write_text(json.dumps(summary, indent=1, default=float) + "\n")
-    figures(lens, conformal, names, shares, summary["examples"])
+    figures(lens, conformal, names, shares if eff_ok else None, EXAMPLES)
     return summary["verdicts"]
 
 
@@ -818,8 +1015,7 @@ def figures(lens, conformal, names, shares, ex) -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from Unemployment_Forecast_Benchmark.ps_figures import (apply_style, grouped_bars, heatmap_plot, line_plot,
-                                                             loss_terms_plot, save_figure, forecast_plot)
+    from Unemployment_Forecast_Benchmark.ps_figures import apply_style, forecast_plot, heatmap_plot, line_plot, save_figure
     fig_dir, ill = RESULTS / "figures", RESULTS / "illustrative"
     fig_dir.mkdir(parents=True, exist_ok=True)
     ill.mkdir(parents=True, exist_ok=True)
@@ -829,25 +1025,33 @@ def figures(lens, conformal, names, shares, ex) -> None:
         shutil.copyfile(fig_dir / f"{name}.png", ill / f"{name}.png")
         plt.close(fig)
 
-    losses = [r for y in FOLDS for r in csv.DictReader(open(RESULTS / "runs" / str(y) / "losses.csv"))]
-    history = [dict(epoch=int(r["epoch"]), fold=int(r["fold"]), seed=int(r["seed"]), model=f"{r['phase']} {r['start']} start",
+    every = [r for y in FOLDS for r in csv.DictReader(open(RESULTS / "runs" / str(y) / "losses.csv"))]
+    losses = [r for r in every if r.get("source", "hybrid") == "hybrid"]        # the figures read the hybrid's fits
+    history = [dict(epoch=int(r["epoch"]), fold=int(r["fold"]), seed=int(r["seed"]),
+                    model=(f"{r['phase']} {r['start']} start" if r.get("source", "hybrid") == "hybrid"
+                           else f"{r['arm']} ({r['phase']})"),
                     loss=float(r["total"]), squared_error=float(r["squared_error"]), embedding=float(r["embedding"]),
                     seasonal_deviation=float(r["seasonal_deviation"]), group_pattern=float(r["group_pattern"]),
-                    **({"val_mae": float(r["validation_mae"])} if r.get("validation_mae") else {})) for r in losses]
+                    **({"val_mae": float(r["validation_mae"])} if r.get("validation_mae") else {})) for r in every]
     write_csv(RESULTS / "history.csv", history)
     terms = ("squared_error", "embedding", "seasonal_deviation", "group_pattern", "total")
     ref = [r for r in losses if r["fold"] == str(FOLDS[0]) and r["phase"] == "refit" and r["start"] == "data"]
     epochs = sorted({int(r["epoch"]) for r in ref})
     curves = {t: [float(np.mean([float(r[t]) for r in ref if int(r["epoch"]) == e])) for e in epochs] for t in terms}
+    sds = {t: [float(np.std([float(r[t]) for r in ref if int(r["epoch"]) == e])) for e in epochs] for t in terms}
     zero = [t for t in terms if all(v == 0 for v in curves[t])]       # the country embedding never leaves zero
     shown = [t for t in terms if t not in zero]
-    json.dump(dict(fold=FOLDS[0], phase="refit", start="data", epochs=epochs, mean_over_seeds=curves,
+    json.dump(dict(fold=FOLDS[0], phase="refit", start="data", epochs=epochs, mean_over_seeds=curves, sd_over_seeds=sds,
                    identically_zero=zero), open(ill / "e10-loss-terms.json", "w"))
     w, h = apply_style(10, 0.8)
     fig, ax = plt.subplots(figsize=(w, h))
-    loss_terms_plot(ax, epochs, {("total" if t == "total" else t.replace("_", " ")): curves[t] for t in shown})
+    label = lambda t: "total" if t == "total" else t.replace("_", " ")
+    line_plot(ax, epochs, {label(t): curves[t] for t in shown},
+              bands={label(t): ([max(m_ - s_, 1e-12) for m_, s_ in zip(curves[t], sds[t])],
+                                [m_ + s_ for m_, s_ in zip(curves[t], sds[t])]) for t in shown})
+    ax.set_yscale("log")
     ax.set_xlabel("Epoch")
-    ax.set_ylabel("Loss term, mean over seeds")
+    ax.set_ylabel("Loss term, mean +- sd over seeds")
     save(fig, "e10-loss-terms")
 
     rows = [r for y in FOLDS for r in csv.DictReader(open(RESULTS / "runs" / str(y) / "rows.csv"))]
@@ -857,11 +1061,15 @@ def figures(lens, conformal, names, shares, ex) -> None:
     w, h = apply_style(10, 1.0, aspect=2.2)
     fig, axes = plt.subplots(1, 4, figsize=(w, h), sharey=True)
     for ax, (g, c) in zip(axes, ex.items()):
-        grouped_bars(ax, ["h1", "h2", "h3", "h4"], {"highway": parts[g]["skip"], "core": parts[g]["deep"],
-                                                   "seasonal": parts[g]["seasonal"]})
+        pos, neg = np.zeros(4), np.zeros(4)                 # stacked: positive parts up, negative parts down
+        for name, key in (("highway", "skip"), ("core", "deep"), ("seasonal", "seasonal")):
+            v = np.array(parts[g][key])
+            ax.bar(range(4), v, bottom=np.where(v >= 0, pos, neg), label=name, width=.7)
+            pos, neg = pos + np.clip(v, 0, None), neg + np.clip(v, None, 0)
+        ax.axhline(0, color="0.5", linewidth=.6)
+        ax.set_xticks(range(4), ["h1", "h2", "h3", "h4"])
         ax.set_xlabel(f"{c} ({g})")
-        if ax is not axes[0] and ax.get_legend():
-            ax.get_legend().remove()
+    axes[0].legend(frameon=False)
     axes[0].set_ylabel("Mean component (scaled units)")
     save(fig, "e10-decomposition")
 
@@ -954,14 +1162,16 @@ def figures(lens, conformal, names, shares, ex) -> None:
     json.dump({k: dict(A=v["A"]) for k, v in lens["planes"].items()}, open(ill / "e13-planes.json", "w"))
     save(fig, "e13-planes")
 
-    w, h = apply_style(10, 1.0, aspect=1.1)
-    fig, axes = plt.subplots(1, 4, figsize=(w, h), sharey=True)
-    for ax, g in zip(axes, GROUPS):
-        heatmap_plot(ax, (100 * shares[g]).round(1).tolist(), x_labels=["h1", "h2", "h3", "h4"],
-                     y_labels=names if ax is axes[0] else None, colorbar=ax is axes[-1])
-        ax.set_xlabel(g)
-    json.dump({g: (100 * shares[g]).round(2).tolist() for g in shares} | {"groups": names}, open(ill / "e14-shares.json", "w"))
-    save(fig, "e14-shares")
+    if shares is not None:                              # E14 is read only when the efficiency check holds
+        w, h = apply_style(10, 1.0, aspect=1.1)
+        fig, axes = plt.subplots(1, 4, figsize=(w, h), sharey=True)
+        for ax, g in zip(axes, GROUPS):
+            heatmap_plot(ax, (100 * shares[g]).round(1).tolist(), x_labels=["h1", "h2", "h3", "h4"],
+                         y_labels=names if ax is axes[0] else None, colorbar=ax is axes[-1])
+            ax.set_xlabel(g)
+        json.dump({g: (100 * shares[g]).round(2).tolist() for g in shares} | {"groups": names},
+                  open(ill / "e14-shares.json", "w"))
+        save(fig, "e14-shares")
 
     w, h = apply_style(10, 0.8)
     fig, ax = plt.subplots(figsize=(w, h))
@@ -986,6 +1196,8 @@ def main(argv=None):
     sub.add_parser("probe")
     p = sub.add_parser("run")
     p.add_argument("--authorization", required=True)
+    p.add_argument("--fault", default=None, help="execution fault of a fold that did not finish (reruns only those)")
+    p.add_argument("--jobs", type=int, default=len(FOLDS))
     sub.add_parser("report")
     sub.add_parser("check")
     o = a.parse_args(argv)
@@ -994,7 +1206,7 @@ def main(argv=None):
     elif o.cmd == "probe":
         print(json.dumps(probe(), indent=1))
     elif o.cmd == "run":
-        print(json.dumps(run(o.authorization)["runs"], indent=1))
+        print(json.dumps(run(o.authorization, o.fault, o.jobs)["runs"], indent=1))
     elif o.cmd == "report":
         print(json.dumps(report(), indent=1))
     else:
@@ -1002,4 +1214,5 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    main()
+    from Unemployment_Forecast import heldout as _module      # spawned fold workers pickle the package's functions
+    _module.main()
