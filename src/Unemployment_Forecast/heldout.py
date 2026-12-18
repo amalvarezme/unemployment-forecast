@@ -66,9 +66,11 @@ FIVE = ("FIN", "COL", "TUR", "PER", "SRB")               # fixed by r25 on devel
 EFFICIENCY_TOL = 1e-6
 #: Readings v05 leaves to the operator (the protocol contradicts itself or does not order its rules); None until
 #: the operator records them, and a verdict that depends on one is reported as owed.
-DECISIONS = {"h12_model": None,           # "through-2022" (v05 hypothesis, r25) or "fold-2022" (v05 protocol paragraph)
-             "e13_combination": None}     # "literal" (a plane under ten economies makes H10 inconclusive) or
-                                          # "per-plane" (that plane counts as not meeting; all four needed to support)
+#: Operator, 2026-12-18, before the held-out run: H12 "Entrenado hasta 2022 (Recommended)"; E13 "Literal: inconclusive
+#: (Recommended)". The other reading of each is still computed and reported beside it.
+DECISIONS = {"h12_model": "through-2022",   # "through-2022" (v05 hypothesis, r25) or "fold-2022" (v05 protocol paragraph)
+             "e13_combination": "literal"}  # "literal" (a plane under ten economies makes H10 inconclusive) or
+                                            # "per-plane" (that plane counts as not meeting; all four needed to support)
 #: Development results the committed code does not reproduce, measured by the fold-2022 replay (2026-12-18).
 KNOWN_REPLAY_DIFFERENCES = {
     "local linear, per country": "Results/rolling was written at 22:07 on 2026-12-17 by an uncommitted mixed.py; the "
@@ -730,6 +732,7 @@ def e12(paired) -> tuple:
         r12.update({f"{label}, seeds {a} and {b}": v for (a, b), v in seed_pair_min(p22, "final")[1].items()})
         readings[reading] = r12
     h12 = readings[DECISIONS["h12_model"]] if DECISIONS["h12_model"] else {k: v for r12 in readings.values() for k, v in r12.items()}
+    beside = {k: v for name, r12 in readings.items() if name != DECISIONS["h12_model"] for k, v in r12.items()}
     h9_corr = all(v[0] >= .9 for v in mins.values())
     both = r["quarter_upper"] < 0 and r["economy_upper"] < 0
     one = r["quarter_upper"] < 0 or r["economy_upper"] < 0
@@ -749,7 +752,9 @@ def e12(paired) -> tuple:
         ["Contrast", "Mean difference h1", "Quarter bootstrap upper bound", "Economy bootstrap upper bound", "n"],
         [["Data start - zero start", fmt(r["mean"]), fmt(r["quarter_upper"]), fmt(r["economy_upper"]), r["n"]]])
     md += "\n### E12. H12 profile agreement (development runs)\n\n" + table(["Profile agreement", "Correlation"],
-                                                                         [[k, f"{v:.3f}"] for k, v in h12.items()])
+                                                                         [[k, f"{v:.3f}"] for k, v in h12.items()] +
+                                                                         [[k + " (other reading, not judged)", f"{v:.3f}"]
+                                                                          for k, v in beside.items()])
     md += f"\nVerdicts: H9 **{v9}**, H12 **{v12}**.\n\n"
     sig = sig_rows("E12-H9-data-minus-zero-start-h1", "H9", "E12", r, correction="none (single contrast)")
     return md, sig, dict(mins=mins, contrast={k: v for k, v in r.items() if k != "cells"}, h12=h12,
@@ -841,11 +846,13 @@ def e13(lens) -> tuple:
                         n=cs, alpha=ALPHA, hypothesis="H10", experiment="E13", psd_share=float(ma[8]),
                         eigenvalues=ma[4], rotation_share=f"{same}/{total}"))
     verdict = e13_verdict(verdicts, DECISIONS["e13_combination"])
+    other = e13_verdict(verdicts, "per-plane" if DECISIONS["e13_combination"] == "literal" else "literal")
     md = "### E13. Phase planes through 2022 on the v05 snapshot (moving average judged; two treatments for robustness)\n\n" + table(
         ["Plane", "Treatment", "Eigenvalues of A", "Rotation share", "Decay interval", "PSD share of R", "Reading"], lines)
     c5 = [l for l in text.split("## C5.")[1].splitlines() if l.startswith("|")] if "## C5." in text else []
     md += "\n### E13. Slutsky-Yule surrogates (500 draws)\n\n" + "\n".join(c5) + "\n"
-    md += f"\nVerdict: **{verdict}** (per plane: " + ", ".join(f"{k.split(' (')[0]} {v}" for k, v in verdicts.items()) + ").\n\n"
+    md += f"\nVerdict ({DECISIONS['e13_combination']} combination, operator 2026-12-18): **{verdict}** (per plane: " + \
+        ", ".join(f"{k.split(' (')[0]} {v}" for k, v in verdicts.items()) + f"; the other combination reads {other}).\n\n"
     return md, sig, verdicts, verdict
 
 

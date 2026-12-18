@@ -204,3 +204,7 @@ def test_no_claim_contrasts_cover_v05():
     assert {("persistence", h) for h in (1, 2, 3, 4)} <= models and ("LSTNet (pooled)", 1) not in models
     assert {(a, h) for a in H.FACTORIAL for h in (1, 2, 3, 4)} <= models
     assert len(H.SECONDARY) == 28
+
+
+def test_operator_readings_are_recorded_before_the_run():
+    assert H.DECISIONS == {"h12_model": "through-2022", "e13_combination": "literal"}
