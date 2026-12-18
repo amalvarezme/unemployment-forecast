@@ -1001,7 +1001,15 @@ def report() -> dict:
     for k, md in (("e10", md10), ("e11", md11), ("e12", md12), ("e13", md13), ("e14", md14), ("e15", md15)):
         (RESULTS / "tables" / f"{k}.md").write_text(md)
     (RESULTS / "tables" / "e13-planes-raw.md").write_text(lens["text"])
-    (RESULTS / "significance.json").write_text(json.dumps(sig10 + sig11 + sig12 + sig13 + sig15, indent=1) + "\n")
+    sig14 = [dict(comparison="E14-efficiency", test="deterministic efficiency check, |sum of group values - (full - empty)| "
+                  "per forecast, seed and horizon (Ec. 7)", statistic=float(eff), p_value=None, p_adjusted=None,
+                  correction="none (deterministic)", effect_size=float(eff), effect_size_name="largest efficiency residual (pp)",
+                  ci_low=None, ci_high=EFFICIENCY_TOL, n=None, alpha=None, hypothesis=None, experiment="E14")]
+    sig12 += [dict(comparison=f"E12-H12-{i + 1}", test="deterministic correlation threshold 0.9", statistic=round(v, 4),
+                   p_value=None, p_adjusted=None, correction="none (deterministic)", effect_size=round(v, 4),
+                   effect_size_name=k, ci_low=0.9, ci_high=None, n=None, alpha=None, hypothesis="H12", experiment="E12")
+              for i, (k, v) in enumerate(res12["h12"].items())]
+    (RESULTS / "significance.json").write_text(json.dumps(sig10 + sig11 + sig12 + sig13 + sig14 + sig15, indent=1) + "\n")
     (RESULTS / "significance_no_claim.json").write_text(json.dumps(second10, indent=1) + "\n")
     summary = dict(stage="full", folds=list(FOLDS), window=["2023Q1", "2025Q4"],
                    verdicts=dict(E10_H8=v10, E11_H13=v11, E12_H9=v12[0], E12_H12=v12[1], E13_H10=v13, **{f'E15_H11_{k}': v for k, v in v15[0].items()},
