@@ -1,0 +1,979 @@
+{
+ "stage": "full",
+ "folds": [
+  2023,
+  2024,
+  2025
+ ],
+ "window": [
+  "2023Q1",
+  "2025Q4"
+ ],
+ "verdicts": {
+  "E10_H8": "inconclusive",
+  "E11_H13": "not_supported",
+  "E12_H9": "supported",
+  "E12_H12": "supported",
+  "E13_H10": "inconclusive",
+  "E15_H11_beveridge": "inconclusive",
+  "E15_H11_goodwin": "inconclusive",
+  "E15_H14": "supported",
+  "E14_efficiency": "holds"
+ },
+ "e10": {
+  "E10-H8-local-linear-h3": {
+   "n": 336,
+   "mean": -0.11975337301587301,
+   "quarter_upper": -0.1001049603174603,
+   "economy_upper": -0.04324216269841281,
+   "quarter_two_sided": [
+    -0.14449374999999995,
+    -0.0947082341269841
+   ],
+   "economy_two_sided": [
+    -0.22959037698412696,
+    -0.031016964285714273
+   ],
+   "quarter_p": 0.0004997501249375312,
+   "economy_p": 0.00399800099950025,
+   "mae_ratio": 0.7984408442176687,
+   "economies": 28,
+   "quarters": 12,
+   "panel_t": -2.27680228478907,
+   "panel_p": 0.015470498542400835,
+   "block_upper": -0.08769543650793649
+  },
+  "E10-H8-local-linear-h4": {
+   "n": 336,
+   "mean": -0.17365714285714287,
+   "quarter_upper": -0.13935446428571424,
+   "economy_upper": -0.0776656746031746,
+   "quarter_two_sided": [
+    -0.21481349206349212,
+    -0.1335588293650793
+   ],
+   "economy_two_sided": [
+    -0.31093472222222224,
+    -0.061266964285714307
+   ],
+   "quarter_p": 0.0004997501249375312,
+   "economy_p": 0.0014992503748125937,
+   "mae_ratio": 0.7377755267404805,
+   "economies": 28,
+   "quarters": 12,
+   "panel_t": -2.722696479835894,
+   "panel_p": 0.0056025851986993246,
+   "block_upper": -0.13635456349206346
+  },
+  "E10-H8-ridge-country-h3": {
+   "n": 336,
+   "mean": -0.029034623015873007,
+   "quarter_upper": 0.014925595238095203,
+   "economy_upper": 0.008683333333333335,
+   "quarter_two_sided": [
+    -0.0805922619047619,
+    0.023787797619047608
+   ],
+   "economy_two_sided": [
+    -0.0794269841269841,
+    0.015219642857142843
+   ],
+   "quarter_p": 0.14042978510744628,
+   "economy_p": 0.10494752623688156,
+   "mae_ratio": 0.9423248332770711,
+   "economies": 28,
+   "quarters": 12,
+   "panel_t": -1.172406626729152,
+   "panel_p": 0.1256373858876093,
+   "block_upper": 0.007366765873015858
+  },
+  "E10-H8-ridge-country-h4": {
+   "n": 336,
+   "mean": -0.04837142857142859,
+   "quarter_upper": -0.01825257936507934,
+   "economy_upper": -0.008873412698412719,
+   "quarter_two_sided": [
+    -0.09004444444444452,
+    -0.013719642857142824
+   ],
+   "economy_two_sided": [
+    -0.09461408730158734,
+    -0.002117857142857161
+   ],
+   "quarter_p": 0.0009995002498750624,
+   "economy_p": 0.020989505247376312,
+   "mae_ratio": 0.9099162115678695,
+   "economies": 28,
+   "quarters": 12,
+   "panel_t": -2.047493457405207,
+   "panel_p": 0.025226358729699454,
+   "block_upper": -0.007149702380952398
+  },
+  "E10-H8-ridge-seasonal-h3": {
+   "n": 336,
+   "mean": -0.028823611111111164,
+   "quarter_upper": 0.015011607142857012,
+   "economy_upper": 0.008888194444444376,
+   "quarter_two_sided": [
+    -0.08022648809523815,
+    0.023855952380952315
+   ],
+   "economy_two_sided": [
+    -0.07908501984126988,
+    0.015378869047618968
+   ],
+   "quarter_p": 0.1424287856071964,
+   "economy_p": 0.10494752623688156,
+   "mae_ratio": 0.942719983597217,
+   "economies": 28,
+   "quarters": 12,
+   "panel_t": -1.165954218942408,
+   "panel_p": 0.12691476710721422,
+   "block_upper": 0.007742658730158672
+  },
+  "E10-H8-ridge-seasonal-h4": {
+   "n": 336,
+   "mean": -0.04850089285714286,
+   "quarter_upper": -0.0184237103174603,
+   "economy_upper": -0.008937400793650832,
+   "quarter_two_sided": [
+    -0.0902152777777778,
+    -0.013865773809523816
+   ],
+   "economy_two_sided": [
+    -0.09457242063492069,
+    -0.002185119047619025
+   ],
+   "quarter_p": 0.0009995002498750624,
+   "economy_p": 0.020989505247376312,
+   "mae_ratio": 0.9096968783490392,
+   "economies": 28,
+   "quarters": 12,
+   "panel_t": -2.054285346797866,
+   "panel_p": 0.02487267656871095,
+   "block_upper": -0.007355654761904768
+  },
+  "E10-H8-lstnet-h1": {
+   "n": 336,
+   "mean": -0.087884126984127,
+   "quarter_upper": -0.05737628968253972,
+   "economy_upper": -0.05373978174603173,
+   "quarter_two_sided": [
+    -0.13106656746031745,
+    -0.05253244047619051
+   ],
+   "economy_two_sided": [
+    -0.13983591269841272,
+    -0.0482515873015873
+   ],
+   "quarter_p": 0.0004997501249375312,
+   "economy_p": 0.0004997501249375312,
+   "mae_ratio": 0.7848002312638618,
+   "economies": 28,
+   "quarters": 12,
+   "panel_t": -3.798453113111936,
+   "panel_p": 0.00037623128435890804,
+   "block_upper": -0.05737628968253972
+  },
+  "E10-persistence-h1": {
+   "n": 336,
+   "mean": -0.128134126984127,
+   "quarter_upper": -0.07930228174603185,
+   "economy_upper": -0.07360198412698417,
+   "quarter_two_sided": [
+    -0.18564494047619048,
+    -0.0699100198412699
+   ],
+   "economy_two_sided": [
+    -0.20554156746031757,
+    -0.0656013888888889
+   ],
+   "quarter_p": 0.0004997501249375312,
+   "economy_p": 0.0004997501249375312,
+   "mae_ratio": 0.7143904666503031,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-persistence-h2": {
+   "n": 336,
+   "mean": -0.1456463293650794,
+   "quarter_upper": -0.09216230158730157,
+   "economy_upper": -0.06801746031746024,
+   "quarter_two_sided": [
+    -0.20580446428571433,
+    -0.08225863095238103
+   ],
+   "economy_two_sided": [
+    -0.2507573412698414,
+    -0.0540995039682539
+   ],
+   "quarter_p": 0.0004997501249375312,
+   "economy_p": 0.0024987506246876563,
+   "mae_ratio": 0.7416254848542445,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-persistence-h3": {
+   "n": 336,
+   "mean": -0.09468075396825396,
+   "quarter_upper": -0.05692807539682534,
+   "economy_upper": -0.035674007936507914,
+   "quarter_two_sided": [
+    -0.1389204365079365,
+    -0.049628968253968175
+   ],
+   "economy_two_sided": [
+    -0.17578144841269835,
+    -0.02623740079365076
+   ],
+   "quarter_p": 0.0004997501249375312,
+   "economy_p": 0.0029985007496251873,
+   "mae_ratio": 0.8336197623841777,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-persistence-h4": {
+   "n": 336,
+   "mean": -0.05396458333333335,
+   "quarter_upper": -0.023327380952380967,
+   "economy_upper": 0.01917013888888887,
+   "quarter_two_sided": [
+    -0.09286250000000004,
+    -0.016832837301587227
+   ],
+   "economy_two_sided": [
+    -0.15791934523809525,
+    0.031697718253968186
+   ],
+   "quarter_p": 0.0029985007496251873,
+   "economy_p": 0.127936031984008,
+   "mae_ratio": 0.900535935665778,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-seasonal-naive-h1": {
+   "n": 336,
+   "mean": -0.22205376984126984,
+   "quarter_upper": -0.17979543650793653,
+   "economy_upper": -0.14784394841269838,
+   "quarter_two_sided": [
+    -0.27285902777777776,
+    -0.1732250992063492
+   ],
+   "economy_two_sided": [
+    -0.32308779761904755,
+    -0.13417837301587301
+   ],
+   "quarter_p": 0.0004997501249375312,
+   "economy_p": 0.0004997501249375312,
+   "mae_ratio": 0.5907247108214756,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-seasonal-naive-h2": {
+   "n": 336,
+   "mean": -0.12449751984126989,
+   "quarter_upper": -0.08177658730158736,
+   "economy_upper": -0.05054146825396832,
+   "quarter_two_sided": [
+    -0.1724628968253969,
+    -0.07235634920634922
+   ],
+   "economy_two_sided": [
+    -0.2278174603174603,
+    -0.04170476190476197
+   ],
+   "quarter_p": 0.0004997501249375312,
+   "economy_p": 0.0004997501249375312,
+   "mae_ratio": 0.770534143728035,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-seasonal-naive-h3": {
+   "n": 336,
+   "mean": -0.0681718253968254,
+   "quarter_upper": -0.029328571428571443,
+   "economy_upper": 0.0026612103174602436,
+   "quarter_two_sided": [
+    -0.11218958333333331,
+    -0.02129027777777781
+   ],
+   "economy_two_sided": [
+    -0.16606299603174596,
+    0.01430545634920633
+   ],
+   "quarter_p": 0.0029985007496251873,
+   "economy_p": 0.0559720139930035,
+   "mae_ratio": 0.8743500568665957,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-seasonal-naive-h4": {
+   "n": 336,
+   "mean": -0.05396458333333335,
+   "quarter_upper": -0.023327380952380967,
+   "economy_upper": 0.01917013888888887,
+   "quarter_two_sided": [
+    -0.09286250000000004,
+    -0.016832837301587227
+   ],
+   "economy_two_sided": [
+    -0.15791934523809525,
+    0.031697718253968186
+   ],
+   "quarter_p": 0.0029985007496251873,
+   "economy_p": 0.127936031984008,
+   "mae_ratio": 0.900535935665778,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-sarima-h1": {
+   "n": 324,
+   "mean": -0.009018106995884735,
+   "quarter_upper": 0.017861635220125793,
+   "economy_upper": 0.028338554216867477,
+   "quarter_two_sided": [
+    -0.043208108108108066,
+    0.023135881753313
+   ],
+   "economy_two_sided": [
+    -0.05503292682926818,
+    0.03345072916666669
+   ],
+   "quarter_p": 0.3053473263368316,
+   "economy_p": 0.3708145927036482,
+   "mae_ratio": 0.9725242054114677,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-lstnet-h2": {
+   "n": 336,
+   "mean": -0.07696349206349208,
+   "quarter_upper": -0.04439017857142863,
+   "economy_upper": -0.028900793650793614,
+   "quarter_two_sided": [
+    -0.12101468253968252,
+    -0.03949632936507943
+   ],
+   "economy_two_sided": [
+    -0.14425882936507944,
+    -0.02197390873015869
+   ],
+   "quarter_p": 0.0004997501249375312,
+   "economy_p": 0.0029985007496251873,
+   "mae_ratio": 0.8445243363607777,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-lstnet-h3": {
+   "n": 336,
+   "mean": -0.038854166666666724,
+   "quarter_upper": -0.007630654761904772,
+   "economy_upper": 0.007388492063492109,
+   "quarter_two_sided": [
+    -0.07765634920634927,
+    -0.0008289682539683028
+   ],
+   "economy_two_sided": [
+    -0.09744166666666677,
+    0.014039781746031668
+   ],
+   "quarter_p": 0.02348825587206397,
+   "economy_p": 0.0814592703648176,
+   "mae_ratio": 0.9242956977379365,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-lstnet-h4": {
+   "n": 336,
+   "mean": 0.0020637896825396176,
+   "quarter_upper": 0.026410416666666586,
+   "economy_upper": 0.03793412698412686,
+   "quarter_two_sided": [
+    -0.02636894841269844,
+    0.03097638888888878
+   ],
+   "economy_two_sided": [
+    -0.03874136904761911,
+    0.04355843253968249
+   ],
+   "quarter_p": 0.551224387806097,
+   "economy_p": 0.5237381309345327,
+   "mae_ratio": 1.0042418968005622,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-factorial-attention-ridge-h1": {
+   "n": 336,
+   "mean": -0.019773710317460277,
+   "quarter_upper": 0.004121527777777771,
+   "economy_upper": -0.0038766865079364436,
+   "quarter_two_sided": [
+    -0.05961071428571417,
+    0.007857043650793686
+   ],
+   "economy_two_sided": [
+    -0.03956755952380952,
+    -0.0011643849206348208
+   ],
+   "quarter_p": 0.09845077461269365,
+   "economy_p": 0.01899050474762619,
+   "mae_ratio": 0.9418887758651204,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-factorial-attention-ridge-h2": {
+   "n": 336,
+   "mean": -0.03842757936507944,
+   "quarter_upper": -0.013257936507936571,
+   "economy_upper": -0.014576884920635096,
+   "quarter_two_sided": [
+    -0.07569166666666668,
+    -0.009657440476190599
+   ],
+   "economy_two_sided": [
+    -0.07005515873015873,
+    -0.010232638888889003
+   ],
+   "quarter_p": 0.004997501249375313,
+   "economy_p": 0.0074962518740629685,
+   "mae_ratio": 0.9158182752689151,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-factorial-attention-ridge-h3": {
+   "n": 336,
+   "mean": -0.04340833333333327,
+   "quarter_upper": -0.004578373015872962,
+   "economy_upper": -0.014150198412698272,
+   "quarter_two_sided": [
+    -0.09305882936507924,
+    0.0019351190476190718
+   ],
+   "economy_two_sided": [
+    -0.08195605158730154,
+    -0.008428968253968263
+   ],
+   "quarter_p": 0.029985007496251874,
+   "economy_p": 0.008995502248875561,
+   "mae_ratio": 0.916166154850705,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-factorial-attention-ridge-h4": {
+   "n": 336,
+   "mean": -0.08687331349206347,
+   "quarter_upper": -0.05817599206349195,
+   "economy_upper": -0.04849880952380946,
+   "quarter_two_sided": [
+    -0.12173511904761906,
+    -0.0532863095238094
+   ],
+   "economy_two_sided": [
+    -0.13344255952380962,
+    -0.041258829365079415
+   ],
+   "quarter_p": 0.0004997501249375312,
+   "economy_p": 0.0009995002498750624,
+   "mae_ratio": 0.8490373509221366,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-factorial-lstnet-core-ridge-h1": {
+   "n": 336,
+   "mean": -0.02166220238095237,
+   "quarter_upper": 0.005423313492063526,
+   "economy_upper": -0.004049603174603121,
+   "quarter_two_sided": [
+    -0.06390337301587301,
+    0.009157837301587205
+   ],
+   "economy_two_sided": [
+    -0.04273898809523814,
+    -0.0012693452380952495
+   ],
+   "quarter_p": 0.11144427786106946,
+   "economy_p": 0.020989505247376312,
+   "mae_ratio": 0.9366902165356672,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-factorial-lstnet-core-ridge-h2": {
+   "n": 336,
+   "mean": -0.016575297619047653,
+   "quarter_upper": 0.004726785714285663,
+   "economy_upper": 0.006109821428571353,
+   "quarter_two_sided": [
+    -0.04755922619047619,
+    0.008155158730158655
+   ],
+   "economy_two_sided": [
+    -0.04433561507936512,
+    0.010726289682539678
+   ],
+   "quarter_p": 0.10944527736131934,
+   "economy_p": 0.11244377811094453,
+   "mae_ratio": 0.9618635479255817,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-factorial-lstnet-core-ridge-h3": {
+   "n": 336,
+   "mean": -0.022746230158730184,
+   "quarter_upper": 0.013670436507936494,
+   "economy_upper": 0.0008423611111111208,
+   "quarter_two_sided": [
+    -0.06831299603174608,
+    0.020198412698412698
+   ],
+   "economy_two_sided": [
+    -0.052879365079365095,
+    0.005419940476190463
+   ],
+   "quarter_p": 0.16241879060469766,
+   "economy_p": 0.05747126436781609,
+   "mae_ratio": 0.9542447191706328,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-factorial-lstnet-core-ridge-h4": {
+   "n": 336,
+   "mean": -0.06452797619047615,
+   "quarter_upper": -0.03781428571428562,
+   "economy_upper": -0.03358948412698414,
+   "quarter_two_sided": [
+    -0.09911051587301585,
+    -0.03392996031746018
+   ],
+   "economy_two_sided": [
+    -0.10381359126984124,
+    -0.027875198412698428
+   ],
+   "quarter_p": 0.0004997501249375312,
+   "economy_p": 0.0014992503748125937,
+   "mae_ratio": 0.8833375572311248,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-factorial-attention-highway-h1": {
+   "n": 336,
+   "mean": -0.004843452380952325,
+   "quarter_upper": 0.0034221230158730928,
+   "economy_upper": 0.003592559523809561,
+   "quarter_two_sided": [
+    -0.014754563492063473,
+    0.004669444444444511
+   ],
+   "economy_two_sided": [
+    -0.014394146825396853,
+    0.004938293650793662
+   ],
+   "quarter_p": 0.1679160419790105,
+   "economy_p": 0.17041479260369816,
+   "mae_ratio": 0.9851127929598167,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-factorial-attention-highway-h2": {
+   "n": 336,
+   "mean": -0.0011662698412698682,
+   "quarter_upper": 0.009186309523809468,
+   "economy_upper": 0.014548214285714319,
+   "quarter_two_sided": [
+    -0.013243353174603187,
+    0.01092876984126975
+   ],
+   "economy_two_sided": [
+    -0.01976319444444451,
+    0.017412202380952407
+   ],
+   "quarter_p": 0.4357821089455272,
+   "economy_p": 0.43928035982008995,
+   "mae_ratio": 0.9972180158792701,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-factorial-attention-highway-h3": {
+   "n": 336,
+   "mean": -0.023193650793650832,
+   "quarter_upper": -0.0023820436507936706,
+   "economy_upper": 0.008145238095238073,
+   "quarter_two_sided": [
+    -0.054592857142857235,
+    0.0012097222222221921
+   ],
+   "economy_two_sided": [
+    -0.062108531746031724,
+    0.013881448412698344
+   ],
+   "quarter_p": 0.030484757621189407,
+   "economy_p": 0.11294352823588207,
+   "mae_ratio": 0.9533866607118646,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-factorial-attention-highway-h4": {
+   "n": 336,
+   "mean": -0.031428571428571486,
+   "quarter_upper": 0.00845009920634918,
+   "economy_upper": 0.011660912698412655,
+   "quarter_two_sided": [
+    -0.08583670634920641,
+    0.014298313492063458
+   ],
+   "economy_two_sided": [
+    -0.0878306547619048,
+    0.018480357142857153
+   ],
+   "quarter_p": 0.12243878060969515,
+   "economy_p": 0.10744627686156921,
+   "mae_ratio": 0.9395624804336391,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-factorial-lstnet-core-highway-h1": {
+   "n": 336,
+   "mean": -0.008364980158730093,
+   "quarter_upper": -9.444444444436795e-05,
+   "economy_upper": -0.001830853174603119,
+   "quarter_two_sided": [
+    -0.018761408730158663,
+    0.001213591269841343
+   ],
+   "economy_two_sided": [
+    -0.015559920634920557,
+    -0.0002091269841269611
+   ],
+   "quarter_p": 0.047476261869065464,
+   "economy_p": 0.021989005497251374,
+   "mae_ratio": 0.9745640742851266,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-factorial-lstnet-core-highway-h2": {
+   "n": 336,
+   "mean": -0.002762202380952413,
+   "quarter_upper": 0.011058928571428508,
+   "economy_upper": 0.010360615079365075,
+   "quarter_two_sided": [
+    -0.02067410714285709,
+    0.01385763888888887
+   ],
+   "economy_two_sided": [
+    -0.018880853174603224,
+    0.012213293650793674
+   ],
+   "quarter_p": 0.3698150924537731,
+   "economy_p": 0.3548225887056472,
+   "mae_ratio": 0.993436115579813,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-factorial-lstnet-core-highway-h3": {
+   "n": 336,
+   "mean": -0.015699503968254,
+   "quarter_upper": 0.0032733134920634416,
+   "economy_upper": 0.0025092261904761776,
+   "quarter_two_sided": [
+    -0.043228373015873095,
+    0.006722123015873029
+   ],
+   "economy_two_sided": [
+    -0.03896309523809528,
+    0.005811309523809522
+   ],
+   "quarter_p": 0.08545727136431784,
+   "economy_p": 0.07646176911544228,
+   "mae_ratio": 0.9679655078249699,
+   "economies": 28,
+   "quarters": 12
+  },
+  "E10-factorial-lstnet-core-highway-h4": {
+   "n": 336,
+   "mean": -0.021590575396825427,
+   "quarter_upper": 0.0016519841269841064,
+   "economy_upper": 0.009419444444444357,
+   "quarter_two_sided": [
+    -0.052794146825396876,
+    0.00533224206349202
+   ],
+   "economy_two_sided": [
+    -0.061995337301587364,
+    0.015342261904761876
+   ],
+   "quarter_p": 0.07196401799100449,
+   "economy_p": 0.13693153423288357,
+   "mae_ratio": 0.957680438532185,
+   "economies": 28,
+   "quarters": 12
+  }
+ },
+ "e11": {
+  "Europe": {
+   "n": 912,
+   "coverage": 0.9550438596491229,
+   "width": 2.4154333333333327,
+   "by_h": [
+    0.9166666666666666,
+    0.9605263157894737,
+    0.9824561403508771,
+    0.9605263157894737
+   ],
+   "inside": false
+  },
+  "Balkans": {
+   "n": 144,
+   "coverage": 0.9930555555555556,
+   "width": 5.309466666666667,
+   "by_h": [
+    1.0,
+    1.0,
+    1.0,
+    0.9722222222222222
+   ],
+   "inside": false
+  },
+  "Pacific Alliance": {
+   "n": 192,
+   "coverage": 0.9635416666666666,
+   "width": 2.60825,
+   "by_h": [
+    0.8958333333333334,
+    0.9583333333333334,
+    1.0,
+    1.0
+   ],
+   "inside": false
+  },
+  "Other Latin America": {
+   "n": 96,
+   "coverage": 0.9895833333333334,
+   "width": 2.5453500000000004,
+   "by_h": [
+    1.0,
+    1.0,
+    1.0,
+    0.9583333333333334
+   ],
+   "inside": false
+  }
+ },
+ "e12": {
+  "mins": {
+   "2023": [
+    0.9629634664779102,
+    0.9919363783502438
+   ],
+   "2024": [
+    0.996096137628584,
+    0.9876356587311022
+   ],
+   "2025": [
+    0.992729191987949,
+    0.9304898099535421
+   ]
+  },
+  "contrast": {
+   "n": 60,
+   "mean": -0.1594022222222222,
+   "quarter_upper": -0.06905611111111094,
+   "economy_upper": -0.09894722222222231,
+   "quarter_two_sided": [
+    -0.2744827777777778,
+    -0.05964944444444431
+   ],
+   "economy_two_sided": [
+    -0.25823222222222214,
+    -0.097445
+   ],
+   "quarter_p": 0.0004997501249375312,
+   "economy_p": 0.0004997501249375312,
+   "mae_ratio": 0.7122640090334926,
+   "economies": 5,
+   "quarters": 12
+  },
+  "h12": {
+   "fold 2020 (through 2019) against trained through 2022 (seed means)": 0.9945135840740118,
+   "trained through 2022, seeds 801 and 802": 0.9989917802431973,
+   "trained through 2022, seeds 801 and 803": 0.9650453493152609,
+   "trained through 2022, seeds 802 and 803": 0.9629634664779102
+  },
+  "h12_readings": {
+   "through-2022": {
+    "fold 2020 (through 2019) against trained through 2022 (seed means)": 0.9945135840740118,
+    "trained through 2022, seeds 801 and 802": 0.9989917802431973,
+    "trained through 2022, seeds 801 and 803": 0.9650453493152609,
+    "trained through 2022, seeds 802 and 803": 0.9629634664779102
+   },
+   "fold-2022": {
+    "fold 2020 (through 2019) against fold 2022, trained through 2021 (seed means)": 0.9928615757074676,
+    "fold 2022, trained through 2021, seeds 801 and 802": 0.9981514382126507,
+    "fold 2022, trained through 2021, seeds 801 and 803": 0.9978764052944213,
+    "fold 2022, trained through 2021, seeds 802 and 803": 0.9973090521744512
+   }
+  },
+  "h12_model": "through-2022"
+ },
+ "e13": {
+  "LTU plane (u, long-term share)": "meets",
+  "Beveridge (u, vacancies)": "meets",
+  "Goodwin (employment rate, wage share)": "meets",
+  "Informality (u, informal employment share)": "inconclusive"
+ },
+ "e14": {
+  "efficiency_max_residual": 1.1445136038901182e-07,
+  "development_shares_all": {
+   "own unemployment history": [
+    0.0568,
+    0.094,
+    0.125,
+    0.1057
+   ],
+   "youth and prime-age unemployment": [
+    0.0695,
+    0.0526,
+    0.0475,
+    0.0599
+   ],
+   "participation and employment": [
+    0.0783,
+    0.0848,
+    0.0912,
+    0.1
+   ],
+   "long-term unemployment share": [
+    0.0536,
+    0.0585,
+    0.0608,
+    0.0663
+   ],
+   "education composition": [
+    0.1264,
+    0.1402,
+    0.147,
+    0.1746
+   ],
+   "unemployment by education": [
+    0.1826,
+    0.1828,
+    0.1843,
+    0.2204
+   ],
+   "labour-market flows": [
+    0.1669,
+    0.1855,
+    0.1979,
+    0.2174
+   ],
+   "regime flags (break, COVID)": [
+    0.0321,
+    0.0381,
+    0.0442,
+    0.0557
+   ],
+   "country identity": [
+    0.2339,
+    0.1635,
+    0.1021,
+    0.0
+   ]
+  },
+  "shares_all": {
+   "own unemployment history": [
+    0.0925,
+    0.092,
+    0.2451,
+    0.1223
+   ],
+   "youth and prime-age unemployment": [
+    0.0754,
+    0.0518,
+    0.0344,
+    0.0908
+   ],
+   "participation and employment": [
+    0.0693,
+    0.0702,
+    0.0707,
+    0.1084
+   ],
+   "long-term unemployment share": [
+    0.0435,
+    0.0503,
+    0.0523,
+    0.0651
+   ],
+   "education composition": [
+    0.1023,
+    0.135,
+    0.1201,
+    0.2249
+   ],
+   "unemployment by education": [
+    0.0972,
+    0.1293,
+    0.1098,
+    0.2127
+   ],
+   "labour-market flows": [
+    0.0819,
+    0.0797,
+    0.082,
+    0.114
+   ],
+   "regime flags (break, COVID)": [
+    0.0058,
+    0.0186,
+    0.033,
+    0.0618
+   ],
+   "country identity": [
+    0.432,
+    0.3732,
+    0.2526,
+    0.0
+   ]
+  }
+ },
+ "e15": {
+  "E15-H11-beveridge-h4": [
+   0.05601269369385582,
+   -0.1752961276674658,
+   0.34150531337332873,
+   18,
+   "H11"
+  ],
+  "E15-H11-goodwin-h4": [
+   0.07477983427619156,
+   -0.20870157898375583,
+   0.3997919574360813,
+   19,
+   "H11"
+  ],
+  "E15-H14-relaxation-between-h1": [
+   -0.4180796578986624,
+   -0.5807189781956852,
+   -0.1790757534653383,
+   22,
+   "H14"
+  ],
+  "E15-H14-circulation-within-h1": [
+   -0.20668826765505643,
+   -0.37007554477538984,
+   -0.03999392464309192,
+   22,
+   "H14"
+  ]
+ },
+ "examples": {
+  "Europe": "SVN",
+  "Balkans": "MNE",
+  "Pacific Alliance": "CHL",
+  "Other Latin America": "DOM"
+ },
+ "examples_recomputed_equal": true,
+ "decisions": {
+  "h12_model": "through-2022",
+  "e13_combination": "literal"
+ }
+}
