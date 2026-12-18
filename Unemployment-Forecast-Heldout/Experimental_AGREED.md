@@ -20,4 +20,4 @@ el mapa, implementa"; G-EXP-POC approved on Unemployment-Forecast-R25-Dev the sa
 - [x] 2. Write the held-out module, its invariant tests and the fold-2022 replay.
 - [x] 3. Timing probe (`Results/timing.json`): 4.9-7.4 min on the local CPU with one process per fold, placed locally.
 - [x] 4. Code review (experiments-reviewer), operator launch authorization ("si, autorizo el lanzamiento de la corrida retenida"), the single held-out run (2026-12-18, 22:27-22:37 UTC, no fault) and its report.
-- [ ] 5. Results discussion, contribution type and experiments diagram.
+- [x] 5. Results discussion, contribution type and experiments diagram.
