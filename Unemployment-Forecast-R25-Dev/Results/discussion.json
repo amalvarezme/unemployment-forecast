@@ -233,5 +233,32 @@
    "E15-H14-relaxation-between-h1",
    "E15-H14-circulation-within-h1"
   ]
- }
+ },
+ "contribution_type": {
+  "type": "Use-Inspired",
+  "why": "The findings support a forecasting system for a real policy task, not a new general method: H1 (H8) is supported with all fourteen intervals below zero against local linear and ridge comparators and H2 (H13) covers 0.88 to 0.94 per group, but the novelty verdict is partially_justified (gain over the pooled LSTNet only at h1, -0.025; at h4 the gain belongs to LSTNet's highway, checks.md C2 -0.108). H4 and H6 are partially_supported, H5 inconclusive. Its value rests on the use case, classical baselines and economic readings, on development folds only.",
+  "affinity": {
+   "Use-Inspired": {
+    "score": 72,
+    "why": "Real unemployment forecasting over 28 economies, compared with per-country local linear and pooled ridge models as well as LSTNet, with Beveridge, Goodwin and long-term-share planes read for economists (H4); the held-out test is still owed."
+   },
+   "Concept & Feasibility": {
+    "score": 55,
+    "why": "Development-only readings on data that shaped the model, and H3 support is fragile (quarter upper bound -0.0004, sign moves across bootstrap seeds); the partially_justified novelty is too weak for this type's high significance bar."
+   },
+   "General": {
+    "score": 45,
+    "why": "H1 is a clean supported comparative claim, but the method combines known parts and beats the pooled LSTNet only at h1 (-0.025), which falls short of a general methodological advance."
+   },
+   "Negative Results": {
+    "score": 18,
+    "why": "No central hypothesis is not_supported; H11 is inconclusive and the novelty partial, but no deeper analysis overturns a belief the community holds."
+   },
+   "Theory": {
+    "score": 8,
+    "why": "No theorem or proof; the port-Hamiltonian reading is an empirical eigenvalue check that holds outright only for the wage-share plane (R positive semidefinite in 1% and 2% of draws for the other two)."
+   }
+  }
+ },
+ "contribution_type_protocol": "experiments/experiments-retrospective-unemployment-forecasting-and-selective-shapley-v05.md"
 }
