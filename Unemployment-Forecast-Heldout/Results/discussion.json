@@ -350,5 +350,32 @@
    "E10-factorial-lstnet-core-highway-h4-quarter",
    "E10-factorial-lstnet-core-highway-h4-economy"
   ]
- }
+ },
+ "contribution_type": {
+  "type": "Use-Inspired",
+  "why": "The held-out 2023-2025 findings support a forecaster built for multi-economy unemployment, not a general method. H1 (H8) is inconclusive: five of seven contrasts fall below zero, but at h3 both ridge contrasts have upper bounds of +0.015/+0.009. H2 (H13) is not_supported because intervals over-cover (0.955 to 0.993). H3 (H9, H12) is supported. The novelty is partially_justified at h1 only (LSTNet -0.088; h4 +0.002). The worth rests on econometric comparators, a data-driven seasonal start and economic readings (H4 inconclusive, H6 partially_supported).",
+  "affinity": {
+   "Use-Inspired": {
+    "score": 74,
+    "why": "28 economies are judged against SARIMA, local linear and pooled ridge. The Goodwin, Beveridge and long-term-share planes are read for economists (H4), and per-country seasonal profiles hold (H3 supported). Missing: a named decision user. H13's over-coverage limits the use of the intervals."
+   },
+   "General": {
+    "score": 30,
+    "why": "Lowest MAE at h1-h3 (h1 0.320). But it ties SARIMA at h1 (-0.009 [-0.043, +0.023]), pooled LSTNet is level at h4 (+0.002), H8 is inconclusive, and LSTNet core + highway sits within -0.008 at h1. One panel in one domain cannot support a claim for a general method."
+   },
+   "Concept & Feasibility": {
+    "score": 28,
+    "why": "This is not pilot scale: it is a single held-out run over 28 economies and 12 quarters. The ideas work (the data-start seasonal term; exact group Shapley holds efficiency at 1.1e-7), but a novelty that holds at h1 only falls short of this type's high bar for significance."
+   },
+   "Negative Results": {
+    "score": 24,
+    "why": "H13 is not_supported and H8, H10 and H11 are inconclusive. But the files trace the over-coverage to pandemic residuals in the calibration set, not to an analysis that overturns a community belief. The supported H9/H12 and the h1 gains lead the findings."
+   },
+   "Theory": {
+    "score": 5,
+    "why": "There is no theorem or proof. Ec. 7 is the standard Shapley formula with an efficiency check, and the planes (Ec. 8) are fitted eigenvalues and bootstrap readings, not derivations."
+   }
+  }
+ },
+ "contribution_type_protocol": "experiments/experiments-retrospective-unemployment-forecasting-and-selective-shapley-v05.md"
 }
