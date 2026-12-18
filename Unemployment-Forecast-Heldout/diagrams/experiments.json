@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "kind": "experiments",
+  "claim": "The frozen r25 hybrid is scored once on 2023-2025 targets it never saw, against its comparators under quarter and economy bootstraps",
+  "focal": "hybrid",
+  "nodes": [
+    {
+      "id": "data",
+      "label": "Frozen ILOSTAT and Eurostat snapshot",
+      "role": "state",
+      "row": "spine"
+    },
+    {
+      "id": "folds",
+      "label": "Refit each annual fold 2023-2025",
+      "role": "operator",
+      "row": "spine"
+    },
+    {
+      "id": "hybrid",
+      "label": "Frozen r25 hybrid, three seeds",
+      "role": "focal",
+      "row": "spine"
+    },
+    {
+      "id": "test",
+      "label": "Score seed-mean forecasts once",
+      "role": "operator",
+      "row": "spine"
+    },
+    {
+      "id": "report",
+      "label": "Verdicts by the v05 rules",
+      "role": "evidence",
+      "row": "spine"
+    },
+    {
+      "id": "frozen",
+      "label": "r25 code frozen; comparators refit on the same folds",
+      "role": "context",
+      "row": "context",
+      "near": "data"
+    },
+    {
+      "id": "e10",
+      "label": "E10 paired error contrasts",
+      "role": "evidence",
+      "row": "evidence",
+      "under": "folds"
+    },
+    {
+      "id": "e11",
+      "label": "E11 conformal coverage",
+      "role": "evidence",
+      "row": "evidence",
+      "under": "hybrid"
+    },
+    {
+      "id": "e12",
+      "label": "E12 seasonal start and profiles",
+      "role": "evidence",
+      "row": "evidence",
+      "under": "test"
+    },
+    {
+      "id": "e13",
+      "label": "E13-E15 planes, Shapley, lenses",
+      "role": "evidence",
+      "row": "evidence",
+      "under": "report"
+    }
+  ],
+  "edges": [
+    {
+      "from": "data",
+      "to": "folds",
+      "semantics": "data",
+      "prominence": "primary"
+    },
+    {
+      "from": "folds",
+      "to": "hybrid",
+      "semantics": "data",
+      "prominence": "primary"
+    },
+    {
+      "from": "hybrid",
+      "to": "test",
+      "semantics": "data",
+      "prominence": "primary"
+    },
+    {
+      "from": "test",
+      "to": "report",
+      "semantics": "data",
+      "prominence": "primary"
+    },
+    {
+      "from": "folds",
+      "to": "e10",
+      "semantics": "data",
+      "prominence": "secondary"
+    },
+    {
+      "from": "hybrid",
+      "to": "e11",
+      "semantics": "data",
+      "prominence": "secondary"
+    },
+    {
+      "from": "test",
+      "to": "e12",
+      "semantics": "data",
+      "prominence": "secondary"
+    },
+    {
+      "from": "report",
+      "to": "e13",
+      "semantics": "data",
+      "prominence": "secondary"
+    }
+  ],
+  "sources": [
+    "Experimental_AGREED.md",
+    "experiments/experiments-retrospective-unemployment-forecasting-and-selective-shapley-v05.md"
+  ]
+}
