@@ -1,4 +1,39 @@
-# Hamiltonian-informed unemployment forecasting — r13 proof of concept
+# Pooled seasonal hybrid forecasting of unemployment in 28 economies
+
+## Final evaluation: proposal r25, protocol v05
+
+The current product is `Unemployment-Forecast-Heldout/`: the single held-out
+evaluation of the frozen r25 hybrid (highway skip, LSTNet-style core,
+country and group embeddings, in-model seasonal term with a data-driven
+start) on ILOSTAT unemployment targets from 2023 Q1 to 2025 Q4 for 28
+economies, annual folds 2023-2025, seeds 801-803.
+
+- `src/Unemployment_Forecast/heldout.py` runs the evaluation (`replay`,
+  `probe`, `run`, `report`, `check`); `tests/test_heldout.py` pins its
+  invariants.
+- `Unemployment-Forecast-Heldout/Results/` holds every fold's predictions
+  (rounded and unrounded), per-epoch losses, per-seed checkpoints, the
+  significance tables (`significance.json`, `significance_no_claim.json`),
+  the E10-E15 tables and figures, `manifest.json` (download hashes, code
+  commits, authorization) and `discussion.json`.
+- The model, the panel builder and the comparators live in the companion
+  workspace repository, folder `datasets/mixed-panel`
+  (https://github.com/amalvarezme/hamiltonianEconomia, branch
+  `feat/ia-hln-v5`), which also holds the frozen data download
+  (`raw-v05/`, ILOSTAT and Eurostat, with its manifest of hashes). Clone it
+  and place this repository at `implementations/unemployment-forecast`.
+
+```sh
+export PYTHONPATH=src
+.venv/bin/python -m Unemployment_Forecast.heldout check    # code and inputs frozen
+.venv/bin/python -m Unemployment_Forecast.heldout replay <out>   # fold 2022 reproduces development
+.venv/bin/python -m Unemployment_Forecast.heldout report   # tables and figures from the stored run
+```
+
+Data sources: ILOSTAT (CC BY 4.0) and Eurostat (reuse authorised under the
+Eurostat copyright notice).
+
+## Earlier stage: r13 proof of concept
 
 Local CPU implementation of proposal r13 and protocol v04 (experiments E5 to E9).
 It does **not** authorize a campaign, a remote job or a claim: every record is
