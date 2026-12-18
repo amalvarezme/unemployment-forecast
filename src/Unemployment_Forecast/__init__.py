@@ -6,7 +6,7 @@ test under tests/.
 """
 
 __all__ = ["releases", "bottleneck", "oracle", "cayley", "encoders", "joint", "refinement",
-           "retraction", "evaluation", "accounting", "monthly", "baselines"]
+           "retraction", "evaluation", "accounting", "monthly", "baselines", "heldout"]
 __backend__ = "torch"
 
 __implementation__ = {
