@@ -1,0 +1,100 @@
+{
+ "stage": "e16-refits",
+ "device": "cpu",
+ "device_name": "x86_64",
+ "threads": 1,
+ "cpu_count": 24,
+ "processes": 14,
+ "probe": {
+  "dev_fold": 2016,
+  "dev_seconds": 37.5,
+  "heldout_fold": 2023,
+  "heldout_seconds": 48.9
+ },
+ "reproduction": {
+  "dev": {
+   "fold": 2016,
+   "models": {
+    "hybrid (data start)": {
+     "shared_cells": 1344,
+     "missing_cells": 0,
+     "largest_deviation": 4.997711181609077e-05,
+     "admitted": true
+    }
+   },
+   "admitted": true
+  },
+  "heldout": {
+   "fold": 2023,
+   "models": {
+    "LSTNet (pooled)": {
+     "shared_cells": 1344,
+     "missing_cells": 0,
+     "largest_deviation": 0.0,
+     "admitted": true
+    },
+    "local linear, per country": {
+     "shared_cells": 448,
+     "missing_cells": 0,
+     "largest_deviation": 0.0,
+     "admitted": true
+    },
+    "pooled ridge": {
+     "shared_cells": 448,
+     "missing_cells": 0,
+     "largest_deviation": 0.0,
+     "admitted": true
+    },
+    "pooled ridge + country seasonal effects": {
+     "shared_cells": 448,
+     "missing_cells": 0,
+     "largest_deviation": 0.0,
+     "admitted": true
+    },
+    "seasonal naive": {
+     "shared_cells": 448,
+     "missing_cells": 0,
+     "largest_deviation": 0.0,
+     "admitted": true
+    },
+    "persistence": {
+     "shared_cells": 448,
+     "missing_cells": 0,
+     "largest_deviation": 0.0,
+     "admitted": true
+    }
+   },
+   "admitted": true
+  }
+ },
+ "scales": {
+  "dev_folds": 11,
+  "heldout_folds": 3,
+  "seeds": 3,
+  "hybrid_starts": 1
+ },
+ "per_fold_seconds": {
+  "dev-2012": 26.6,
+  "dev-2013": 29.3,
+  "dev-2014": 32.0,
+  "dev-2015": 34.7,
+  "dev-2016": 37.5,
+  "dev-2017": 40.4,
+  "dev-2018": 43.2,
+  "dev-2019": 46.0,
+  "dev-2020": 48.8,
+  "dev-2021": 51.5,
+  "dev-2022": 54.2,
+  "heldout-2023": 48.9,
+  "heldout-2024": 51.4,
+  "heldout-2025": 53.8
+ },
+ "estimate_minutes": {
+  "low": 0.7,
+  "high": 1.1,
+  "sequential_high": 12.0,
+  "method": "probe seconds x training-size ratio per fold; one process per fold, longest first on min(cpu_count, folds) processes; +-20%"
+ },
+ "finished_utc": "2026-12-20T01:56:10.407597+00:00",
+ "placement": "local"
+}

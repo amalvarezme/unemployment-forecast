@@ -1,0 +1,107 @@
+{
+ "reviewer": "experiments-reviewer",
+ "date": "2026-12-19",
+ "commit": "98710ea",
+ "protocol": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v10.md",
+ "experiment": "E16",
+ "blockers": 0,
+ "ran": [
+  "pytest -q tests/test_trajectory.py: 12 passed",
+  "verify --revision v10: fidelity ok, undeclaredPlacement empty",
+  "read-only probe: h1 within 4.48e-5 pp over 336 cells; 252 trajectories, 28 economies, origins 2022Q4-2024Q4; Europe 171/19, Balkans 27/3, Latin America 54/6"
+ ],
+ "confirmed": [
+  "trajectory definition fold_of=(o+1)//4",
+  "calibration 2017Q1..(Y-1)Q4 and scale folds 2012-2016, no leakage",
+  "reproduction rule: missing or NaN not admitted",
+  "AllHorizons capture changes no fitted parameter",
+  "conformal rank, n<20 pooled fallback, Bonferroni unbounded below 39",
+  "TR1/TR2 bootstrap seed 0 as E10; row p = max of the two bootstraps equals 'under both'",
+  "significance row names match the protocol"
+ ],
+ "optimisation": "no findings; 14 processes, <=1.1 min",
+ "remote_gpu": "not applicable (local CPU)",
+ "findings": [
+  {
+   "rank": 1,
+   "dimension": "stats",
+   "severity": "should-fix",
+   "evidence": "trajectory.py:535-550; uncertainty.py:71",
+   "scenario": "TR3 uses E11 intervals as built, centred on the stored cell of the target's fold; for 336 of 1008 scored cells that centre is another fold's forecast (mean offset 0.241 pp, max 1.198 pp), so TR3 and TR4 compare bands with different centres; in the probe it changed the Europe reading.",
+   "remedy": "Operator decision through experimental-deliberation: keep as built, or centre E11's half-width on the trajectory forecast; report both if the protocol allows."
+  },
+  {
+   "rank": 2,
+   "dimension": "stats",
+   "severity": "should-fix",
+   "evidence": "trajectory.py:561-564, :674, :688; tests :318-319; protocol line 348",
+   "scenario": "TR4 verdict reads point coverage only; never inconclusive when the group's coverage interval spans 0.85 or 0.95, as the hypothesis matrix requires.",
+   "remedy": "Apply the matrix's inconclusive rule."
+  },
+  {
+   "rank": 3,
+   "dimension": "stats",
+   "severity": "should-fix",
+   "evidence": "coverage_interval :527-532",
+   "scenario": "Balkans economy bootstrap resamples 3 units (10 distinct resamples); its TR3 bound and TR4 interval rest on that.",
+   "remedy": "Report the economy count per group and flag the Balkans intervals."
+  },
+  {
+   "rank": 4,
+   "dimension": "stats",
+   "severity": "should-fix",
+   "evidence": "trajectory.py:444; paired.py:28-36",
+   "scenario": "Quarter bootstrap treats overlapping origins as independent (anti-conservative); block bootstrap and aSPA exist but decide nothing.",
+   "remedy": "State it in the discussion; read the block bound beside the quarter bound."
+  },
+  {
+   "rank": 5,
+   "dimension": "code/layout",
+   "severity": "should-fix",
+   "evidence": "trajectory.py:770-776; protocol lines 363, 365",
+   "scenario": "Figures land in Results/e16/figures and PNG copies in Results/e16/illustrative; protocol declares Results/illustrative/e16-*.png.",
+   "remedy": "Write to the declared path (as E10 does) or amend the protocol."
+  },
+  {
+   "rank": 6,
+   "dimension": "code",
+   "severity": "nit",
+   "evidence": "trajectory.py:70, :124",
+   "scenario": "ARM name hard-coded instead of ns.final.ARM.",
+   "remedy": "Read ns.final.ARM."
+  },
+  {
+   "rank": 7,
+   "dimension": "code",
+   "severity": "nit",
+   "evidence": "trajectory.py:238-241, :270-273",
+   "scenario": "Output folder created before computing; a crashed refit blocks its own rerun (E16_REFIT_EXISTS).",
+   "remedy": "Write to a temporary folder and rename at the end."
+  },
+  {
+   "rank": 8,
+   "dimension": "stats",
+   "severity": "nit",
+   "evidence": "trajectory.py:87",
+   "scenario": "EXCLUDED verdict string is not a discussion verdict value.",
+   "remedy": "Map to inconclusive in discussion.json."
+  },
+  {
+   "rank": 9,
+   "dimension": "fig",
+   "severity": "nit",
+   "evidence": "trajectory.py:803-811",
+   "scenario": "Unbounded Bonferroni band drawn as coverage 1.0 without a mark.",
+   "remedy": "Annotate it."
+  },
+  {
+   "rank": 10,
+   "dimension": "tests",
+   "severity": "nit",
+   "evidence": "tests/test_trajectory.py:239-256",
+   "scenario": "Only the seasonal-ridge capture is tested; LSTNet capture guarded only by the run-time reproduction rule.",
+   "remedy": "Optional test."
+  }
+ ],
+ "persisted_by": "orchestrator (the reviewer stretch has no write tool)"
+}

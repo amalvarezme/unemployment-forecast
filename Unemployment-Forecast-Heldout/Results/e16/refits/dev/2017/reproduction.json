@@ -1,0 +1,28 @@
+{
+ "refit": "dev",
+ "fold": 2017,
+ "cutoff": 8104,
+ "compared_with": "datasets/mixed-panel/Results/final/2017/predictions.csv, model final",
+ "models": {
+  "hybrid (data start)": {
+   "shared_cells": 1317,
+   "missing_cells": 0,
+   "largest_deviation": 4.998798370348112e-05,
+   "admitted": true
+  }
+ },
+ "seconds": 460.1,
+ "git": {
+  "target": {
+   "commit": "8becf39906f7680394f7b97a5dfcb0de94350f8c",
+   "dirty": []
+  },
+  "workspace": {
+   "commit": "64b69179297f2cbec21a486c655116b6e9f919cf",
+   "dirty": []
+  }
+ },
+ "module": "5a482af0343b5aa4529bb1465b6b2c8d9dc67485a6f761527285435e706092f4",
+ "finished_utc": "2026-12-20T02:24:03.177189+00:00",
+ "admitted": true
+}

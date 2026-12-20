@@ -1,0 +1,58 @@
+{
+ "refit": "heldout",
+ "fold": 2023,
+ "cutoff": 8104,
+ "compared_with": "Results/runs/2023/comparators.csv",
+ "models": {
+  "LSTNet (pooled)": {
+   "shared_cells": 1344,
+   "missing_cells": 0,
+   "largest_deviation": 0.0,
+   "admitted": true
+  },
+  "local linear, per country": {
+   "shared_cells": 448,
+   "missing_cells": 0,
+   "largest_deviation": 0.0,
+   "admitted": true
+  },
+  "pooled ridge": {
+   "shared_cells": 448,
+   "missing_cells": 0,
+   "largest_deviation": 0.0,
+   "admitted": true
+  },
+  "pooled ridge + country seasonal effects": {
+   "shared_cells": 448,
+   "missing_cells": 0,
+   "largest_deviation": 0.0,
+   "admitted": true
+  },
+  "seasonal naive": {
+   "shared_cells": 448,
+   "missing_cells": 0,
+   "largest_deviation": 0.0,
+   "admitted": true
+  },
+  "persistence": {
+   "shared_cells": 448,
+   "missing_cells": 0,
+   "largest_deviation": 0.0,
+   "admitted": true
+  }
+ },
+ "seconds": 256.3,
+ "git": {
+  "target": {
+   "commit": "8becf39906f7680394f7b97a5dfcb0de94350f8c",
+   "dirty": []
+  },
+  "workspace": {
+   "commit": "64b69179297f2cbec21a486c655116b6e9f919cf",
+   "dirty": []
+  }
+ },
+ "module": "5a482af0343b5aa4529bb1465b6b2c8d9dc67485a6f761527285435e706092f4",
+ "finished_utc": "2026-12-20T02:28:54.609282+00:00",
+ "admitted": true
+}
