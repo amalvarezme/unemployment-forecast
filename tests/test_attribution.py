@@ -201,3 +201,38 @@ def test_report_on_the_stored_run(tmp_path):
         assert (tmp_path / "e17" / "tables" / f"{name}.csv").exists()
     assert (tmp_path / "illustrative" / "e17-examples.json").exists()
     assert (tmp_path / "illustrative" / "e17-embedding.npz").exists()
+
+
+def test_nan_residual_is_excluded():
+    """A residual that is not a number breaks its check (v12: a trajectory that breaks either check is excluded)."""
+    out = A.exclusions(["X|1", "Y|2"], [float("nan"), 0.0], [0.0, 0.0], [0.0, 0.0])
+    assert [e["key"] for e in out["excluded"]] == ["X|1"] and not out["stopped"]
+
+
+def test_per_horizon_efficiency_residual():
+    """Beside the h1 reproduction (by construction), each horizon's values sum to its forecast minus the origin."""
+    phi = np.zeros((1, 9, 4)); phi[0, 0] = [1.0, 2.0, 3.0, 4.0]
+    empty = np.array([[0.5, 0.5, 0.5, 0.5]]); origin = np.array([10.0])
+    path = np.array([[11.5, 12.5, 13.5, 14.5]])
+    assert A.per_horizon_residuals(phi, empty, origin, path) == pytest.approx(0.0)
+    path[0, 2] += 0.25
+    assert A.per_horizon_residuals(phi, empty, origin, path) == pytest.approx(0.25)
+
+
+def test_e14_shares_by_e16_group(tmp_path):
+    """E14's absolute attribution pooled over E16's groups: shares are ratios of pooled sums, scored cells only."""
+    phi = np.zeros((3, 9, 4)); phi[0, 0, :] = 1.0; phi[1, 1, :] = 3.0; phi[2, 0, :] = -1.0; phi[2, 1, :] = 1.0
+    y = np.ones((3, 4)); y[2, 3] = np.nan
+    f = tmp_path / "shapley.npz"
+    np.savez(f, groups=np.array([f"g{i}" for i in range(9)]), keys=np.array(["AAA|1", "BBB|1", "CCC|1"]), phi=phi,
+             empty=np.zeros((3, 4)), y=y)
+    names, sh = A.e14_shares_by([f], {"AAA": "Europe", "BBB": "Europe", "CCC": "Latin America"}.get)
+    assert names == [f"g{i}" for i in range(9)]
+    assert sh["Europe"][0, 0] == pytest.approx(0.25) and sh["Europe"][1, 0] == pytest.approx(0.75)
+    assert sh["Latin America"][0, 0] == pytest.approx(0.5) and np.isnan(sh["Latin America"][:, 3]).all()
+
+
+def test_manifest_records_commit_and_libraries():
+    m = A.manifest()
+    assert {"git", "module", "libraries"} <= set(m)
+    assert {"numpy", "scipy", "scikit-learn", "umap-learn", "numba", "pynndescent"} <= set(m["libraries"])

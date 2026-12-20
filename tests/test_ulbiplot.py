@@ -62,16 +62,42 @@ def test_cluster_count_by_max_silhouette():
     assert len(set(out["labels"])) == 4
 
 
-def test_biplot_ranking_one_per_feature():
+def test_biplot_is_the_cluster_pca():
+    """As the authors' LocalBiplot.biplot2D: PCA scores U S, loadings V, explained variance s^2 / (n - 1)."""
     rng = np.random.default_rng(1)
     Xd = rng.normal(size=(30, 16))
-    T, B = U.svd_biplot(Xd)
-    assert T.shape == (30, 2) and B.shape == (16, 2)
-    centred = Xd - Xd.mean(0)
-    u, s, vt = np.linalg.svd(centred, full_matrices=False)
-    assert np.allclose(T @ B.T, (u[:, :2] * s[:2]) @ vt[:2], atol=1e-10)   # the rank-2 SVD of the centred matrix
-    lam = U.ranking(B)
-    assert lam.shape == (16,) and np.allclose(lam, B @ np.ones(2))
+    T, V, ev = U.svd_biplot(Xd)
+    assert T.shape == (30, 2) and V.shape == (16, 2) and ev.shape == (2,)
+    u, s, vt = np.linalg.svd(Xd - Xd.mean(0), full_matrices=False)
+    assert np.allclose(np.abs(T), np.abs(u[:, :2] * s[:2]), atol=1e-10)
+    assert np.allclose(T @ V.T, (u[:, :2] * s[:2]) @ vt[:2], atol=1e-10)
+    assert np.allclose(ev, s[:2] ** 2 / (len(Xd) - 1))
+
+
+def test_ranking_is_the_authors_sign_free_relevance():
+    """Eq. 7 as the authors' code computes it: softmax over features of sum_k |V_pk ev_k|; a flipped singular vector
+    leaves it unchanged."""
+    rng = np.random.default_rng(4)
+    V, ev = rng.normal(size=(16, 2)), np.array([3.0, 1.0])
+    rel = U.ranking(V, ev)
+    raw = np.abs(V * ev).sum(1)
+    assert np.allclose(rel, np.exp(raw) / np.exp(raw).sum())
+    assert np.allclose(U.ranking(V * np.array([1.0, -1.0]), ev), rel)
+
+
+def test_alignment_source_is_minmax_scaled_scores():
+    """The affine map runs from the cluster's PCA scores scaled to [-1, 1] per axis to its UMAP coordinates."""
+    rng = np.random.default_rng(5)
+    X = rng.normal(size=(40, 16))
+    Z = rng.normal(size=(40, 2))
+    labels = np.repeat([0, 1], 20)
+    out = U.local_biplots(X, Z, labels, [f"f{i}" for i in range(16)])
+    for d, b in out.items():
+        src = np.asarray(b["source"])
+        assert np.allclose(src.min(0), -1.0) and np.allclose(src.max(0), 1.0)
+        T, _, _ = U.svd_biplot(X[labels == d])
+        assert np.allclose(src, U.minmax(T))
+        assert b["error_aligned"] == pytest.approx(U.affine_align(src, Z[labels == d])["error_aligned"])
 
 
 def test_affine_alignment_not_worse_than_identity():

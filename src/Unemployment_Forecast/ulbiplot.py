@@ -167,17 +167,23 @@ def ta2_verdict(ps, ami0: float, null_median0: float, alpha: float = ALPHA) -> s
 # ---------------------------------------------------------------- the local biplot (paper Eqs. 5-7)
 
 def svd_biplot(Xd: np.ndarray) -> tuple:
-    """Scores T = U S^0.5 and loadings B = V S^0.5 of the rank-2 SVD of the centred cluster matrix (T B' is the
-    rank-2 approximation), each singular pair signed so that its largest-magnitude loading is positive."""
+    """The cluster's two-component PCA, as the authors' LocalBiplot.biplot2D computes it: scores T = U S, loadings
+    V and explained variances s^2 / (n - 1) of the centred cluster matrix (T V' is its rank-2 approximation)."""
     C = np.asarray(Xd, dtype=np.float64) - np.mean(Xd, axis=0)
     u, s, vt = np.linalg.svd(C, full_matrices=False)
     u, s, v = u[:, :2], s[:2], vt[:2].T
     if len(s) < 2:                                       # one row or one column: pad the second axis with zeros
         u, s, v = np.pad(u, ((0, 0), (0, 2 - len(s)))), np.pad(s, (0, 2 - len(s))), np.pad(v, ((0, 0), (0, 2 - len(s))))
-    sign = np.sign(v[np.argmax(np.abs(v), axis=0), range(2)])
-    sign[sign == 0] = 1
-    root = np.sqrt(s)
-    return u * sign * root, v * sign * root
+    return u * s, v, s ** 2 / max(len(C) - 1, 1)
+
+
+def minmax(T: np.ndarray) -> np.ndarray:
+    """Each column scaled to [-1, 1], as the authors scale the PCA scores before the affine alignment (a constant
+    column maps to 0)."""
+    T = np.asarray(T, dtype=np.float64)
+    lo, hi = T.min(0), T.max(0)
+    span = np.where(hi > lo, hi - lo, 1.0)
+    return np.where(hi > lo, 2 * (T - lo) / span - 1, 0.0)
 
 
 def affine_align(T: np.ndarray, Z: np.ndarray) -> dict:
@@ -190,24 +196,29 @@ def affine_align(T: np.ndarray, Z: np.ndarray) -> dict:
                 error_identity=float(np.linalg.norm(Z - T)))
 
 
-def ranking(B: np.ndarray) -> np.ndarray:
-    """Eq. 7: lambda_d = B_d 1."""
-    return np.asarray(B) @ np.ones(np.asarray(B).shape[1])
+def ranking(V: np.ndarray, ev: np.ndarray) -> np.ndarray:
+    """Eq. 7 as the authors' code computes it: the softmax over features of sum_k |V_pk ev_k|, which no sign
+    convention of the singular vectors can change."""
+    raw = np.abs(np.asarray(V) * np.asarray(ev)).sum(1)
+    e = np.exp(raw - raw.max())
+    return e / e.sum()
 
 
 def local_biplots(X: np.ndarray, Z: np.ndarray, labels: np.ndarray, names) -> dict:
-    """Per cluster: its SVD biplot, the affine alignment to its UMAP coordinates, the aligned arrows (B_d M) drawn
-    from its UMAP centroid, the Eq. 7 ranking and its three leading features by |lambda_d|."""
+    """Per cluster, as the authors' LocalBiplot.local_biplot2D: its PCA biplot, the affine map from its PCA scores
+    scaled to [-1, 1] to its UMAP coordinates, the aligned arrows (V_d times the map's linear part) drawn from its
+    UMAP centroid, the Eq. 7 relevance and its three leading features by relevance."""
     out = {}
     for d in sorted(set(int(x) for x in labels)):
         idx = np.asarray(labels) == d
-        T, B = svd_biplot(X[idx])
-        fit = affine_align(T, Z[idx])
-        lam = ranking(B)
-        order = np.argsort(-np.abs(lam), kind="stable")
-        out[d] = dict(n=int(idx.sum()), centre=Z[idx].mean(0), loadings=B, arrows=B @ fit["linear"],
-                      linear=fit["linear"], translation=fit["translation"], error_aligned=fit["error_aligned"],
-                      error_identity=fit["error_identity"], ranking=lam,
+        T, V, ev = svd_biplot(X[idx])
+        src = minmax(T)
+        fit = affine_align(src, Z[idx])
+        rel = ranking(V, ev)
+        order = np.argsort(-rel, kind="stable")
+        out[d] = dict(n=int(idx.sum()), centre=Z[idx].mean(0), loadings=V, explained_variance=ev, source=src,
+                      arrows=V @ fit["linear"], linear=fit["linear"], translation=fit["translation"],
+                      error_aligned=fit["error_aligned"], error_identity=fit["error_identity"], ranking=rel,
                       leading=[names[i] for i in order[:LEADING]])
     return out
 

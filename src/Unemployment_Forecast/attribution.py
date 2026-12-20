@@ -102,6 +102,43 @@ def efficiency_residuals(phi, empty, origin, path) -> tuple:
     return lev, shp
 
 
+def per_horizon_residuals(phi, empty, origin, path) -> float:
+    """Largest |sum_g phi_g,h + empty_h + origin - path_h| over trajectories and horizons: the per-horizon efficiency
+    that stands beside the h1 reproduction, which holds by construction."""
+    phi = np.asarray(phi, dtype=np.float64)
+    res = phi.sum(1) + np.asarray(empty) + np.asarray(origin, dtype=np.float64)[:, None] - np.asarray(path)
+    return float(np.max(np.abs(res)))
+
+
+def e14_shares_by(files, group_of) -> tuple:
+    """E14's shares of the absolute attribution per input group and horizon over the scored cells of `files`,
+    pooled over the groups `group_of(country)` names (E16's three groups): ratios of pooled sums, so the Pacific
+    Alliance and Other Latin America pool exactly into Latin America."""
+    names, by = None, {}
+    for f in files:
+        z = np.load(f)
+        names = [str(g) for g in z["groups"]]
+        for i, key in enumerate(z["keys"]):
+            g = group_of(str(key).split("|")[0])
+            phi = np.nan_to_num(np.abs(z["phi"][i]) * ~np.isnan(z["y"][i])[None, :])
+            by[g] = by.get(g, np.zeros(phi.shape)) + phi
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return names, {g: v / v.sum(0, keepdims=True) for g, v in by.items()}
+
+
+def manifest() -> dict:
+    """The run's code commit, module digest and the versions of the libraries that shape the readings and layout."""
+    from importlib.metadata import PackageNotFoundError, version
+    libs = {}
+    for name in ("numpy", "scipy", "scikit-learn", "umap-learn", "numba", "pynndescent", "matplotlib"):
+        try:
+            libs[name] = version(name)
+        except PackageNotFoundError:
+            libs[name] = None
+    return dict(git=H.git_state(), module=H.sha256(Path(__file__)), ulbiplot=H.sha256(Path(U.__file__)),
+                python=platform.python_version(), libraries=libs)
+
+
 def origin_level(outcome_row, delta_row) -> tuple:
     """The origin level a stored row is relative to: outcome minus the stored target delta over the finite cells,
     with the spread of those differences (zero when the offset is one constant)."""
@@ -166,9 +203,9 @@ def exclusions(keys: list, level_res, shape_res, h1_res, tol: float = TOLERANCE)
     """Trajectories breaking a check, each with its largest residual; more than one stops the reading."""
     out = []
     for k, a, b, c in zip(keys, np.abs(level_res), np.abs(shape_res), np.abs(h1_res)):
-        broken = [name for name, v in (("level", a), ("shape", b), ("h1", c)) if v > tol]
+        broken = [name for name, v in (("level", a), ("shape", b), ("h1", c)) if not v <= tol]
         if broken:
-            out.append(dict(key=k, checks=broken, residual=float(max(a, b, c))))
+            out.append(dict(key=k, checks=broken, residual=float(np.nanmax([a, b, c])) if np.isfinite([a, b, c]).any() else float("nan")))
     return dict(excluded=out, stopped=len(out) > 1)
 
 
@@ -329,6 +366,7 @@ def report(out: Path | None = None, seeds=U.SEEDS, relabellings: int = U.RELABEL
     path = np.stack([r["path"] for r in recs])
     lev_res, shp_res = efficiency_residuals(phi, empty, origin, path)
     h1_res = h1_reproduction(recs, shapley_files())
+    per_h = per_horizon_residuals(phi, empty, origin, path)
     spread = max(r["origin_spread"] for r in recs)
     excl = exclusions(keys, lev_res, shp_res, h1_res)
     bad = {tuple(e["key"]) for e in excl["excluded"]}
@@ -339,7 +377,11 @@ def report(out: Path | None = None, seeds=U.SEEDS, relabellings: int = U.RELABEL
                   shape=dict(largest_residual=float(np.max(np.abs(shp_res))), excluded=sum("shape" in e["checks"] for e in excl["excluded"])),
                   h1=dict(largest_residual=float(np.max(np.abs(h1_res))), excluded=sum("h1" in e["checks"] for e in excl["excluded"]),
                           reading="the h1 values are the rows E14 stored for these cells (the same fold file), "
-                                  "so this reproduction holds by construction; it is re-read and checked anyway"))
+                                  "so this reproduction holds by construction; it is re-read and checked anyway"),
+                  per_horizon=dict(largest_residual=per_h,
+                                   reading="sum of the nine group values plus the empty value plus the origin level "
+                                           "against the forecast at each of h = 1 to 4; reported beside the check rows, "
+                                           "excludes nothing"))
     _write_table(tables, "e17-checks", "E17. Reproduction and efficiency rule (pp, tolerance 1e-6)",
                  ["Check", "Trajectories", "Largest residual", "Excluded"],
                  [[n, len(recs), f"{checks[k]['largest_residual']:.2e}", checks[k]["excluded"]] for n, k in
@@ -379,9 +421,18 @@ def report(out: Path | None = None, seeds=U.SEEDS, relabellings: int = U.RELABEL
     _write_table(tables, "e17-e14-reference", "E17. A1 reference, E14 shares of the absolute attribution by horizon (all held-out forecasts)",
                  ref_head, [[LABELS[i]] + [pct(sh14["all"][o14[i], h]) for h in range(4)] for i in range(9)],
                  [[LABELS[i]] + [float(sh14["all"][o14[i], h]) for h in range(4)] for i in range(9)],
-                 note="E14 pools every scored cell in the fold of its target year (`heldout.attribution_shares`); its "
-                      "groups of economies are the four of r25, so only the all-economies shares are set beside E17.")
-    e14_groups = {g: {LABELS[i]: [float(v) for v in sh14[g][o14[i]]] for i in range(9)} for g in sh14}
+                 note="E14 pools every scored cell in the fold of its target year (`heldout.attribution_shares`); the shares "
+                      "by E16 group of economies are in `e17-e14-reference-groups`.")
+    names3, sh3 = e14_shares_by(list(shapley_files().values()), T.group_of)
+    o3 = [names3.index(g) for g, _, _ in GROUP_ROWS]
+    head3 = ["Input group"] + [f"{grp} h{h + 1}" for grp in T.E16_GROUPS for h in range(4)]
+    _write_table(tables, "e17-e14-reference-groups",
+                 "E17. A1 reference, E14 shares of the absolute attribution by horizon and E16 group of economies",
+                 head3, [[LABELS[i]] + [pct(sh3[grp][o3[i], h]) for grp in T.E16_GROUPS for h in range(4)] for i in range(9)],
+                 [[LABELS[i]] + [float(sh3[grp][o3[i], h]) for grp in T.E16_GROUPS for h in range(4)] for i in range(9)],
+                 note="E14's stored attributions pooled over E16's three groups (scored cells in the fold of their "
+                      "target year); shares are ratios of pooled sums.")
+    e14_groups = {g: {LABELS[i]: [float(v) for v in sh3[g][o3[i]]] for i in range(9)} for g in T.E16_GROUPS}
 
     # A2 / TA1
     iv = T.per_horizon_intervals()
@@ -451,8 +502,8 @@ def report(out: Path | None = None, seeds=U.SEEDS, relabellings: int = U.RELABEL
                               economies=sorted({c for (c, _), m in zip(kept, idx) if m}))
     _write_table(tables, "e17-clusters", f"E17. Seed-0 clusters ({s0['k']} by mean silhouette) and their leading input groups",
                  ["Cluster", "Trajectories", "Europe", "Balkans", "Latin America", "Leading input groups"], cl_md, cl_csv,
-                 note="Leading input groups: the three largest |lambda_d| of Eq. 7 (lambda_d = B_d 1, B_d = V S^0.5 of the "
-                      "centred cluster matrix, each singular pair signed so its largest loading is positive).")
+                 note="Leading input groups: the three largest relevances of Eq. 7 as the authors' code computes it, the "
+                      "softmax over input groups of sum_k |V_pk ev_k| over the cluster's two principal components.")
 
     # significance rows
     sig, sig_md = [], []
@@ -533,7 +584,8 @@ def report(out: Path | None = None, seeds=U.SEEDS, relabellings: int = U.RELABEL
                                                 silhouette=b3["silhouette"]),
                                  efficiency_level=checks["level"]["largest_residual"],
                                  efficiency_shape=checks["shape"]["largest_residual"],
-                                 h1_reproduction=checks["h1"]["largest_residual"]),
+                                 h1_reproduction=checks["h1"]["largest_residual"],
+                                 efficiency_per_horizon=checks["per_horizon"]["largest_residual"]),
                    a1=dict(level={g: dict(zip(LABELS, sh_l[g])) for g in T.E16_GROUPS},
                            shape={g: dict(zip(LABELS, sh_s[g])) for g in T.E16_GROUPS},
                            level_all=dict(zip(LABELS, all_l)), shape_all=dict(zip(LABELS, all_s)),
@@ -541,7 +593,7 @@ def report(out: Path | None = None, seeds=U.SEEDS, relabellings: int = U.RELABEL
                    a2=a2, clusters=clusters,
                    silhouettes_by_seed={str(s): pb["seeds"][s]["silhouettes"] for s in seeds},
                    cycle_phase=dict(plane=U.LTU_PLANE, with_phase=sum(p is not None for p in phase), without_phase=sum(p is None for p in phase)),
-                   readings=READINGS, seconds=round(time.time() - t0, 1),
+                   readings=READINGS, manifest=manifest(), seconds=round(time.time() - t0, 1),
                    finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
     _dump(e17 / "summary.json", summary)
     return dict(TA1=ta1, TA2=ta2, seconds=summary["seconds"])
@@ -573,11 +625,16 @@ READINGS = dict(
     p_value="(1 + #{AMI_relabelled >= AMI_observed}) / (1 + 9,999)",
     umap="umap-learn 0.6.1, compatibility_layout=True (legacy 0.5.x layout), n_jobs=1 (fixed random_state)",
     kmeans="scikit-learn KMeans, n_init 10, random_state 0, on the layout; ties in mean silhouette go to the smaller count",
-    eq6="Eq. 6 read as the least-squares affine map (2x2 linear part and translation) from the cluster's SVD scores "
-        "U S^0.5 to its UMAP coordinates; arrows are B_d times its linear part, drawn from the cluster's UMAP centroid. "
-        "As printed, scalar gamma_d, nu_d minimising ||gamma_d B_d + nu_d - B_d|| give gamma_d = 1, nu_d = 0",
-    eq7="lambda_d = B_d 1 on the unaligned B_d, singular pairs signed so their largest loading is positive; leading "
-        "groups are the three largest |lambda_d|",
+    eq6="Eq. 6 as the authors' LocalBiplot code applies it (github.com/UN-GCPDS/Unemployment-Rate-Prediction, "
+        "Unsupervised_Approach.ipynb): an affine map (scale, shear, rotation, translation) from the cluster's PCA "
+        "scores scaled to [-1, 1] per axis to its UMAP coordinates, fitted here in closed form by least squares (the "
+        "general 2x2 linear part and translation); arrows are the PCA loadings V_d times the linear part, drawn from "
+        "the cluster's UMAP centroid. As printed, scalar gamma_d, nu_d minimising ||gamma_d B_d + nu_d - B_d|| give "
+        "gamma_d = 1, nu_d = 0, so the printed form aligns nothing",
+    eq7="relevance = softmax over input groups of sum_k |V_pk ev_k| on the cluster's first two principal components "
+        "(ev the explained variances), as the authors' biplot2D computes it; sign-free; leading groups are the three "
+        "largest relevances. The authors also min-max scale the inputs before UMAP and PCA; v12 declares unscaled pp, "
+        "which is kept",
     trustworthiness="sklearn.manifold.trustworthiness at 8 neighbours on the 16 raw values",
     raw_space="B3: K-means on the 16 raw values with seed 0's count; its relabelling p is reported beside it, deciding nothing",
     cycle_phase="E13's own code (datasets/mixed-panel/explain3.py, LTU plane): four-quarter moving averages, breaks "
