@@ -70,4 +70,4 @@ h4 minus h1); object-to-module map approved ("si, apruebo el mapa e instala umap
 - [x] 12. E17: timing probe (`Results/e17/timing.json`): 0.09 s for Part A on fold 2023 and 11.2 s for one UMAP seed with its 9,999 relabellings; `remote-parallelism estimate` 136-204 s on the local CPU, placed locally.
 - [x] 13. E17: code review (experiments-reviewer): `Results/e17/reviewer_report.md`; one protocol finding (the reason v12 gives for the ten-economy TA1 rule is wrong at nine), kept as declared by the operator on 2026-12-19 and disclosed in the discussion; the code findings fixed (Eq. 6 and Eq. 7 as the authors' LocalBiplot code applies them).
 - [x] 14. E17: readings (`attribution report`, 36.7 s local CPU): `Results/e17/summary.json`, `Results/e17/tables/`, `Results/significance-e17.json`, `Results/illustrative/e17-*`, `Results/figures/e17-*`.
-- [ ] 15. E17: results discussion under v12.
+- [x] 15. E17: results discussion under v12 (H11 inconclusive, H12 partially supported; contribution type Use-Inspired, re-judged under v12).
