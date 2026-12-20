@@ -6,4 +6,4 @@
 | Balkans | 3 | 27 | 59 / 71 / 83 | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 1.000 | 5.862 | 9.051 | TR3 not_supported; TR4 outside |
 | Latin America | 6 | 54 | 88 / 112 / 136 | 0.944 [0.870, 1.000] | 0.944 [0.870, 1.000] | 1.000 [1.000, 1.000] | 1.000 | 10.274 | 12.282 | TR3 inconclusive; TR4 outside |
 
-Calibration trajectories per held-out fold 2023 / 2024 / 2025; widths are the simultaneous band's. Per-horizon intervals: E11's half-widths centred on the trajectory's own forecast; as built: centred on the stored E10 cell of each target's fold (no verdict). An economy bootstrap over few economies resamples few distinct sets. TR4 verdict: **inconclusive**.
+Calibration trajectories per held-out fold 2023 / 2024 / 2025; widths are the simultaneous band's. Per-horizon intervals: E11's half-widths centred on the trajectory's own forecast; as built: centred on the stored E10 cell of each target's fold (no verdict). An economy bootstrap over few economies resamples few distinct sets. TR4 verdict: **not_supported**.

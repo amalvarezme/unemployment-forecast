@@ -601,14 +601,18 @@ def tr4_group_status(low: float, high: float) -> str:
 
 
 def tr4_verdict(statuses: list, excluded: bool) -> str:
-    """v11 hypothesis matrix: an interval that spans the criterion, or an excluded refit, is inconclusive;
-    otherwise three groups inside supported, two partially supported, one or none not supported."""
+    """v11 hypothesis matrix: three groups inside supported, two partially supported, one or none not supported;
+    an excluded refit is inconclusive, and so is a group interval that spans the range when reading it inside or
+    outside would change the verdict."""
     if excluded:
         return EXCLUDED
-    if any(s == "undecided" for s in statuses):
-        return "inconclusive"
-    inside = sum(s == "inside" for s in statuses)
-    return "supported" if inside == 3 else "partially_supported" if inside == 2 else "not_supported"
+
+    def by_count(inside: int) -> str:
+        return "supported" if inside == 3 else "partially_supported" if inside == 2 else "not_supported"
+
+    sure = sum(s == "inside" for s in statuses)
+    low, high = by_count(sure), by_count(sure + sum(s == "undecided" for s in statuses))
+    return low if low == high else "inconclusive"
 
 
 def discussion_verdict(verdict: str) -> str:

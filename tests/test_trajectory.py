@@ -334,6 +334,9 @@ def test_contrast_verdict_order():
     assert T.tr4_verdict([inside, inside, outside], False) == "partially_supported"
     assert T.tr4_verdict([inside, outside, outside], False) == "not_supported"
     assert T.tr4_verdict([inside, inside, spans], False) == "inconclusive"
+    assert T.tr4_verdict([inside, spans, outside], False) == "inconclusive"
+    # two groups surely outside: the undecided group cannot lift the count above one
+    assert T.tr4_verdict([spans, outside, outside], False) == "not_supported"
     assert T.tr4_verdict([inside] * 3, True) == T.EXCLUDED
 
 
