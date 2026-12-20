@@ -1,0 +1,11 @@
+Comparison,Test,Statistic,Raw p,Adjusted p,Correction,Effect size,Interval,n,alpha
+E17-TA1-own-history,"Wilcoxon signed-rank, exact, per economy",,,,Benjamini–Hochberg (exploratory family),0.1111111111111111,"[-0.7333333333333333, 0.7333333333333333]",9,0.05
+E17-TA1-youth-prime,"Wilcoxon signed-rank, exact, per economy",,,,Benjamini–Hochberg (exploratory family),-0.28888888888888886,"[-1.0, 0.4222222222222222]",9,0.05
+E17-TA1-participation-employment,"Wilcoxon signed-rank, exact, per economy",,,,Benjamini–Hochberg (exploratory family),0.15555555555555556,"[-0.6, 0.7777777777777778]",9,0.05
+E17-TA1-long-term,"Wilcoxon signed-rank, exact, per economy",,,,Benjamini–Hochberg (exploratory family),-0.15555555555555556,"[-0.7777777777777778, 0.6444444444444445]",9,0.05
+E17-TA1-education-composition,"Wilcoxon signed-rank, exact, per economy",,,,Benjamini–Hochberg (exploratory family),-0.37777777777777777,"[-0.9555555555555556, 0.3333333333333333]",9,0.05
+E17-TA1-unemployment-education,"Wilcoxon signed-rank, exact, per economy",,,,Benjamini–Hochberg (exploratory family),-0.37777777777777777,"[-0.9555555555555556, 0.37777777777777777]",9,0.05
+E17-TA1-flows,"Wilcoxon signed-rank, exact, per economy",,,,Benjamini–Hochberg (exploratory family),-0.24444444444444444,"[-0.8666666666666667, 0.5111111111111111]",9,0.05
+E17-TA1-country-identity,"Wilcoxon signed-rank, exact, per economy",,,,Benjamini–Hochberg (exploratory family),0.2,"[-0.5555555555555556, 0.9555555555555556]",9,0.05
+E17-TA1-flags,"Wilcoxon signed-rank, exact, per economy",,,,Benjamini–Hochberg (exploratory family),-0.4666666666666667,"[-1.0, 0.24444444444444444]",9,0.05
+E17-TA2-ami,"economy relabelling, one-sided",0.12664197069314154,0.0272,,none,0.12664197069314154,,252,0.05

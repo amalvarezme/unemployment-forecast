@@ -1,0 +1,752 @@
+{
+ "stage": "full",
+ "experiment": "E17",
+ "exploratory": true,
+ "protocol": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v12.md",
+ "window": [
+  "2023Q1",
+  "2025Q4"
+ ],
+ "trajectories": 252,
+ "trajectories_read": 252,
+ "checks": {
+  "trajectories": 252,
+  "tolerance": 1e-06,
+  "origin_level_spread": 0.0,
+  "stopped": false,
+  "excluded": [],
+  "level": {
+   "largest_residual": 3.912208779155435e-08,
+   "excluded": 0
+  },
+  "shape": {
+   "largest_residual": 9.164390579741166e-08,
+   "excluded": 0
+  },
+  "h1": {
+   "largest_residual": 0.0,
+   "excluded": 0,
+   "reading": "the h1 values are the rows E14 stored for these cells (the same fold file), so this reproduction holds by construction; it is re-read and checked anyway"
+  },
+  "per_horizon": {
+   "largest_residual": 8.136532869684743e-08,
+   "reading": "sum of the nine group values plus the empty value plus the origin level against the forecast at each of h = 1 to 4; reported beside the check rows, excludes nothing"
+  }
+ },
+ "verdicts": {
+  "TA1": "inconclusive",
+  "TA2": "partially_supported"
+ },
+ "verdict_reasons": {
+  "TA1": "9 paired European economies, fewer than 10: shares reported without a test",
+  "TA2": "relabelling p below 0.05 in 2 of 5 UMAP seeds; seed-0 AMI 0.1266 against a relabelling median of 0.0352"
+ },
+ "headline": {
+  "paired_european_economies": 9,
+  "paired_economies": [
+   "CYP",
+   "FIN",
+   "GRC",
+   "ITA",
+   "LTU",
+   "ROU",
+   "SVN",
+   "SWE",
+   "TUR"
+  ],
+  "european_trajectories": 171,
+  "european_missed": 27,
+  "seed0_clusters": 4,
+  "seed0_silhouette": 0.5082322958336739,
+  "ami_by_seed": {
+   "0": 0.12664197069314154,
+   "1": 0.10044837591003193,
+   "2": 0.08487972643125608,
+   "3": 0.042190807502121924,
+   "4": 0.05677476427163238
+  },
+  "p_by_seed": {
+   "0": 0.0272,
+   "1": 0.0455,
+   "2": 0.1143,
+   "3": 0.3105,
+   "4": 0.2644
+  },
+  "ari_by_seed": {
+   "0": 0.03245932450844619,
+   "1": 0.016609257070742314,
+   "2": 0.007942074454355623,
+   "3": 0.0047854719826566985,
+   "4": 0.001392084198889161
+  },
+  "trustworthiness_by_seed": {
+   "0": 0.9643727010637241,
+   "1": 0.957995741790105,
+   "2": 0.9617630977234317,
+   "3": 0.9669595221526328,
+   "4": 0.9653709778970739
+  },
+  "clusters_by_seed": {
+   "0": 4,
+   "1": 4,
+   "2": 3,
+   "3": 3,
+   "4": 5
+  },
+  "raw_space": {
+   "k": 4,
+   "ami": 0.08336946112088264,
+   "p_value": 0.033,
+   "ari": -0.004734641968955056,
+   "silhouette": 0.47792376364523576
+  },
+  "efficiency_level": 3.912208779155435e-08,
+  "efficiency_shape": 9.164390579741166e-08,
+  "h1_reproduction": 0.0,
+  "efficiency_per_horizon": 8.136532869684743e-08
+ },
+ "a1": {
+  "level": {
+   "Europe": {
+    "Own unemployment history": 0.12356962212623818,
+    "Youth and prime-age unemployment": 0.05427716945402501,
+    "Participation and employment": 0.09921286758496595,
+    "Long-term share": 0.06512854237204911,
+    "Education composition": 0.20375870097174104,
+    "Unemployment by education": 0.13099818333853042,
+    "Flows": 0.12463585803236556,
+    "Country identity": 0.19391776468285618,
+    "Break and pandemic flags": 0.004501291437228494
+   },
+   "Balkans": {
+    "Own unemployment history": 0.16838075689188495,
+    "Youth and prime-age unemployment": 0.07750449425161916,
+    "Participation and employment": 0.10693948217311024,
+    "Long-term share": 0.05247691899207124,
+    "Education composition": 0.1397323012864141,
+    "Unemployment by education": 0.18895975911416077,
+    "Flows": 0.13878473103778277,
+    "Country identity": 0.11747297030559643,
+    "Break and pandemic flags": 0.00974858594736049
+   },
+   "Latin America": {
+    "Own unemployment history": 0.12899979137090398,
+    "Youth and prime-age unemployment": 0.07725009512654986,
+    "Participation and employment": 0.07091643095706947,
+    "Long-term share": 0.06883454491179594,
+    "Education composition": 0.12700318732417482,
+    "Unemployment by education": 0.2193737920416579,
+    "Flows": 0.0,
+    "Country identity": 0.26488343166834355,
+    "Break and pandemic flags": 0.04273872659950454
+   }
+  },
+  "shape": {
+   "Europe": {
+    "Own unemployment history": 0.11673541986754395,
+    "Youth and prime-age unemployment": 0.047258916381310474,
+    "Participation and employment": 0.08470877454009128,
+    "Long-term share": 0.06652833490721016,
+    "Education composition": 0.20184832121648388,
+    "Unemployment by education": 0.11904918728848721,
+    "Flows": 0.12571317561360618,
+    "Country identity": 0.23519063959242967,
+    "Break and pandemic flags": 0.002967230592837316
+   },
+   "Balkans": {
+    "Own unemployment history": 0.1466680210377783,
+    "Youth and prime-age unemployment": 0.04005197121880142,
+    "Participation and employment": 0.10146183257667295,
+    "Long-term share": 0.0511132288188973,
+    "Education composition": 0.16412286232018952,
+    "Unemployment by education": 0.18130390231035196,
+    "Flows": 0.1467029164650767,
+    "Country identity": 0.16323379105551666,
+    "Break and pandemic flags": 0.00534147419671526
+   },
+   "Latin America": {
+    "Own unemployment history": 0.12281943358656143,
+    "Youth and prime-age unemployment": 0.06571564090223221,
+    "Participation and employment": 0.07897416264997473,
+    "Long-term share": 0.06257470902778518,
+    "Education composition": 0.09317390518808889,
+    "Unemployment by education": 0.1877012657081463,
+    "Flows": 0.0,
+    "Country identity": 0.3504769757678583,
+    "Break and pandemic flags": 0.03856390716935297
+   }
+  },
+  "level_all": {
+   "Own unemployment history": 0.13100289645333596,
+   "Youth and prime-age unemployment": 0.061673948629542265,
+   "Participation and employment": 0.09535543383562041,
+   "Long-term share": 0.06395092805408924,
+   "Education composition": 0.18100832730602218,
+   "Unemployment by education": 0.15491454084878017,
+   "Flows": 0.10477043228968604,
+   "Country identity": 0.19534141086579515,
+   "Break and pandemic flags": 0.011982081717128579
+  },
+  "shape_all": {
+   "Own unemployment history": 0.1216727688072335,
+   "Youth and prime-age unemployment": 0.04959385504022045,
+   "Participation and employment": 0.08585553312072529,
+   "Long-term share": 0.06384051939347707,
+   "Education composition": 0.17775960047457165,
+   "Unemployment by education": 0.13922298360512442,
+   "Flows": 0.1061847302949387,
+   "Country identity": 0.2463001938008894,
+   "Break and pandemic flags": 0.009569815462819483
+  },
+  "e14_reference_by_group": {
+   "Europe": {
+    "Own unemployment history": [
+     0.0915795405860963,
+     0.08454019716079576,
+     0.24968011119324343,
+     0.10747662678938093
+    ],
+    "Youth and prime-age unemployment": [
+     0.05693174283604471,
+     0.048994084255262166,
+     0.03143588635024088,
+     0.08260717073513625
+    ],
+    "Participation and employment": [
+     0.07079577356113272,
+     0.07113563520157597,
+     0.0733443129562366,
+     0.11406853799829458
+    ],
+    "Long-term share": [
+     0.04450235248288618,
+     0.049856371234396686,
+     0.04876353223536338,
+     0.058533222274627525
+    ],
+    "Education composition": [
+     0.10944501888333362,
+     0.15054024669851346,
+     0.12815313840572365,
+     0.25996238743560834
+    ],
+    "Unemployment by education": [
+     0.07863427881884566,
+     0.11155425390951944,
+     0.0927224442911028,
+     0.1834776468140497
+    ],
+    "Flows": [
+     0.10633997333853122,
+     0.09913975524198576,
+     0.10498266935174284,
+     0.15099177482572457
+    ],
+    "Country identity": [
+     0.43931327865975683,
+     0.37411384058532543,
+     0.2514877663322903,
+     0.0
+    ],
+    "Break and pandemic flags": [
+     0.0024580408333727743,
+     0.01012561571262525,
+     0.01943013888405622,
+     0.042882633127177994
+    ]
+   },
+   "Balkans": {
+    "Own unemployment history": [
+     0.09908457873702027,
+     0.13980627469515566,
+     0.2621763324762575,
+     0.17503876503677157
+    ],
+    "Youth and prime-age unemployment": [
+     0.16395046545295652,
+     0.06806538218008915,
+     0.04748968555759841,
+     0.11616168605531656
+    ],
+    "Participation and employment": [
+     0.0869385916440582,
+     0.08396795482665495,
+     0.08565158034721031,
+     0.10225096038441743
+    ],
+    "Long-term share": [
+     0.042630239034360064,
+     0.045459693753020926,
+     0.044100265033966975,
+     0.04120056392637044
+    ],
+    "Education composition": [
+     0.07754695221138577,
+     0.12309728891021415,
+     0.09662120832862083,
+     0.1308734506145011
+    ],
+    "Unemployment by education": [
+     0.15877605042872356,
+     0.17679161525765166,
+     0.15615827696570586,
+     0.26282745307929084
+    ],
+    "Flows": [
+     0.08485151220245164,
+     0.10134625949902519,
+     0.08219972134831607,
+     0.09406414779800754
+    ],
+    "Country identity": [
+     0.2791764468253647,
+     0.22982943441035208,
+     0.16662213477945692,
+     0.0
+    ],
+    "Break and pandemic flags": [
+     0.007045163463679278,
+     0.03163609646783642,
+     0.0589807951628672,
+     0.0775829731053244
+    ]
+   },
+   "Latin America": {
+    "Own unemployment history": [
+     0.09150878332647604,
+     0.08826519343203035,
+     0.2180771218510269,
+     0.12809647612718245
+    ],
+    "Youth and prime-age unemployment": [
+     0.08142129333527244,
+     0.05146786654848564,
+     0.03641351840223776,
+     0.09733020930102552
+    ],
+    "Participation and employment": [
+     0.053471047936451827,
+     0.05853882964923687,
+     0.051561903520592145,
+     0.09378532037735637
+    ],
+    "Long-term share": [
+     0.040953898387361076,
+     0.05493386287685235,
+     0.06994606732278516,
+     0.10988808570164306
+    ],
+    "Education composition": [
+     0.09421768178057469,
+     0.08890883853247293,
+     0.10679988334366565,
+     0.18372296328858018
+    ],
+    "Unemployment by education": [
+     0.11982087588121244,
+     0.16106258122165842,
+     0.14077677498782085,
+     0.2720469878919844
+    ],
+    "Flows": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Country identity": [
+     0.5025109725613196,
+     0.45717136037636114,
+     0.31193928850632996,
+     0.0
+    ],
+    "Break and pandemic flags": [
+     0.016095446791331864,
+     0.039651467362902246,
+     0.06448544206554156,
+     0.11512995731222807
+    ]
+   }
+  }
+ },
+ "a2": {
+  "Own unemployment history": {
+   "tested": false,
+   "n": 9,
+   "median_missed": 0.09654428139314725,
+   "median_covered": 0.09218371463026542,
+   "rank_biserial": 0.1111111111111111,
+   "ci_low": -0.7333333333333333,
+   "ci_high": 0.7333333333333333,
+   "statistic": null,
+   "p_value": null,
+   "p_adjusted": null
+  },
+  "Youth and prime-age unemployment": {
+   "tested": false,
+   "n": 9,
+   "median_missed": 0.03492355749424221,
+   "median_covered": 0.049885402586711085,
+   "rank_biserial": -0.28888888888888886,
+   "ci_low": -1.0,
+   "ci_high": 0.4222222222222222,
+   "statistic": null,
+   "p_value": null,
+   "p_adjusted": null
+  },
+  "Participation and employment": {
+   "tested": false,
+   "n": 9,
+   "median_missed": 0.06141215301338819,
+   "median_covered": 0.05873103474113889,
+   "rank_biserial": 0.15555555555555556,
+   "ci_low": -0.6,
+   "ci_high": 0.7777777777777778,
+   "statistic": null,
+   "p_value": null,
+   "p_adjusted": null
+  },
+  "Long-term share": {
+   "tested": false,
+   "n": 9,
+   "median_missed": 0.022143671529267463,
+   "median_covered": 0.032748349300743364,
+   "rank_biserial": -0.15555555555555556,
+   "ci_low": -0.7777777777777778,
+   "ci_high": 0.6444444444444445,
+   "statistic": null,
+   "p_value": null,
+   "p_adjusted": null
+  },
+  "Education composition": {
+   "tested": false,
+   "n": 9,
+   "median_missed": 0.16431944961842582,
+   "median_covered": 0.21130086001265164,
+   "rank_biserial": -0.37777777777777777,
+   "ci_low": -0.9555555555555556,
+   "ci_high": 0.3333333333333333,
+   "statistic": null,
+   "p_value": null,
+   "p_adjusted": null
+  },
+  "Unemployment by education": {
+   "tested": false,
+   "n": 9,
+   "median_missed": 0.09035673640562444,
+   "median_covered": 0.09139917022914425,
+   "rank_biserial": -0.37777777777777777,
+   "ci_low": -0.9555555555555556,
+   "ci_high": 0.37777777777777777,
+   "statistic": null,
+   "p_value": null,
+   "p_adjusted": null
+  },
+  "Flows": {
+   "tested": false,
+   "n": 9,
+   "median_missed": 0.1023939989592732,
+   "median_covered": 0.13002175193357535,
+   "rank_biserial": -0.24444444444444444,
+   "ci_low": -0.8666666666666667,
+   "ci_high": 0.5111111111111111,
+   "statistic": null,
+   "p_value": null,
+   "p_adjusted": null
+  },
+  "Country identity": {
+   "tested": false,
+   "n": 9,
+   "median_missed": 0.2959064290162581,
+   "median_covered": 0.3328814801263029,
+   "rank_biserial": 0.2,
+   "ci_low": -0.5555555555555556,
+   "ci_high": 0.9555555555555556,
+   "statistic": null,
+   "p_value": null,
+   "p_adjusted": null
+  },
+  "Break and pandemic flags": {
+   "tested": false,
+   "n": 9,
+   "median_missed": 0.0,
+   "median_covered": 0.0033197870591890584,
+   "rank_biserial": -0.4666666666666667,
+   "ci_low": -1.0,
+   "ci_high": 0.24444444444444444,
+   "statistic": null,
+   "p_value": null,
+   "p_adjusted": null
+  }
+ },
+ "clusters": {
+  "Cluster A": {
+   "trajectories": 106,
+   "Europe": 74,
+   "Balkans": 0,
+   "Latin America": 32,
+   "leading": [
+    "Flows (shape)",
+    "Unemployment by education (level)",
+    "Flows (level)"
+   ],
+   "ranking": {
+    "Own unemployment history (level)": 0.062261419586462516,
+    "Youth and prime-age unemployment (level)": 0.062165455336387,
+    "Participation and employment (level)": 0.062400696595998374,
+    "Long-term share (level)": 0.06274186252544076,
+    "Education composition (level)": 0.06220645608946617,
+    "Unemployment by education (level)": 0.06288965828032204,
+    "Flows (level)": 0.06283399689950626,
+    "Break and pandemic flags (level)": 0.06220457761318965,
+    "Own unemployment history (shape)": 0.062241043470362516,
+    "Youth and prime-age unemployment (shape)": 0.06221831995154216,
+    "Participation and employment (shape)": 0.0624374664404165,
+    "Long-term share (shape)": 0.06270041536793974,
+    "Education composition (shape)": 0.06246035497864775,
+    "Unemployment by education (shape)": 0.06282174144140402,
+    "Flows (shape)": 0.06317142992292582,
+    "Break and pandemic flags (shape)": 0.06224510549998872
+   },
+   "error_aligned": 31.119813001305175,
+   "error_identity": 153.26058308939952,
+   "economies": [
+    "AUT",
+    "BEL",
+    "CHE",
+    "CHL",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DOM",
+    "HUN",
+    "ITA",
+    "MEX",
+    "NLD",
+    "NOR",
+    "PER",
+    "POL",
+    "PRT",
+    "ROU",
+    "SVN",
+    "URY"
+   ]
+  },
+  "Cluster B": {
+   "trajectories": 36,
+   "Europe": 28,
+   "Balkans": 8,
+   "Latin America": 0,
+   "leading": [
+    "Flows (shape)",
+    "Unemployment by education (shape)",
+    "Flows (level)"
+   ],
+   "ranking": {
+    "Own unemployment history (level)": 0.06513335501547035,
+    "Youth and prime-age unemployment (level)": 0.05957434752040139,
+    "Participation and employment (level)": 0.061443049328219486,
+    "Long-term share (level)": 0.0585127682887942,
+    "Education composition (level)": 0.06161976689696353,
+    "Unemployment by education (level)": 0.06759143251806994,
+    "Flows (level)": 0.06786220129353682,
+    "Break and pandemic flags (level)": 0.0564646065537449,
+    "Own unemployment history (shape)": 0.06547557634996075,
+    "Youth and prime-age unemployment (shape)": 0.059065579978217445,
+    "Participation and employment (shape)": 0.06129746948396108,
+    "Long-term share (shape)": 0.0593576494432075,
+    "Education composition (shape)": 0.06268011601102477,
+    "Unemployment by education (shape)": 0.06831513582647684,
+    "Flows (shape)": 0.06939939826878298,
+    "Break and pandemic flags (shape)": 0.056207547223168036
+   },
+   "error_aligned": 5.582785153959672,
+   "error_identity": 27.0563961041515,
+   "economies": [
+    "BEL",
+    "FIN",
+    "ITA",
+    "LTU",
+    "MKD",
+    "ROU",
+    "SRB",
+    "SWE",
+    "TUR"
+   ]
+  },
+  "Cluster C": {
+   "trajectories": 66,
+   "Europe": 33,
+   "Balkans": 19,
+   "Latin America": 14,
+   "leading": [
+    "Own unemployment history (level)",
+    "Own unemployment history (shape)",
+    "Education composition (level)"
+   ],
+   "ranking": {
+    "Own unemployment history (level)": 0.06345176640234862,
+    "Youth and prime-age unemployment (level)": 0.0619133104055135,
+    "Participation and employment (level)": 0.0625780801842312,
+    "Long-term share (level)": 0.06198065303876499,
+    "Education composition (level)": 0.06330052904853528,
+    "Unemployment by education (level)": 0.06319405303965626,
+    "Flows (level)": 0.06176004743222544,
+    "Break and pandemic flags (level)": 0.06195017200725824,
+    "Own unemployment history (shape)": 0.06343706423539652,
+    "Youth and prime-age unemployment (shape)": 0.06189329639547968,
+    "Participation and employment (shape)": 0.06267328450013888,
+    "Long-term share (shape)": 0.06179111072820717,
+    "Education composition (shape)": 0.06325197870884423,
+    "Unemployment by education (shape)": 0.06317505790018772,
+    "Flows (shape)": 0.06167436799077124,
+    "Break and pandemic flags (shape)": 0.061975227982441115
+   },
+   "error_aligned": 18.353890511589185,
+   "error_identity": 82.21123737464568,
+   "economies": [
+    "CHL",
+    "COL",
+    "FIN",
+    "GRC",
+    "ITA",
+    "LTU",
+    "MKD",
+    "MNE",
+    "SRB",
+    "SWE",
+    "TUR"
+   ]
+  },
+  "Cluster D": {
+   "trajectories": 44,
+   "Europe": 36,
+   "Balkans": 0,
+   "Latin America": 8,
+   "leading": [
+    "Education composition (shape)",
+    "Flows (shape)",
+    "Flows (level)"
+   ],
+   "ranking": {
+    "Own unemployment history (level)": 0.06068354648046262,
+    "Youth and prime-age unemployment (level)": 0.06065862584022297,
+    "Participation and employment (level)": 0.06278229368444042,
+    "Long-term share (level)": 0.06189048987027461,
+    "Education composition (level)": 0.06546895834001598,
+    "Unemployment by education (level)": 0.06197976136020697,
+    "Flows (level)": 0.06599367195093844,
+    "Break and pandemic flags (level)": 0.06006407151743146,
+    "Own unemployment history (shape)": 0.060839410367936796,
+    "Youth and prime-age unemployment (shape)": 0.060641071758790376,
+    "Participation and employment (shape)": 0.062640815205487,
+    "Long-term share (shape)": 0.06192869953039941,
+    "Education composition (shape)": 0.06662752543083285,
+    "Unemployment by education (shape)": 0.061676180153363944,
+    "Flows (shape)": 0.06608427343398382,
+    "Break and pandemic flags (shape)": 0.06004060507521243
+   },
+   "error_aligned": 10.126135700891027,
+   "error_identity": 47.10012288198297,
+   "economies": [
+    "CHE",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DOM",
+    "HUN",
+    "MEX",
+    "NLD",
+    "NOR",
+    "POL",
+    "SVN"
+   ]
+  }
+ },
+ "silhouettes_by_seed": {
+  "0": {
+   "3": 0.4675464351829819,
+   "4": 0.5082322958336739,
+   "5": 0.4707756478954689,
+   "6": 0.47185611568265934
+  },
+  "1": {
+   "3": 0.5210447499988587,
+   "4": 0.5365857820635157,
+   "5": 0.4758035429708865,
+   "6": 0.531963622486941
+  },
+  "2": {
+   "3": 0.5475210797066263,
+   "4": 0.5255133121278784,
+   "5": 0.5342539744913783,
+   "6": 0.5134193955678912
+  },
+  "3": {
+   "3": 0.5474214192761193,
+   "4": 0.5242953270978206,
+   "5": 0.5022934470240464,
+   "6": 0.5114888854774746
+  },
+  "4": {
+   "3": 0.4971394744435887,
+   "4": 0.4742095579430374,
+   "5": 0.5155101507764495,
+   "6": 0.515253666618704
+  }
+ },
+ "cycle_phase": {
+  "plane": "LTU plane (u, long-term share)",
+  "with_phase": 231,
+  "without_phase": 21
+ },
+ "readings": {
+  "trajectories": "E16's 252 held-out trajectories (trajectory.npz_trajectories + trajectories + scored), seed-mean paths of the fold model whose year holds the first target",
+  "attributions": "read from Results/runs/<Y>/shapley.npz at the trajectory's row of its own fold file (S4); no recomputation, so the protocol's attribution cost estimate does not apply",
+  "origin_level": "unrounded __y__ minus shapley y over the finite cells; the network forecasts relative to it",
+  "h1_reproduction": "trivially exact: the h1 value is the same stored array E14 reports; checked anyway",
+  "shares": "pooled shares: sum over trajectories of |group value| over the sum over all nine groups, per group of economies",
+  "e14_reference": "E14's per-horizon shares of all held-out cells (heldout.attribution_shares); E14 has four groups of economies, so only its all-economies shares sit beside E17's three groups",
+  "a2_shares": "per trajectory, the share of each input group in the sum of |level value| over the nine groups; per economy, the mean over its missed and over its covered trajectories",
+  "a2_effect": "the rank-biserial correlation and its bootstrap interval are reported for every group as descriptive numbers even below 10 paired economies; the test and its p-values are not run there",
+  "bootstrap_interval": "economy bootstrap, 2,000 draws, numpy generator seed 0 shared by the nine groups, sorted draws 50 and 1949",
+  "ta1_matrix": "supported: some BH-adjusted p below 0.05 whose rank-biserial interval excludes zero; partially supported: every such group's interval spans zero",
+  "relabellings": "one set of 9,999 economy relabellings (numpy generator seed 0) shared by the five UMAP seeds and B3",
+  "p_value": "(1 + #{AMI_relabelled >= AMI_observed}) / (1 + 9,999)",
+  "umap": "umap-learn 0.6.1, compatibility_layout=True (legacy 0.5.x layout), n_jobs=1 (fixed random_state)",
+  "kmeans": "scikit-learn KMeans, n_init 10, random_state 0, on the layout; ties in mean silhouette go to the smaller count",
+  "eq6": "Eq. 6 as the authors' LocalBiplot code applies it (github.com/UN-GCPDS/Unemployment-Rate-Prediction, Unsupervised_Approach.ipynb): an affine map (scale, shear, rotation, translation) from the cluster's PCA scores scaled to [-1, 1] per axis to its UMAP coordinates, fitted here in closed form by least squares (the general 2x2 linear part and translation); arrows are the PCA loadings V_d times the linear part, drawn from the cluster's UMAP centroid. As printed, scalar gamma_d, nu_d minimising ||gamma_d B_d + nu_d - B_d|| give gamma_d = 1, nu_d = 0, so the printed form aligns nothing",
+  "eq7": "relevance = softmax over input groups of sum_k |V_pk ev_k| on the cluster's first two principal components (ev the explained variances), as the authors' biplot2D computes it; sign-free; leading groups are the three largest relevances. The authors also min-max scale the inputs before UMAP and PCA; v12 declares unscaled pp, which is kept",
+  "trustworthiness": "sklearn.manifold.trustworthiness at 8 neighbours on the 16 raw values",
+  "raw_space": "B3: K-means on the 16 raw values with seed 0's count; its relabelling p is reported beside it, deciding nothing",
+  "cycle_phase": "E13's own code (datasets/mixed-panel/explain3.py, LTU plane): four-quarter moving averages, breaks skipped, within-economy mean and sd of the averages through 2022 (plane(until=2023 Q1)); the pooled centre is the mean of the standardized points E13's fit uses through 2022; the angle is counterclockwise with unemployment on the x axis, in degrees; an economy without an E13 plane, or an origin whose moving average is broken, has no phase",
+  "tr3": "trajectory.tr3_hit(t, per_horizon_intervals(), centred=True): E11's half-width centred on the trajectory (v11)",
+  "stop_rule": "more than one excluded trajectory stops the reading: TA1 inconclusive, Part B not run"
+ },
+ "manifest": {
+  "git": {
+   "target": {
+    "commit": "d73d87bbfdcb4912162da4bc9857bb7ad07ea84e",
+    "dirty": []
+   },
+   "workspace": {
+    "commit": "f2a4aa0743da821f314e3a81654b70d4b168c74e",
+    "dirty": []
+   }
+  },
+  "module": "31e01beea675f97558859978146fe5169890ff92830b0055235178d42aee5b29",
+  "ulbiplot": "885e9530d1263811966b861ce93406eeebf3ebd434e9c8ac92f9c2815d551b2a",
+  "python": "3.14.10",
+  "libraries": {
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "scikit-learn": "1.10.0",
+   "umap-learn": "0.6.1",
+   "numba": "0.68.1",
+   "pynndescent": "0.8.2",
+   "matplotlib": "3.11.2"
+  }
+ },
+ "seconds": 36.7,
+ "finished_utc": "2026-12-20T03:45:04.590117+00:00"
+}
