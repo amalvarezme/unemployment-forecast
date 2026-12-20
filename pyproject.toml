@@ -11,6 +11,8 @@ dependencies = ["numpy==2.5.5", "scipy==1.18.1", "statsmodels==0.15.0", "torch==
 [project.optional-dependencies]
 # Drawing the illustrative figures (Unemployment_Forecast_Full.figures with the kit's ps_figures).
 figures = ["matplotlib==3.11.2"]
+# E17 Part B: the UMAP-based local biplot (Unemployment_Forecast.ulbiplot).
+e17 = ["umap-learn==0.6.1", "scikit-learn==1.10.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
