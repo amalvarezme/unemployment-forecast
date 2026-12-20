@@ -1,0 +1,43 @@
+{
+ "protocol": "v13",
+ "experiment": "E13",
+ "exploratory": true,
+ "alpha": 0.05,
+ "draws": 500,
+ "generator_seed": 0,
+ "reproduction": "surrogate rotation and decay ranges equal the recorded E13 rows",
+ "planes": {
+  "LTU plane (u, long-term share)": {
+   "observed_min_eig_R": -0.02352769929458604,
+   "observed_psd_share_bootstrap": 0.01,
+   "surrogate_psd_share": 1.0,
+   "surrogate_share_at_least_observed": 1.0,
+   "reading": "not distinguished from smoothing",
+   "draws": 500
+  },
+  "Beveridge (u, vacancies)": {
+   "observed_min_eig_R": -0.044124817806965366,
+   "observed_psd_share_bootstrap": 0.02,
+   "surrogate_psd_share": 1.0,
+   "surrogate_share_at_least_observed": 1.0,
+   "reading": "not distinguished from smoothing",
+   "draws": 500
+  },
+  "Goodwin (employment rate, wage share)": {
+   "observed_min_eig_R": 0.018963626466129844,
+   "observed_psd_share_bootstrap": 0.98,
+   "surrogate_psd_share": 1.0,
+   "surrogate_share_at_least_observed": 0.878,
+   "reading": "not distinguished from smoothing",
+   "draws": 500
+  },
+  "Informality (u, informal employment share)": {
+   "observed_min_eig_R": 0.019898364992834164,
+   "observed_psd_share_bootstrap": 0.77,
+   "surrogate_psd_share": 1.0,
+   "surrogate_share_at_least_observed": 0.986,
+   "reading": "not distinguished from smoothing",
+   "draws": 500
+  }
+ }
+}
