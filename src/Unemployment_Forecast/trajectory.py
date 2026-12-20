@@ -775,6 +775,20 @@ def report() -> dict:
     (tables / "e16-significance.md").write_text(md4)
     write_csv(tables / "e16-significance.csv", [{k: v for k, v in r.items() if k != "reading"} for r in sig])
     reproduction_table(recs)
+    for hyp, key, check, name in (("TR3", "tr3", "deterministic joint coverage, upper bound below 0.90",
+                                  "joint coverage of the per-horizon 90% intervals centred on the trajectory"),
+                                 ("TR4", "tr4", "deterministic coverage range check [0.85, 0.95]",
+                                  "joint coverage of the 90% simultaneous band")):
+        for g in E16_GROUPS:
+            v = tr34[g][key]
+            sig.append(dict(comparison=f"E16-{hyp}-coverage-{g.lower().replace(' ', '-')}",
+                            test=f"{check}, economy-bootstrap 95% interval (2,000 draws, seed 0)",
+                            statistic=round(v["coverage"], 4), p_value=None, p_adjusted=None,
+                            correction="none (deterministic)", effect_size=round(v["coverage"], 4),
+                            effect_size_name=name, ci_low=round(v["low"], 4), ci_high=round(v["high"], 4),
+                            n=tr34[g]["trajectories"], alpha=None, hypothesis=hyp, experiment="E16",
+                            economies=tr34[g]["economies"],
+                            verdict=v["verdict"] if hyp == "TR3" else v["status"]))
     (H.RESULTS / "significance-e16.json").write_text(json.dumps(sig, indent=1) + "\n")
     examples = illustrative(test, hyb_paths, comp, bands, iv)
     summary = dict(stage="full", experiment="E16", exploratory=True,

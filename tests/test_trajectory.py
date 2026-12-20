@@ -266,6 +266,14 @@ def test_report_writes_tables_rows_and_figures(fixture_results):
     build(fixture_results)
     verdicts = T.report()
     rows = json.loads((fixture_results / "significance-e16.json").read_text())
+    coverage = [r for r in rows if r["hypothesis"] in ("TR3", "TR4")]
+    slugs = [g.lower().replace(" ", "-") for g in T.E16_GROUPS]
+    assert [r["comparison"] for r in coverage] == ([f"E16-TR3-coverage-{g}" for g in slugs] +
+                                                   [f"E16-TR4-coverage-{g}" for g in slugs])
+    for r in coverage:
+        assert r["p_value"] is None and r["correction"] == "none (deterministic)" and r["experiment"] == "E16"
+        assert r["ci_low"] <= r["statistic"] <= r["ci_high"]
+    rows = [r for r in rows if r["hypothesis"] in ("TR1", "TR2")]
     names = [r["comparison"] for r in rows]
     assert names == ["E16-TR1-lstnet", "E16-TR1-local-linear", "E16-TR1-ridge-country", "E16-TR1-ridge-seasonal",
                      "E16-TR1-seasonal-naive", "E16-TR1-persistence", "E16-TR2-lstnet", "E16-TR2-local-linear",
