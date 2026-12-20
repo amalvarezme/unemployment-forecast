@@ -281,15 +281,26 @@ def test_report_writes_tables_rows_and_figures(fixture_results):
     e16 = fixture_results / "e16"
     for name in ("e16-contrasts", "e16-coverage", "e16-refits", "e16-significance"):
         assert (e16 / "tables" / f"{name}.md").exists() and (e16 / "tables" / f"{name}.csv").exists()
-    for name in ("e16-trajectories", "e16-coverage"):
-        assert (e16 / "figures" / f"{name}.pdf").exists() and (e16 / "illustrative" / f"{name}.png").exists()
-    ex = json.loads((e16 / "illustrative" / "e16-trajectories.json").read_text())
+    for name in ("e16-trajectories", "e16-coverage"):             # the paths v11 declares, as E10 writes them
+        assert (fixture_results / "figures" / f"{name}.pdf").exists()
+        assert (fixture_results / "illustrative" / f"{name}.png").exists()
+        assert (fixture_results / "illustrative" / f"{name}.json").exists()
+    assert not (e16 / "figures").exists() and not (e16 / "illustrative").exists()
+    ex = json.loads((fixture_results / "illustrative" / "e16-trajectories.json").read_text())
     assert set(ex) == set(H.EXAMPLES.values()) and all(v["origin"] == "2023Q4" for v in ex.values())
     summary = json.loads((e16 / "summary.json").read_text())
     assert summary["trajectories"] == len(COUNTRIES) * 9 and set(summary["groups"]) == set(T.E16_GROUPS)
-    assert verdicts["TR4"] in ("supported", "partially_supported", "not_supported")
+    assert verdicts["TR4"] in ("supported", "partially_supported", "not_supported", "inconclusive")
+    assert summary["protocol"].endswith("-v11.md")
     for g in T.E16_GROUPS:
-        assert summary["groups"][g]["tr3"]["coverage"] == 1.0   # the fake per-horizon intervals hold every outcome
+        # the fake per-horizon intervals hold every outcome as built; centred on the forecast they need not
+        assert summary["groups"][g]["tr3_as_built"]["coverage"] == 1.0
+        assert 0.0 <= summary["groups"][g]["tr3"]["coverage"] <= 1.0
+        assert summary["groups"][g]["economies"] == len({c for c in COUNTRIES if T.group_of(c) == g})
+        assert summary["groups"][g]["tr4"]["status"] in ("inside", "outside", "undecided")
+    coverage = open(e16 / "tables" / "e16-coverage.md").read()
+    assert "| Group | Economies | Trajectories | Calibration trajectories | Joint coverage, per-horizon intervals | " \
+           "Joint coverage, per-horizon intervals as built |" in coverage
     refits = list(csv.DictReader(open(e16 / "tables" / "e16-refits.csv")))
     assert [r["refit"] for r in refits] == ["Hybrid, development folds", "Pooled LSTNet, held-out folds",
                                             "Closed-form comparators"]
@@ -315,5 +326,37 @@ def test_contrast_verdict_order():
     assert T.contrast_verdict(r, 0.01, 0.01, True) == T.EXCLUDED
     assert T.tr3_verdict(0.7, 0.85) == "supported" and T.tr3_verdict(0.9, 0.99) == "not_supported"
     assert T.tr3_verdict(0.8, 0.95) == "inconclusive"
-    assert T.tr4_verdict(3, False) == "supported" and T.tr4_verdict(2, False) == "partially_supported"
-    assert T.tr4_verdict(1, False) == "not_supported" and T.tr4_verdict(3, True) == T.EXCLUDED
+    inside, outside, spans = "inside", "outside", "undecided"
+    assert T.tr4_group_status(0.86, 0.94) == inside and T.tr4_group_status(0.70, 0.84) == outside
+    assert T.tr4_group_status(0.96, 0.99) == outside
+    assert T.tr4_group_status(0.80, 0.90) == spans and T.tr4_group_status(0.90, 0.97) == spans
+    assert T.tr4_verdict([inside] * 3, False) == "supported"
+    assert T.tr4_verdict([inside, inside, outside], False) == "partially_supported"
+    assert T.tr4_verdict([inside, outside, outside], False) == "not_supported"
+    assert T.tr4_verdict([inside, inside, spans], False) == "inconclusive"
+    assert T.tr4_verdict([inside] * 3, True) == T.EXCLUDED
+
+
+def test_tr3_centres_the_e11_half_width_on_the_trajectory():
+    t = dict(country="AAA", origin=4 * 2023, f=np.array([0.0, 0.1, 0.2, 0.3]), y=np.array([0.05, 0.1, 0.25, 0.3]))
+    # E11 cells centred on another fold's forecast (+1 pp): half-width 0.2, so the outcomes fall outside as built
+    iv = {("AAA", 4 * 2023, h): (t["f"][h - 1] + 1 - 0.2, t["f"][h - 1] + 1 + 0.2, t["y"][h - 1]) for h in (1, 2, 3, 4)}
+    assert T.tr3_hit(t, iv) is True
+    assert T.tr3_hit(t, iv, centred=False) is False
+    assert T.tr3_hit(dict(t, country="BBB"), iv) is None
+
+
+def test_a_crashed_refit_leaves_no_folder(tmp_path, monkeypatch):
+    def boom(*a, **k):
+        raise RuntimeError("crash")
+    monkeypatch.setattr(T, "pipeline", boom)
+    for refit in (T.refit_dev, T.refit_heldout):
+        out = tmp_path / refit.__name__ / "2016"
+        with pytest.raises(RuntimeError):
+            refit(2016, out)
+        assert not out.exists() and not list(out.parent.glob("*"))
+
+
+def test_summary_verdicts_use_the_discussion_vocabulary():
+    assert T.discussion_verdict(T.EXCLUDED) == "inconclusive"
+    assert T.discussion_verdict("partially_supported") == "partially_supported"

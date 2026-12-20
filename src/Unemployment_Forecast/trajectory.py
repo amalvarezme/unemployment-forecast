@@ -1,4 +1,4 @@
-"""E16 of experiments protocol v10: exploratory whole-trajectory readings of the held-out forecasts (TR1-TR4).
+"""E16 of experiments protocol v11: exploratory whole-trajectory readings of the held-out forecasts (TR1-TR4).
 
 A trajectory is the four forecasts h = 1..4 that one fitted model issues from one origin: the fold model whose year
 holds the origin's first target (operator, 2026-12-19, "dale A"). The held-out hybrid trajectories are read from the
@@ -48,7 +48,7 @@ from Unemployment_Forecast.heldout import (EXAMPLES, FOLDS, PIPELINE, WINDOW, Re
                                            unrounded, write_csv)
 
 __provenance__ = {
-    "revision": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v10.md",
+    "revision": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v11.md",
     "sections": ["E16"],
     "experiments": ["E16"],
     "equations": ["10", "11"],
@@ -232,16 +232,37 @@ def stamp() -> dict:
                 finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
 
 
+def staged(write):
+    """Run a refit into a hidden sibling folder and move it into place only when it finishes, so a crashed refit
+    leaves nothing behind and can be rerun."""
+    def run(year: int, out: Path) -> dict:
+        out = Path(out)
+        if out.exists():
+            raise SystemExit(f"E16_REFIT_EXISTS: {out}")
+        tmp = out.parent / f".{out.name}.partial"
+        shutil.rmtree(tmp, ignore_errors=True)
+        tmp.mkdir(parents=True)
+        try:
+            rep = write(year, tmp)
+        except BaseException:
+            shutil.rmtree(tmp, ignore_errors=True)
+            raise
+        tmp.rename(out)
+        return rep
+    return run
+
+
 def refit_dev(year: int, out: Path | None = None) -> dict:
     """The hybrid's data start on development fold `year`, by `final.train` (the path of `final.evaluate` and
     `heldout.run_fold`, at the held-out cutoff as the fold-2022 replay ran), stored unrounded for every horizon."""
-    out = Path(out) if out is not None else refit_dir("dev", year)
-    if out.exists():
-        raise SystemExit(f"E16_REFIT_EXISTS: {out}")
-    out.mkdir(parents=True)
+    return staged(_refit_dev)(year, out if out is not None else refit_dir("dev", year))
+
+
+def _refit_dev(year: int, out: Path) -> dict:
     t0 = time.time()
     ns = pipeline(WINDOW[1])
     assert ns.final.INIT is True, "the frozen hybrid's scored start is the data start"
+    assert ns.final.ARM == ARM, f"the frozen hybrid's arm is {ns.final.ARM!r}, not {ARM!r}"
     d = ns.sz.prepare()
     s = ns.final.setup(d, year)
     with Recorder(ns, "hybrid") as rec:
@@ -267,10 +288,10 @@ def refit_dev(year: int, out: Path | None = None) -> dict:
 def refit_heldout(year: int, out: Path | None = None) -> dict:
     """The pooled LSTNet and the closed-form comparators on held-out fold `year`, by `mixed.evaluate`,
     `seasonal.evaluate` and `lstnet.evaluate` called as `heldout.run_fold` calls them, with every horizon exposed."""
-    out = Path(out) if out is not None else refit_dir("heldout", year)
-    if out.exists():
-        raise SystemExit(f"E16_REFIT_EXISTS: {out}")
-    out.mkdir(parents=True)
+    return staged(_refit_heldout)(year, out if out is not None else refit_dir("heldout", year))
+
+
+def _refit_heldout(year: int, out: Path) -> dict:
     t0 = time.time()
     ns = pipeline(WINDOW[1])
     d = ns.sz.prepare()
@@ -533,7 +554,7 @@ def coverage_interval(paired, hits: list) -> tuple:
 
 
 def per_horizon_intervals() -> dict:
-    """The 90% intervals of Ec. 10 as E11 built them (conformal, by horizon and group; every earlier fold calibrates),
+    """The 90% intervals of Ec. 10 as E11 built them, centred on the stored E10 cell of each target's fold (conformal, by horizon and group; every earlier fold calibrates),
     {(country, origin, h): (low, high, outcome)} on the held-out folds."""
     if str(PIPELINE) not in sys.path:
         sys.path.insert(0, str(PIPELINE))
@@ -543,11 +564,22 @@ def per_horizon_intervals() -> dict:
     return {(r["country"], int(r["origin"]), int(r["h"])): (lo, hi, r["y"]) for r, (lo, hi) in pairs if r["fold"] in FOLDS}
 
 
-def tr3_hit(t: dict, iv: dict):
+def tr3_cells(t: dict, iv: dict, centred: bool = True):
+    """The per-horizon intervals of a trajectory: E11's half-width for each horizon and group, centred on the
+    trajectory's own forecast (v11, the centre TR4 uses), or as E11 built them (`centred=False`)."""
     cells = [iv.get((t["country"], t["origin"], h)) for h in (1, 2, 3, 4)]
     if any(c is None for c in cells):
         return None
-    return all(lo <= y <= hi for lo, hi, y in cells)
+    if not centred:
+        return [(lo, hi) for lo, hi, _ in cells]
+    return [(f - (hi - lo) / 2, f + (hi - lo) / 2) for f, (lo, hi, _) in zip(t["f"], cells)]
+
+
+def tr3_hit(t: dict, iv: dict, centred: bool = True):
+    cells = tr3_cells(t, iv, centred)
+    if cells is None:
+        return None
+    return bool(all(lo <= y <= hi for (lo, hi), y in zip(cells, t["y"])))
 
 
 def tr3_verdict(low: float, high: float) -> str:
@@ -558,10 +590,30 @@ def tr3_verdict(low: float, high: float) -> str:
     return "inconclusive"
 
 
-def tr4_verdict(inside: int, excluded: bool) -> str:
+def tr4_group_status(low: float, high: float) -> str:
+    """A group's coverage interval wholly inside the range, wholly outside it, or spanning one of its ends."""
+    a, b = COVERAGE_RANGE
+    if a <= low and high <= b:
+        return "inside"
+    if high < a or low > b:
+        return "outside"
+    return "undecided"
+
+
+def tr4_verdict(statuses: list, excluded: bool) -> str:
+    """v11 hypothesis matrix: an interval that spans the criterion, or an excluded refit, is inconclusive;
+    otherwise three groups inside supported, two partially supported, one or none not supported."""
     if excluded:
         return EXCLUDED
+    if any(s == "undecided" for s in statuses):
+        return "inconclusive"
+    inside = sum(s == "inside" for s in statuses)
     return "supported" if inside == 3 else "partially_supported" if inside == 2 else "not_supported"
+
+
+def discussion_verdict(verdict: str) -> str:
+    """The discussion file's verdict vocabulary: an excluded refit reads inconclusive."""
+    return "inconclusive" if verdict == EXCLUDED else verdict
 
 
 # ---------------------------------------------------------------- report
@@ -643,7 +695,7 @@ def report() -> dict:
     tr4_excluded = not groups["dev"]["admitted"]
     iv = per_horizon_intervals()
     qs = {y: quantiles(calibration_set(pool, y), scale) for y in FOLDS}
-    per = {g: dict(tr3=[], sim=[], bonf=[], w_sim=[], w_iv=[], w_bonf=[]) for g in E16_GROUPS}
+    per = {g: dict(tr3=[], tr3b=[], sim=[], bonf=[], w_sim=[], w_iv=[], w_bonf=[], econ=set()) for g in E16_GROUPS}
     bands = {}
     for t in test:
         g, key = t["group"], (t["country"], t["origin"])
@@ -651,9 +703,11 @@ def report() -> dict:
         lo, hi = band(t, qy["q"], scale)
         b = np.array(qy["bonferroni"])
         bands[key] = dict(simultaneous=(lo, hi), bonferroni=(t["f"] - b, t["f"] + b))
-        hit = tr3_hit(t, iv)
+        per[g]["econ"].add(t["country"])
+        hit, built = tr3_hit(t, iv), tr3_hit(t, iv, centred=False)
         if hit is not None:
             per[g]["tr3"].append((key, float(hit)))
+            per[g]["tr3b"].append((key, float(built)))
             per[g]["w_iv"].append([iv[(*key, h)][1] - iv[(*key, h)][0] for h in (1, 2, 3, 4)])
         per[g]["sim"].append((key, float(covers(t, lo, hi))))
         per[g]["bonf"].append((key, float(covers(t, t["f"] - b, t["f"] + b))))
@@ -662,30 +716,36 @@ def report() -> dict:
     tr34, glines, gcsv = {}, [], []
     for g in E16_GROUPS:
         p = per[g]
-        c3, c4, cb = (coverage_interval(paired, p[k]) for k in ("tr3", "sim", "bonf"))
+        c3, c3b, c4, cb = (coverage_interval(paired, p[k]) for k in ("tr3", "tr3b", "sim", "bonf"))
+        st4 = tr4_group_status(c4[1], c4[2])
         ws = np.mean(p["w_sim"], 0) if p["w_sim"] else np.full(4, np.nan)
         calib = {y: qs[y][g]["n"] for y in FOLDS}
-        tr34[g] = dict(trajectories=len(p["sim"]), calibration=calib, pooled_quantile={y: qs[y][g]["pooled"] for y in FOLDS},
+        tr34[g] = dict(economies=len(p["econ"]), trajectories=len(p["sim"]), calibration=calib, pooled_quantile={y: qs[y][g]["pooled"] for y in FOLDS},
                        quantile={y: qs[y][g]["q"] for y in FOLDS},
                        bonferroni_unbounded={y: any(math.isinf(x) for x in qs[y][g]["bonferroni"]) for y in FOLDS},
                        tr3=dict(coverage=c3[0], low=c3[1], high=c3[2], n=len(p["tr3"]), verdict=tr3_verdict(c3[1], c3[2]),
-                                width_by_h=(np.mean(p["w_iv"], 0).tolist() if p["w_iv"] else None)),
-                       tr4=dict(coverage=c4[0], low=c4[1], high=c4[2], width_by_h=ws.tolist(),
-                                inside=bool(COVERAGE_RANGE[0] <= c4[0] <= COVERAGE_RANGE[1])),
+                                width_by_h=(np.mean(p["w_iv"], 0).tolist() if p["w_iv"] else None),
+                                centre="the trajectory's own forecast"),
+                       tr3_as_built=dict(coverage=c3b[0], low=c3b[1], high=c3b[2], n=len(p["tr3b"]),
+                                         centre="the stored E10 cell of each target's fold", verdict=None),
+                       tr4=dict(coverage=c4[0], low=c4[1], high=c4[2], width_by_h=ws.tolist(), status=st4,
+                                inside=st4 == "inside"),
                        bonferroni=dict(coverage=cb[0], low=cb[1], high=cb[2],
                                        width_by_h=np.mean(p["w_bonf"], 0).tolist() if p["w_bonf"] else None))
         unb = [y for y, x in tr34[g]["bonferroni_unbounded"].items() if x]
-        glines.append([g, len(p["sim"]), " / ".join(f"{calib[y]}" for y in FOLDS), f"{c3[0]:.3f} [{c3[1]:.3f}, {c3[2]:.3f}]",
+        glines.append([g, len(p["econ"]), len(p["sim"]), " / ".join(f"{calib[y]}" for y in FOLDS),
+                       f"{c3[0]:.3f} [{c3[1]:.3f}, {c3[2]:.3f}]", f"{c3b[0]:.3f} [{c3b[1]:.3f}, {c3b[2]:.3f}]",
                        f"{c4[0]:.3f} [{c4[1]:.3f}, {c4[2]:.3f}]",
                        f"{cb[0]:.3f}" + (f" (unbounded in {', '.join(map(str, unb))})" if unb else ""),
                        f"{ws[0]:.3f}", f"{ws[3]:.3f}",
-                       f"TR3 {tr34[g]['tr3']['verdict']}; TR4 {'inside' if tr34[g]['tr4']['inside'] else 'outside'}"])
-        gcsv.append(dict(group=g, trajectories=len(p["sim"]), **{f"calibration_{y}": calib[y] for y in FOLDS},
-                         tr3_coverage=c3[0], tr3_low=c3[1], tr3_high=c3[2], tr4_coverage=c4[0], tr4_low=c4[1],
+                       f"TR3 {tr34[g]['tr3']['verdict']}; TR4 {st4}"])
+        gcsv.append(dict(group=g, economies=len(p["econ"]), trajectories=len(p["sim"]), **{f"calibration_{y}": calib[y] for y in FOLDS},
+                         tr3_coverage=c3[0], tr3_low=c3[1], tr3_high=c3[2], tr3_as_built_coverage=c3b[0],
+                         tr3_as_built_low=c3b[1], tr3_as_built_high=c3b[2], tr4_coverage=c4[0], tr4_low=c4[1],
                          tr4_high=c4[2], bonferroni_coverage=cb[0], bonferroni_unbounded_folds=" ".join(map(str, unb)),
                          width_h1=ws[0], width_h4=ws[3], tr3_verdict=tr34[g]["tr3"]["verdict"],
-                         tr4_inside=tr34[g]["tr4"]["inside"]))
-    tr4 = tr4_verdict(sum(v["tr4"]["inside"] for v in tr34.values()), tr4_excluded)
+                         tr4_status=st4))
+    tr4 = tr4_verdict([v["tr4"]["status"] for v in tr34.values()], tr4_excluded)
 
     tables = e16_dir() / "tables"
     tables.mkdir(parents=True, exist_ok=True)
@@ -695,10 +755,12 @@ def report() -> dict:
            "\nAdjusted p: Benjamini-Hochberg over the E16 family, quarter / economy bootstrap. TR2 rows read the "
            "increment MAE.\n")
     md2 = ("### E16. TR3 and TR4, joint coverage of whole trajectories by group (90%, economy-bootstrap 95% intervals)\n\n" +
-           table(["Group", "Trajectories", "Calibration trajectories", "Joint coverage, per-horizon intervals",
-                  "Joint coverage, simultaneous band", "Joint coverage, Bonferroni band", "Width h1", "Width h4",
+           table(["Group", "Economies", "Trajectories", "Calibration trajectories", "Joint coverage, per-horizon intervals",
+                  "Joint coverage, per-horizon intervals as built", "Joint coverage, simultaneous band", "Joint coverage, Bonferroni band", "Width h1", "Width h4",
                   "Verdict"], glines) + f"\nCalibration trajectories per held-out fold {' / '.join(map(str, FOLDS))}; "
-           f"widths are the simultaneous band's. TR4 verdict: **{tr4}**.\n")
+           f"widths are the simultaneous band's. Per-horizon intervals: E11's half-widths centred on the trajectory's "
+           f"own forecast; as built: centred on the stored E10 cell of each target's fold (no verdict). An economy "
+           f"bootstrap over few economies resamples few distinct sets. TR4 verdict: **{tr4}**.\n")
     md4 = ("### E16. Significance rows (exploratory)\n\n" +
            table(["Comparison", "Test", "Statistic", "Raw p", "Adjusted p", "Correction", "Effect size", "Interval", "n",
                   "alpha"], sig_lines))
@@ -712,21 +774,25 @@ def report() -> dict:
     (H.RESULTS / "significance-e16.json").write_text(json.dumps(sig, indent=1) + "\n")
     examples = illustrative(test, hyb_paths, comp, bands, iv)
     summary = dict(stage="full", experiment="E16", exploratory=True,
-                   protocol="experiments-retrospective-unemployment-forecasting-and-selective-shapley-v10.md",
+                   protocol="experiments-retrospective-unemployment-forecasting-and-selective-shapley-v11.md",
                    window=["2023Q1", "2025Q4"], trajectories=len(test), h1_check=dict(largest_deviation=h1_dev, cells=h1_n),
-                   verdicts=dict(**{k: v["verdict"] for k, v in res.items()},
+                   verdicts=dict(**{k: discussion_verdict(v["verdict"]) for k, v in res.items()},
                                  **{f"TR3-{g.lower().replace(' ', '-')}": tr34[g]["tr3"]["verdict"] for g in E16_GROUPS},
-                                 TR4=tr4),
+                                 TR4=discussion_verdict(tr4)),
+                   verdict_reasons={k: v["verdict"] for k, v in res.items() if v["verdict"] == EXCLUDED},
                    contrasts={k: dict(hypothesis=v["hypothesis"], model=v["model"], excluded=v["excluded"],
                                       p_adjusted=v["p_adjusted"], **(v["result"] or {})) for k, v in res.items()},
                    groups=tr34, scale={g: scale[g].tolist() for g in E16_GROUPS}, refits=groups, examples=examples,
                    readings=dict(coverage_interval="two-sided 95% economy bootstrap (draws 50 and 1949 of 2,000)",
                                  contrast_p="one-sided bootstrap p per unit, BH over the 20 unit p-values of the family",
-                                 tr3_intervals="E11's per-horizon intervals as built, centred on the stored E10 cells",
+                                 tr3_intervals="E11's half-widths by horizon and group centred on the trajectory's "
+                                 "own forecast (v11); the intervals as built are reported beside it, no verdict",
+                                 tr4_status="inside / outside when the group's economy-bootstrap interval lies wholly "
+                                 "inside / outside [0.85, 0.95], undecided when it spans an end (inconclusive)",
                                  scale_set=f"trajectories of fold models {SCALE_FOLDS[0]}-{SCALE_FOLDS[1]}"))
     (e16_dir() / "summary.json").write_text(json.dumps(summary, indent=1, default=float) + "\n")
     figures(examples, tr34)
-    return summary["verdicts"]
+    return dict(summary["verdicts"], **{k: v for k, v in summary["verdict_reasons"].items()})
 
 
 def illustrative(test, hyb_paths, comp, bands, iv) -> dict:
@@ -744,19 +810,20 @@ def illustrative(test, hyb_paths, comp, bands, iv) -> dict:
             continue
         lst, ll = comp[LSTNET].get((c, o)), comp["local linear, per country"].get((c, o))
         lo, hi = bands[(c, o)]["simultaneous"]
-        cells = [iv.get((c, o, h)) for h in (1, 2, 3, 4)]
+        cells = tr3_cells(t, iv)
         out[c] = dict(group=g, e16_group=t["group"], origin=quarter(o), t_input=[q / 4 for q in range(o - 7, o + 1)],
                       y_input=[panel[c].get(q) for q in range(o - 7, o + 1)], t_output=[(o + h) / 4 for h in (1, 2, 3, 4)],
                       target=t["y"].tolist(),
                       predictions={"Hybrid": t["f"].tolist(), "Pooled LSTNet": None if lst is None else lst.tolist(),
                                    "Local linear": None if ll is None else ll.tolist()},
                       bands={"Hybrid simultaneous band": [lo.tolist(), hi.tolist()],
-                             "Per-horizon intervals (Ec. 10)": None if any(x is None for x in cells) else
-                             [[x[0] for x in cells], [x[1] for x in cells]]},
+                             "Per-horizon intervals (Ec. 10)": None if cells is None else
+                             [[float(x[0]) for x in cells], [float(x[1]) for x in cells]]},
                       band_methods={"Hybrid simultaneous band": "TR4: split-conformal 90% quantile of the max-normalized "
                                     "score by group, calibration 2017 to the year before the fold",
-                                    "Per-horizon intervals (Ec. 10)": "E11: conformal by horizon and group, 90%"})
-    ill = e16_dir() / "illustrative"
+                                    "Per-horizon intervals (Ec. 10)": "E11: conformal by horizon and group, 90%, "
+                                    "half-width centred on the trajectory's forecast (v11 TR3)"})
+    ill = H.RESULTS / "illustrative"
     ill.mkdir(parents=True, exist_ok=True)
     (ill / "e16-trajectories.json").write_text(json.dumps(out, indent=1) + "\n")
     return out
@@ -767,7 +834,7 @@ def figures(examples: dict, tr34: dict) -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from Unemployment_Forecast_Benchmark.ps_figures import apply_style, forecast_plot, grouped_bars, save_figure
-    fig_dir, ill = e16_dir() / "figures", e16_dir() / "illustrative"
+    fig_dir, ill = H.RESULTS / "figures", H.RESULTS / "illustrative"   # the paths v11 declares, as E10 writes them
     fig_dir.mkdir(parents=True, exist_ok=True)
     ill.mkdir(parents=True, exist_ok=True)
 
@@ -799,7 +866,9 @@ def figures(examples: dict, tr34: dict) -> None:
 
     w, h = apply_style(10, 1.0, aspect=2.4)
     fig, axes = plt.subplots(1, 2, figsize=(w, h))
-    names = (("Per-horizon intervals", "tr3"), ("Simultaneous band", "tr4"), ("Bonferroni band", "bonferroni"))
+    unbounded = [g for g in E16_GROUPS if any(tr34[g]["bonferroni_unbounded"].values())]
+    bonf = "Bonferroni band" + (f" (unbounded: {', '.join(unbounded)})" if unbounded else "")
+    names = (("Per-horizon intervals", "tr3"), ("Simultaneous band", "tr4"), (bonf, "bonferroni"))
     cov = {label: [tr34[g][k]["coverage"] for g in E16_GROUPS] for label, k in names}
     err = {label: [(tr34[g][k]["coverage"] - tr34[g][k]["low"], tr34[g][k]["high"] - tr34[g][k]["coverage"])
                    for g in E16_GROUPS] for label, k in names}
