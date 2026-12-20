@@ -1,519 +1,605 @@
 {
- "schema": 1,
- "stage": "full",
- "protocol": "experiments/experiments-retrospective-unemployment-forecasting-and-selective-shapley-v11.md",
- "generated_at": "2026-12-20T02:33:45Z",
- "summary": "Single held-out evaluation of the frozen r25 hybrid on 2023 Q1-2025 Q4 (28 economies, folds 2023-2025, run once on 2026-12-18 under the operator's authorization). The hybrid has the lowest MAE at one to three quarters (h1 0.320 pp against 0.328 for SARIMA and 0.366 for the ridge with country seasonal effects), but H8 is inconclusive: all seven mean differences are negative and five contrasts pass under both bootstraps, while the two ridge contrasts at three quarters pass under neither. The conformal intervals over-cover in every group (0.955 to 0.993), so H13 is not supported. The data start keeps the seasonal profiles stable and lowers the one-quarter error in the five most seasonal economies under both bootstraps (H9 and H12 supported). H10 is inconclusive under the literal rule (three planes meet, informality has six economies), H11 is inconclusive and H14 is supported on development data. Exact group Shapley holds efficiency within 1.1e-7 pp. E16, an exploratory post-hoc reading of the same held-out forecasts as 252 whole four-quarter trajectories (one fitted model per trajectory; all 14 refits reproduce the stored cells within 5e-5 pp), finds the hybrid's horizon-averaged path error lower than the pooled LSTNet's under both bootstraps (-0.073 pp) and its increment error too (-0.066 pp), the only contrasts inside one forecasting strategy; against the per-horizon linear models the gains hold under one bootstrap only. A simultaneous conformal band calibrated by group over-covers in every group (0.971 to 1.000), so TR4 is not supported, and the per-horizon intervals miss no Balkan trajectory, so TR3 is not supported there and undecided elsewhere.",
- "discussion_type": [
-  "comparative",
-  "ablation",
-  "interpretability",
-  "sensitivity",
-  "generalization",
-  "failure-analysis"
- ],
- "metrics": [
-  {
-   "name": "MAE (pp)",
-   "role": "primary",
-   "why": "Ec. 11 and H8, H9 are stated on paired absolute errors of the seed-mean forecast."
-  },
-  {
-   "name": "Coverage of the 90% conformal interval",
-   "role": "primary",
-   "why": "H13 is a coverage-range claim per group of economies."
-  },
-  {
-   "name": "RMSE and MASE at h1 and h4",
-   "role": "secondary",
-   "why": "v05's secondary table: squared-error and scale-free readings beside the MAE."
-  },
-  {
-   "name": "Lowest seed-pair correlation of the seasonal profiles",
-   "role": "secondary",
-   "why": "H9 and H12 thresholds on profile stability."
-  },
-  {
-   "name": "Spearman correlations with country bootstrap",
-   "role": "secondary",
-   "why": "The exploratory readings H11 and H14."
-  },
-  {
-   "name": "Horizon-averaged path MAE per trajectory (pp)",
-   "role": "primary",
-   "why": "E16 TR1 reads the whole four-quarter trajectory issued by one fitted model, the quantity of Quaedvlieg's average superior predictive ability."
-  },
-  {
-   "name": "Joint coverage of whole trajectories",
-   "role": "primary",
-   "why": "E16 TR3 and TR4: the share of trajectories whose four outcomes all lie inside the intervals or the band."
-  },
-  {
-   "name": "Increment MAE, h2 to h4 (pp)",
-   "role": "secondary",
-   "why": "E16 TR2: two paths with the same average error can differ in shape."
-  },
-  {
-   "name": "Mean simultaneous band width by horizon (pp)",
-   "role": "secondary",
-   "why": "E16: a wide band covers trivially, so coverage is read beside width."
-  }
- ],
- "hypotheses": [
-  {
-   "id": "H1",
-   "experiment": "E10",
-   "proposal_hypotheses": [
-    "H8"
-   ],
-   "statement": "On targets from 2023 onward, the upper 95% bound of the paired absolute-error difference is below zero against per-country local linear models and against both pooled ridge regressions at three and four quarters, and against a pooled LSTNet at one quarter.",
-   "metric": "MAE difference of the seed-mean forecast (pp)",
-   "test": "Paired bootstrap over target quarters and over economies, 2,000 draws, seed 0, one-sided upper 95% bound (Ec. 11)",
-   "criterion": "Every one of the seven confirmatory contrasts has its upper 95% bound below zero under the quarter bootstrap and under the economy bootstrap.",
-   "observed": "Hybrid minus comparator, mean [quarter bound / economy bound]: local linear h3 -0.120 [-0.100 / -0.043], h4 -0.174 [-0.139 / -0.078]; ridge with country effects h3 -0.029 [+0.015 / +0.009], h4 -0.048 [-0.018 / -0.009]; ridge with country seasonal effects h3 -0.029 [+0.015 / +0.009], h4 -0.049 [-0.018 / -0.009]; pooled LSTNet h1 -0.088 [-0.057 / -0.054]. MAE h1-h4 of the hybrid 0.320, 0.418, 0.474, 0.489.",
-   "evidence": [
-    "significance:E10-H8-local-linear-h3-quarter",
-    "significance:E10-H8-local-linear-h3-economy",
-    "significance:E10-H8-local-linear-h4-quarter",
-    "significance:E10-H8-local-linear-h4-economy",
-    "significance:E10-H8-ridge-country-h3-quarter",
-    "significance:E10-H8-ridge-country-h3-economy",
-    "significance:E10-H8-ridge-country-h4-quarter",
-    "significance:E10-H8-ridge-country-h4-economy",
-    "significance:E10-H8-ridge-seasonal-h3-quarter",
-    "significance:E10-H8-ridge-seasonal-h3-economy",
-    "significance:E10-H8-ridge-seasonal-h4-quarter",
-    "significance:E10-H8-ridge-seasonal-h4-economy",
-    "significance:E10-H8-lstnet-h1-quarter",
-    "significance:E10-H8-lstnet-h1-economy",
-    "Results/tables/e10.md"
-   ],
-   "verdict": "inconclusive",
-   "rationale": "v05 criterion: 'Every one of the seven confirmatory contrasts has its upper 95% bound below zero under the quarter bootstrap and under the economy bootstrap.' Every mean difference is negative, so 'not supported' does not apply; the two ridge contrasts at h3 pass under neither bootstrap (upper bounds +0.015 and +0.009), so by v05's order the verdict is inconclusive. The informative panel test and block bootstrap agree (h3 ridge t = -1.17, p = 0.13)."
-  },
-  {
-   "id": "H2",
-   "experiment": "E11",
-   "proposal_hypotheses": [
-    "H13"
-   ],
-   "statement": "On targets from 2023 onward, 90% conformal intervals calibrated by horizon and group, with pandemic residuals kept in the calibration set, cover between 85% and 95% of outcomes in each of the four groups.",
-   "metric": "Coverage by group",
-   "test": "Deterministic range check [0.85, 0.95]",
-   "criterion": "Coverage between 85% and 95% in each of the four groups.",
-   "observed": "Europe 0.955 (912 outcomes, mean width 2.42 pp), Balkans 0.993 (144, 5.31), Pacific Alliance 0.964 (192, 2.61), other Latin America 0.990 (96, 2.55).",
-   "evidence": [
-    "significance:E11-H13-coverage-europe",
-    "significance:E11-H13-coverage-balkans",
-    "significance:E11-H13-coverage-pacific-alliance",
-    "significance:E11-H13-coverage-other-latin-america",
-    "Results/tables/e11.md"
-   ],
-   "verdict": "not_supported",
-   "rationale": "v05 criterion: 'Coverage between 85% and 95% in each of the four groups.' All four groups lie above 0.95, so two or more are outside and H13 is not supported. The miss is over-coverage: calibration residuals that include the pandemic years are wider than the calmer 2023-2025 errors."
-  },
-  {
-   "id": "H3",
-   "experiment": "E12",
-   "proposal_hypotheses": [
-    "H9",
-    "H12"
-   ],
-   "statement": "H9: against a zero start, starting the seasonal profiles from the training data keeps every fold's lowest seed-pair profile correlation at or above 0.9 and lowers the one-quarter absolute error, with an upper 95% bound below zero, in the five economies with the largest seasonal amplitude in fold 2022. H12: the learned country seasonal profiles agree with a correlation of at least 0.9 across seeds and between the model trained through 2022 and the model trained through 2019.",
-   "metric": "Profile correlations; h1 MAE difference (pp) in FIN, COL, TUR, PER, SRB",
-   "test": "Deterministic thresholds; paired bootstrap over target quarters and over economies (Ec. 11)",
-   "criterion": "H9: every held-out fold's lowest seed-pair correlation at or above 0.9 with the data start, and the h1 upper bound below zero under both bootstraps in the five economies. H12: every correlation at or above 0.9.",
-   "observed": "Lowest data-start seed-pair correlation: 0.963 (2023), 0.996 (2024), 0.993 (2025). Data minus zero start at h1 in the five economies: -0.159 pp, upper bounds -0.069 (quarters) and -0.099 (economies), 60 cells. H12 (operator reading: trained through 2022): 0.995 against the model trained through 2019; seed pairs 0.999, 0.965, 0.963.",
-   "evidence": [
-    "significance:E12-H9-data-minus-zero-start-h1-quarter",
-    "significance:E12-H9-data-minus-zero-start-h1-economy",
-    "significance:E12-H12-1",
-    "significance:E12-H12-2",
-    "significance:E12-H12-3",
-    "significance:E12-H12-4",
-    "Results/tables/e12.md",
-    "Results/figures/e12-profiles.png"
-   ],
-   "verdict": "supported",
-   "rationale": "v05 criterion: 'H9: every held-out fold's lowest seed-pair correlation at or above 0.9 with the data start, and the h1 upper bound below zero under both bootstraps in the five economies. H12: every correlation at or above 0.9.' Both hold. The economy bootstrap over five economies is coarse (126 distinct resamples), as v05 states."
-  },
-  {
-   "id": "H4",
-   "experiment": "E13",
-   "proposal_hypotheses": [
-    "H10"
-   ],
-   "statement": "For the planes of unemployment against the long-term share, vacancies and informality, and of the employment rate against the wage share, the dynamics fitted through 2022 form a stable spiral, rotate one way in at least two thirds of the economies and decay with an interval excluding zero.",
-   "metric": "Eigenvalues, rotation share, decay interval",
-   "test": "Country bootstrap of the pooled decay; deterministic eigenvalue and share checks (Ec. 8)",
-   "criterion": "For each plane: a complex eigenvalue pair with negative real part, at least two thirds of the economies rotating with the pooled sign, and a decay interval excluding zero.",
-   "observed": "Moving-average planes on the v05 snapshot: LTU -0.042 +- 0.089i, 24/26, decay [0.032, 0.055]; Beveridge -0.022 +- 0.045i, 14/19, [0.009, 0.038]; Goodwin -0.023 +- 0.068i, 21/21, [0.016, 0.033]; informality -0.054 +- 0.075i, 6/6, [0.020, 0.098] with six economies. Slutsky-Yule surrogates reach the observed rotation in 0.000, 0.000, 0.000 and 0.026 of draws.",
-   "evidence": [
-    "significance:E13-H10-decay-ltu-plane",
-    "significance:E13-H10-decay-beveridge",
-    "significance:E13-H10-decay-goodwin",
-    "significance:E13-H10-decay-informality",
-    "Results/tables/e13.md",
-    "Results/figures/e13-planes.png"
-   ],
-   "verdict": "inconclusive",
-   "rationale": "v05 criterion: 'For each plane: a complex eigenvalue pair with negative real part, at least two thirds of the economies rotating with the pooled sign, and a decay interval excluding zero.' Three planes meet it; the informality plane has six economies, fewer than ten. Under the combination the operator chose before the run ('Literal: inconclusive'), H10 is inconclusive; counting that plane as not meeting would read partially supported."
-  },
-  {
-   "id": "H5",
-   "experiment": "E14",
-   "proposal_hypotheses": [],
-   "statement": "Descriptive: exact group Shapley values over the nine input groups by horizon and group of economies, with efficiency checked per forecast (Ec. 7).",
-   "metric": "Attribution shares; efficiency residual",
-   "test": "Deterministic efficiency check",
-   "criterion": "Efficiency holds for every forecast within 1e-6 percentage points; no attribution claim is judged.",
-   "observed": "Largest efficiency residual 1.1e-7 pp over every forecast, seed and horizon. Held-out shares at h1: country identity 43%, education composition and unemployment by education 10% each, flows 8%; at h4 education composition 22%, unemployment by education 21%, country identity 0%.",
-   "evidence": [
-    "significance:E14-efficiency",
-    "Results/tables/e14.md",
-    "Results/figures/e14-shares.png"
-   ],
-   "verdict": "supported",
-   "rationale": "v05 criterion: 'Efficiency holds for every forecast within 1e-6 percentage points; no attribution claim is judged.' The residual is 1.1e-7, so the implementation holds and the shares can be read; they are descriptive and carry no hypothesis."
-  },
-  {
-   "id": "H6",
-   "experiment": "E15",
-   "proposal_hypotheses": [
-    "H11",
-    "H14"
-   ],
-   "statement": "H11: in European economies, the four-quarter change of unemployment implied by the Goodwin and Beveridge cycles, fitted only on data before each evaluation year, correlates positively with the hybrid's four-quarter error. H14: in European and Balkan economies, the flows' share of the network's one-quarter attribution falls with the relaxation rate of the flow chain across economies, and with the strength of its circulation within each economy.",
-   "metric": "Spearman correlations",
-   "test": "Country bootstrap, Benjamini-Hochberg across the exploratory family",
-   "criterion": "A country-bootstrap interval excluding zero with the predicted sign; H14 needs both its pooled relaxation correlation and its within-economy circulation correlation.",
-   "observed": "H11 at h4, European economies: Beveridge +0.06 [-0.18, +0.34] (18 economies), Goodwin +0.07 [-0.21, +0.40] (19). H14 on development data: relaxation between economies -0.42 [-0.58, -0.18], circulation within economies -0.21 [-0.37, -0.04], BH-adjusted p 0.008 and 0.034.",
-   "evidence": [
-    "significance:E15-H11-beveridge-h4",
-    "significance:E15-H11-goodwin-h4",
-    "significance:E15-H14-relaxation-between-h1",
-    "significance:E15-H14-circulation-within-h1",
-    "Results/tables/e15.md",
-    "Results/figures/e15-lenses.png"
-   ],
-   "verdict": "partially_supported",
-   "rationale": "v05 criterion: 'A country-bootstrap interval excluding zero with the predicted sign; H14 needs both its pooled relaxation correlation and its within-economy circulation correlation.' H14 meets it (both negative, both exclude zero); H11's two intervals contain zero (inconclusive). Exploratory: these verdicts never support a claim of the paper."
-  },
-  {
-   "id": "H7",
-   "experiment": "E16",
-   "proposal_hypotheses": [],
-   "statement": "TR1: the hybrid's horizon-averaged absolute error per trajectory is lower than each comparator's.",
-   "metric": "Horizon-averaged path MAE per trajectory (pp); MASE beside it",
-   "test": "Paired bootstrap over origin quarters and over economies (2,000 draws, seed 0), one-sided; Benjamini–Hochberg over the E16 family",
-   "criterion": "For a contrast, the Benjamini–Hochberg adjusted one-sided p-value below 0.05 under both the quarter and the economy bootstrap.",
-   "observed": "252 trajectories, 28 economies, origins 2022 Q4 to 2024 Q4. Hybrid minus comparator, mean path MAE [quarter / economy upper bound; adjusted p quarter / economy]: pooled LSTNet -0.073 [-0.045 / -0.042; 0.003 / 0.003]; local linear -0.078 [-0.040 / -0.007; 0.005 / 0.055]; ridge with country effects -0.018 [+0.036 / +0.024; 0.301 / 0.278]; ridge with country seasonal effects -0.018 [+0.036 / +0.025; 0.301 / 0.278]; seasonal naive -0.067 [-0.018 / +0.003; 0.037 / 0.090]; persistence -0.067 [-0.009 / -0.012; 0.054 / 0.047]. Moving-block bound (block 4): -0.061, -0.021, +0.041, +0.042, +0.006, +0.009.",
-   "evidence": [
-    "significance:E16-TR1-lstnet",
-    "significance:E16-TR1-local-linear",
-    "significance:E16-TR1-ridge-country",
-    "significance:E16-TR1-ridge-seasonal",
-    "significance:E16-TR1-seasonal-naive",
-    "significance:E16-TR1-persistence",
-    "Results/e16/tables/e16-contrasts.md"
-   ],
-   "verdict": "partially_supported",
-   "rationale": "v11 criterion: 'TR1 and TR2: for a contrast, the Benjamini–Hochberg adjusted one-sided p-value below 0.05 under both the quarter and the economy bootstrap.' Met under both bootstraps against the pooled LSTNet only; under one bootstrap against the local linear model, the seasonal naive and persistence; under neither against the two pooled ridges, whose means are negative (inconclusive). Exploratory and post-hoc: it supports no claim of the paper."
-  },
-  {
-   "id": "H8",
-   "experiment": "E16",
-   "proposal_hypotheses": [],
-   "statement": "TR2: the hybrid's error on the forecast increments between consecutive horizons is lower than each comparator's.",
-   "metric": "Increment MAE, h2 to h4 (pp)",
-   "test": "Paired bootstrap over origin quarters and over economies (2,000 draws, seed 0), one-sided; Benjamini–Hochberg over the E16 family",
-   "criterion": "For a contrast, the Benjamini–Hochberg adjusted one-sided p-value below 0.05 under both the quarter and the economy bootstrap.",
-   "observed": "Hybrid minus comparator, mean increment MAE [quarter / economy upper bound; adjusted p quarter / economy]: pooled LSTNet -0.066 [-0.041 / -0.029; 0.003 / 0.008]; local linear -0.019 [-0.007 / +0.008; 0.018 / 0.174]; ridge with country effects -0.033 [-0.008 / +0.008; 0.037 / 0.113]; ridge with country seasonal effects -0.033 [-0.008 / +0.008; 0.037 / 0.113]. Moving-block bound: -0.044, -0.004, -0.012, -0.011.",
-   "evidence": [
-    "significance:E16-TR2-lstnet",
-    "significance:E16-TR2-local-linear",
-    "significance:E16-TR2-ridge-country",
-    "significance:E16-TR2-ridge-seasonal",
-    "Results/e16/tables/e16-contrasts.md"
-   ],
-   "verdict": "partially_supported",
-   "rationale": "v11 criterion: 'TR1 and TR2: for a contrast, the Benjamini–Hochberg adjusted one-sided p-value below 0.05 under both the quarter and the economy bootstrap.' Met under both bootstraps against the pooled LSTNet, the one contrast inside one forecasting strategy, so the hybrid's additions change the shape of the path and not only its level; against the per-horizon models it holds under the quarter bootstrap only, and those contrasts mix strategy with model class."
-  },
-  {
-   "id": "H9",
-   "experiment": "E16",
-   "proposal_hypotheses": [],
-   "statement": "TR3: trajectories lie wholly inside the per-horizon 90% intervals of Ec. 10 less often than 90% of the time.",
-   "metric": "Joint coverage of whole trajectories",
-   "test": "Deterministic coverage with an economy-bootstrap 95% interval (2,000 draws, seed 0); intervals centred on the trajectory's own forecast with E11's half-widths",
-   "criterion": "The economy-bootstrap upper bound of a group's joint coverage below 0.90.",
-   "observed": "Joint coverage [economy-bootstrap 95% interval]: Europe 0.842 [0.743, 0.930] over 171 trajectories and 19 economies; Balkans 1.000 [1.000, 1.000] over 27 trajectories and 3 economies; Latin America 0.944 [0.870, 1.000] over 54 trajectories and 6 economies. As E11 built them (centred on the stored cell of each target's fold), no verdict: 0.854, 1.000, 0.944.",
-   "evidence": [
-    "significance:E16-TR3-coverage-europe",
-    "significance:E16-TR3-coverage-balkans",
-    "significance:E16-TR3-coverage-latin-america",
-    "Results/e16/tables/e16-coverage.md",
-    "Results/figures/e16-coverage.png"
-   ],
-   "verdict": "not_supported",
-   "rationale": "v11 criterion: 'TR3: the economy-bootstrap upper bound of a group's joint coverage below 0.90.' Not met in any group: Balkans not supported (lower bound 1.000), Europe and Latin America inconclusive (their intervals span 0.90). With no group supported and one not supported, the hypothesis reads not supported. E11's per-horizon intervals over-cover (H13), and that carries to whole trajectories."
-  },
-  {
-   "id": "H10",
-   "experiment": "E16",
-   "proposal_hypotheses": [],
-   "statement": "TR4: a 90% simultaneous conformal band over the four horizons, calibrated by group, covers whole trajectories between 85% and 95% of the time in each group.",
-   "metric": "Joint coverage of whole trajectories; mean band width by horizon",
-   "test": "Deterministic coverage range check [0.85, 0.95] with an economy-bootstrap 95% interval (2,000 draws, seed 0)",
-   "criterion": "Joint coverage between 0.85 and 0.95 in each of the three groups.",
-   "observed": "Simultaneous band joint coverage [economy-bootstrap 95% interval]: Europe 0.971 [0.942, 0.994]; Balkans 1.000 [1.000, 1.000]; Latin America 1.000 [1.000, 1.000]. Mean band width h1 / h4: Europe 2.29 / 5.68 pp, Balkans 5.86 / 9.05 pp, Latin America 10.27 / 12.28 pp. Group quantile of the max-normalized score: Europe 3.0 to 3.2, Balkans 2.3 to 2.9, Latin America 12.2 to 18.5 (calibration with pandemic quarters, as declared). Bonferroni band coverage 1.000 in every group.",
-   "evidence": [
-    "significance:E16-TR4-coverage-europe",
-    "significance:E16-TR4-coverage-balkans",
-    "significance:E16-TR4-coverage-latin-america",
-    "Results/e16/tables/e16-coverage.md",
-    "Results/figures/e16-coverage.png"
-   ],
-   "verdict": "not_supported",
-   "rationale": "v11 criterion: 'TR4: joint coverage between 0.85 and 0.95 in each of the three groups.' The Balkans and Latin America lie wholly above the range; Europe's interval spans 0.95, but no reading of it reaches the two groups that partial support needs, so the matrix gives not supported. The Latin American band is wide because the 2020 pandemic errors dominate a calibration scaled by the calm 2012-2016 errors."
-  }
- ],
- "novelty": {
-  "claim": "The proposal's own additions over LSTNet (country and group embeddings, in-model seasonal term with a data-driven start, scaled loss) lower the one-quarter error against the pooled LSTNet.",
-  "verdict": "partially_justified",
-  "evidence": [
-   "significance:E10-H8-lstnet-h1-quarter",
-   "significance:E10-H8-lstnet-h1-economy",
-   "significance:E12-H9-data-minus-zero-start-h1-quarter",
-   "significance:E12-H9-data-minus-zero-start-h1-economy",
-   "Results/tables/e10.md"
+  "schema": 1,
+  "stage": "full",
+  "protocol": "experiments/experiments-retrospective-unemployment-forecasting-and-selective-shapley-v12.md",
+  "generated_at": "2026-12-20T02:33:45Z",
+  "summary": "Single held-out evaluation of the frozen r25 hybrid on 2023 Q1-2025 Q4 (28 economies, run once on 2026-12-18). The hybrid has the lowest MAE at one to three quarters (h1 0.320 pp against 0.328 for SARIMA), but H8 is inconclusive: all seven mean differences are negative and five contrasts pass under both bootstraps, while the two ridge contrasts at three quarters pass under neither. The conformal intervals over-cover in every group (0.955 to 0.993), so H13 is not supported. The data start keeps the seasonal profiles stable and lowers the one-quarter error in the five most seasonal economies under both bootstraps (H9 and H12 supported). H10 is inconclusive under the literal rule (three planes meet, informality has six economies), H11 is inconclusive and H14 is supported on development data. Exact group Shapley holds efficiency within 1.1e-7 pp. E16, an exploratory post-hoc reading of the same forecasts as 252 four-quarter trajectories (refits reproduce the stored cells within 5e-5 pp), finds the hybrid's horizon-averaged path error lower than the pooled LSTNet's under both bootstraps (-0.073 pp) and its increment error too (-0.066 pp), the only contrasts inside one forecasting strategy; against the per-horizon linear models the gains hold under one bootstrap only. A simultaneous conformal band calibrated by group over-covers in every group (0.971 to 1.000), so TR4 is not supported, and the per-horizon intervals miss no Balkan trajectory, so TR3 is not supported there and undecided elsewhere. E17, also post-hoc, attributes those trajectories exactly by level and shape: education composition and country identity lead in Europe, unemployment by education and country identity in Latin America. Nine European economies hold both missed and covered paths, below the declared ten, so TA1 is inconclusive; the attribution clusters agree weakly with the groups of economies (AMI 0.127, p 0.027 at seed 0) in two of five UMAP seeds, so TA2 is partially supported.",
+  "discussion_type": [
+    "comparative",
+    "ablation",
+    "interpretability",
+    "sensitivity",
+    "generalization",
+    "failure-analysis"
   ],
-  "rationale": "Held-out h1 difference against the pooled LSTNet -0.088 pp with both upper bounds below zero (-0.057, -0.054), and the data start alone lowers h1 error by 0.159 pp in the five most seasonal economies. The gain fades with the horizon (LSTNet h4 +0.002 [-0.026, +0.031]) and H8 as a whole is inconclusive, so the claim holds at one quarter only. Exploratory (E16, post-hoc): over whole trajectories the hybrid's path error and increment error are lower than the pooled LSTNet's under both bootstraps (-0.073 and -0.066 pp), so the gain over LSTNet appears in the shape of the four-quarter path, not only at one quarter; this reading supports no claim."
- },
- "qualitative": [
-  {
-   "title": "Forecast decomposition of the four example economies",
-   "kind": "interpretability",
-   "method": "Mean highway, core and seasonal components by horizon from the hybrid's own forward pass (Ec. 1-4), economies fixed before the run",
-   "figure": "Results/qualitative/e10-decomposition.png",
-   "reading": "The highway carries most of each forecast; the seasonal term is small but signed by quarter, largest in the seasonal Latin American example."
-  },
-  {
-   "title": "Seasonal profile heat maps, data and zero start",
-   "kind": "interpretability",
-   "method": "Seed-mean 28 x 4 country profiles for fold 2022 and fold 2025 under both starts",
-   "figure": "Results/qualitative/e12-profiles.png",
-   "reading": "The data-start profiles keep their pattern between 2022 and 2025; the zero start reaches weaker, less stable profiles (lowest seed pair 0.930 in 2025)."
-  },
-  {
-   "title": "Post-hoc phase portraits",
-   "kind": "explainability",
-   "method": "Pooled linear drift fields of the four planes through 2022 with economy trajectories (Ec. 8)",
-   "figure": "Results/qualitative/e13-planes.png",
-   "reading": "Every plane spirals inward; the informality plane rests on six economies only."
-  },
-  {
-   "title": "Exact group Shapley shares",
-   "kind": "explainability",
-   "method": "Exact Shapley over nine input groups through the network's masks, by horizon and group of economies (Ec. 7)",
-   "figure": "Results/qualitative/e14-shares.png",
-   "reading": "Country identity dominates one-quarter attributions and vanishes at four quarters, where education composition and unemployment by education lead; flows matter only in the European and Balkan economies that have them."
-  },
-  {
-   "title": "Whole trajectories of the four example economies",
-   "kind": "qualitative",
-   "method": "The four E10 example economies from origin 2023 Q4, fixed before the run: observed path, hybrid, pooled LSTNet and local linear over h = 1 to 4, with the TR4 simultaneous band and the per-horizon intervals of Ec. 10 centred on the trajectory",
-   "figure": "Results/figures/e16-trajectories.png",
-   "reading": "The per-horizon intervals hold each example's outcomes; the simultaneous band is far wider in the Latin American examples than the per-horizon intervals, the visible form of its over-coverage."
-  }
- ],
- "qualitative_not_applicable": "",
- "limitations": [
-  "Three held-out years (12 quarters) give few independent quarters; the quarter bootstrap ignores serial dependence, which the block bootstrap complement shows is mild here.",
-  "The two pooled ridges are nearly identical, so their contrasts are not two independent tests.",
-  "Montenegro's four 2023 quarters carry one repeated value in the frozen ILOSTAT download, which flattens its seasonal targets for that year.",
-  "The conformal calibration includes the pandemic years, which widens the intervals and explains the over-coverage.",
-  "H12 and E13's combination rule rest on readings the operator chose before the run where v05 was ambiguous; the other readings are reported beside them.",
-  "The local-linear development file predates the committed code (differences at most 0.074 pp); the held-out run uses the committed code.",
-  "E16 is exploratory and was declared after the per-horizon held-out results were seen; its verdicts support no claim.",
-  "Trajectories from consecutive origins share targets, so the quarter bootstrap treats overlapping paths as independent; the moving-block bound read beside it moves the seasonal naive and persistence contrasts above zero, and the average superior predictive ability complement rests on nine origin quarters.",
-  "The Balkan group has three economies, so its economy bootstrap draws from only ten distinct resamples and its coverage intervals are degenerate.",
-  "The TR4 score is scaled by the 2012-2016 development errors while its quantile includes the 2020 pandemic quarters, which inflates the Latin American band."
- ],
- "next_steps": [
-  "Draw and validate the experiments diagram (/experiment-diagrams experiments).",
-  "Operator decides G-NOVELTY."
- ],
- "available_evidence": {
-  "figures": [
-   "Results/figures/e10-convergence.pdf",
-   "Results/figures/e10-convergence.png",
-   "Results/figures/e10-decomposition.pdf",
-   "Results/figures/e10-decomposition.png",
-   "Results/figures/e10-examples.pdf",
-   "Results/figures/e10-examples.png",
-   "Results/figures/e10-loss-terms.pdf",
-   "Results/figures/e10-loss-terms.png",
-   "Results/figures/e12-profiles.pdf",
-   "Results/figures/e12-profiles.png",
-   "Results/figures/e13-planes.pdf",
-   "Results/figures/e13-planes.png",
-   "Results/figures/e14-shares.pdf",
-   "Results/figures/e14-shares.png",
-   "Results/figures/e15-lenses.pdf",
-   "Results/figures/e15-lenses.png",
-   "Results/figures/e16-coverage.pdf",
-   "Results/figures/e16-coverage.png",
-   "Results/figures/e16-trajectories.pdf",
-   "Results/figures/e16-trajectories.png"
+  "metrics": [
+    {
+      "name": "MAE (pp)",
+      "role": "primary",
+      "why": "Ec. 11 and H8, H9 are stated on paired absolute errors of the seed-mean forecast."
+    },
+    {
+      "name": "Coverage of the 90% conformal interval",
+      "role": "primary",
+      "why": "H13 is a coverage-range claim per group of economies."
+    },
+    {
+      "name": "RMSE and MASE at h1 and h4",
+      "role": "secondary",
+      "why": "v05's secondary table: squared-error and scale-free readings beside the MAE."
+    },
+    {
+      "name": "Lowest seed-pair correlation of the seasonal profiles",
+      "role": "secondary",
+      "why": "H9 and H12 thresholds on profile stability."
+    },
+    {
+      "name": "Spearman correlations with country bootstrap",
+      "role": "secondary",
+      "why": "The exploratory readings H11 and H14."
+    },
+    {
+      "name": "Horizon-averaged path MAE per trajectory (pp)",
+      "role": "primary",
+      "why": "E16 TR1 reads the whole four-quarter trajectory issued by one fitted model, the quantity of Quaedvlieg's average superior predictive ability."
+    },
+    {
+      "name": "Joint coverage of whole trajectories",
+      "role": "primary",
+      "why": "E16 TR3 and TR4: the share of trajectories whose four outcomes all lie inside the intervals or the band."
+    },
+    {
+      "name": "Increment MAE, h2 to h4 (pp)",
+      "role": "secondary",
+      "why": "E16 TR2: two paths with the same average error can differ in shape."
+    },
+    {
+      "name": "Mean simultaneous band width by horizon (pp)",
+      "role": "secondary",
+      "why": "E16: a wide band covers trivially, so coverage is read beside width."
+    },
+    {
+      "name": "Share of the absolute level and shape attribution by input group (E17)",
+      "role": "primary",
+      "why": "v12 E17 A1 and A2: where each group of economies' trajectories draw their level and their bend."
+    },
+    {
+      "name": "Adjusted mutual information, clusters against groups of economies (E17)",
+      "role": "primary",
+      "why": "v12 E17 B1: suits unbalanced references with small clusters; adjusted Rand index and trustworthiness read beside it."
+    }
   ],
-  "tables": [
-   "Results/summary.json",
-   "Results/tables/e10.md",
-   "Results/tables/e11.md",
-   "Results/tables/e12.md",
-   "Results/tables/e13-planes-raw.md",
-   "Results/tables/e13.md",
-   "Results/tables/e14.md",
-   "Results/tables/e15.md",
-   "Results/e16/tables/e16-contrasts.csv",
-   "Results/e16/tables/e16-contrasts.md",
-   "Results/e16/tables/e16-coverage.csv",
-   "Results/e16/tables/e16-coverage.md",
-   "Results/e16/tables/e16-refits.csv",
-   "Results/e16/tables/e16-refits.md",
-   "Results/e16/tables/e16-significance.csv",
-   "Results/e16/tables/e16-significance.md"
+  "hypotheses": [
+    {
+      "id": "H1",
+      "experiment": "E10",
+      "proposal_hypotheses": [
+        "H8"
+      ],
+      "statement": "On targets from 2023 onward, the upper 95% bound of the paired absolute-error difference is below zero against per-country local linear models and against both pooled ridge regressions at three and four quarters, and against a pooled LSTNet at one quarter.",
+      "metric": "MAE difference of the seed-mean forecast (pp)",
+      "test": "Paired bootstrap over target quarters and over economies, 2,000 draws, seed 0, one-sided upper 95% bound (Ec. 11)",
+      "criterion": "Every one of the seven confirmatory contrasts has its upper 95% bound below zero under the quarter bootstrap and under the economy bootstrap.",
+      "observed": "Hybrid minus comparator, mean [quarter bound / economy bound]: local linear h3 -0.120 [-0.100 / -0.043], h4 -0.174 [-0.139 / -0.078]; ridge with country effects h3 -0.029 [+0.015 / +0.009], h4 -0.048 [-0.018 / -0.009]; ridge with country seasonal effects h3 -0.029 [+0.015 / +0.009], h4 -0.049 [-0.018 / -0.009]; pooled LSTNet h1 -0.088 [-0.057 / -0.054]. MAE h1-h4 of the hybrid 0.320, 0.418, 0.474, 0.489.",
+      "evidence": [
+        "significance:E10-H8-local-linear-h3-quarter",
+        "significance:E10-H8-local-linear-h3-economy",
+        "significance:E10-H8-local-linear-h4-quarter",
+        "significance:E10-H8-local-linear-h4-economy",
+        "significance:E10-H8-ridge-country-h3-quarter",
+        "significance:E10-H8-ridge-country-h3-economy",
+        "significance:E10-H8-ridge-country-h4-quarter",
+        "significance:E10-H8-ridge-country-h4-economy",
+        "significance:E10-H8-ridge-seasonal-h3-quarter",
+        "significance:E10-H8-ridge-seasonal-h3-economy",
+        "significance:E10-H8-ridge-seasonal-h4-quarter",
+        "significance:E10-H8-ridge-seasonal-h4-economy",
+        "significance:E10-H8-lstnet-h1-quarter",
+        "significance:E10-H8-lstnet-h1-economy",
+        "Results/tables/e10.md"
+      ],
+      "verdict": "inconclusive",
+      "rationale": "v05 criterion: 'Every one of the seven confirmatory contrasts has its upper 95% bound below zero under the quarter bootstrap and under the economy bootstrap.' Every mean difference is negative, so 'not supported' does not apply; the two ridge contrasts at h3 pass under neither bootstrap (upper bounds +0.015 and +0.009), so by v05's order the verdict is inconclusive. The informative panel test and block bootstrap agree (h3 ridge t = -1.17, p = 0.13)."
+    },
+    {
+      "id": "H2",
+      "experiment": "E11",
+      "proposal_hypotheses": [
+        "H13"
+      ],
+      "statement": "On targets from 2023 onward, 90% conformal intervals calibrated by horizon and group, with pandemic residuals kept in the calibration set, cover between 85% and 95% of outcomes in each of the four groups.",
+      "metric": "Coverage by group",
+      "test": "Deterministic range check [0.85, 0.95]",
+      "criterion": "Coverage between 85% and 95% in each of the four groups.",
+      "observed": "Europe 0.955 (912 outcomes, mean width 2.42 pp), Balkans 0.993 (144, 5.31), Pacific Alliance 0.964 (192, 2.61), other Latin America 0.990 (96, 2.55).",
+      "evidence": [
+        "significance:E11-H13-coverage-europe",
+        "significance:E11-H13-coverage-balkans",
+        "significance:E11-H13-coverage-pacific-alliance",
+        "significance:E11-H13-coverage-other-latin-america",
+        "Results/tables/e11.md"
+      ],
+      "verdict": "not_supported",
+      "rationale": "v05 criterion: 'Coverage between 85% and 95% in each of the four groups.' All four groups lie above 0.95, so two or more are outside and H13 is not supported. The miss is over-coverage: calibration residuals that include the pandemic years are wider than the calmer 2023-2025 errors."
+    },
+    {
+      "id": "H3",
+      "experiment": "E12",
+      "proposal_hypotheses": [
+        "H9",
+        "H12"
+      ],
+      "statement": "H9: against a zero start, starting the seasonal profiles from the training data keeps every fold's lowest seed-pair profile correlation at or above 0.9 and lowers the one-quarter absolute error, with an upper 95% bound below zero, in the five economies with the largest seasonal amplitude in fold 2022. H12: the learned country seasonal profiles agree with a correlation of at least 0.9 across seeds and between the model trained through 2022 and the model trained through 2019.",
+      "metric": "Profile correlations; h1 MAE difference (pp) in FIN, COL, TUR, PER, SRB",
+      "test": "Deterministic thresholds; paired bootstrap over target quarters and over economies (Ec. 11)",
+      "criterion": "H9: every held-out fold's lowest seed-pair correlation at or above 0.9 with the data start, and the h1 upper bound below zero under both bootstraps in the five economies. H12: every correlation at or above 0.9.",
+      "observed": "Lowest data-start seed-pair correlation: 0.963 (2023), 0.996 (2024), 0.993 (2025). Data minus zero start at h1 in the five economies: -0.159 pp, upper bounds -0.069 (quarters) and -0.099 (economies), 60 cells. H12 (operator reading: trained through 2022): 0.995 against the model trained through 2019; seed pairs 0.999, 0.965, 0.963.",
+      "evidence": [
+        "significance:E12-H9-data-minus-zero-start-h1-quarter",
+        "significance:E12-H9-data-minus-zero-start-h1-economy",
+        "significance:E12-H12-1",
+        "significance:E12-H12-2",
+        "significance:E12-H12-3",
+        "significance:E12-H12-4",
+        "Results/tables/e12.md",
+        "Results/figures/e12-profiles.png"
+      ],
+      "verdict": "supported",
+      "rationale": "v05 criterion: 'H9: every held-out fold's lowest seed-pair correlation at or above 0.9 with the data start, and the h1 upper bound below zero under both bootstraps in the five economies. H12: every correlation at or above 0.9.' Both hold. The economy bootstrap over five economies is coarse (126 distinct resamples), as v05 states."
+    },
+    {
+      "id": "H4",
+      "experiment": "E13",
+      "proposal_hypotheses": [
+        "H10"
+      ],
+      "statement": "For the planes of unemployment against the long-term share, vacancies and informality, and of the employment rate against the wage share, the dynamics fitted through 2022 form a stable spiral, rotate one way in at least two thirds of the economies and decay with an interval excluding zero.",
+      "metric": "Eigenvalues, rotation share, decay interval",
+      "test": "Country bootstrap of the pooled decay; deterministic eigenvalue and share checks (Ec. 8)",
+      "criterion": "For each plane: a complex eigenvalue pair with negative real part, at least two thirds of the economies rotating with the pooled sign, and a decay interval excluding zero.",
+      "observed": "Moving-average planes on the v05 snapshot: LTU -0.042 +- 0.089i, 24/26, decay [0.032, 0.055]; Beveridge -0.022 +- 0.045i, 14/19, [0.009, 0.038]; Goodwin -0.023 +- 0.068i, 21/21, [0.016, 0.033]; informality -0.054 +- 0.075i, 6/6, [0.020, 0.098] with six economies. Slutsky-Yule surrogates reach the observed rotation in 0.000, 0.000, 0.000 and 0.026 of draws.",
+      "evidence": [
+        "significance:E13-H10-decay-ltu-plane",
+        "significance:E13-H10-decay-beveridge",
+        "significance:E13-H10-decay-goodwin",
+        "significance:E13-H10-decay-informality",
+        "Results/tables/e13.md",
+        "Results/figures/e13-planes.png"
+      ],
+      "verdict": "inconclusive",
+      "rationale": "v05 criterion: 'For each plane: a complex eigenvalue pair with negative real part, at least two thirds of the economies rotating with the pooled sign, and a decay interval excluding zero.' Three planes meet it; the informality plane has six economies, fewer than ten. Under the combination the operator chose before the run ('Literal: inconclusive'), H10 is inconclusive; counting that plane as not meeting would read partially supported."
+    },
+    {
+      "id": "H5",
+      "experiment": "E14",
+      "proposal_hypotheses": [],
+      "statement": "Descriptive: exact group Shapley values over the nine input groups by horizon and group of economies, with efficiency checked per forecast (Ec. 7).",
+      "metric": "Attribution shares; efficiency residual",
+      "test": "Deterministic efficiency check",
+      "criterion": "Efficiency holds for every forecast within 1e-6 percentage points; no attribution claim is judged.",
+      "observed": "Largest efficiency residual 1.1e-7 pp over every forecast, seed and horizon. Held-out shares at h1: country identity 43%, education composition and unemployment by education 10% each, flows 8%; at h4 education composition 22%, unemployment by education 21%, country identity 0%.",
+      "evidence": [
+        "significance:E14-efficiency",
+        "Results/tables/e14.md",
+        "Results/figures/e14-shares.png"
+      ],
+      "verdict": "supported",
+      "rationale": "v05 criterion: 'Efficiency holds for every forecast within 1e-6 percentage points; no attribution claim is judged.' The residual is 1.1e-7, so the implementation holds and the shares can be read; they are descriptive and carry no hypothesis."
+    },
+    {
+      "id": "H6",
+      "experiment": "E15",
+      "proposal_hypotheses": [
+        "H11",
+        "H14"
+      ],
+      "statement": "H11: in European economies, the four-quarter change of unemployment implied by the Goodwin and Beveridge cycles, fitted only on data before each evaluation year, correlates positively with the hybrid's four-quarter error. H14: in European and Balkan economies, the flows' share of the network's one-quarter attribution falls with the relaxation rate of the flow chain across economies, and with the strength of its circulation within each economy.",
+      "metric": "Spearman correlations",
+      "test": "Country bootstrap, Benjamini-Hochberg across the exploratory family",
+      "criterion": "A country-bootstrap interval excluding zero with the predicted sign; H14 needs both its pooled relaxation correlation and its within-economy circulation correlation.",
+      "observed": "H11 at h4, European economies: Beveridge +0.06 [-0.18, +0.34] (18 economies), Goodwin +0.07 [-0.21, +0.40] (19). H14 on development data: relaxation between economies -0.42 [-0.58, -0.18], circulation within economies -0.21 [-0.37, -0.04], BH-adjusted p 0.008 and 0.034.",
+      "evidence": [
+        "significance:E15-H11-beveridge-h4",
+        "significance:E15-H11-goodwin-h4",
+        "significance:E15-H14-relaxation-between-h1",
+        "significance:E15-H14-circulation-within-h1",
+        "Results/tables/e15.md",
+        "Results/figures/e15-lenses.png"
+      ],
+      "verdict": "partially_supported",
+      "rationale": "v05 criterion: 'A country-bootstrap interval excluding zero with the predicted sign; H14 needs both its pooled relaxation correlation and its within-economy circulation correlation.' H14 meets it (both negative, both exclude zero); H11's two intervals contain zero (inconclusive). Exploratory: these verdicts never support a claim of the paper."
+    },
+    {
+      "id": "H7",
+      "experiment": "E16",
+      "proposal_hypotheses": [],
+      "statement": "TR1: the hybrid's horizon-averaged absolute error per trajectory is lower than each comparator's.",
+      "metric": "Horizon-averaged path MAE per trajectory (pp); MASE beside it",
+      "test": "Paired bootstrap over origin quarters and over economies (2,000 draws, seed 0), one-sided; Benjamini–Hochberg over the E16 family",
+      "criterion": "For a contrast, the Benjamini–Hochberg adjusted one-sided p-value below 0.05 under both the quarter and the economy bootstrap.",
+      "observed": "252 trajectories, 28 economies, origins 2022 Q4 to 2024 Q4. Hybrid minus comparator, mean path MAE [quarter / economy upper bound; adjusted p quarter / economy]: pooled LSTNet -0.073 [-0.045 / -0.042; 0.003 / 0.003]; local linear -0.078 [-0.040 / -0.007; 0.005 / 0.055]; ridge with country effects -0.018 [+0.036 / +0.024; 0.301 / 0.278]; ridge with country seasonal effects -0.018 [+0.036 / +0.025; 0.301 / 0.278]; seasonal naive -0.067 [-0.018 / +0.003; 0.037 / 0.090]; persistence -0.067 [-0.009 / -0.012; 0.054 / 0.047]. Moving-block bound (block 4): -0.061, -0.021, +0.041, +0.042, +0.006, +0.009.",
+      "evidence": [
+        "significance:E16-TR1-lstnet",
+        "significance:E16-TR1-local-linear",
+        "significance:E16-TR1-ridge-country",
+        "significance:E16-TR1-ridge-seasonal",
+        "significance:E16-TR1-seasonal-naive",
+        "significance:E16-TR1-persistence",
+        "Results/e16/tables/e16-contrasts.md"
+      ],
+      "verdict": "partially_supported",
+      "rationale": "v11 criterion: 'TR1 and TR2: for a contrast, the Benjamini–Hochberg adjusted one-sided p-value below 0.05 under both the quarter and the economy bootstrap.' Met under both bootstraps against the pooled LSTNet only; under one bootstrap against the local linear model, the seasonal naive and persistence; under neither against the two pooled ridges, whose means are negative (inconclusive). Exploratory and post-hoc: it supports no claim of the paper."
+    },
+    {
+      "id": "H8",
+      "experiment": "E16",
+      "proposal_hypotheses": [],
+      "statement": "TR2: the hybrid's error on the forecast increments between consecutive horizons is lower than each comparator's.",
+      "metric": "Increment MAE, h2 to h4 (pp)",
+      "test": "Paired bootstrap over origin quarters and over economies (2,000 draws, seed 0), one-sided; Benjamini–Hochberg over the E16 family",
+      "criterion": "For a contrast, the Benjamini–Hochberg adjusted one-sided p-value below 0.05 under both the quarter and the economy bootstrap.",
+      "observed": "Hybrid minus comparator, mean increment MAE [quarter / economy upper bound; adjusted p quarter / economy]: pooled LSTNet -0.066 [-0.041 / -0.029; 0.003 / 0.008]; local linear -0.019 [-0.007 / +0.008; 0.018 / 0.174]; ridge with country effects -0.033 [-0.008 / +0.008; 0.037 / 0.113]; ridge with country seasonal effects -0.033 [-0.008 / +0.008; 0.037 / 0.113]. Moving-block bound: -0.044, -0.004, -0.012, -0.011.",
+      "evidence": [
+        "significance:E16-TR2-lstnet",
+        "significance:E16-TR2-local-linear",
+        "significance:E16-TR2-ridge-country",
+        "significance:E16-TR2-ridge-seasonal",
+        "Results/e16/tables/e16-contrasts.md"
+      ],
+      "verdict": "partially_supported",
+      "rationale": "v11 criterion: 'TR1 and TR2: for a contrast, the Benjamini–Hochberg adjusted one-sided p-value below 0.05 under both the quarter and the economy bootstrap.' Met under both bootstraps against the pooled LSTNet, the one contrast inside one forecasting strategy, so the hybrid's additions change the shape of the path and not only its level; against the per-horizon models it holds under the quarter bootstrap only, and those contrasts mix strategy with model class."
+    },
+    {
+      "id": "H9",
+      "experiment": "E16",
+      "proposal_hypotheses": [],
+      "statement": "TR3: trajectories lie wholly inside the per-horizon 90% intervals of Ec. 10 less often than 90% of the time.",
+      "metric": "Joint coverage of whole trajectories",
+      "test": "Deterministic coverage with an economy-bootstrap 95% interval (2,000 draws, seed 0); intervals centred on the trajectory's own forecast with E11's half-widths",
+      "criterion": "The economy-bootstrap upper bound of a group's joint coverage below 0.90.",
+      "observed": "Joint coverage [economy-bootstrap 95% interval]: Europe 0.842 [0.743, 0.930] over 171 trajectories and 19 economies; Balkans 1.000 [1.000, 1.000] over 27 trajectories and 3 economies; Latin America 0.944 [0.870, 1.000] over 54 trajectories and 6 economies. As E11 built them (centred on the stored cell of each target's fold), no verdict: 0.854, 1.000, 0.944.",
+      "evidence": [
+        "significance:E16-TR3-coverage-europe",
+        "significance:E16-TR3-coverage-balkans",
+        "significance:E16-TR3-coverage-latin-america",
+        "Results/e16/tables/e16-coverage.md",
+        "Results/figures/e16-coverage.png"
+      ],
+      "verdict": "not_supported",
+      "rationale": "v11 criterion: 'TR3: the economy-bootstrap upper bound of a group's joint coverage below 0.90.' Not met in any group: Balkans not supported (lower bound 1.000), Europe and Latin America inconclusive (their intervals span 0.90). With no group supported and one not supported, the hypothesis reads not supported. E11's per-horizon intervals over-cover (H13), and that carries to whole trajectories."
+    },
+    {
+      "id": "H10",
+      "experiment": "E16",
+      "proposal_hypotheses": [],
+      "statement": "TR4: a 90% simultaneous conformal band over the four horizons, calibrated by group, covers whole trajectories between 85% and 95% of the time in each group.",
+      "metric": "Joint coverage of whole trajectories; mean band width by horizon",
+      "test": "Deterministic coverage range check [0.85, 0.95] with an economy-bootstrap 95% interval (2,000 draws, seed 0)",
+      "criterion": "Joint coverage between 0.85 and 0.95 in each of the three groups.",
+      "observed": "Simultaneous band joint coverage [economy-bootstrap 95% interval]: Europe 0.971 [0.942, 0.994]; Balkans 1.000 [1.000, 1.000]; Latin America 1.000 [1.000, 1.000]. Mean band width h1 / h4: Europe 2.29 / 5.68 pp, Balkans 5.86 / 9.05 pp, Latin America 10.27 / 12.28 pp. Group quantile of the max-normalized score: Europe 3.0 to 3.2, Balkans 2.3 to 2.9, Latin America 12.2 to 18.5 (calibration with pandemic quarters, as declared). Bonferroni band coverage 1.000 in every group.",
+      "evidence": [
+        "significance:E16-TR4-coverage-europe",
+        "significance:E16-TR4-coverage-balkans",
+        "significance:E16-TR4-coverage-latin-america",
+        "Results/e16/tables/e16-coverage.md",
+        "Results/figures/e16-coverage.png"
+      ],
+      "verdict": "not_supported",
+      "rationale": "v11 criterion: 'TR4: joint coverage between 0.85 and 0.95 in each of the three groups.' The Balkans and Latin America lie wholly above the range; Europe's interval spans 0.95, but no reading of it reaches the two groups that partial support needs, so the matrix gives not supported. The Latin American band is wide because the 2020 pandemic errors dominate a calibration scaled by the calm 2012-2016 errors."
+    },
+    {
+      "id": "H11",
+      "experiment": "E17",
+      "proposal_hypotheses": [],
+      "statement": "TA1: in Europe, the per-economy share of at least one input group in the level attribution differs between missed and covered trajectories.",
+      "metric": "Per-economy median share of the absolute level attribution by input group, missed against covered (A2)",
+      "test": "Wilcoxon signed-rank, exact, per economy; Benjamini–Hochberg over the nine input groups; rank-biserial with a 2,000-draw economy bootstrap",
+      "criterion": "A Benjamini–Hochberg adjusted p-value below 0.05 for at least one input group, with at least 10 paired economies.",
+      "observed": "171 European trajectories, 27 missed by the per-horizon 90% intervals centred on the trajectory; 9 economies hold both kinds (CYP, FIN, GRC, ITA, LTU, ROU, SVN, SWE, TUR), so no test was run. Descriptive rank-biserial, missed minus covered, with its economy-bootstrap interval: own history +0.111 [-0.733, 0.733]; youth and prime-age -0.289 [-1.000, 0.422]; participation +0.156 [-0.600, 0.778]; long-term share -0.156 [-0.778, 0.644]; education composition -0.378 [-0.956, 0.333]; unemployment by education -0.378 [-0.956, 0.378]; flows -0.244 [-0.867, 0.511]; country identity +0.200 [-0.556, 0.956]; break and pandemic flags -0.467 [-1.000, 0.244]. Every interval spans zero.",
+      "evidence": [
+        "significance:E17-TA1-own-history",
+        "significance:E17-TA1-youth-prime",
+        "significance:E17-TA1-participation-employment",
+        "significance:E17-TA1-long-term",
+        "significance:E17-TA1-education-composition",
+        "significance:E17-TA1-unemployment-education",
+        "significance:E17-TA1-flows",
+        "significance:E17-TA1-country-identity",
+        "significance:E17-TA1-flags",
+        "Results/e17/tables/e17-a2.md"
+      ],
+      "verdict": "inconclusive",
+      "rationale": "v12 criterion: 'a Benjamini–Hochberg adjusted p-value below 0.05 for at least one input group, with at least 10 paired economies.' v12 matrix: 'Inconclusive: TA1, fewer than 10 paired economies'. Nine economies were paired. The reason v12 gives for the threshold (below 10 the smallest exact p-value times nine does not fall below 0.05) is wrong at nine: the smallest exact two-sided p there is 0.0039, which times nine is 0.035; the operator kept the rule as declared on 2026-12-19. At nine pairs only a rank-biserial of exactly one could pass, and the largest observed is 0.467. Exploratory and post-hoc: it supports no claim of the paper."
+    },
+    {
+      "id": "H12",
+      "experiment": "E17",
+      "proposal_hypotheses": [],
+      "statement": "TA2: the K-means clusters of the attribution embedding agree with the three groups of economies more than relabellings of the same economies into groups of the same sizes.",
+      "metric": "Adjusted mutual information between seed-wise K-means clusters and the three groups of economies (B1); adjusted Rand index and trustworthiness beside it",
+      "test": "Economy relabelling, one-sided, 9,999 relabellings (groups of 19, 3 and 6 economies, each economy's trajectories moving together)",
+      "criterion": "The one-sided relabelling p-value of the adjusted mutual information below 0.05 in at least four of the five UMAP seeds.",
+      "observed": "252 trajectories, 16 level and shape values each (country identity excluded). AMI and relabelling p by UMAP seed: 0.127 (p 0.0272), 0.100 (0.0455), 0.085 (0.1143), 0.042 (0.3105), 0.057 (0.2644); clusters 4, 4, 3, 3, 5; seed-0 relabelling median AMI 0.035; trustworthiness 0.958 to 0.967; adjusted Rand index 0.001 to 0.032. K-means on the 16 raw values without embedding: AMI 0.083, p 0.033.",
+      "evidence": [
+        "significance:E17-TA2-ami",
+        "Results/e17/tables/e17-stability.md",
+        "Results/e17/tables/e17-clusters.md"
+      ],
+      "verdict": "partially_supported",
+      "rationale": "v12 criterion: 'the one-sided relabelling p-value of the adjusted mutual information below 0.05 in at least four of the five UMAP seeds.' v12 matrix: 'Partially supported: ... TA2, the relabelling p-value below 0.05 in two or three seeds.' Below 0.05 in seeds 0 and 1 only. The agreement is weak (AMI at most 0.127) and not stable across seeds. Exploratory and post-hoc: it supports no claim of the paper."
+    }
   ],
-  "qualitative": [],
-  "significance": [
-   "E10-H8-local-linear-h3-quarter",
-   "E10-H8-local-linear-h3-economy",
-   "E10-H8-local-linear-h4-quarter",
-   "E10-H8-local-linear-h4-economy",
-   "E10-H8-ridge-country-h3-quarter",
-   "E10-H8-ridge-country-h3-economy",
-   "E10-H8-ridge-country-h4-quarter",
-   "E10-H8-ridge-country-h4-economy",
-   "E10-H8-ridge-seasonal-h3-quarter",
-   "E10-H8-ridge-seasonal-h3-economy",
-   "E10-H8-ridge-seasonal-h4-quarter",
-   "E10-H8-ridge-seasonal-h4-economy",
-   "E10-H8-lstnet-h1-quarter",
-   "E10-H8-lstnet-h1-economy",
-   "E11-H13-coverage-europe",
-   "E11-H13-coverage-balkans",
-   "E11-H13-coverage-pacific-alliance",
-   "E11-H13-coverage-other-latin-america",
-   "E12-H9-data-minus-zero-start-h1-quarter",
-   "E12-H9-data-minus-zero-start-h1-economy",
-   "E13-H10-decay-ltu-plane",
-   "E13-H10-decay-beveridge",
-   "E13-H10-decay-goodwin",
-   "E13-H10-decay-informality",
-   "E15-H11-beveridge-h4",
-   "E15-H11-goodwin-h4",
-   "E15-H14-relaxation-between-h1",
-   "E15-H14-circulation-within-h1",
-   "E10-persistence-h1-quarter",
-   "E10-persistence-h1-economy",
-   "E10-persistence-h2-quarter",
-   "E10-persistence-h2-economy",
-   "E10-persistence-h3-quarter",
-   "E10-persistence-h3-economy",
-   "E10-persistence-h4-quarter",
-   "E10-persistence-h4-economy",
-   "E10-seasonal-naive-h1-quarter",
-   "E10-seasonal-naive-h1-economy",
-   "E10-seasonal-naive-h2-quarter",
-   "E10-seasonal-naive-h2-economy",
-   "E10-seasonal-naive-h3-quarter",
-   "E10-seasonal-naive-h3-economy",
-   "E10-seasonal-naive-h4-quarter",
-   "E10-seasonal-naive-h4-economy",
-   "E10-sarima-h1-quarter",
-   "E10-sarima-h1-economy",
-   "E10-lstnet-h2-quarter",
-   "E10-lstnet-h2-economy",
-   "E10-lstnet-h3-quarter",
-   "E10-lstnet-h3-economy",
-   "E10-lstnet-h4-quarter",
-   "E10-lstnet-h4-economy",
-   "E10-factorial-attention-ridge-h1-quarter",
-   "E10-factorial-attention-ridge-h1-economy",
-   "E10-factorial-attention-ridge-h2-quarter",
-   "E10-factorial-attention-ridge-h2-economy",
-   "E10-factorial-attention-ridge-h3-quarter",
-   "E10-factorial-attention-ridge-h3-economy",
-   "E10-factorial-attention-ridge-h4-quarter",
-   "E10-factorial-attention-ridge-h4-economy",
-   "E10-factorial-lstnet-core-ridge-h1-quarter",
-   "E10-factorial-lstnet-core-ridge-h1-economy",
-   "E10-factorial-lstnet-core-ridge-h2-quarter",
-   "E10-factorial-lstnet-core-ridge-h2-economy",
-   "E10-factorial-lstnet-core-ridge-h3-quarter",
-   "E10-factorial-lstnet-core-ridge-h3-economy",
-   "E10-factorial-lstnet-core-ridge-h4-quarter",
-   "E10-factorial-lstnet-core-ridge-h4-economy",
-   "E10-factorial-attention-highway-h1-quarter",
-   "E10-factorial-attention-highway-h1-economy",
-   "E10-factorial-attention-highway-h2-quarter",
-   "E10-factorial-attention-highway-h2-economy",
-   "E10-factorial-attention-highway-h3-quarter",
-   "E10-factorial-attention-highway-h3-economy",
-   "E10-factorial-attention-highway-h4-quarter",
-   "E10-factorial-attention-highway-h4-economy",
-   "E10-factorial-lstnet-core-highway-h1-quarter",
-   "E10-factorial-lstnet-core-highway-h1-economy",
-   "E10-factorial-lstnet-core-highway-h2-quarter",
-   "E10-factorial-lstnet-core-highway-h2-economy",
-   "E10-factorial-lstnet-core-highway-h3-quarter",
-   "E10-factorial-lstnet-core-highway-h3-economy",
-   "E10-factorial-lstnet-core-highway-h4-quarter",
-   "E10-factorial-lstnet-core-highway-h4-economy",
-   "E16-TR1-lstnet",
-   "E16-TR1-local-linear",
-   "E16-TR1-ridge-country",
-   "E16-TR1-ridge-seasonal",
-   "E16-TR1-seasonal-naive",
-   "E16-TR1-persistence",
-   "E16-TR2-lstnet",
-   "E16-TR2-local-linear",
-   "E16-TR2-ridge-country",
-   "E16-TR2-ridge-seasonal",
-   "E16-TR3-coverage-europe",
-   "E16-TR3-coverage-balkans",
-   "E16-TR3-coverage-latin-america",
-   "E16-TR4-coverage-europe",
-   "E16-TR4-coverage-balkans",
-   "E16-TR4-coverage-latin-america"
-  ]
- },
- "contribution_type": {
-  "type": "Use-Inspired",
-  "why": "The confirmatory held-out findings support a forecaster built for multi-economy unemployment, not a general method. H1 (E10, proposal H8) is inconclusive: all seven differences are negative but both ridge h3 bounds lie above zero (+0.015/+0.009). H2 (H13) is not_supported: over-coverage 0.955-0.993. H3 (H9, H12) is supported; novelty is partially_justified at h1 only (LSTNet -0.088, h4 +0.002). H7-H10 (E16) are exploratory and post-hoc and support no claim, so they leave the type unchanged.",
-  "affinity": {
-   "Use-Inspired": {
-    "score": 74,
-    "why": "28 economies are judged against SARIMA, local linear and pooled ridge, with Goodwin, Beveridge and long-term-share planes read for economists (H4) and stable seasonal profiles (H3 supported). Missing: a named decision user; H2 and H10 over-coverage limit the intervals' use."
-   },
-   "General": {
-    "score": 30,
-    "why": "Lowest MAE at h1-h3 (h1 0.320), but H1 is inconclusive, LSTNet is level at h4 (+0.002), and E16's H7 holds under both bootstraps against LSTNet only (ridges -0.018, inconclusive). One panel in one domain cannot support a general-method claim."
-   },
-   "Concept & Feasibility": {
-    "score": 28,
-    "why": "Not pilot scale: one held-out run over 28 economies and 12 quarters. The data-start seasonal term works (H3) and exact group Shapley holds efficiency at 1.1e-7 (H5), but a novelty that holds at h1 only misses this type's high significance bar."
-   },
-   "Negative Results": {
-    "score": 24,
-    "why": "H2, H9 and H10 are not_supported and H1, H4 are inconclusive, but the files trace the over-coverage to pandemic residuals in the calibration set, not to an analysis that overturns a community belief; the supported H3 and the h1 gains lead the findings."
-   },
-   "Theory": {
-    "score": 5,
-    "why": "No theorem or proof. Ec. 7 is the standard Shapley formula with an efficiency check, and the planes (Ec. 8) and E16's bands are fitted eigenvalues, bootstrap and conformal readings, not derivations."
-   }
-  }
- },
- "contribution_type_protocol": "experiments/experiments-retrospective-unemployment-forecasting-and-selective-shapley-v11.md"
+  "novelty": {
+    "claim": "The proposal's own additions over LSTNet (country and group embeddings, in-model seasonal term with a data-driven start, scaled loss) lower the one-quarter error against the pooled LSTNet.",
+    "verdict": "partially_justified",
+    "evidence": [
+      "significance:E10-H8-lstnet-h1-quarter",
+      "significance:E10-H8-lstnet-h1-economy",
+      "significance:E12-H9-data-minus-zero-start-h1-quarter",
+      "significance:E12-H9-data-minus-zero-start-h1-economy",
+      "Results/tables/e10.md"
+    ],
+    "rationale": "Held-out h1 difference against the pooled LSTNet -0.088 pp with both upper bounds below zero (-0.057, -0.054), and the data start alone lowers h1 error by 0.159 pp in the five most seasonal economies. The gain fades with the horizon (LSTNet h4 +0.002 [-0.026, +0.031]) and H8 as a whole is inconclusive, so the claim holds at one quarter only. Exploratory (E16, post-hoc): over whole trajectories the hybrid's path error and increment error are lower than the pooled LSTNet's under both bootstraps (-0.073 and -0.066 pp), so the gain over LSTNet appears in the shape of the four-quarter path, not only at one quarter; this reading supports no claim."
+  },
+  "qualitative": [
+    {
+      "title": "Forecast decomposition of the four example economies",
+      "kind": "interpretability",
+      "method": "Mean highway, core and seasonal components by horizon from the hybrid's own forward pass (Ec. 1-4), economies fixed before the run",
+      "figure": "Results/qualitative/e10-decomposition.png",
+      "reading": "The highway carries most of each forecast; the seasonal term is small but signed by quarter, largest in the seasonal Latin American example."
+    },
+    {
+      "title": "Seasonal profile heat maps, data and zero start",
+      "kind": "interpretability",
+      "method": "Seed-mean 28 x 4 country profiles for fold 2022 and fold 2025 under both starts",
+      "figure": "Results/qualitative/e12-profiles.png",
+      "reading": "The data-start profiles keep their pattern between 2022 and 2025; the zero start reaches weaker, less stable profiles (lowest seed pair 0.930 in 2025)."
+    },
+    {
+      "title": "Post-hoc phase portraits",
+      "kind": "explainability",
+      "method": "Pooled linear drift fields of the four planes through 2022 with economy trajectories (Ec. 8)",
+      "figure": "Results/qualitative/e13-planes.png",
+      "reading": "Every plane spirals inward; the informality plane rests on six economies only."
+    },
+    {
+      "title": "Exact group Shapley shares",
+      "kind": "explainability",
+      "method": "Exact Shapley over nine input groups through the network's masks, by horizon and group of economies (Ec. 7)",
+      "figure": "Results/qualitative/e14-shares.png",
+      "reading": "Country identity dominates one-quarter attributions and vanishes at four quarters, where education composition and unemployment by education lead; flows matter only in the European and Balkan economies that have them."
+    },
+    {
+      "title": "Whole trajectories of the four example economies",
+      "kind": "qualitative",
+      "method": "The four E10 example economies from origin 2023 Q4, fixed before the run: observed path, hybrid, pooled LSTNet and local linear over h = 1 to 4, with the TR4 simultaneous band and the per-horizon intervals of Ec. 10 centred on the trajectory",
+      "figure": "Results/figures/e16-trajectories.png",
+      "reading": "The per-horizon intervals hold each example's outcomes; the simultaneous band is far wider in the Latin American examples than the per-horizon intervals, the visible form of its over-coverage."
+    },
+    {
+      "title": "UMAP-based local biplot of the trajectory attributions",
+      "kind": "interpretability",
+      "method": "UMAP of the 16 level and shape values per trajectory (seed 0, 8 neighbours, min_dist 0.75), K-means by silhouette, one PCA biplot per cluster aligned to the layout by an affine map and its input groups ranked by the authors' relevance (Pérez-Rosero, Manrique-Cabezas et al., 2025); overlays by group of economies, European missed or covered status and cycle phase at the origin on the long-term share plane",
+      "figure": "Results/figures/e17-ulbiplot.png",
+      "reading": "Four clusters. C holds 19 of the 27 Balkan trajectories and is led by own unemployment history (level and shape) and education composition; A (74 European, 32 Latin American) and B (28 European, 8 Balkan) are led by labour-market flows and unemployment by education; D (36 European, 8 Latin American) by education composition and flows. European missed paths fall mostly in B (9 of 28) and C (11 of 33), rarely in A (6 of 74) and D (1 of 36). The cycle phase at the origin concentrates near 205 to 233 degrees in every cluster, so it does not separate them. It illustrates TA2 and does not replace its test."
+    }
+  ],
+  "qualitative_not_applicable": "",
+  "limitations": [
+    "Three held-out years (12 quarters) give few independent quarters; the quarter bootstrap ignores serial dependence, which the block bootstrap complement shows is mild here.",
+    "The two pooled ridges are nearly identical, so their contrasts are not two independent tests.",
+    "Montenegro's four 2023 quarters carry one repeated value in the frozen ILOSTAT download, which flattens its seasonal targets for that year.",
+    "The conformal calibration includes the pandemic years, which widens the intervals and explains the over-coverage.",
+    "H12 and E13's combination rule rest on readings the operator chose before the run where v05 was ambiguous; the other readings are reported beside them.",
+    "The local-linear development file predates the committed code (differences at most 0.074 pp); the held-out run uses the committed code.",
+    "E16 is exploratory and was declared after the per-horizon held-out results were seen; its verdicts support no claim.",
+    "Trajectories from consecutive origins share targets, so the quarter bootstrap treats overlapping paths as independent; the moving-block bound read beside it moves the seasonal naive and persistence contrasts above zero, and the average superior predictive ability complement rests on nine origin quarters.",
+    "The Balkan group has three economies, so its economy bootstrap draws from only ten distinct resamples and its coverage intervals are degenerate.",
+    "The TR4 score is scaled by the 2012-2016 development errors while its quantile includes the 2020 pandemic quarters, which inflates the Latin American band.",
+    "E17 pairs only nine European economies with both missed and covered paths, below the ten its protocol requires, so the missed-against-covered comparison is descriptive; the protocol's stated reason for ten is wrong at nine, a rule kept as declared.",
+    "E17's flows group is not observed for the Latin American economies, so its attribution there is zero by construction and the clusters that mix both regions are led partly by a group one region lacks.",
+    "E17 is exploratory and post-hoc and its cluster agreement holds in two of five UMAP seeds only; UMAP distorts global distances, so only clusters and local biplots are read."
+  ],
+  "next_steps": [
+    "Draw and validate the experiments diagram (/experiment-diagrams experiments).",
+    "Operator decides G-NOVELTY."
+  ],
+  "available_evidence": {
+    "figures": [
+      "Results/figures/e10-convergence.pdf",
+      "Results/figures/e10-convergence.png",
+      "Results/figures/e10-decomposition.pdf",
+      "Results/figures/e10-decomposition.png",
+      "Results/figures/e10-examples.pdf",
+      "Results/figures/e10-examples.png",
+      "Results/figures/e10-loss-terms.pdf",
+      "Results/figures/e10-loss-terms.png",
+      "Results/figures/e12-profiles.pdf",
+      "Results/figures/e12-profiles.png",
+      "Results/figures/e13-planes.pdf",
+      "Results/figures/e13-planes.png",
+      "Results/figures/e14-shares.pdf",
+      "Results/figures/e14-shares.png",
+      "Results/figures/e15-lenses.pdf",
+      "Results/figures/e15-lenses.png",
+      "Results/figures/e16-coverage.pdf",
+      "Results/figures/e16-coverage.png",
+      "Results/figures/e16-trajectories.pdf",
+      "Results/figures/e16-trajectories.png",
+      "Results/figures/e17-examples.pdf",
+      "Results/figures/e17-examples.png",
+      "Results/figures/e17-shares.pdf",
+      "Results/figures/e17-shares.png",
+      "Results/figures/e17-ulbiplot.pdf",
+      "Results/figures/e17-ulbiplot.png"
+    ],
+    "tables": [
+      "Results/summary.json",
+      "Results/tables/e10.md",
+      "Results/tables/e11.md",
+      "Results/tables/e12.md",
+      "Results/tables/e13-planes-raw.md",
+      "Results/tables/e13.md",
+      "Results/tables/e14.md",
+      "Results/tables/e15.md",
+      "Results/e16/tables/e16-contrasts.csv",
+      "Results/e16/tables/e16-contrasts.md",
+      "Results/e16/tables/e16-coverage.csv",
+      "Results/e16/tables/e16-coverage.md",
+      "Results/e16/tables/e16-refits.csv",
+      "Results/e16/tables/e16-refits.md",
+      "Results/e16/tables/e16-significance.csv",
+      "Results/e16/tables/e16-significance.md",
+      "Results/e17/tables/e17-a2.md",
+      "Results/e17/tables/e17-checks.md",
+      "Results/e17/tables/e17-clusters.md",
+      "Results/e17/tables/e17-e14-reference-groups.md",
+      "Results/e17/tables/e17-e14-reference.md",
+      "Results/e17/tables/e17-parameters.md",
+      "Results/e17/tables/e17-shares.md",
+      "Results/e17/tables/e17-significance.md",
+      "Results/e17/tables/e17-stability.md"
+    ],
+    "qualitative": [],
+    "significance": [
+      "E10-H8-local-linear-h3-quarter",
+      "E10-H8-local-linear-h3-economy",
+      "E10-H8-local-linear-h4-quarter",
+      "E10-H8-local-linear-h4-economy",
+      "E10-H8-ridge-country-h3-quarter",
+      "E10-H8-ridge-country-h3-economy",
+      "E10-H8-ridge-country-h4-quarter",
+      "E10-H8-ridge-country-h4-economy",
+      "E10-H8-ridge-seasonal-h3-quarter",
+      "E10-H8-ridge-seasonal-h3-economy",
+      "E10-H8-ridge-seasonal-h4-quarter",
+      "E10-H8-ridge-seasonal-h4-economy",
+      "E10-H8-lstnet-h1-quarter",
+      "E10-H8-lstnet-h1-economy",
+      "E11-H13-coverage-europe",
+      "E11-H13-coverage-balkans",
+      "E11-H13-coverage-pacific-alliance",
+      "E11-H13-coverage-other-latin-america",
+      "E12-H9-data-minus-zero-start-h1-quarter",
+      "E12-H9-data-minus-zero-start-h1-economy",
+      "E13-H10-decay-ltu-plane",
+      "E13-H10-decay-beveridge",
+      "E13-H10-decay-goodwin",
+      "E13-H10-decay-informality",
+      "E15-H11-beveridge-h4",
+      "E15-H11-goodwin-h4",
+      "E15-H14-relaxation-between-h1",
+      "E15-H14-circulation-within-h1",
+      "E10-persistence-h1-quarter",
+      "E10-persistence-h1-economy",
+      "E10-persistence-h2-quarter",
+      "E10-persistence-h2-economy",
+      "E10-persistence-h3-quarter",
+      "E10-persistence-h3-economy",
+      "E10-persistence-h4-quarter",
+      "E10-persistence-h4-economy",
+      "E10-seasonal-naive-h1-quarter",
+      "E10-seasonal-naive-h1-economy",
+      "E10-seasonal-naive-h2-quarter",
+      "E10-seasonal-naive-h2-economy",
+      "E10-seasonal-naive-h3-quarter",
+      "E10-seasonal-naive-h3-economy",
+      "E10-seasonal-naive-h4-quarter",
+      "E10-seasonal-naive-h4-economy",
+      "E10-sarima-h1-quarter",
+      "E10-sarima-h1-economy",
+      "E10-lstnet-h2-quarter",
+      "E10-lstnet-h2-economy",
+      "E10-lstnet-h3-quarter",
+      "E10-lstnet-h3-economy",
+      "E10-lstnet-h4-quarter",
+      "E10-lstnet-h4-economy",
+      "E10-factorial-attention-ridge-h1-quarter",
+      "E10-factorial-attention-ridge-h1-economy",
+      "E10-factorial-attention-ridge-h2-quarter",
+      "E10-factorial-attention-ridge-h2-economy",
+      "E10-factorial-attention-ridge-h3-quarter",
+      "E10-factorial-attention-ridge-h3-economy",
+      "E10-factorial-attention-ridge-h4-quarter",
+      "E10-factorial-attention-ridge-h4-economy",
+      "E10-factorial-lstnet-core-ridge-h1-quarter",
+      "E10-factorial-lstnet-core-ridge-h1-economy",
+      "E10-factorial-lstnet-core-ridge-h2-quarter",
+      "E10-factorial-lstnet-core-ridge-h2-economy",
+      "E10-factorial-lstnet-core-ridge-h3-quarter",
+      "E10-factorial-lstnet-core-ridge-h3-economy",
+      "E10-factorial-lstnet-core-ridge-h4-quarter",
+      "E10-factorial-lstnet-core-ridge-h4-economy",
+      "E10-factorial-attention-highway-h1-quarter",
+      "E10-factorial-attention-highway-h1-economy",
+      "E10-factorial-attention-highway-h2-quarter",
+      "E10-factorial-attention-highway-h2-economy",
+      "E10-factorial-attention-highway-h3-quarter",
+      "E10-factorial-attention-highway-h3-economy",
+      "E10-factorial-attention-highway-h4-quarter",
+      "E10-factorial-attention-highway-h4-economy",
+      "E10-factorial-lstnet-core-highway-h1-quarter",
+      "E10-factorial-lstnet-core-highway-h1-economy",
+      "E10-factorial-lstnet-core-highway-h2-quarter",
+      "E10-factorial-lstnet-core-highway-h2-economy",
+      "E10-factorial-lstnet-core-highway-h3-quarter",
+      "E10-factorial-lstnet-core-highway-h3-economy",
+      "E10-factorial-lstnet-core-highway-h4-quarter",
+      "E10-factorial-lstnet-core-highway-h4-economy",
+      "E16-TR1-lstnet",
+      "E16-TR1-local-linear",
+      "E16-TR1-ridge-country",
+      "E16-TR1-ridge-seasonal",
+      "E16-TR1-seasonal-naive",
+      "E16-TR1-persistence",
+      "E16-TR2-lstnet",
+      "E16-TR2-local-linear",
+      "E16-TR2-ridge-country",
+      "E16-TR2-ridge-seasonal",
+      "E16-TR3-coverage-europe",
+      "E16-TR3-coverage-balkans",
+      "E16-TR3-coverage-latin-america",
+      "E16-TR4-coverage-europe",
+      "E16-TR4-coverage-balkans",
+      "E16-TR4-coverage-latin-america",
+      "E17-TA1-own-history",
+      "E17-TA1-youth-prime",
+      "E17-TA1-participation-employment",
+      "E17-TA1-long-term",
+      "E17-TA1-education-composition",
+      "E17-TA1-unemployment-education",
+      "E17-TA1-flows",
+      "E17-TA1-country-identity",
+      "E17-TA1-flags",
+      "E17-TA2-ami"
+    ]
+  },
+  "contribution_type": {
+    "type": "Use-Inspired",
+    "why": "Confirmatory findings still support a forecaster built for multi-economy unemployment, not a general method: H1 inconclusive (ridge h3 bounds +0.015/+0.009), H2 not_supported (coverage 0.955-0.993), H3 supported (h1 -0.159 pp), novelty partially_justified at h1 only. E17 adds H11 inconclusive (9 paired economies, below 10) and H12 partially_supported (AMI 0.127; p<0.05 in two of five UMAP seeds). Like E16's H7-H10, the protocol says they support no claim, so they enrich the economist-facing reading but leave the type unchanged.",
+    "affinity": {
+      "Use-Inspired": {
+        "score": 75,
+        "why": "28 economies judged against SARIMA, local linear, ridges and LSTNet; H3 seasonal profiles supported; E17 names drivers per region (education, country identity). Missing: a named decision user; H2 and H10 over-coverage limit the intervals' use."
+      },
+      "General": {
+        "score": 30,
+        "why": "Lowest MAE at h1-h3 (h1 0.320), but H1 is inconclusive, LSTNet is level at h4 (+0.002) and H7 holds under both bootstraps against LSTNet only. One panel in one domain cannot carry a general-method claim; E17 is post-hoc."
+      },
+      "Concept & Feasibility": {
+        "score": 27,
+        "why": "Not pilot scale: one held-out run over 28 economies. The data start works (H3) and exact Shapley holds efficiency at 1.1e-7 (H5), but a novelty holding at h1 only, and E17's weak AMI 0.127 (H12), miss this type's high bar."
+      },
+      "Negative Results": {
+        "score": 24,
+        "why": "H2, H9, H10 not_supported and H1, H4, H11 inconclusive, but the files trace them to pandemic calibration residuals and to nine paired economies, not to an analysis overturning a community belief; H3 and h1 gains lead."
+      },
+      "Theory": {
+        "score": 5,
+        "why": "No theorem or proof. Ec. 7 is the standard Shapley formula with an efficiency check; E17 uses its linearity for level and shape, and UMAP, K-means and AMI are empirical readings, not derivations."
+      }
+    }
+  },
+  "contribution_type_protocol": "experiments/experiments-retrospective-unemployment-forecasting-and-selective-shapley-v12.md"
 }

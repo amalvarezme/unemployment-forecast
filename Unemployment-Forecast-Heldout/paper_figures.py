@@ -1,0 +1,447 @@
+"""Manuscript figures of the held-out Results, drawn at the printed size of the paper.
+
+Reads only the recorded Results (illustrative/*.json, summary.json, significance*.json, timing.json) and, for the
+phase portraits, the planes of the E13 reading through the product's own `child_lenses`. Writes vector PDFs with
+embedded text to Results/figures/paper/ through the kit helper `ps_figures` (apply_style / save_figure).
+
+Run from the repository root with the target interpreter:
+    PYTHONPATH=src .venv/bin/python Unemployment-Forecast-Heldout/paper_figures.py [figure-id ...]
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "src"))
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+from Unemployment_Forecast_Benchmark.ps_figures import (apply_style, forecast_plot, heatmap_plot, loss_terms_plot,
+                                                        save_figure)
+
+RESULTS = HERE / "Results"
+ILL = RESULTS / "illustrative"
+OUT = RESULTS / "figures" / "paper"
+BODY_PT = 11
+TEXT_WIDTH_PT = 455.24409            # \textwidth of paper/main.tex (a4paper, margin=2.5cm)
+GROUP_LABEL = {"Europe": "Europe", "Balkans": "Balkans", "Pacific Alliance": "Pacific\nAlliance",
+               "Other Latin America": "Other Latin\nAmerica"}
+
+
+import Unemployment_Forecast_Benchmark.ps_figures as psf
+from matplotlib.ticker import FuncFormatter
+
+psf.PAD_INCHES = 0.0                 # the tight crop alone; `place` refuses a margin wider than 4 pt
+SCALE = {"draw": 1.0}                # drawing width / declared width, tuned per figure so the crop prints at scale 1
+DECLARED = {}
+PDF_TEXT_WIDTH_PT = TEXT_WIDTH_PT * 72 / 72.27
+
+
+def style(fraction: float, aspect: float):
+    DECLARED["fraction"] = fraction
+    return apply_style(BODY_PT, fraction, text_width_pt=TEXT_WIDTH_PT * SCALE["draw"], aspect=aspect)
+
+
+def plain_log(axis):
+    axis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    axis.set_minor_formatter(FuncFormatter(lambda v, _: ""))
+
+
+def js(path):
+    return json.loads(Path(path).read_text())
+
+
+def tag(ax, letter, x=0.03, y=0.95):
+    ax.text(x, y, f"({letter})", transform=ax.transAxes, ha="left", va="top")
+
+
+def save(fig, name):
+    OUT.mkdir(parents=True, exist_ok=True)
+    save_figure(fig, OUT / f"{name}.pdf", png_preview=True)
+    plt.close(fig)
+    img = matplotlib.image.imread(OUT / f"{name}.png")
+    width_pt = img.shape[1] / 200 * 72
+    SCALE["width_pt"] = width_pt
+    SCALE["target_pt"] = DECLARED["fraction"] * PDF_TEXT_WIDTH_PT
+    print("wrote", name, f"{width_pt / SCALE['target_pt']:.3f} of the declared width")
+
+
+def palette():
+    return matplotlib.rcParams["axes.prop_cycle"].by_key()["color"]
+
+
+def fig_loss():
+    d = js(ILL / "e10-loss-terms.json")
+    terms = {k.replace("_", " "): d["mean_over_seeds"][k] for k in ("squared_error", "seasonal_deviation", "group_pattern", "total")}
+    w, h = style(0.62, 0.66)
+    fig, ax = plt.subplots(figsize=(w, h))
+    loss_terms_plot(ax, d["epochs"], terms)
+    ax.set_xlabel("Epoch")
+    plain_log(ax.yaxis)
+    ax.set_ylabel("Loss term (mean of three seeds)")
+    ax.legend(loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, 1.0))
+    save(fig, "rd-loss-terms")
+
+
+def fig_decomposition():
+    d = js(ILL / "e10-decomposition.json")
+    w, h = style(1.0, 0.42)
+    fig, axes = plt.subplots(1, 4, figsize=(w, h), sharey=True)
+    for i, (ax, (g, c)) in enumerate(zip(axes, d["examples"].items())):
+        parts = d["mean_components_by_horizon"][g]
+        pos, neg = np.zeros(4), np.zeros(4)
+        for name, key in (("highway", "skip"), ("core", "deep"), ("seasonal", "seasonal")):
+            v = np.array(parts[key])
+            ax.bar(range(4), v, bottom=np.where(v >= 0, pos, neg), label=name, width=.7)
+            pos, neg = pos + np.clip(v, 0, None), neg + np.clip(v, None, 0)
+        ax.axhline(0, color="0.5", linewidth=.6)
+        ax.set_xticks(range(4), ["h1", "h2", "h3", "h4"])
+        ax.set_xlabel(f"({'abcd'[i]}) {c}\n{GROUP_LABEL[g]}")
+    axes[0].set_ylabel("Mean component (scaled units)")
+    axes[0].set_ylim(-0.95, 0.30)
+    axes[1].legend(loc="lower left", frameon=False)
+    save(fig, "rd-decomposition")
+
+
+def fig_examples():
+    d = js(ILL / "e10-examples.json")
+    w, h = style(1.0, 0.78)
+    fig, axes = plt.subplots(2, 2, figsize=(w, h))
+    for i, (ax, (c, e)) in enumerate(zip(axes.ravel(), d.items())):
+        # The proposal is named by its acronym on the figure, as in the text.
+        name = lambda k: "PSANH" if k == "Hybrid" else k
+        bands = {name(k): (v[0], v[1]) for k, v in e["bands"].items()}
+        preds = {name(k): v for k, v in e["predictions"].items()}
+        forecast_plot(ax, e["t_input"], e["y_input"], e["t_output"], e["target"], preds, bands=bands)
+        # The dropout mean nearly coincides with PSANH's point forecast: draw PSANH on top, slightly
+        # thicker, and the dropout mean dotted, so neither line hides the other.
+        for line in ax.get_lines():
+            if line.get_label() == "PSANH":
+                line.set_zorder(5)
+                line.set_linewidth(line.get_linewidth() * 2.2)
+            elif line.get_label() == "MC dropout mean":
+                line.set_linestyle((0, (3, 2)))
+                line.set_linewidth(line.get_linewidth() * 0.6)
+                line.set_zorder(6)
+        ax.legend()
+        if i:
+            ax.get_legend().remove()
+        else:
+            handles, labels = ax.get_legend_handles_labels()
+            ax.get_legend().remove()
+        ax.set_xlabel(f"({'abcd'[i]}) {c} ({e['group']})")
+        ax.set_xticks([2021, 2022, 2023])
+        if i % 2 == 0:
+            ax.set_ylabel("Unemployment rate (%)")
+    # One vertical span for every panel (the widest panel's, rounded up to whole points), centred on each
+    # panel's own data, so a change of one percentage point has the same height in all four panels.
+    limits = [ax.get_ylim() for ax in axes.ravel()]
+    span = float(np.ceil(max(hi - lo for lo, hi in limits)))
+    for ax, (lo, hi) in zip(axes.ravel(), limits):
+        low = max((lo + hi) / 2 - span / 2, 0.0)      # a rate below zero is never on the axis
+        ax.set_ylim(low, low + span)
+    fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 0.0))
+    fig.tight_layout()
+    save(fig, "rd-examples")
+
+
+def fig_profiles():
+    d = js(ILL / "e12-profiles.json")
+    names = (("2022 data", "Fold 2022\ndata start"), ("2022 zero", "Fold 2022\nzero start"),
+             ("2025 data", "Fold 2025\ndata start"), ("2025 zero", "Fold 2025\nzero start"))
+    w, h = style(1.0, 0.6)
+    fig, axes = plt.subplots(1, 4, figsize=(w, h), sharey=True)
+    for i, (ax, (k, lab)) in enumerate(zip(axes, names)):
+        heatmap_plot(ax, d["profiles"][k], x_labels=["Q1", "Q2", "Q3", "Q4"], y_labels=d["rows"] if i == 0 else None,
+                     colorbar=False)
+        ax.set_xlabel(f"({'abcd'[i]}) " + lab)
+    fig.colorbar(ax.images[0], ax=list(axes), pad=0.02, fraction=0.04, label="Seasonal level")
+    save(fig, "rd-profiles")
+
+
+def fig_forest():
+    s = js(RESULTS / "summary.json")["e10"]
+    nc = {r["comparison"]: r for r in js(RESULTS / "significance_no_claim.json")}
+    conf = [("Local linear, h3", "local-linear-h3"), ("Local linear, h4", "local-linear-h4"),
+            ("Ridge, country effects, h3", "ridge-country-h3"), ("Ridge, country effects, h4", "ridge-country-h4"),
+            ("Ridge, country seasonal, h3", "ridge-seasonal-h3"), ("Ridge, country seasonal, h4", "ridge-seasonal-h4"),
+            ("Pooled LSTNet, h1", "lstnet-h1")]
+    rows = []
+    for lab, key in conf:
+        r = s[f"E10-H8-{key}"]
+        rows.append((lab, r["mean"], r["quarter_two_sided"], r["economy_two_sided"]))
+    for lab, key in (("SARIMA regression, h1", "sarima-h1"), ("Pooled LSTNet, h2", "lstnet-h2"),
+                     ("Pooled LSTNet, h3", "lstnet-h3"), ("Pooled LSTNet, h4", "lstnet-h4")):
+        q, e = nc[f"E10-{key}-quarter"], nc[f"E10-{key}-economy"]
+        rows.append((lab, q["effect_size"], [q["ci_low"], q["ci_high"]], [e["ci_low"], e["ci_high"]]))
+    w, h = style(1.0, 0.8)
+    fig, ax = plt.subplots(figsize=(w, h))
+    c = palette()
+    for i, (lab, m, q, e) in enumerate(rows):
+        ax.plot(q, [i - .17] * 2, color=c[0], lw=1.4)
+        ax.plot(e, [i + .17] * 2, color=c[1], lw=1.4)
+        ax.plot([m], [i - .17], "o", color=c[0])
+        ax.plot([m], [i + .17], "s", color=c[1], markerfacecolor="white")
+    ax.axvline(0, color="0.4", ls="--", lw=.8)
+    ax.axhline(6.5, color="0.7", lw=.6)
+    ax.set_yticks(range(len(rows)), [r[0] for r in rows])
+    ax.set_ylim(len(rows) - .5, -.7)
+    ax.set_xlabel("PSANH minus comparator, mean absolute error (pp)")
+    ax.plot([], [], "o-", color=c[0], label="Quarter bootstrap")
+    ax.plot([], [], "s-", color=c[1], markerfacecolor="white", label="Economy bootstrap")
+    ax.legend(loc="lower left", frameon=False)
+    save(fig, "rd-contrasts")
+
+
+def fig_ablation():
+    nc = {r["comparison"]: r for r in js(RESULTS / "significance_no_claim.json")}
+    s12 = js(RESULTS / "summary.json")["e12"]["contrast"]
+    arms = [("Attention encoder, ridge skip", "attention-ridge"), ("LSTNet core, ridge skip", "lstnet-core-ridge"),
+            ("Attention encoder, highway", "attention-highway"), ("LSTNet core, highway", "lstnet-core-highway")]
+    w, h = style(1.0, 0.62)
+    fig, ax = plt.subplots(figsize=(w, h))
+    c = palette()
+    off = [-.27, -.09, .09, .27]
+    for i, (lab, key) in enumerate(arms):
+        for k in range(4):
+            r = nc[f"E10-factorial-{key}-h{k+1}-quarter"]
+            ax.plot([r["ci_low"], r["ci_high"]], [i + off[k]] * 2, color=c[k], lw=1.4)
+            ax.plot([r["effect_size"]], [i + off[k]], "o", color=c[k], ms=4)
+    lo, hi = s12["quarter_two_sided"]
+    ax.plot([lo, hi], [4 + off[0]] * 2, color=c[0], lw=1.4)
+    ax.plot([s12["mean"]], [4 + off[0]], "o", color=c[0], ms=4)
+    ax.axvline(0, color="0.4", ls="--", lw=.8)
+    ax.axhline(3.5, color="0.7", lw=.6)
+    ax.set_yticks(range(5), [a[0] for a in arms] + ["Zero start of the seasonal term\n(five economies, h1)"])
+    ax.set_ylim(4.6, -.6)
+    ax.set_xlabel("PSANH minus variant, mean absolute error (pp)")
+    for k in range(4):
+        ax.plot([], [], "o-", color=c[k], label=f"h{k+1}")
+    ax.legend(loc="lower left", ncol=4, frameon=False, bbox_to_anchor=(0.0, 1.0))
+    save(fig, "rd-ablation")
+
+
+def fig_coverage():
+    s = js(RESULTS / "summary.json")["e11"]
+    groups = list(s)
+    w, h = style(0.8, 0.62)
+    fig, ax = plt.subplots(figsize=(w, h))
+    c = palette()
+    ax.axhspan(.85, .95, color="0.85", lw=0)
+    ax.axhline(.90, color="0.4", ls="--", lw=.8)
+    for k in range(4):
+        ax.plot(np.arange(4) + (k - 1.5) * .12, [s[g]["by_h"][k] for g in groups], "o", color=c[k], ms=4, label=f"h{k+1}")
+    ax.plot(range(4), [s[g]["coverage"] for g in groups], "D", color="black", ms=5, label="all horizons")
+    ax.set_xticks(range(4), [GROUP_LABEL[g] for g in groups])
+    ax.set_ylabel("Coverage of the 90% interval")
+    ax.set_ylim(.84, 1.01)
+    ax.legend(loc="lower right", ncol=2, frameon=False)
+    save(fig, "rd-coverage")
+
+
+def fig_planes():
+    from Unemployment_Forecast.heldout import child_lenses
+    lens = child_lenses()
+    lab = {"LTU plane (u, long-term share)": ("Unemployment rate (std.)", "Long-term share (std.)"),
+           "Beveridge (u, vacancies)": ("Unemployment rate (std.)", "Vacancies (std.)"),
+           "Goodwin (employment rate, wage share)": ("Employment rate (std.)", "Wage share (std.)"),
+           "Informality (u, informal employment share)": ("Unemployment rate (std.)", "Informal share (std.)")}
+    w, h = style(1.0, 1.08)
+    fig, axes = plt.subplots(2, 2, figsize=(w, h))
+    for i, (ax, (name, p)) in enumerate(zip(axes.ravel(), lens["planes"].items())):
+        Z, A, own = np.array(p["Z"]), np.array(p["A"]), np.array(p["own"])
+        g = np.linspace(-2.5, 2.5, 9)
+        X, Y = np.meshgrid(g, g)
+        ax.quiver(X, Y, A[0, 0] * X + A[0, 1] * Y, A[1, 0] * X + A[1, 1] * Y, color="0.55", angles="xy")
+        for ci in sorted(set(own))[:8]:
+            ax.plot(Z[own == ci, 0], Z[own == ci, 1], linewidth=0.6, label=str(ci))
+        ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=4, frameon=False, fontsize=8,
+                  handlelength=1.2, columnspacing=0.8, borderaxespad=0.2)
+        ax.set_xlabel(f"({'abcd'[i]}) " + lab[name][0])
+        ax.set_ylabel(lab[name][1])
+    fig.tight_layout()
+    save(fig, "rd-planes")
+
+
+def fig_shares():
+    d = js(ILL / "e14-shares.json")
+    names = d["groups"]
+    w, h = style(1.0, 0.58)
+    fig, axes = plt.subplots(1, 4, figsize=(w, h), sharey=True)
+    for i, (ax, g) in enumerate(zip(axes, ("Europe", "Balkans", "Pacific Alliance", "Other Latin America"))):
+        heatmap_plot(ax, d[g], x_labels=["h1", "h2", "h3", "h4"], y_labels=names if i == 0 else None, colorbar=False)
+        ax.set_xlabel(f"({'abcd'[i]}) " + GROUP_LABEL[g])
+        for r, row in enumerate(d[g]):
+            for q, v in enumerate(row):
+                ax.text(q, r, f"{v:.0f}", ha="center", va="center", color="black" if v > 14 else "white")
+    fig.colorbar(ax.images[0], ax=list(axes), pad=0.02, fraction=0.05, label="Share of absolute attribution (%)")
+    save(fig, "rd-shares")
+
+
+def fig_lenses():
+    d = js(ILL / "e15-lenses.json")
+    keep = [1, 2, 3, 4]
+    labels = ["Cycle error, Beveridge, h4", "Cycle error, Goodwin, h4", "Flow attribution, relaxation between economies, h1",
+              "Flow attribution, circulation within economies, h1"]
+    from Unemployment_Forecast_Benchmark.ps_figures import interval_plot
+    w, h = style(0.85, 0.42)
+    fig, ax = plt.subplots(figsize=(w, h))
+    interval_plot(ax, labels, [d["rho"][i] for i in keep], [d["lo"][i] for i in keep], [d["hi"][i] for i in keep],
+                  reference=0)
+    ax.set_xlabel("Spearman correlation")
+    save(fig, "rd-lenses")
+
+
+def fig_cost():
+    t = js(RESULTS / "timing.json")
+    bars = [("One seed, data start (fold 2023)", t["seconds_one_seed_data_start"], f"{t['seconds_one_seed_data_start']:.1f} s"),
+            ("One seed, zero start (fold 2023)", t["seconds_one_seed_zero_start"], f"{t['seconds_one_seed_zero_start']:.1f} s"),
+            ("Fold-2022 replay, comparators and arms", t["replay_fold_2022_seconds"], f"{t['replay_fold_2022_seconds']:.1f} s"),
+            ("Full run, three processes (estimate, high)", t["estimate_minutes"]["high"] * 60, f"{t['estimate_minutes']['high']:.1f} min"),
+            ("Full run, sequential (estimate, high)", t["estimate_minutes"]["sequential_high"] * 60, f"{t['estimate_minutes']['sequential_high']:.1f} min")]
+    w, h = style(1.0, 0.42)
+    fig, ax = plt.subplots(figsize=(w, h))
+    ys = range(len(bars))
+    ax.barh(list(ys), [b[1] for b in bars], color=palette()[0], height=.6)
+    for y, b in zip(ys, bars):
+        ax.text(b[1] * 1.12, y, b[2], va="center")
+    ax.set_xscale("log")
+    plain_log(ax.xaxis)
+    ax.set_xlim(8, 6000)
+    ax.set_yticks(list(ys), [b[0] for b in bars])
+    ax.set_ylim(len(bars) - .5, -.5)
+    ax.set_xlabel("Wall-clock time on the CPU (s, logarithmic axis)")
+    save(fig, "rd-cost")
+
+
+def fig_trajectories():
+    d = js(ILL / "e16-trajectories.json")
+    w, h = style(1.0, 0.78)
+    fig, axes = plt.subplots(2, 2, figsize=(w, h))
+    for i, (ax, (c, e)) in enumerate(zip(axes.ravel(), d.items())):
+        name = lambda k: "PSANH" if k == "Hybrid" else k
+        preds = {name(k): v for k, v in e["predictions"].items()}
+        forecast_plot(ax, e["t_input"], e["y_input"], e["t_output"], e["target"], preds)
+        for line in ax.get_lines():
+            if line.get_label() == "PSANH":
+                line.set_zorder(5)
+                line.set_linewidth(line.get_linewidth() * 1.8)
+        lo, hi = e["bands"]["Hybrid simultaneous band"]
+        ax.fill_between(e["t_output"], lo, hi, color="0.8", alpha=0.6, linewidth=0, zorder=0,
+                        label="Simultaneous 90% band for PSANH")
+        plo, phi = e["bands"]["Per-horizon intervals (Ec. 10)"]
+        centre = np.array(e["predictions"]["Hybrid"])
+        ax.errorbar(e["t_output"], centre, yerr=[centre - np.array(plo), np.array(phi) - centre], fmt="none",
+                    ecolor="0.35", elinewidth=1.0, capsize=2.5, zorder=4, label="Per-horizon 90% intervals for PSANH")
+        ax.set_xlabel(f"({'abcd'[i]}) {c} ({GROUP_LABEL[e['group']].replace(chr(10), ' ')})")
+        ax.set_xticks([2022, 2023, 2024])
+        if i % 2 == 0:
+            ax.set_ylabel("Unemployment rate (%)")
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    for ax in axes.ravel():
+        ax.get_legend().remove() if ax.get_legend() else None
+    fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 0.0), borderpad=0.1)
+    fig.tight_layout()
+    save(fig, "rd-trajectories")
+
+
+PLAIN = {"Own unemployment history": "own unemployment history", "Youth and prime-age unemployment": "youth and prime-age",
+         "Participation and employment": "participation", "Long-term share": "long-term share",
+         "Education composition": "education composition", "Unemployment by education": "unemployment by education",
+         "Flows": "flows", "Country identity": "economy identity", "Break and pandemic flags": "break flags"}
+
+
+NUDGE = {("Cluster C", "own unemployment history"): (-6, 2, "right"), ("Cluster D", "flows"): (-62, -2, "left")}
+
+
+def plain(name):
+    base, kind = name.rsplit(" (", 1)
+    return f"{PLAIN[base]}, {kind.rstrip(')')}"
+
+
+def fig_ulbiplot():
+    d = js(ILL / "e17-embedding.json")
+    coords = np.array(d["coords"])
+    grp = np.array(d["group"])
+    miss = np.array(d["tr3"])
+    cols = palette()
+    small = 8
+    w, h = style(1.0, 0.56)
+    fig, axes = plt.subplots(1, 2, figsize=(w, h), gridspec_kw={"width_ratios": [1.75, 1.0]})
+    ax = axes[0]
+    for j, g in enumerate(("Europe", "Balkans", "Latin America")):
+        m = grp == g
+        ax.scatter(coords[m, 0], coords[m, 1], s=7, color=cols[j], label=g, linewidths=0)
+    span = float(np.ptp(coords, axis=0).max())
+    for cname, b in d["biplots"].items():
+        centre, arrows = np.array(b["centre"]), np.array(b["arrows"])
+        feats = d["features"]
+        idx = [feats.index(f) for f in b["leading"]]
+        scale = 0.2 * span / max(float(np.linalg.norm(arrows[idx], axis=1).max()), 1e-12)
+        placed = []                       # arrows pointing the same way share one label: "flows, level and shape"
+        for i, f in zip(idx, b["leading"]):
+            tip = centre + scale * arrows[i]
+            ax.annotate("", xy=tip, xytext=centre, arrowprops=dict(arrowstyle="->", color="0.1", lw=0.9), zorder=6)
+            ux = (tip - centre) / max(np.linalg.norm(tip - centre), 1e-9)
+            base, kind = plain(f).rsplit(", ", 1)
+            for rec in placed:
+                if rec["base"] == base and float(ux @ rec["ux"]) > 0.95:
+                    rec["kinds"].append(kind)
+                    break
+            else:
+                placed.append(dict(base=base, kinds=[kind], tip=tip, ux=ux))
+        for rec in placed:
+            text = rec["base"] + ", " + " and ".join(sorted(rec["kinds"], reverse=True))
+            ux = rec["ux"]
+            dx, dy, *ha = NUDGE.get((cname, rec["base"]), (0, 0))
+            ax.annotate(text, xy=rec["tip"], xytext=(2 * np.sign(ux[0]) + dx, 2 * np.sign(ux[1]) + dy), textcoords="offset points",
+                        ha=ha[0] if ha else ("left" if ux[0] >= 0 else "right"), va="bottom" if ux[1] >= 0 else "top",
+                        zorder=8, fontsize=small, bbox=dict(boxstyle="round,pad=0.05", fc="white", ec="none", alpha=0.7))
+        ax.text(*centre, cname.split()[-1], ha="center", va="center", fontweight="bold", zorder=7, fontsize=small,
+                bbox=dict(boxstyle="circle,pad=0.12", fc="white", ec="0.2", lw=0.6))
+    ax.set_xlabel("(a) Layout of the 252 trajectories, by group of economies")
+    ax.set_xlim(coords[:, 0].min() - 27, coords[:, 0].max() + 10)
+    ax.set_ylim(coords[:, 1].min() - 3.5, coords[:, 1].max() + 3.5)
+    ax = axes[1]
+    ax.scatter(coords[miss == "not applicable", 0], coords[miss == "not applicable", 1], s=7, color="0.85",
+               linewidths=0, label="Outside Europe")
+    ax.scatter(coords[miss == "covered", 0], coords[miss == "covered", 1], s=7, color=cols[0], linewidths=0,
+               label="European path inside the 90% intervals")
+    ax.scatter(coords[miss == "missed", 0], coords[miss == "missed", 1], s=22, color="#d62728", marker="x",
+               linewidths=1.0, label="European path missed by the 90% intervals")
+    ax.set_xlabel("(b) The same layout, European paths")
+    for a in axes:
+        a.set_xticks([])
+        a.set_yticks([])
+    axes[0].set_xlabel("(a) Layout of the 252 trajectories, by group of economies\n(first UMAP axis across, second up)")
+    h0, l0 = axes[0].get_legend_handles_labels()
+    h1, l1 = axes[1].get_legend_handles_labels()
+    fig.legend(h0 + h1, l0 + l1, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 0.0),
+               handletextpad=0.2, columnspacing=1.0, markerscale=1.5)
+    fig.tight_layout()
+    save(fig, "rd-ulbiplot")
+
+
+ALL = {"rd-loss-terms": fig_loss, "rd-decomposition": fig_decomposition, "rd-examples": fig_examples,
+       "rd-profiles": fig_profiles, "rd-contrasts": fig_forest, "rd-ablation": fig_ablation,
+       "rd-coverage": fig_coverage, "rd-planes": fig_planes, "rd-shares": fig_shares, "rd-lenses": fig_lenses,
+       "rd-cost": fig_cost, "rd-trajectories": fig_trajectories, "rd-ulbiplot": fig_ulbiplot}
+
+if __name__ == "__main__":
+    import matplotlib.image  # noqa: F401
+    for k in (sys.argv[1:] or ALL):
+        SCALE["draw"] = 1.0
+        ALL[k]()
+        for _ in range(6):
+            ratio = SCALE["width_pt"] / SCALE["target_pt"]
+            if 0.985 <= ratio <= 1.0:
+                break
+            SCALE["draw"] *= 0.99 / ratio
+            ALL[k]()
