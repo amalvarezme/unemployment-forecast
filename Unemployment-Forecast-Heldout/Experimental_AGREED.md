@@ -35,6 +35,25 @@ approved ("si").
   `Results/e16/summary.json`, `Results/e16/illustrative/`, `Results/e16/figures/` and
   `Results/significance-e16.json` (BH across the E16 family).
 
+## E17 (protocol v12): exploratory attribution of the forecast trajectories and its local biplot
+
+Exploratory and post-hoc (v12 E17, TA1 and TA2); operator decisions of 2026-12-19: attribute the forecast
+trajectory by level and shape ("atribuye la trayectoria pronosticada, nivel y forma"; level = mean of h1..h4, shape =
+h4 minus h1); object-to-module map approved ("si, apruebo el mapa e instala umap y sklearn").
+
+- Code: `src/Unemployment_Forecast/attribution.py` (E17 Part A; Ec. 7) reuses `trajectory.py` for E16's 252 held-out
+  trajectories, its groups and TR3 status, and reads the stored E14 attributions `Results/runs/<Y>/shapley.npz` at
+  each trajectory's row of its own fold file (no recomputation); `src/Unemployment_Forecast/ulbiplot.py` (Part B)
+  holds the UMAP-based local biplot (Perez-Rosero et al. 2025, Eqs. 5-7), the economy-block relabelling test and the
+  cycle phase on E13's long-term share plane, read through E13's own `datasets/mixed-panel/explain3.py`.
+- Checks: efficiency of the level and shape values and the h1 reproduction of E14 within 1e-6 pp; a trajectory that
+  breaks one is excluded, and more than one excluded trajectory stops the reading.
+- Timing: `attribution probe` times Part A on fold 2023 and Part B for one UMAP seed and writes the schema-1 record
+  `Results/e17/timing.json`.
+- Report: `attribution report` writes `Results/e17/tables/`, `Results/e17/summary.json`,
+  `Results/significance-e17.json`, `Results/illustrative/e17-*` and `Results/figures/e17-*`; dependencies in the
+  `e17` optional extra (umap-learn 0.6.1 with `compatibility_layout=True`, scikit-learn 1.10.0).
+
 ## Ladder
 
 - [x] 1. Parameterize the report scripts and the Eurostat snapshot path without changing development output.
@@ -47,3 +66,8 @@ approved ("si").
 - [ ] 8. E16: refits under the reproduction rule (development folds 2012-2022, held-out folds 2023-2025).
 - [ ] 9. E16: readings (`trajectory report`).
 - [ ] 10. E16: results discussion under v10.
+- [x] 11. E17: write the attribution and local-biplot modules and their invariant tests (`tests/test_attribution.py`, `tests/test_ulbiplot.py`).
+- [x] 12. E17: timing probe (`Results/e17/timing.json`): 0.09 s for Part A on fold 2023 and 11.2 s for one UMAP seed with its 9,999 relabellings; `remote-parallelism estimate` 136-204 s on the local CPU, placed locally.
+- [ ] 13. E17: code review (experiments-reviewer).
+- [ ] 14. E17: readings (`attribution report`).
+- [ ] 15. E17: results discussion under v12.
