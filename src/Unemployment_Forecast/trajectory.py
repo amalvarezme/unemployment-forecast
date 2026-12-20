@@ -844,8 +844,8 @@ def figures(examples: dict, tr34: dict) -> None:
         plt.close(fig)
 
     if examples:
-        w, h = apply_style(10, 1.0, aspect=1.3)
-        fig, axes = plt.subplots(2, 2, figsize=(w, h))
+        w, h = apply_style(10, 1.0, aspect=0.95)
+        fig, axes = plt.subplots(2, 2, figsize=(w, h), constrained_layout=True)
         for ax, (c, e) in zip(axes.ravel(), examples.items()):
             preds = {k: v for k, v in e["predictions"].items() if v is not None}
             forecast_plot(ax, e["t_input"], e["y_input"], e["t_output"], e["target"], preds,
@@ -857,15 +857,22 @@ def figures(examples: dict, tr34: dict) -> None:
                                                       [b - m_ for m_, b in zip(mid, per[1])]],
                             fmt="none", ecolor="0.4", capsize=2, label="Per-horizon intervals")
             ax.set_xlabel(f"{c} ({e['group']}), year")
-            ax.set_ylabel("Unemployment rate (%)")
-            if ax is not axes[0, 0] and ax.get_legend():
+            if ax in axes[:, 0]:
+                ax.set_ylabel("Unemployment rate (%)")
+            if ax.get_legend():
                 ax.get_legend().remove()
-            elif ax.get_legend():
-                ax.legend(frameon=False)
+        handles, labels = axes[0, 0].get_legend_handles_labels()
+        if "Hybrid simultaneous band" not in labels:
+            from matplotlib.patches import Patch
+            from matplotlib.collections import PolyCollection
+            colls = [c for c in axes[0, 0].collections if isinstance(c, PolyCollection)]
+            face = colls[0].get_facecolor()[0] if colls else "0.85"
+            handles, labels = handles + [Patch(facecolor=face)], labels + ["Hybrid simultaneous band"]
+        fig.legend(handles, labels, loc="outside lower center", ncol=3, frameon=False)
         save(fig, "e16-trajectories")
 
-    w, h = apply_style(10, 1.0, aspect=2.4)
-    fig, axes = plt.subplots(1, 2, figsize=(w, h))
+    w, h = apply_style(10, 1.0, aspect=0.42)
+    fig, axes = plt.subplots(1, 2, figsize=(w, h), constrained_layout=True)
     unbounded = [g for g in E16_GROUPS if any(tr34[g]["bonferroni_unbounded"].values())]
     bonf = "Bonferroni band" + (f" (unbounded: {', '.join(unbounded)})" if unbounded else "")
     names = (("Per-horizon intervals", "tr3"), ("Simultaneous band", "tr4"), (bonf, "bonferroni"))
@@ -874,7 +881,12 @@ def figures(examples: dict, tr34: dict) -> None:
                    for g in E16_GROUPS] for label, k in names}
     grouped_bars(axes[0], list(E16_GROUPS), cov, errors=err)
     axes[0].axhline(0.9, color="0.5", linewidth=.6)
+    axes[0].axhspan(*COVERAGE_RANGE, color="0.9", zorder=0)
+    axes[0].set_ylim(0.6, 1.02)
     axes[0].set_ylabel("Joint coverage of trajectories")
+    handles, labels = axes[0].get_legend_handles_labels()
+    if axes[0].get_legend():
+        axes[0].get_legend().remove()
     wid = {label: [float(np.mean(tr34[g][k]["width_by_h"])) if tr34[g][k]["width_by_h"] is not None else math.nan
                    for g in E16_GROUPS] for label, k in names}
     wid = {k: [x if math.isfinite(x) else math.nan for x in v] for k, v in wid.items()}
@@ -882,6 +894,7 @@ def figures(examples: dict, tr34: dict) -> None:
     axes[1].set_ylabel("Mean width over h (pp)")
     if axes[1].get_legend():
         axes[1].get_legend().remove()
+    fig.legend(handles, labels, loc="outside lower center", ncol=3, frameon=False)
     json.dump(dict(groups=E16_GROUPS, coverage=cov, interval=err, width=wid), open(ill / "e16-coverage.json", "w"),
               default=float)
     save(fig, "e16-coverage")
