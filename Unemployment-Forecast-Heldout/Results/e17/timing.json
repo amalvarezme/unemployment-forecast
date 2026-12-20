@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "measurements": [
+  {
+   "measuredAt": "2026-12-20T03:26:24.900312+00:00",
+   "host": "local",
+   "device": "cpu",
+   "arm": "e17-part-a",
+   "unit": "epoch",
+   "secondsPerUnit": 0.0912,
+   "unitsMeasured": 1
+  },
+  {
+   "measuredAt": "2026-12-20T03:26:24.900312+00:00",
+   "host": "local",
+   "device": "cpu",
+   "arm": "e17-part-b",
+   "unit": "epoch",
+   "secondsPerUnit": 11.2185,
+   "unitsMeasured": 1
+  }
+ ],
+ "scales": {
+  "poc": {
+   "arms": 2,
+   "folds": 1,
+   "seeds": 1,
+   "epochs": 1
+  },
+  "full": {
+   "arms": 2,
+   "folds": 3,
+   "seeds": 5,
+   "epochs": 1
+  }
+ }
+}
