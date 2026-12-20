@@ -251,7 +251,7 @@ def fig_planes():
     lens = child_lenses()
     lab = {"LTU plane (u, long-term share)": ("Unemployment rate (std.)", "Long-term share (std.)"),
            "Beveridge (u, vacancies)": ("Unemployment rate (std.)", "Vacancies (std.)"),
-           "Goodwin (employment rate, wage share)": ("Employment rate (std.)", "Wage share (std.)"),
+           "Goodwin (employment rate, wage share)": ("Employment rate, 100 minus u (std.)", "Wage share (std.)"),
            "Informality (u, informal employment share)": ("Unemployment rate (std.)", "Informal share (std.)")}
     w, h = style(1.0, 1.08)
     fig, axes = plt.subplots(2, 2, figsize=(w, h))
@@ -283,6 +283,25 @@ def fig_shares():
                 ax.text(q, r, f"{v:.0f}", ha="center", va="center", color="black" if v > 14 else "white")
     fig.colorbar(ax.images[0], ax=list(axes), pad=0.02, fraction=0.05, label="Share of absolute attribution (%)")
     save(fig, "rd-shares")
+
+
+def fig_trajshares():
+    import csv
+    rows = list(csv.DictReader(open(RESULTS / "e17" / "tables" / "e17-shares.csv", encoding="utf8")))
+    names = [r["Input group"] for r in rows]
+    cols = [("Level", "Level share"), ("Shape", "Shape share")]
+    regions = [("Europe", "Europe"), ("Balkans", "Balkans"), ("Latin America", "Latin\nAmerica")]
+    w, h = style(0.95, 0.60)
+    fig, axes = plt.subplots(1, 2, figsize=(w, h), sharey=True)
+    for i, (ax, (title, prefix)) in enumerate(zip(axes, cols)):
+        data = np.array([[100 * float(r[f"{prefix} {reg}"]) for reg, _ in regions] for r in rows])
+        heatmap_plot(ax, data, x_labels=[lab for _, lab in regions], y_labels=names if i == 0 else None, colorbar=False)
+        ax.set_xlabel(f"({'ab'[i]}) {title}")
+        for r_, row in enumerate(data):
+            for q, v in enumerate(row):
+                ax.text(q, r_, f"{v:.1f}", ha="center", va="center", color="black" if v > 14 else "white")
+    fig.colorbar(ax.images[0], ax=list(axes), pad=0.02, fraction=0.05, label="Share of absolute attribution (%)")
+    save(fig, "rd-trajshares")
 
 
 def fig_lenses():
@@ -431,7 +450,7 @@ def fig_ulbiplot():
 
 ALL = {"rd-loss-terms": fig_loss, "rd-decomposition": fig_decomposition, "rd-examples": fig_examples,
        "rd-profiles": fig_profiles, "rd-contrasts": fig_forest, "rd-ablation": fig_ablation,
-       "rd-coverage": fig_coverage, "rd-planes": fig_planes, "rd-shares": fig_shares, "rd-lenses": fig_lenses,
+       "rd-coverage": fig_coverage, "rd-planes": fig_planes, "rd-shares": fig_shares, "rd-trajshares": fig_trajshares, "rd-lenses": fig_lenses,
        "rd-cost": fig_cost, "rd-trajectories": fig_trajectories, "rd-ulbiplot": fig_ulbiplot}
 
 if __name__ == "__main__":
