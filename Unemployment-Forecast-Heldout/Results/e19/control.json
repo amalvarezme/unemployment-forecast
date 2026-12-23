@@ -1,0 +1,57 @@
+{
+ "fold": 2012,
+ "tolerance_pp": 0.001,
+ "decides": "Hybrid",
+ "admitted": true,
+ "largest_deviation_hybrid": 0.0,
+ "models": {
+  "Hybrid": {
+   "shared_cells": 1272,
+   "missing_cells": 0,
+   "largest_deviation": 0.0,
+   "admitted": true
+  },
+  "Pooled LSTNet": {
+   "shared_cells": 1272,
+   "missing_cells": 0,
+   "largest_deviation": 0.0,
+   "admitted": true
+  },
+  "Ridge with country seasonal effects": {
+   "shared_cells": 424,
+   "missing_cells": 0,
+   "largest_deviation": 0.0,
+   "admitted": true
+  },
+  "Ridge with country effects": {
+   "shared_cells": 424,
+   "missing_cells": 0,
+   "largest_deviation": 0.0,
+   "admitted": true
+  },
+  "Local linear": {
+   "shared_cells": 376,
+   "missing_cells": 0,
+   "largest_deviation": 0.0,
+   "admitted": true
+  },
+  "SARIMA regression": {
+   "shared_cells": 100,
+   "missing_cells": 0,
+   "largest_deviation": 0.0,
+   "admitted": true
+  },
+  "Seasonal naive": {
+   "shared_cells": 424,
+   "missing_cells": 0,
+   "largest_deviation": 0.0,
+   "admitted": true
+  },
+  "Persistence": {
+   "shared_cells": 424,
+   "missing_cells": 0,
+   "largest_deviation": 0.0,
+   "admitted": true
+  }
+ }
+}
