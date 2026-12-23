@@ -1,0 +1,461 @@
+{
+ "protocol": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v14.md",
+ "experiment": "E20",
+ "reading": "exploratory and post-hoc; decides nothing",
+ "target": "change of the annual mean unemployment rate from Y-1 to Y (pp)",
+ "years": [
+  2023,
+  2024,
+  2025
+ ],
+ "source": {
+  "manifest": "raw-manifest.json",
+  "vintages": [
+   "2022-10",
+   "2023-04",
+   "2023-10",
+   "2024-04",
+   "2024-10",
+   "2025-04"
+  ]
+ },
+ "information_sets": [
+  "April of Y follows Y-1 Q4 and may use early news of Y (advantage of the Fund).",
+  "October of Y-1 precedes Y-1 Q4 (advantage of the hybrid).",
+  "The hybrid reads the frozen 2026 download, not first releases (advantage of the hybrid)."
+ ],
+ "economy_years": 81,
+ "economies": 27,
+ "excluded_economy_years": {
+  "Hybrid": [],
+  "Pooled LSTNet": [],
+  "Ridge with country seasonal effects": [],
+  "Ridge with country effects": [],
+  "Local linear": [],
+  "Seasonal naive": [],
+  "Persistence": [],
+  "IMF April of Y": [
+   "MNE 2023",
+   "MNE 2024",
+   "MNE 2025"
+  ],
+  "IMF October of Y-1": [
+   "MNE 2023",
+   "MNE 2024",
+   "MNE 2025"
+  ]
+ },
+ "overall": {
+  "Hybrid": {
+   "mae": 0.33718361266588964,
+   "economy_years": 81,
+   "economies": 27
+  },
+  "Pooled LSTNet": {
+   "mae": 0.3502441358024692,
+   "economy_years": 81,
+   "economies": 27
+  },
+  "Ridge with country seasonal effects": {
+   "mae": 0.4065944444444443,
+   "economy_years": 81,
+   "economies": 27
+  },
+  "Ridge with country effects": {
+   "mae": 0.4067490740740739,
+   "economy_years": 81,
+   "economies": 27
+  },
+  "Local linear": {
+   "mae": 0.4143709876543209,
+   "economy_years": 81,
+   "economies": 27
+  },
+  "Seasonal naive": {
+   "mae": 0.4413179012345677,
+   "economy_years": 81,
+   "economies": 27
+  },
+  "Persistence": {
+   "mae": 0.4104783950617281,
+   "economy_years": 81,
+   "economies": 27
+  },
+  "IMF April of Y": {
+   "mae": 0.41799691358024693,
+   "economy_years": 81,
+   "economies": 27
+  },
+  "IMF October of Y-1": {
+   "mae": 0.4571450617283949,
+   "economy_years": 81,
+   "economies": 27
+  }
+ },
+ "by_year": {
+  "2023": {
+   "Hybrid": {
+    "mae": 0.3463561810513519,
+    "economy_years": 27,
+    "economies": 27
+   },
+   "Pooled LSTNet": {
+    "mae": 0.41136049382716056,
+    "economy_years": 27,
+    "economies": 27
+   },
+   "Ridge with country seasonal effects": {
+    "mae": 0.568935185185185,
+    "economy_years": 27,
+    "economies": 27
+   },
+   "Ridge with country effects": {
+    "mae": 0.5698249999999997,
+    "economy_years": 27,
+    "economies": 27
+   },
+   "Local linear": {
+    "mae": 0.37328055555555556,
+    "economy_years": 27,
+    "economies": 27
+   },
+   "Seasonal naive": {
+    "mae": 0.44978703703703704,
+    "economy_years": 27,
+    "economies": 27
+   },
+   "Persistence": {
+    "mae": 0.4214814814814812,
+    "economy_years": 27,
+    "economies": 27
+   },
+   "IMF April of Y": {
+    "mae": 0.4206018518518518,
+    "economy_years": 27,
+    "economies": 27
+   },
+   "IMF October of Y-1": {
+    "mae": 0.455787037037037,
+    "economy_years": 27,
+    "economies": 27
+   }
+  },
+  "2024": {
+   "Hybrid": {
+    "mae": 0.296676028813753,
+    "economy_years": 27,
+    "economies": 27
+   },
+   "Pooled LSTNet": {
+    "mae": 0.33566481481481475,
+    "economy_years": 27,
+    "economies": 27
+   },
+   "Ridge with country seasonal effects": {
+    "mae": 0.35597314814814823,
+    "economy_years": 27,
+    "economies": 27
+   },
+   "Ridge with country effects": {
+    "mae": 0.35605925925925924,
+    "economy_years": 27,
+    "economies": 27
+   },
+   "Local linear": {
+    "mae": 0.39396018518518533,
+    "economy_years": 27,
+    "economies": 27
+   },
+   "Seasonal naive": {
+    "mae": 0.40836111111111084,
+    "economy_years": 27,
+    "economies": 27
+   },
+   "Persistence": {
+    "mae": 0.4229537037037037,
+    "economy_years": 27,
+    "economies": 27
+   },
+   "IMF April of Y": {
+    "mae": 0.3301018518518519,
+    "economy_years": 27,
+    "economies": 27
+   },
+   "IMF October of Y-1": {
+    "mae": 0.3830648148148147,
+    "economy_years": 27,
+    "economies": 27
+   }
+  },
+  "2025": {
+   "Hybrid": {
+    "mae": 0.36851862813256386,
+    "economy_years": 27,
+    "economies": 27
+   },
+   "Pooled LSTNet": {
+    "mae": 0.3037070987654322,
+    "economy_years": 27,
+    "economies": 27
+   },
+   "Ridge with country seasonal effects": {
+    "mae": 0.2948749999999997,
+    "economy_years": 27,
+    "economies": 27
+   },
+   "Ridge with country effects": {
+    "mae": 0.2943629629629626,
+    "economy_years": 27,
+    "economies": 27
+   },
+   "Local linear": {
+    "mae": 0.47587222222222203,
+    "economy_years": 27,
+    "economies": 27
+   },
+   "Seasonal naive": {
+    "mae": 0.46580555555555536,
+    "economy_years": 27,
+    "economies": 27
+   },
+   "Persistence": {
+    "mae": 0.38699999999999996,
+    "economy_years": 27,
+    "economies": 27
+   },
+   "IMF April of Y": {
+    "mae": 0.5032870370370369,
+    "economy_years": 27,
+    "economies": 27
+   },
+   "IMF October of Y-1": {
+    "mae": 0.5325833333333332,
+    "economy_years": 27,
+    "economies": 27
+   }
+  }
+ },
+ "by_group": {
+  "Europe": {
+   "Hybrid": {
+    "mae": 0.3573251941378353,
+    "economy_years": 57,
+    "economies": 19
+   },
+   "Pooled LSTNet": {
+    "mae": 0.35563640350877196,
+    "economy_years": 57,
+    "economies": 19
+   },
+   "Ridge with country seasonal effects": {
+    "mae": 0.4039478070175438,
+    "economy_years": 57,
+    "economies": 19
+   },
+   "Ridge with country effects": {
+    "mae": 0.40411710526315775,
+    "economy_years": 57,
+    "economies": 19
+   },
+   "Local linear": {
+    "mae": 0.39199649122807023,
+    "economy_years": 57,
+    "economies": 19
+   },
+   "Seasonal naive": {
+    "mae": 0.423925438596491,
+    "economy_years": 57,
+    "economies": 19
+   },
+   "Persistence": {
+    "mae": 0.40984210526315784,
+    "economy_years": 57,
+    "economies": 19
+   },
+   "IMF April of Y": {
+    "mae": 0.37771491228070175,
+    "economy_years": 57,
+    "economies": 19
+   },
+   "IMF October of Y-1": {
+    "mae": 0.45276754385964896,
+    "economy_years": 57,
+    "economies": 19
+   }
+  },
+  "Balkans": {
+   "Hybrid": {
+    "mae": 0.32603198734091404,
+    "economy_years": 6,
+    "economies": 2
+   },
+   "Pooled LSTNet": {
+    "mae": 0.35075277777777797,
+    "economy_years": 6,
+    "economies": 2
+   },
+   "Ridge with country seasonal effects": {
+    "mae": 0.4314124999999997,
+    "economy_years": 6,
+    "economies": 2
+   },
+   "Ridge with country effects": {
+    "mae": 0.43175833333333324,
+    "economy_years": 6,
+    "economies": 2
+   },
+   "Local linear": {
+    "mae": 0.4165708333333337,
+    "economy_years": 6,
+    "economies": 2
+   },
+   "Seasonal naive": {
+    "mae": 0.7014166666666664,
+    "economy_years": 6,
+    "economies": 2
+   },
+   "Persistence": {
+    "mae": 0.5310833333333328,
+    "economy_years": 6,
+    "economies": 2
+   },
+   "IMF April of Y": {
+    "mae": 0.618083333333333,
+    "economy_years": 6,
+    "economies": 2
+   },
+   "IMF October of Y-1": {
+    "mae": 0.5610833333333326,
+    "economy_years": 6,
+    "economies": 2
+   }
+  },
+  "Pacific Alliance": {
+   "Hybrid": {
+    "mae": 0.2890816098650298,
+    "economy_years": 12,
+    "economies": 4
+   },
+   "Pooled LSTNet": {
+    "mae": 0.4002701388888892,
+    "economy_years": 12,
+    "economies": 4
+   },
+   "Ridge with country seasonal effects": {
+    "mae": 0.46052916666666643,
+    "economy_years": 12,
+    "economies": 4
+   },
+   "Ridge with country effects": {
+    "mae": 0.4607437499999996,
+    "economy_years": 12,
+    "economies": 4
+   },
+   "Local linear": {
+    "mae": 0.509158333333333,
+    "economy_years": 12,
+    "economies": 4
+   },
+   "Seasonal naive": {
+    "mae": 0.45281249999999984,
+    "economy_years": 12,
+    "economies": 4
+   },
+   "Persistence": {
+    "mae": 0.4174583333333333,
+    "economy_years": 12,
+    "economies": 4
+   },
+   "IMF April of Y": {
+    "mae": 0.5908958333333332,
+    "economy_years": 12,
+    "economies": 4
+   },
+   "IMF October of Y-1": {
+    "mae": 0.5276458333333335,
+    "economy_years": 12,
+    "economies": 4
+   }
+  },
+  "Other Latin America": {
+   "Hybrid": {
+    "mae": 0.25319421960910155,
+    "economy_years": 6,
+    "economies": 2
+   },
+   "Pooled LSTNet": {
+    "mae": 0.19845694444444417,
+    "economy_years": 6,
+    "economies": 2
+   },
+   "Ridge with country seasonal effects": {
+    "mae": 0.29904999999999954,
+    "economy_years": 6,
+    "economies": 2
+   },
+   "Ridge with country effects": {
+    "mae": 0.29875416666666643,
+    "economy_years": 6,
+    "economies": 2
+   },
+   "Local linear": {
+    "mae": 0.4351541666666665,
+    "economy_years": 6,
+    "economies": 2
+   },
+   "Seasonal naive": {
+    "mae": 0.32345833333333324,
+    "economy_years": 6,
+    "economies": 2
+   },
+   "Persistence": {
+    "mae": 0.28195833333333287,
+    "economy_years": 6,
+    "economies": 2
+   },
+   "IMF April of Y": {
+    "mae": 0.2547916666666669,
+    "economy_years": 6,
+    "economies": 2
+   },
+   "IMF October of Y-1": {
+    "mae": 0.2537916666666666,
+    "economy_years": 6,
+    "economies": 2
+   }
+  }
+ },
+ "paired_hybrid_minus_fund": {
+  "IMF April of Y": {
+   "difference": -0.08081330091435728,
+   "economy_years": 81,
+   "economy_bootstrap": [
+    -0.18624523987063035,
+    0.021463907384424764
+   ]
+  },
+  "IMF October of Y-1": {
+   "difference": -0.11996144906250529,
+   "economy_years": 81,
+   "economy_bootstrap": [
+    -0.2141854002401538,
+    -0.02779281310111635
+   ]
+  }
+ },
+ "git": {
+  "target": {
+   "commit": "9fe8bc94c8e0d276cbe740db72c7d5d0fefb5e6f",
+   "dirty": [
+    "?? src/Unemployment_Forecast/readings.py",
+    "?? tests/test_readings.py"
+   ]
+  },
+  "workspace": {
+   "commit": "6926fef59bee7ea59fa979e38b1495ebd0cb1d1c",
+   "dirty": []
+  }
+ },
+ "module": "47dfaeefd26106cc2855b06ccf0a522d4825c0f69ca743b0006121d14ad24b19",
+ "finished_utc": "2026-12-23T23:34:26.590865+00:00"
+}
