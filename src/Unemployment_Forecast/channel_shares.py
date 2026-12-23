@@ -1,0 +1,48 @@
+"""Attribution shares of the nine input groups read by economic channel.
+
+A share table has one row per input group and one column per horizon. The seasonal shift cancels at four quarters
+by construction, so country identity is also removed and the other shares renormalised, to see how much of the
+difference between horizons is left without it. No channel carries aggregate demand: no input measures it.
+"""
+from __future__ import annotations
+
+import numpy as np
+
+COUNTRY = "country identity"
+
+CHANNELS = (
+    ("Own dynamics", ("own unemployment history",)),
+    ("Age and participation", ("youth and prime-age unemployment", "participation and employment")),
+    ("Skill composition", ("education composition", "unemployment by education")),
+    ("Persistence", ("long-term unemployment share",)),
+    ("Worker flows", ("labour-market flows",)),
+    ("Regime flags", ("regime flags (break, COVID)",)),
+    ("Country level and seasonality", (COUNTRY,)),
+)
+
+
+def renormalise(groups, shares) -> tuple:
+    """Shares without country identity, rescaled so that every column adds to one."""
+    groups = list(groups)
+    if COUNTRY not in groups:
+        raise ValueError(f"no {COUNTRY!r} row to remove")
+    kept = [g for g in groups if g != COUNTRY]
+    rest = np.asarray(shares, dtype=float)[[groups.index(g) for g in kept]]
+    total = rest.sum(axis=0)
+    if np.any(total <= 0):
+        raise ValueError("a column holds no share outside country identity")
+    return kept, rest / total
+
+
+def channel_order(groups) -> list:
+    """Row indices of `groups` in channel order."""
+    groups = list(groups)
+    return [groups.index(g) for _, members in CHANNELS for g in members if g in groups]
+
+
+def channel_totals(groups, shares) -> tuple:
+    """Sum of the group shares of each channel present in `groups`."""
+    groups, shares = list(groups), np.asarray(shares, dtype=float)
+    present = [(name, [groups.index(g) for g in members if g in groups]) for name, members in CHANNELS]
+    present = [(name, rows) for name, rows in present if rows]
+    return [name for name, _ in present], np.array([shares[rows].sum(axis=0) for _, rows in present])

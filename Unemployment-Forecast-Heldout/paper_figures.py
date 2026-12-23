@@ -23,6 +23,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from Unemployment_Forecast.channel_shares import channel_order
 from Unemployment_Forecast_Benchmark.ps_figures import (apply_style, forecast_plot, heatmap_plot, loss_terms_plot,
                                                         save_figure)
 
@@ -270,15 +271,51 @@ def fig_planes():
     save(fig, "rd-planes")
 
 
+CHANNEL_LABEL = {"own unemployment history": "Own: unemployment history",
+                 "youth and prime-age unemployment": "Age: youth and prime-age",
+                 "participation and employment": "Age: participation, employment",
+                 "education composition": "Skills: education shares",
+                 "unemployment by education": "Skills: unemployment",
+                 "long-term unemployment share": "Persistence: long-term",
+                 "labour-market flows": "Worker flows",
+                 "regime flags (break, COVID)": "Regime flags",
+                 "country identity": "Country level, season"}
+
+
+E17_GROUP = {"Own unemployment history": "own unemployment history",
+             "Youth and prime-age unemployment": "youth and prime-age unemployment",
+             "Participation and employment": "participation and employment",
+             "Long-term share": "long-term unemployment share", "Education composition": "education composition",
+             "Unemployment by education": "unemployment by education", "Flows": "labour-market flows",
+             "Break and pandemic flags": "regime flags (break, COVID)", "Country identity": "country identity"}
+
+
+def channel_rows(names):
+    """Row order and labels of the share heatmaps, input groups read by economic channel."""
+    order = channel_order(names)
+    return order, [CHANNEL_LABEL[names[i]] for i in order]
+
+
+def channel_rules(ax, names):
+    """White rules between channels."""
+    ordered = [names[i] for i in channel_order(names)]
+    prefix = [CHANNEL_LABEL[n].split(":")[0] for n in ordered]
+    for r in range(1, len(ordered)):
+        if prefix[r] != prefix[r - 1]:
+            ax.axhline(r - 0.5, color="white", linewidth=1.6)
+
+
 def fig_shares():
     d = js(ILL / "e14-shares.json")
-    names = d["groups"]
+    order, names = channel_rows(d["groups"])
     w, h = style(1.0, 0.58)
     fig, axes = plt.subplots(1, 4, figsize=(w, h), sharey=True)
     for i, (ax, g) in enumerate(zip(axes, ("Europe", "Balkans", "Pacific Alliance", "Other Latin America"))):
-        heatmap_plot(ax, d[g], x_labels=["h1", "h2", "h3", "h4"], y_labels=names if i == 0 else None, colorbar=False)
+        rows = [d[g][k] for k in order]
+        heatmap_plot(ax, rows, x_labels=["h1", "h2", "h3", "h4"], y_labels=names if i == 0 else None, colorbar=False)
         ax.set_xlabel(f"({'abcd'[i]}) " + GROUP_LABEL[g])
-        for r, row in enumerate(d[g]):
+        channel_rules(ax, d["groups"])
+        for r, row in enumerate(rows):
             for q, v in enumerate(row):
                 ax.text(q, r, f"{v:.0f}", ha="center", va="center", color="black" if v > 14 else "white")
     fig.colorbar(ax.images[0], ax=list(axes), pad=0.02, fraction=0.05, label="Share of absolute attribution (%)")
@@ -288,7 +325,9 @@ def fig_shares():
 def fig_trajshares():
     import csv
     rows = list(csv.DictReader(open(RESULTS / "e17" / "tables" / "e17-shares.csv", encoding="utf8")))
-    names = [r["Input group"] for r in rows]
+    groups = [E17_GROUP[r["Input group"]] for r in rows]
+    order, names = channel_rows(groups)
+    rows = [rows[k] for k in order]
     cols = [("Level", "Level share"), ("Shape", "Shape share")]
     regions = [("Europe", "Europe"), ("Balkans", "Balkans"), ("Latin America", "Latin\nAmerica")]
     w, h = style(0.95, 0.60)
@@ -297,6 +336,7 @@ def fig_trajshares():
         data = np.array([[100 * float(r[f"{prefix} {reg}"]) for reg, _ in regions] for r in rows])
         heatmap_plot(ax, data, x_labels=[lab for _, lab in regions], y_labels=names if i == 0 else None, colorbar=False)
         ax.set_xlabel(f"({'ab'[i]}) {title}")
+        channel_rules(ax, groups)
         for r_, row in enumerate(data):
             for q, v in enumerate(row):
                 ax.text(q, r_, f"{v:.1f}", ha="center", va="center", color="black" if v > 14 else "white")
