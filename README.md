@@ -30,6 +30,11 @@ export PYTHONPATH=src
 .venv/bin/python -m Unemployment_Forecast.heldout report   # tables and figures from the stored run
 ```
 
+Exploratory, post-hoc readings of protocol v14 (E18 errors by economy and in
+persons, E19 turbulent episodes, E20 IMF projections) are in
+`Results/e18/`, `e19/` and `e20/`; `python -m Unemployment_Forecast.readings --help`
+lists the commands.
+
 Data sources: ILOSTAT (CC BY 4.0) and Eurostat (reuse authorised under the
 Eurostat copyright notice).
 

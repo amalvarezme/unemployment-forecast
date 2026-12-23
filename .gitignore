@@ -5,3 +5,6 @@ __pycache__/
 .ipynb_checkpoints/
 .implementation/
 *.egg-info/
+
+# E20: IMF WEO vintages; redistribution terms not checked, so never committed
+Unemployment-Forecast-Heldout/Results/e20/raw/
