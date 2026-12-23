@@ -30,30 +30,30 @@ Two-sided 95% intervals, 2,000 draws, seed 0. They decide nothing. The hybrid wa
 | Euro-area debt crisis | 4 | Local linear | -0.262 | [-0.376, -0.136] | [-0.490, -0.049] |
 | Euro-area debt crisis | 4 | Seasonal naive | -0.233 | [-0.375, -0.080] | [-0.530, +0.016] |
 | Euro-area debt crisis | 4 | Persistence | -0.233 | [-0.375, -0.080] | [-0.530, +0.016] |
-| Calm 2014-2019 | 1 | Pooled LSTNet | +0.001 | [-0.024, +0.025] | [-0.023, +0.023] |
-| Calm 2014-2019 | 1 | Ridge with country seasonal effects | -0.061 | [-0.087, -0.033] | [-0.117, -0.018] |
-| Calm 2014-2019 | 1 | Ridge with country effects | -0.064 | [-0.091, -0.035] | [-0.121, -0.020] |
-| Calm 2014-2019 | 1 | Local linear | -0.028 | [-0.055, -0.001] | [-0.061, +0.000] |
-| Calm 2014-2019 | 1 | SARIMA regression | -0.009 | [-0.050, +0.031] | [-0.045, +0.023] |
-| Calm 2014-2019 | 1 | Seasonal naive | -0.453 | [-0.501, -0.401] | [-0.621, -0.307] |
-| Calm 2014-2019 | 1 | Persistence | -0.223 | [-0.286, -0.165] | [-0.327, -0.134] |
+| Calm 2014-2019 | 1 | Pooled LSTNet | +0.005 | [-0.018, +0.028] | [-0.020, +0.028] |
+| Calm 2014-2019 | 1 | Ridge with country seasonal effects | -0.059 | [-0.087, -0.030] | [-0.115, -0.016] |
+| Calm 2014-2019 | 1 | Ridge with country effects | -0.062 | [-0.091, -0.033] | [-0.119, -0.018] |
+| Calm 2014-2019 | 1 | Local linear | -0.017 | [-0.046, +0.011] | [-0.048, +0.009] |
+| Calm 2014-2019 | 1 | SARIMA regression | -0.005 | [-0.045, +0.034] | [-0.042, +0.027] |
+| Calm 2014-2019 | 1 | Seasonal naive | -0.443 | [-0.491, -0.390] | [-0.614, -0.296] |
+| Calm 2014-2019 | 1 | Persistence | -0.220 | [-0.282, -0.162] | [-0.325, -0.131] |
 | Calm 2014-2019 | 4 | Pooled LSTNet | +0.001 | [-0.024, +0.025] | [-0.039, +0.041] |
 | Calm 2014-2019 | 4 | Ridge with country seasonal effects | -0.196 | [-0.253, -0.138] | [-0.294, -0.105] |
 | Calm 2014-2019 | 4 | Ridge with country effects | -0.196 | [-0.253, -0.138] | [-0.294, -0.105] |
-| Calm 2014-2019 | 4 | Local linear | -0.317 | [-0.382, -0.255] | [-0.498, -0.169] |
+| Calm 2014-2019 | 4 | Local linear | -0.319 | [-0.385, -0.258] | [-0.503, -0.169] |
 | Calm 2014-2019 | 4 | Seasonal naive | -0.269 | [-0.339, -0.202] | [-0.419, -0.139] |
 | Calm 2014-2019 | 4 | Persistence | -0.269 | [-0.339, -0.202] | [-0.419, -0.139] |
 | Pandemic | 1 | Pooled LSTNet | -0.086 | [-0.179, +0.001] | [-0.145, -0.029] |
 | Pandemic | 1 | Ridge with country seasonal effects | -0.090 | [-0.194, +0.015] | [-0.163, -0.017] |
 | Pandemic | 1 | Ridge with country effects | -0.091 | [-0.194, +0.015] | [-0.163, -0.016] |
-| Pandemic | 1 | Local linear | -0.020 | [-0.065, +0.027] | [-0.050, +0.008] |
+| Pandemic | 1 | Local linear | -0.019 | [-0.063, +0.026] | [-0.049, +0.009] |
 | Pandemic | 1 | SARIMA regression | -0.130 | [-0.290, +0.003] | [-0.196, -0.077] |
 | Pandemic | 1 | Seasonal naive | -0.639 | [-0.795, -0.455] | [-0.934, -0.407] |
 | Pandemic | 1 | Persistence | -0.131 | [-0.244, -0.010] | [-0.227, -0.041] |
 | Pandemic | 4 | Pooled LSTNet | -0.085 | [-0.143, -0.027] | [-0.132, -0.035] |
 | Pandemic | 4 | Ridge with country seasonal effects | -0.094 | [-0.148, -0.039] | [-0.181, -0.010] |
 | Pandemic | 4 | Ridge with country effects | -0.094 | [-0.148, -0.039] | [-0.181, -0.010] |
-| Pandemic | 4 | Local linear | -0.104 | [-0.308, +0.098] | [-0.234, +0.024] |
+| Pandemic | 4 | Local linear | -0.105 | [-0.310, +0.098] | [-0.235, +0.024] |
 | Pandemic | 4 | Seasonal naive | -0.031 | [-0.141, +0.087] | [-0.106, +0.043] |
 | Pandemic | 4 | Persistence | -0.031 | [-0.141, +0.087] | [-0.106, +0.043] |
 | Held-out 2023-2025 | 1 | Pooled LSTNet | -0.085 | [-0.132, -0.043] | [-0.134, -0.047] |

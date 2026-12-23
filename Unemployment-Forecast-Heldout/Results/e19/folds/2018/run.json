@@ -1,5 +1,5 @@
 {
- "fold": 2012,
+ "fold": 2018,
  "cutoff": 8104,
  "arm": "LSTNet core + highway",
  "seeds": [
@@ -8,12 +8,12 @@
   803
  ],
  "epochs": {
-  "801": 21,
-  "802": 138,
-  "803": 66
+  "801": 147,
+  "802": 190,
+  "803": 240
  },
  "kappa2": 1.0,
- "training_samples": 1047,
+ "training_samples": 1703,
  "training_economies": [
   "AUT",
   "BEL",
@@ -104,21 +104,21 @@
   "TUR",
   "URY"
  ],
- "seconds": 40.6,
+ "seconds": 342.1,
  "threads": 1,
  "git": {
   "target": {
-   "commit": "9fe8bc94c8e0d276cbe740db72c7d5d0fefb5e6f",
+   "commit": "3486f7ed9ef966ccc15a62acc419f24c2e0d3edb",
    "dirty": [
-    "?? src/Unemployment_Forecast/readings.py",
-    "?? tests/test_readings.py"
+    "M src/Unemployment_Forecast/readings.py",
+    " M tests/test_readings.py"
    ]
   },
   "workspace": {
-   "commit": "6926fef59bee7ea59fa979e38b1495ebd0cb1d1c",
+   "commit": "edda0a92360e80a8b70e0258e1e30e4ad73ee8a0",
    "dirty": []
   }
  },
- "module": "47dfaeefd26106cc2855b06ccf0a522d4825c0f69ca743b0006121d14ad24b19",
- "finished_utc": "2026-12-23T23:32:46.814117+00:00"
+ "module": "d955f2a1f9726131435de01db22c525df57a6983f32a1c2d600ca2dae5cf84fe",
+ "finished_utc": "2026-12-23T23:55:19.019068+00:00"
 }

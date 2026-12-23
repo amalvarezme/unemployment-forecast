@@ -22,19 +22,19 @@ The hybrid was selected on folds 2012-2022: its errors there are optimistic. Fol
 | Euro-area debt crisis | SARIMA regression | 0.445 | 264 | 24 | 0.479 | 284 | 26 |  |
 | Euro-area debt crisis | Seasonal naive | 1.078 | 264 | 24 | 1.076 | 310 | 26 |  |
 | Euro-area debt crisis | Persistence | 0.637 | 264 | 24 | 0.646 | 310 | 26 |  |
-| Calm 2014-2019 | Hybrid | 0.400 | 620 | 28 | 0.409 | 662 | 28 |  |
-| Calm 2014-2019 | Pooled LSTNet | 0.399 | 620 | 28 | 0.411 | 662 | 28 |  |
-| Calm 2014-2019 | Ridge with country seasonal effects | 0.460 | 620 | 28 | 0.464 | 662 | 28 |  |
-| Calm 2014-2019 | Ridge with country effects | 0.463 | 620 | 28 | 0.468 | 662 | 28 |  |
-| Calm 2014-2019 | Local linear | 0.427 | 620 | 28 | 0.426 | 652 | 28 |  |
-| Calm 2014-2019 | SARIMA regression | 0.408 | 620 | 28 | 0.408 | 620 | 28 |  |
-| Calm 2014-2019 | Seasonal naive | 0.853 | 620 | 28 | 0.857 | 660 | 28 |  |
-| Calm 2014-2019 | Persistence | 0.622 | 620 | 28 | 0.627 | 662 | 28 |  |
+| Calm 2014-2019 | Hybrid | 0.396 | 612 | 28 | 0.409 | 662 | 28 |  |
+| Calm 2014-2019 | Pooled LSTNet | 0.391 | 612 | 28 | 0.411 | 662 | 28 |  |
+| Calm 2014-2019 | Ridge with country seasonal effects | 0.455 | 612 | 28 | 0.464 | 662 | 28 |  |
+| Calm 2014-2019 | Ridge with country effects | 0.458 | 612 | 28 | 0.468 | 662 | 28 |  |
+| Calm 2014-2019 | Local linear | 0.413 | 612 | 28 | 0.409 | 640 | 28 |  |
+| Calm 2014-2019 | SARIMA regression | 0.401 | 612 | 28 | 0.408 | 620 | 28 |  |
+| Calm 2014-2019 | Seasonal naive | 0.839 | 612 | 28 | 0.857 | 660 | 28 |  |
+| Calm 2014-2019 | Persistence | 0.616 | 612 | 28 | 0.627 | 662 | 28 |  |
 | Pandemic | Hybrid | 0.689 | 173 | 24 | 0.704 | 210 | 28 |  |
 | Pandemic | Pooled LSTNet | 0.775 | 173 | 24 | 0.801 | 210 | 28 |  |
 | Pandemic | Ridge with country seasonal effects | 0.779 | 173 | 24 | 0.811 | 210 | 28 |  |
 | Pandemic | Ridge with country effects | 0.780 | 173 | 24 | 0.811 | 210 | 28 |  |
-| Pandemic | Local linear | 0.709 | 173 | 24 | 0.739 | 210 | 28 |  |
+| Pandemic | Local linear | 0.708 | 173 | 24 | 0.741 | 210 | 28 |  |
 | Pandemic | SARIMA regression | 0.819 | 173 | 24 | 0.819 | 173 | 24 | CHL DEU DOM URY |
 | Pandemic | Seasonal naive | 1.328 | 173 | 24 | 1.436 | 207 | 27 | DEU |
 | Pandemic | Persistence | 0.819 | 173 | 24 | 0.843 | 210 | 28 |  |
@@ -69,14 +69,14 @@ The hybrid was selected on folds 2012-2022: its errors there are optimistic. Fol
 | Calm 2014-2019 | Pooled LSTNet | 0.511 | 655 | 28 | 0.516 | 658 | 28 |  |
 | Calm 2014-2019 | Ridge with country seasonal effects | 0.580 | 655 | 28 | 0.584 | 658 | 28 |  |
 | Calm 2014-2019 | Ridge with country effects | 0.582 | 655 | 28 | 0.587 | 658 | 28 |  |
-| Calm 2014-2019 | Local linear | 0.614 | 655 | 28 | 0.614 | 656 | 28 |  |
+| Calm 2014-2019 | Local linear | 0.614 | 655 | 28 | 0.615 | 656 | 28 |  |
 | Calm 2014-2019 | Seasonal naive | 0.850 | 655 | 28 | 0.853 | 656 | 28 |  |
 | Calm 2014-2019 | Persistence | 0.805 | 655 | 28 | 0.813 | 658 | 28 |  |
 | Pandemic | Hybrid | 1.067 | 199 | 27 | 1.062 | 201 | 28 |  |
 | Pandemic | Pooled LSTNet | 1.165 | 199 | 27 | 1.162 | 201 | 28 |  |
 | Pandemic | Ridge with country seasonal effects | 1.206 | 199 | 27 | 1.200 | 201 | 28 |  |
 | Pandemic | Ridge with country effects | 1.206 | 199 | 27 | 1.200 | 201 | 28 |  |
-| Pandemic | Local linear | 1.130 | 199 | 27 | 1.119 | 201 | 28 |  |
+| Pandemic | Local linear | 1.131 | 199 | 27 | 1.120 | 201 | 28 |  |
 | Pandemic | Seasonal naive | 1.414 | 199 | 27 | 1.414 | 199 | 27 | DEU |
 | Pandemic | Persistence | 1.178 | 199 | 27 | 1.172 | 201 | 28 |  |
 | Held-out 2023-2025 | Hybrid | 0.418 | 336 | 28 | 0.418 | 336 | 28 |  |
@@ -105,18 +105,18 @@ The hybrid was selected on folds 2012-2022: its errors there are optimistic. Fol
 | Euro-area debt crisis | Local linear | 0.843 | 274 | 24 | 0.843 | 274 | 24 | CHL MNE |
 | Euro-area debt crisis | Seasonal naive | 1.072 | 274 | 24 | 1.062 | 306 | 26 |  |
 | Euro-area debt crisis | Persistence | 0.994 | 274 | 24 | 0.997 | 306 | 26 |  |
-| Calm 2014-2019 | Hybrid | 0.588 | 644 | 28 | 0.588 | 650 | 28 |  |
-| Calm 2014-2019 | Pooled LSTNet | 0.573 | 644 | 28 | 0.577 | 650 | 28 |  |
-| Calm 2014-2019 | Ridge with country seasonal effects | 0.715 | 644 | 28 | 0.724 | 650 | 28 |  |
-| Calm 2014-2019 | Ridge with country effects | 0.717 | 644 | 28 | 0.726 | 650 | 28 |  |
-| Calm 2014-2019 | Local linear | 0.739 | 644 | 28 | 0.739 | 644 | 28 |  |
-| Calm 2014-2019 | Seasonal naive | 0.844 | 644 | 28 | 0.854 | 650 | 28 |  |
-| Calm 2014-2019 | Persistence | 0.871 | 644 | 28 | 0.877 | 650 | 28 |  |
+| Calm 2014-2019 | Hybrid | 0.578 | 632 | 28 | 0.588 | 650 | 28 |  |
+| Calm 2014-2019 | Pooled LSTNet | 0.559 | 632 | 28 | 0.577 | 650 | 28 |  |
+| Calm 2014-2019 | Ridge with country seasonal effects | 0.702 | 632 | 28 | 0.724 | 650 | 28 |  |
+| Calm 2014-2019 | Ridge with country effects | 0.705 | 632 | 28 | 0.726 | 650 | 28 |  |
+| Calm 2014-2019 | Local linear | 0.725 | 632 | 28 | 0.725 | 632 | 28 |  |
+| Calm 2014-2019 | Seasonal naive | 0.833 | 632 | 28 | 0.854 | 650 | 28 |  |
+| Calm 2014-2019 | Persistence | 0.856 | 632 | 28 | 0.877 | 650 | 28 |  |
 | Pandemic | Hybrid | 1.200 | 191 | 27 | 1.198 | 192 | 28 |  |
 | Pandemic | Pooled LSTNet | 1.362 | 191 | 27 | 1.359 | 192 | 28 |  |
 | Pandemic | Ridge with country seasonal effects | 1.367 | 191 | 27 | 1.365 | 192 | 28 |  |
 | Pandemic | Ridge with country effects | 1.367 | 191 | 27 | 1.365 | 192 | 28 |  |
-| Pandemic | Local linear | 1.319 | 191 | 27 | 1.313 | 192 | 28 |  |
+| Pandemic | Local linear | 1.323 | 191 | 27 | 1.317 | 192 | 28 |  |
 | Pandemic | Seasonal naive | 1.388 | 191 | 27 | 1.388 | 191 | 27 | DEU |
 | Pandemic | Persistence | 1.282 | 191 | 27 | 1.280 | 192 | 28 |  |
 | Held-out 2023-2025 | Hybrid | 0.474 | 336 | 28 | 0.474 | 336 | 28 |  |
@@ -149,14 +149,14 @@ The hybrid was selected on folds 2012-2022: its errors there are optimistic. Fol
 | Calm 2014-2019 | Pooled LSTNet | 0.579 | 646 | 28 | 0.579 | 646 | 28 |  |
 | Calm 2014-2019 | Ridge with country seasonal effects | 0.776 | 646 | 28 | 0.776 | 646 | 28 |  |
 | Calm 2014-2019 | Ridge with country effects | 0.776 | 646 | 28 | 0.776 | 646 | 28 |  |
-| Calm 2014-2019 | Local linear | 0.897 | 646 | 28 | 0.897 | 646 | 28 |  |
+| Calm 2014-2019 | Local linear | 0.899 | 646 | 28 | 0.899 | 646 | 28 |  |
 | Calm 2014-2019 | Seasonal naive | 0.849 | 646 | 28 | 0.849 | 646 | 28 |  |
 | Calm 2014-2019 | Persistence | 0.849 | 646 | 28 | 0.849 | 646 | 28 |  |
 | Pandemic | Hybrid | 1.336 | 184 | 27 | 1.336 | 184 | 27 |  |
 | Pandemic | Pooled LSTNet | 1.421 | 184 | 27 | 1.421 | 184 | 27 |  |
 | Pandemic | Ridge with country seasonal effects | 1.430 | 184 | 27 | 1.430 | 184 | 27 |  |
 | Pandemic | Ridge with country effects | 1.430 | 184 | 27 | 1.430 | 184 | 27 |  |
-| Pandemic | Local linear | 1.440 | 184 | 27 | 1.440 | 184 | 27 |  |
+| Pandemic | Local linear | 1.441 | 184 | 27 | 1.441 | 184 | 27 |  |
 | Pandemic | Seasonal naive | 1.367 | 184 | 27 | 1.367 | 184 | 27 |  |
 | Pandemic | Persistence | 1.367 | 184 | 27 | 1.367 | 184 | 27 |  |
 | Held-out 2023-2025 | Hybrid | 0.489 | 336 | 28 | 0.489 | 336 | 28 |  |

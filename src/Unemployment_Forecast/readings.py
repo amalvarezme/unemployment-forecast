@@ -3,16 +3,18 @@
 No reading is confirmatory, none changes a verdict of E10-E17 and none supports a claim of the paper.
 
 - E18 re-reads the stored held-out predictions by economy and translates the hybrid's errors into persons.
-- E19 reads the errors by target-quarter episode. Folds 2012-2022 are the stored development predictions; folds
-  2008-2011 are new, fitted by the frozen code path (`datasets/mixed-panel`, imported through `heldout.pipeline`).
-  `control` refits fold 2012 through that same path first; `e19` refuses without an admitted control.
+- E19 reads the errors by target-quarter episode. Folds 2008-2011 are new, fitted by the frozen code path
+  (`datasets/mixed-panel`, imported through `heldout.pipeline`). `e19-control` refits every development fold
+  2012-2022 through that same path: a stored forecaster and fold within 0.001 pp is read as stored, any other is
+  read from the refit under `Results/e19/folds/<year>/`, so no stored forecast that the code does not reproduce
+  enters a reading. `e19` refuses without that record.
 - E20 compares the annual change implied by each forecaster's four forecasts from origin Y-1 Q4 with the World
   Economic Outlook projections (series LUR, read through DBnomics). The raw vintages are not committed: the
   redistribution terms of the Fund's data have not been checked.
 
 Commands (target interpreter, from the repository root, with PYTHONPATH=src):
     python -m Unemployment_Forecast.readings e18                       errors by economy and in persons
-    python -m Unemployment_Forecast.readings e19-control               fold 2012 refitted, compared with stored (0.001 pp)
+    python -m Unemployment_Forecast.readings e19-control [--jobs N]    folds 2012-2022 refitted, compared (0.001 pp)
     python -m Unemployment_Forecast.readings e19-folds [--fold Y ...] [--jobs N]   new folds 2008-2011
     python -m Unemployment_Forecast.readings e19                       errors by episode
     python -m Unemployment_Forecast.readings e20-fetch                 download the six WEO vintages, with a manifest
@@ -278,19 +280,36 @@ def stored_cells(path: Path, model: str) -> dict:
             for r in read_csv(path) if r["model"] == model and r["pred"] != ""}
 
 
-def control() -> dict:
-    """Fold 2012 through the path of the new folds, against the stored development predictions. The hybrid decides;
-    the comparators are reported for information."""
-    out = out_dir("e19") / "control" / str(CONTROL_FOLD)
-    fit_fold(H.pipeline(H.WINDOW[1]), CONTROL_FOLD, out)
-    models = {}
-    for label, model in MODELS.items():
-        mine = out / ("predictions.csv" if label == HYBRID else "comparators.csv")
-        stored = H.PIPELINE / "Results" / DEV_FOLDER[label] / str(CONTROL_FOLD) / "predictions.csv"
-        models[label] = T.compare_cells(stored_cells(mine, model), stored_cells(stored, model))
-    rep = dict(fold=CONTROL_FOLD, tolerance_pp=T.TOLERANCE, decides=HYBRID, admitted=models[HYBRID]["admitted"],
-               largest_deviation_hybrid=models[HYBRID]["largest_deviation"], models=models)
+def compare_fold(label: str, year: int) -> dict:
+    """The stored development predictions of one forecaster and fold against the refit under `fold_dir`. Admitted
+    only when both hold the same cells and no forecast differs by more than the tolerance."""
+    model = MODELS[label]
+    ours = stored_cells(fold_dir(year) / ("predictions.csv" if label == HYBRID else "comparators.csv"), model)
+    stored = stored_cells(H.PIPELINE / "Results" / DEV_FOLDER[label] / str(year) / "predictions.csv", model)
+    rep = T.compare_cells(ours, stored)
+    rep["extra_cells"] = len(set(ours) - set(stored))
+    rep["admitted"] = rep["admitted"] and rep["extra_cells"] == 0
+    return rep
+
+
+def control(jobs: int = 6) -> dict:
+    """Every development fold refitted by the path of the new folds and compared with the stored predictions. The
+    hybrid on fold 2012 decides whether the new folds are trusted; the rest decides which file E19 reads."""
+    run_folds(T.DEV_FOLDS, jobs)
+    folds = {str(y): {label: compare_fold(label, y) for label in MODELS} for y in T.DEV_FOLDS}
+    first = folds[str(CONTROL_FOLD)][HYBRID]
+    rep = dict(tolerance_pp=T.TOLERANCE, decides=f"{HYBRID}, fold {CONTROL_FOLD}", admitted=first["admitted"],
+               read_from_refit={label: [y for y in T.DEV_FOLDS if not folds[str(y)][label]["admitted"]]
+                                for label in MODELS}, folds=folds)
     (out_dir("e19") / "control.json").write_text(json.dumps(rep, indent=1) + "\n")
+    lines = [[label] + [f"{folds[str(y)][label]['largest_deviation']:.4f}" +
+                        ("" if folds[str(y)][label]["admitted"] else " refit") for y in T.DEV_FOLDS]
+             for label in MODELS]
+    (out_dir("e19") / "tables").mkdir(parents=True, exist_ok=True)
+    (out_dir("e19") / "tables" / "e19-control.md").write_text(
+        "### E19. Stored development forecasts against the frozen code path (largest deviation, pp)\n\n"
+        "`refit`: outside 0.001 pp, so E19 reads the refit under `folds/<year>/`.\n\n" +
+        H.table(["Forecaster"] + [str(y) for y in T.DEV_FOLDS], lines))
     return rep
 
 
@@ -306,17 +325,30 @@ def in_episode(cells: dict, name: str) -> dict:
     return {k: v for k, v in cells.items() if episode_of(k[1] + k[2]) == name}
 
 
-def development_files(label: str) -> list:
+def development_file(label: str, year: int, record: dict) -> Path:
+    """The file E19 reads for one forecaster and development fold: the stored one only when its control passed."""
+    entry = record.get("folds", {}).get(str(year), {}).get(label)
+    if entry is None:
+        raise SystemExit(f"E19_CONTROL_MISSING: no control of {label} on fold {year}; run e19-control")
+    if entry["admitted"]:
+        return H.PIPELINE / "Results" / DEV_FOLDER[label] / str(year) / "predictions.csv"
+    path = fold_dir(year) / ("predictions.csv" if label == HYBRID else "comparators.csv")
+    if not path.exists():
+        raise SystemExit(f"E19_STORED_FOLD_REFUSED: {label} on fold {year} failed its control and has no refit")
+    return path
+
+
+def development_files(label: str, record: dict) -> list:
     new = "predictions.csv" if label == HYBRID else "comparators.csv"
     held = [H.RESULTS / "runs" / str(y) / new for y in H.FOLDS]
     return ([fold_dir(y) / new for y in NEW_FOLDS] +
-            [H.PIPELINE / "Results" / DEV_FOLDER[label] / str(y) / "predictions.csv" for y in T.DEV_FOLDS] + held)
+            [development_file(label, y, record) for y in T.DEV_FOLDS] + held)
 
 
-def episode_cells() -> dict:
+def episode_cells(record: dict) -> dict:
     """Every forecaster's seed-mean cells over folds 2008-2025. A cell is kept only from the fold of its target
     year, which every file already respects."""
-    return {label: seed_mean(development_files(label), model) for label, model in MODELS.items()}
+    return {label: seed_mean(development_files(label, record), model) for label, model in MODELS.items()}
 
 
 def episode_readings(cells: dict) -> dict:
@@ -353,8 +385,9 @@ def e19() -> dict:
     control_file = out_dir("e19") / "control.json"
     if not control_file.exists() or not json.loads(control_file.read_text())["admitted"]:
         raise SystemExit("E19_CONTROL_MISSING: run e19-control; new folds are not trusted without an admitted control")
+    record = json.loads(control_file.read_text())
     runs = {y: json.loads((fold_dir(y) / "run.json").read_text()) for y in NEW_FOLDS}
-    readings = episode_readings(episode_cells())
+    readings = episode_readings(episode_cells(record))
     new = {y: dict(evaluated=r["evaluated_economies"], training=r["training_economies"],
                    without_inner_target=sorted(set(r["evaluated_economies"]) - set(r["inner_validation_economies"])),
                    without_training=sorted(set(r["evaluated_economies"]) - set(r["training_economies"])),
@@ -364,7 +397,7 @@ def e19() -> dict:
                            "Folds 2008-2011 took no part in that selection; the design was chosen knowing later data "
                            "and their training series are short.",
                            "Pandemic targets carry no reduced weight before they are observed."],
-                   control=json.loads(control_file.read_text()), new_folds=new, readings=readings)
+                   control=record, new_folds=new, readings=readings)
     limits = " ".join(summary["limits"])
     md = ["### E19, TB1. Mean absolute error by episode on common cells (pp)", "", limits, ""]
     for h in HORIZONS:
@@ -529,17 +562,17 @@ def main(argv=None):
     a = argparse.ArgumentParser(prog="Unemployment_Forecast.readings",
                                 description="E18-E20 of protocol v14, exploratory readings")
     a.add_argument("command", choices=("e18", "e19-control", "e19-folds", "e19", "e20-fetch", "e20"),
-                   help="e18: errors by economy and in persons; e19-control: refit fold 2012 and compare; e19-folds: "
+                   help="e18: errors by economy and in persons; e19-control: refit folds 2012-2022 and compare; e19-folds: "
                         "fit folds 2008-2011; e19: errors by episode; e20-fetch: download the WEO vintages; "
                         "e20: annual changes beside the Fund")
     a.add_argument("--fold", type=int, action="append", choices=NEW_FOLDS, help="e19-folds: folds to fit")
-    a.add_argument("--jobs", type=int, default=len(NEW_FOLDS), help="e19-folds: parallel one-thread processes")
+    a.add_argument("--jobs", type=int, help="e19-folds and e19-control: parallel one-thread processes (default 4 and 6)")
     o = a.parse_args(argv)
     if o.command == "e19-folds":
-        for m in run_folds(tuple(o.fold or NEW_FOLDS), o.jobs):
+        for m in run_folds(tuple(o.fold or NEW_FOLDS), o.jobs or len(NEW_FOLDS)):
             print(m["fold"], m["seconds"], "s", len(m["evaluated_economies"]), "economies")
     elif o.command == "e19-control":
-        print(json.dumps(control(), indent=1))
+        print(json.dumps(control(o.jobs or 6)["read_from_refit"], indent=1))
     else:
         {"e18": e18, "e19": e19, "e20-fetch": fetch, "e20": e20}[o.command]()
         print(o.command, "written")

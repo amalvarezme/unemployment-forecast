@@ -107,3 +107,16 @@ def test_annual_scores_use_common_economy_years():
     outcomes = {("A", 2023): dict(change=1.0), ("B", 2023): dict(change=0.0)}
     out = R.annual_errors(outcomes, {"m": {("A", 2023): 1.5, ("B", 2023): 1.0}, "fund": {("A", 2023): 0.0}})
     assert out == {"m": {("A", 2023): 0.5}, "fund": {("A", 2023): 1.0}}
+
+
+def test_a_stored_fold_whose_control_failed_is_never_read(tmp_path, monkeypatch):
+    monkeypatch.setattr(R.H, "RESULTS", tmp_path)
+    record = dict(folds={"2016": {"Local linear": dict(admitted=False)},
+                         "2012": {"Local linear": dict(admitted=True)}})
+    assert R.development_file("Local linear", 2012, record).parent.parent.name == "rolling"
+    with pytest.raises(SystemExit, match="E19_STORED_FOLD_REFUSED"):
+        R.development_file("Local linear", 2016, record)
+    write(R.fold_dir(2016) / "comparators.csv", [row("local linear, per country", 0, "A", 1, 1, 1.0, 1.0)])
+    assert R.development_file("Local linear", 2016, record) == R.fold_dir(2016) / "comparators.csv"
+    with pytest.raises(SystemExit, match="E19_CONTROL_MISSING"):
+        R.development_file("Local linear", 2017, record)
