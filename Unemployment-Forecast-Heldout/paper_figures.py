@@ -490,6 +490,8 @@ def fig_ulbiplot():
     for a in axes:
         a.set_xticks([])
         a.set_yticks([])
+        for spine in a.spines.values():
+            spine.set_visible(False)       # UMAP has no scale, and the margin names would cross a frame
     axes[0].set_xlabel("(a) Layout of the 252 trajectories, by group of economies\n(first UMAP axis across, second up)")
     h0, l0 = axes[0].get_legend_handles_labels()
     h1, l1 = axes[1].get_legend_handles_labels()
