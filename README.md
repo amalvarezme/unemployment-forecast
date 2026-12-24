@@ -81,3 +81,18 @@ workspace `datasets/` folder and can be overridden with
 `UNEMPLOYMENT_FORECAST_RELEASES`, `UNEMPLOYMENT_FORECAST_MONTHLY` and
 `UNEMPLOYMENT_FORECAST_CONTEXT`. `python -m Unemployment_Forecast_Benchmark.timing`
 writes `Unemployment-Forecast/Results/timing.json` (one epoch of one fold per arm).
+
+## E21-E25: GDP growth as an input (protocol v16)
+
+`gdp_input` adds the input, `gdp_runs` fits, `gdp_readings` scores. Gated commands refuse until protocol v16 exists.
+With `PYTHONPATH=src` and one thread per process, from the repository root:
+
+```sh
+python -m Unemployment_Forecast.gdp_runs check-nogdp "$(mktemp -d)/f2023"   # fold 2023 without GDP, stored run
+python -m Unemployment_Forecast.gdp_runs check-pilot "$(mktemp -d)/f2022"   # one development fold, pilot arm B
+python -m Unemployment_Forecast.gdp_runs download                           # once
+python -m Unemployment_Forecast.gdp_runs run --jobs 16                      # every fit
+python -m Unemployment_Forecast.gdp_runs moves                              # new download against arm B
+python -m Unemployment_Forecast.gdp_readings e21                            # first, written once
+python -m Unemployment_Forecast.gdp_readings e22                            # then e23, e24, e25
+```

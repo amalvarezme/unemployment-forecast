@@ -8,3 +8,8 @@ __pycache__/
 
 # E20: IMF WEO vintages; redistribution terms not checked, so never committed
 Unemployment-Forecast-Heldout/Results/e20/raw/
+
+# E21-E25: the GDP download (its manifest with URLs and hashes is committed), copies of committed runs
+Unemployment-Forecast-Heldout/Results/e21/raw/
+Unemployment-Forecast-Heldout/Results/e23/dev/
+Unemployment-Forecast-Heldout/Results/e23/gdp/e20/raw/
