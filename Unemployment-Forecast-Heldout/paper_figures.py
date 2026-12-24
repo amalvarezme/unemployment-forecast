@@ -477,8 +477,9 @@ def fig_ulbiplot():
             text = f"{rec['cluster']}: {rec['base']},\n{' and '.join(sorted(rec['kinds'], reverse=True))}"
             ax.annotate(text, xy=rec["tip"], xytext=(left if side < 0 else right, y - shift), textcoords="data",
                         ha="right" if side < 0 else "left", va="center", fontsize=small, zorder=5,
-                        arrowprops=dict(arrowstyle="-", color="0.6", lw=0.5, shrinkA=1, shrinkB=2))
-    ax.set_xlabel("(a) Layout of the 252 trajectories, by group of economies")
+                        # leaders leave the text's edge facing the points, so they do not cross
+                        arrowprops=dict(arrowstyle="-", color="0.6", lw=0.5, shrinkA=1, shrinkB=2,
+                                        relpos=(1.0, 0.5) if side < 0 else (0.0, 0.5)))
     pad = 3.0 * float(np.ptp(coords[:, 0]))
     ax.set_xlim(left - pad / 2 - 6, right + pad / 2 + 6)
     ax.set_ylim(coords[:, 1].min() - 3.5, coords[:, 1].max() + 3.5)
@@ -489,13 +490,13 @@ def fig_ulbiplot():
                label="European path inside the 90% intervals")
     ax.scatter(coords[miss == "missed", 0], coords[miss == "missed", 1], s=22, color="#d62728", marker="x",
                linewidths=1.0, label="European path missed by the 90% intervals")
-    ax.set_xlabel("(b) The same layout, European paths")
+    ax.set_xlabel("(b) The same layout,\nEuropean paths")
     for a in axes:
         a.set_xticks([])
         a.set_yticks([])
         for spine in a.spines.values():
             spine.set_visible(False)       # UMAP has no scale, and the margin names would cross a frame
-    axes[0].set_xlabel("(a) Layout of the 252 trajectories, by group of economies\n(first UMAP axis across, second up)")
+    axes[0].set_xlabel("(a) The 252 trajectories by group of economies\n(first UMAP axis across, second up)")
     h0, l0 = axes[0].get_legend_handles_labels()
     h1, l1 = axes[1].get_legend_handles_labels()
     fig.legend(h0 + h1, l0 + l1, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 0.0),
