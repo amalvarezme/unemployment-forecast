@@ -1,0 +1,16 @@
+{
+ "refit": "dev",
+ "fold": 2016,
+ "cutoff": 8104,
+ "compared_with": "its own predictions.csv (e23/folds/2016): the development forecasts with GDP are this run's",
+ "models": {
+  "hybrid (data start)": {
+   "shared_cells": 1344,
+   "missing_cells": 0,
+   "largest_deviation": 4.993591308632972e-05,
+   "admitted": true
+  }
+ },
+ "admitted": true,
+ "seconds": 0.0
+}

@@ -1,0 +1,54 @@
+{
+ "source": "IMF World Economic Outlook, series LUR, through DBnomics",
+ "redistribution": "terms not checked: raw files are not committed",
+ "files": [
+  {
+   "vintage": "2022-10",
+   "file": "raw/2022-10.json",
+   "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2022-10?limit=1000&observations=1&dimensions=%7B%22weo-subject%22%3A%5B%22LUR%22%5D%7D",
+   "retrieved_utc": "2026-12-23T23:34:01.324030+00:00",
+   "sha256": "03a96738d750eabc3ac90f58c3845cb420113fedb18bc8bcb326fb62d3d09577",
+   "bytes": 330239
+  },
+  {
+   "vintage": "2023-04",
+   "file": "raw/2023-04.json",
+   "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2023-04?limit=1000&observations=1&dimensions=%7B%22weo-subject%22%3A%5B%22LUR%22%5D%7D",
+   "retrieved_utc": "2026-12-23T23:34:05.395710+00:00",
+   "sha256": "8ad7e502d111965b8d570e68d8e1205b2b2ccf404387e35adc3f3101032a2113",
+   "bytes": 335156
+  },
+  {
+   "vintage": "2023-10",
+   "file": "raw/2023-10.json",
+   "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2023-10?limit=1000&observations=1&dimensions=%7B%22weo-subject%22%3A%5B%22LUR%22%5D%7D",
+   "retrieved_utc": "2026-12-23T23:34:09.516050+00:00",
+   "sha256": "96bb8c55e557bdffdc1dc537eebcbc98b0d72b94b122436ee90bd7e7e0a6bd39",
+   "bytes": 335172
+  },
+  {
+   "vintage": "2024-04",
+   "file": "raw/2024-04.json",
+   "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2024-04?limit=1000&observations=1&dimensions=%7B%22weo-subject%22%3A%5B%22LUR%22%5D%7D",
+   "retrieved_utc": "2026-12-23T23:34:18.099323+00:00",
+   "sha256": "ed66f736538700c662ccc00100a1307ef6b032079f97d948b4df605b4d4becc6",
+   "bytes": 340083
+  },
+  {
+   "vintage": "2024-10",
+   "file": "raw/2024-10.json",
+   "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2024-10?limit=1000&observations=1&dimensions=%7B%22weo-subject%22%3A%5B%22LUR%22%5D%7D",
+   "retrieved_utc": "2026-12-23T23:34:23.411821+00:00",
+   "sha256": "4a47fa1dbf710e50ee7ce03be28a4d7ba9d9edb45ddb440af2ecdae49af4523e",
+   "bytes": 340144
+  },
+  {
+   "vintage": "2025-04",
+   "file": "raw/2025-04.json",
+   "url": "https://api.db.nomics.world/v22/series/IMF/WEO:2025-04?limit=1000&observations=1&dimensions=%7B%22weo-subject%22%3A%5B%22LUR%22%5D%7D",
+   "retrieved_utc": "2026-12-23T23:34:26.342385+00:00",
+   "sha256": "08638e26e1c754c068f43e93e6a3acbc1a625bb4189c57516e0cd6dd62e62d1e",
+   "bytes": 345107
+  }
+ ]
+}

@@ -1,0 +1,1112 @@
+{
+ "stage": "full",
+ "experiment": "E16",
+ "exploratory": true,
+ "protocol": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v11.md",
+ "window": [
+  "2023Q1",
+  "2025Q4"
+ ],
+ "trajectories": 252,
+ "h1_check": {
+  "largest_deviation": 4.398236274694156e-05,
+  "cells": 336
+ },
+ "verdicts": {
+  "E16-TR1-lstnet": "supported",
+  "E16-TR1-local-linear": "supported",
+  "E16-TR1-ridge-country": "supported",
+  "E16-TR1-ridge-seasonal": "supported",
+  "E16-TR1-seasonal-naive": "supported",
+  "E16-TR1-persistence": "supported",
+  "E16-TR2-lstnet": "supported",
+  "E16-TR2-local-linear": "partially_supported",
+  "E16-TR2-ridge-country": "partially_supported",
+  "E16-TR2-ridge-seasonal": "partially_supported",
+  "TR3-europe": "inconclusive",
+  "TR3-balkans": "not_supported",
+  "TR3-latin-america": "inconclusive",
+  "TR4": "not_supported"
+ },
+ "verdict_reasons": {},
+ "contrasts": {
+  "E16-TR1-lstnet": {
+   "hypothesis": "TR1",
+   "model": "LSTNet (pooled)",
+   "excluded": false,
+   "p_adjusted": {
+    "quarter": 0.002498750624687656,
+    "economy": 0.009995002498750625
+   },
+   "n": 252,
+   "mean": -0.05408271149367233,
+   "mase_mean": -0.05112134621742968,
+   "quarter_upper": -0.03074611807459047,
+   "economy_upper": -0.019771344961884325,
+   "quarter_p": 0.0004997501249375312,
+   "economy_p": 0.0034982508745627187,
+   "mae_ratio": 0.8911720436426329,
+   "economies": 28,
+   "quarters": 9,
+   "panel_t": -2.3605187507798036,
+   "panel_p": 0.01286392432454043,
+   "block_upper": -0.050205117279191545,
+   "aspa_statistic": 6.0225142853656255,
+   "aspa_p": 0.0004997501249375312,
+   "aspa_quarters": 9
+  },
+  "E16-TR1-local-linear": {
+   "hypothesis": "TR1",
+   "model": "local linear, per country",
+   "excluded": false,
+   "p_adjusted": {
+    "quarter": 0.002498750624687656,
+    "economy": 0.02221111666389028
+   },
+   "n": 252,
+   "mean": -0.09969759244605324,
+   "mase_mean": -0.06848067200357345,
+   "quarter_upper": -0.07175733987127161,
+   "economy_upper": -0.025373730220712636,
+   "quarter_p": 0.0004997501249375312,
+   "economy_p": 0.009995002498750625,
+   "mae_ratio": 0.8162496616260186,
+   "economies": 28,
+   "quarters": 9,
+   "panel_t": -1.9826804414905896,
+   "panel_p": 0.0288314135616541,
+   "block_upper": -0.05720891499640852,
+   "aspa_statistic": 4.184467183704645,
+   "aspa_p": 0.0004997501249375312,
+   "aspa_quarters": 9
+  },
+  "E16-TR1-ridge-country": {
+   "hypothesis": "TR1",
+   "model": "pooled ridge",
+   "excluded": false,
+   "p_adjusted": {
+    "quarter": 0.025281476908604522,
+    "economy": 0.025281476908604522
+   },
+   "n": 252,
+   "mean": -0.052266540858751674,
+   "mase_mean": -0.057709562616420636,
+   "quarter_upper": -0.009362427513377264,
+   "economy_upper": -0.01205254165431652,
+   "quarter_p": 0.01899050474762619,
+   "economy_p": 0.02048975512243878,
+   "mae_ratio": 0.8944408582919656,
+   "economies": 28,
+   "quarters": 9,
+   "panel_t": -2.1020533930513507,
+   "panel_p": 0.0225069396267701,
+   "block_upper": -0.014129847536091113,
+   "aspa_statistic": 2.7986900813163897,
+   "aspa_p": 0.0004997501249375312,
+   "aspa_quarters": 9
+  },
+  "E16-TR1-ridge-seasonal": {
+   "hypothesis": "TR1",
+   "model": "pooled ridge + country seasonal effects",
+   "excluded": false,
+   "p_adjusted": {
+    "quarter": 0.025281476908604522,
+    "economy": 0.025281476908604522
+   },
+   "n": 252,
+   "mean": -0.05185691784287865,
+   "mase_mean": -0.05722391847529981,
+   "quarter_upper": -0.008977606084805833,
+   "economy_upper": -0.011763280883587109,
+   "quarter_p": 0.019490254872563718,
+   "economy_p": 0.02148925537231384,
+   "mae_ratio": 0.8951814306665395,
+   "economies": 28,
+   "quarters": 9,
+   "panel_t": -2.088846753424804,
+   "panel_p": 0.02314012210162707,
+   "block_upper": -0.013491653091646658,
+   "aspa_statistic": 2.765467373542461,
+   "aspa_p": 0.0004997501249375312,
+   "aspa_quarters": 9
+  },
+  "E16-TR1-seasonal-naive": {
+   "hypothesis": "TR1",
+   "model": "seasonal naive",
+   "excluded": false,
+   "p_adjusted": {
+    "quarter": 0.002498750624687656,
+    "economy": 0.025281476908604522
+   },
+   "n": 252,
+   "mean": -0.08805919958891043,
+   "mase_mean": -0.05858830930533296,
+   "quarter_upper": -0.0503887090593399,
+   "economy_upper": -0.018904075473389313,
+   "quarter_p": 0.0004997501249375312,
+   "economy_p": 0.01699150424787606,
+   "mae_ratio": 0.8341423947351887,
+   "economies": 28,
+   "quarters": 9,
+   "panel_t": -1.9273367412332483,
+   "panel_p": 0.032260074788900694,
+   "block_upper": -0.02796987741366618,
+   "aspa_statistic": 2.998201590792511,
+   "aspa_p": 0.0004997501249375312,
+   "aspa_quarters": 9
+  },
+  "E16-TR1-persistence": {
+   "hypothesis": "TR1",
+   "model": "persistence",
+   "excluded": false,
+   "p_adjusted": {
+    "quarter": 0.006663334999167082,
+    "economy": 0.013743128435782109
+   },
+   "n": 252,
+   "mean": -0.0885512630809739,
+   "mase_mean": -0.0797015764093124,
+   "quarter_upper": -0.038939854332861804,
+   "economy_upper": -0.031312211993840246,
+   "quarter_p": 0.001999000499750125,
+   "economy_p": 0.005497251374312844,
+   "mae_ratio": 0.8333700348986668,
+   "economies": 28,
+   "quarters": 9,
+   "panel_t": -2.3767557317832417,
+   "panel_p": 0.012407350404752309,
+   "block_upper": -0.027414130266795195,
+   "aspa_statistic": 2.5325555899168637,
+   "aspa_p": 0.0004997501249375312,
+   "aspa_quarters": 9
+  },
+  "E16-TR2-lstnet": {
+   "hypothesis": "TR2",
+   "model": "LSTNet (pooled)",
+   "excluded": false,
+   "p_adjusted": {
+    "quarter": 0.002498750624687656,
+    "economy": 0.006663334999167082
+   },
+   "n": 252,
+   "mean": -0.05629946504882699,
+   "mase_mean": null,
+   "quarter_upper": -0.025159100235981675,
+   "economy_upper": -0.021472330076273805,
+   "quarter_p": 0.0004997501249375312,
+   "economy_p": 0.001999000499750125,
+   "mae_ratio": 0.8563277205160529,
+   "economies": 28,
+   "quarters": 9,
+   "panel_t": -2.383725029068388,
+   "panel_p": 0.012215961828655052,
+   "block_upper": -0.01453230425234385,
+   "aspa_statistic": 2.184821305226788,
+   "aspa_p": 0.0079960019990005,
+   "aspa_quarters": 9
+  },
+  "E16-TR2-local-linear": {
+   "hypothesis": "TR2",
+   "model": "local linear, per country",
+   "excluded": false,
+   "p_adjusted": {
+    "quarter": 0.025281476908604522,
+    "economy": 0.15692153923038482
+   },
+   "n": 252,
+   "mean": -0.019868248117609996,
+   "mase_mean": null,
+   "quarter_upper": -0.004203449106458222,
+   "economy_upper": 0.01069108580626823,
+   "quarter_p": 0.01699150424787606,
+   "economy_p": 0.15692153923038482,
+   "mae_ratio": 0.9441006713067848,
+   "economies": 28,
+   "quarters": 9,
+   "panel_t": -0.972205343457417,
+   "panel_p": 0.16978910932507316,
+   "block_upper": 0.0029859075819491853,
+   "aspa_statistic": 1.6768667658912437,
+   "aspa_p": 0.02798600699650175,
+   "aspa_quarters": 9
+  },
+  "E16-TR2-ridge-country": {
+   "hypothesis": "TR2",
+   "model": "pooled ridge",
+   "excluded": false,
+   "p_adjusted": {
+    "quarter": 0.025281476908604522,
+    "economy": 0.058917909466319474
+   },
+   "n": 252,
+   "mean": -0.036774597323959275,
+   "mase_mean": null,
+   "quarter_upper": -0.009017409725061529,
+   "economy_upper": 0.0006039773482821636,
+   "quarter_p": 0.017491254372813594,
+   "economy_p": 0.0544727636181909,
+   "mae_ratio": 0.9012326187310711,
+   "economies": 28,
+   "quarters": 9,
+   "panel_t": -1.494525345638831,
+   "panel_p": 0.07331745216362746,
+   "block_upper": -0.009787283905866325,
+   "aspa_statistic": 1.636464128028015,
+   "aspa_p": 0.15142428785607195,
+   "aspa_quarters": 9
+  },
+  "E16-TR2-ridge-seasonal": {
+   "hypothesis": "TR2",
+   "model": "pooled ridge + country seasonal effects",
+   "excluded": false,
+   "p_adjusted": {
+    "quarter": 0.025281476908604522,
+    "economy": 0.058917909466319474
+   },
+   "n": 252,
+   "mean": -0.036333195207557185,
+   "mase_mean": null,
+   "quarter_upper": -0.00838910284675472,
+   "economy_upper": 0.0009429985123033339,
+   "quarter_p": 0.01899050474762619,
+   "economy_p": 0.0559720139930035,
+   "mae_ratio": 0.902302294322346,
+   "economies": 28,
+   "quarters": 9,
+   "panel_t": -1.4801373826788797,
+   "panel_p": 0.07520586111957606,
+   "block_upper": -0.009125908244490704,
+   "aspa_statistic": 1.6092509399768309,
+   "aspa_p": 0.15692153923038482,
+   "aspa_quarters": 9
+  }
+ },
+ "groups": {
+  "Europe": {
+   "economies": 19,
+   "trajectories": 171,
+   "calibration": {
+    "2023": 383,
+    "2024": 459,
+    "2025": 535
+   },
+   "pooled_quantile": {
+    "2023": false,
+    "2024": false,
+    "2025": false
+   },
+   "quantile": {
+    "2023": 3.2030274261725027,
+    "2024": 3.129019724806478,
+    "2025": 3.097719996205332
+   },
+   "bonferroni_unbounded": {
+    "2023": false,
+    "2024": false,
+    "2025": false
+   },
+   "tr3": {
+    "coverage": 0.8421052631578947,
+    "low": 0.7426900584795322,
+    "high": 0.9298245614035088,
+    "n": 171,
+    "verdict": "inconclusive",
+    "width_by_h": [
+     1.5958888888888856,
+     2.334555555555554,
+     2.5710444444444485,
+     2.747733333333339
+    ],
+    "centre": "the trajectory's own forecast"
+   },
+   "tr3_as_built": {
+    "coverage": 0.847953216374269,
+    "low": 0.7543859649122807,
+    "high": 0.9298245614035088,
+    "n": 171,
+    "centre": "the stored E10 cell of each target's fold",
+    "verdict": null
+   },
+   "tr4": {
+    "coverage": 0.9590643274853801,
+    "low": 0.9239766081871345,
+    "high": 0.9883040935672515,
+    "width_by_h": [
+     2.2102899059656154,
+     3.3923555223413597,
+     4.386513339475525,
+     5.3934969864434334
+    ],
+    "status": "undecided",
+    "inside": false
+   },
+   "bonferroni": {
+    "coverage": 0.9941520467836257,
+    "low": 0.9824561403508771,
+    "high": 1.0,
+    "width_by_h": [
+     3.030575440212532,
+     3.884576142434731,
+     4.700945903106958,
+     5.716947580531792
+    ]
+   }
+  },
+  "Balkans": {
+   "economies": 3,
+   "trajectories": 27,
+   "calibration": {
+    "2023": 59,
+    "2024": 71,
+    "2025": 83
+   },
+   "pooled_quantile": {
+    "2023": false,
+    "2024": false,
+    "2025": false
+   },
+   "quantile": {
+    "2023": 2.439109995314387,
+    "2024": 2.2814907180480404,
+    "2025": 1.999123532103466
+   },
+   "bonferroni_unbounded": {
+    "2023": false,
+    "2024": false,
+    "2025": false
+   },
+   "tr3": {
+    "coverage": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "n": 27,
+    "verdict": "not_supported",
+    "width_by_h": [
+     3.809466666666668,
+     4.747666666666668,
+     5.6996666666666655,
+     5.427155555555556
+    ],
+    "centre": "the trajectory's own forecast"
+   },
+   "tr3_as_built": {
+    "coverage": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "n": 27,
+    "centre": "the stored E10 cell of each target's fold",
+    "verdict": null
+   },
+   "tr4": {
+    "coverage": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "width_by_h": [
+     5.053639796460822,
+     6.885314087195199,
+     8.298251731243822,
+     8.536744117788622
+    ],
+    "status": "outside",
+    "inside": false
+   },
+   "bonferroni": {
+    "coverage": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "width_by_h": [
+     6.147187390645341,
+     8.808584865605392,
+     9.397552372331976,
+     10.412072413479839
+    ]
+   }
+  },
+  "Latin America": {
+   "economies": 6,
+   "trajectories": 54,
+   "calibration": {
+    "2023": 88,
+    "2024": 112,
+    "2025": 136
+   },
+   "pooled_quantile": {
+    "2023": false,
+    "2024": false,
+    "2025": false
+   },
+   "quantile": {
+    "2023": 17.312352810848537,
+    "2024": 12.939148021733104,
+    "2025": 11.197201457082782
+   },
+   "bonferroni_unbounded": {
+    "2023": false,
+    "2024": false,
+    "2025": false
+   },
+   "tr3": {
+    "coverage": 0.8888888888888888,
+    "low": 0.7592592592592593,
+    "high": 0.9814814814814815,
+    "n": 54,
+    "verdict": "inconclusive",
+    "width_by_h": [
+     1.6893111111111114,
+     2.1302296296296297,
+     2.7230148148148148,
+     3.0478962962962974
+    ],
+    "centre": "the trajectory's own forecast"
+   },
+   "tr3_as_built": {
+    "coverage": 0.9074074074074074,
+    "low": 0.7592592592592593,
+    "high": 1.0,
+    "n": 54,
+    "centre": "the stored E10 cell of each target's fold",
+    "verdict": null
+   },
+   "tr4": {
+    "coverage": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "width_by_h": [
+     9.82666479809907,
+     10.636674258416848,
+     12.054066292920785,
+     13.288424186582777
+    ],
+    "status": "outside",
+    "inside": false
+   },
+   "bonferroni": {
+    "coverage": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "width_by_h": [
+     13.14752497573693,
+     13.995099810353029,
+     14.72252282983284,
+     16.2935398345965
+    ]
+   }
+  }
+ },
+ "scale": {
+  "Europe": [
+   0.34990278470123676,
+   0.5370312015451623,
+   0.6944126326908564,
+   0.8538244733148814
+  ],
+  "Balkans": [
+   1.0890668940660995,
+   1.4837954285666837,
+   1.7882855927827315,
+   1.839681056870745
+  ],
+  "Latin America": [
+   0.3344850199551078,
+   0.362056534407359,
+   0.4103024461878211,
+   0.45231814868467873
+  ]
+ },
+ "refits": {
+  "dev": {
+   "label": "Hybrid, development folds",
+   "folds": [
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+   ],
+   "present": [
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+   ],
+   "per_fold": {
+    "2012": {
+     "shared": 1272,
+     "largest": 4.996528625511587e-05,
+     "admitted": true,
+     "models": {
+      "hybrid (data start)": true
+     }
+    },
+    "2013": {
+     "shared": 1242,
+     "largest": 4.9987030028120216e-05,
+     "admitted": true,
+     "models": {
+      "hybrid (data start)": true
+     }
+    },
+    "2014": {
+     "shared": 1248,
+     "largest": 4.996976852567059e-05,
+     "admitted": true,
+     "models": {
+      "hybrid (data start)": true
+     }
+    },
+    "2015": {
+     "shared": 1284,
+     "largest": 4.993171691847209e-05,
+     "admitted": true,
+     "models": {
+      "hybrid (data start)": true
+     }
+    },
+    "2016": {
+     "shared": 1344,
+     "largest": 4.993591308632972e-05,
+     "admitted": true,
+     "models": {
+      "hybrid (data start)": true
+     }
+    },
+    "2017": {
+     "shared": 1317,
+     "largest": 4.997596740752286e-05,
+     "admitted": true,
+     "models": {
+      "hybrid (data start)": true
+     }
+    },
+    "2018": {
+     "shared": 1341,
+     "largest": 4.9965667725082596e-05,
+     "admitted": true,
+     "models": {
+      "hybrid (data start)": true
+     }
+    },
+    "2019": {
+     "shared": 1314,
+     "largest": 4.999685287510047e-05,
+     "admitted": true,
+     "models": {
+      "hybrid (data start)": true
+     }
+    },
+    "2020": {
+     "shared": 1173,
+     "largest": 4.995994567824624e-05,
+     "admitted": true,
+     "models": {
+      "hybrid (data start)": true
+     }
+    },
+    "2021": {
+     "shared": 1188,
+     "largest": 4.993619918813863e-05,
+     "admitted": true,
+     "models": {
+      "hybrid (data start)": true
+     }
+    },
+    "2022": {
+     "shared": 1254,
+     "largest": 4.9952030181987794e-05,
+     "admitted": true,
+     "models": {
+      "hybrid (data start)": true
+     }
+    }
+   },
+   "shared_cells": 13977,
+   "largest_deviation": 4.999685287510047e-05,
+   "admitted": true,
+   "excluded": []
+  },
+  "lstnet": {
+   "label": "Pooled LSTNet, held-out folds",
+   "folds": [
+    2023,
+    2024,
+    2025
+   ],
+   "present": [
+    2023,
+    2024,
+    2025
+   ],
+   "per_fold": {
+    "2023": {
+     "shared": 1344,
+     "largest": 0.0,
+     "admitted": true,
+     "models": {
+      "LSTNet (pooled)": true
+     }
+    },
+    "2024": {
+     "shared": 1344,
+     "largest": 0.0,
+     "admitted": true,
+     "models": {
+      "LSTNet (pooled)": true
+     }
+    },
+    "2025": {
+     "shared": 1344,
+     "largest": 0.0,
+     "admitted": true,
+     "models": {
+      "LSTNet (pooled)": true
+     }
+    }
+   },
+   "shared_cells": 4032,
+   "largest_deviation": 0.0,
+   "admitted": true,
+   "excluded": []
+  },
+  "closed": {
+   "label": "Closed-form comparators",
+   "folds": [
+    2023,
+    2024,
+    2025
+   ],
+   "present": [
+    2023,
+    2024,
+    2025
+   ],
+   "per_fold": {
+    "2023": {
+     "shared": 2240,
+     "largest": 0.0,
+     "admitted": true,
+     "models": {
+      "local linear, per country": true,
+      "pooled ridge": true,
+      "pooled ridge + country seasonal effects": true,
+      "seasonal naive": true,
+      "persistence": true
+     }
+    },
+    "2024": {
+     "shared": 2240,
+     "largest": 0.0,
+     "admitted": true,
+     "models": {
+      "local linear, per country": true,
+      "pooled ridge": true,
+      "pooled ridge + country seasonal effects": true,
+      "seasonal naive": true,
+      "persistence": true
+     }
+    },
+    "2025": {
+     "shared": 2240,
+     "largest": 0.0,
+     "admitted": true,
+     "models": {
+      "local linear, per country": true,
+      "pooled ridge": true,
+      "pooled ridge + country seasonal effects": true,
+      "seasonal naive": true,
+      "persistence": true
+     }
+    }
+   },
+   "shared_cells": 6720,
+   "largest_deviation": 0.0,
+   "admitted": true,
+   "excluded": []
+  }
+ },
+ "examples": {
+  "SVN": {
+   "group": "Europe",
+   "e16_group": "Europe",
+   "origin": "2023Q4",
+   "t_input": [
+    2022.0,
+    2022.25,
+    2022.5,
+    2022.75,
+    2023.0,
+    2023.25,
+    2023.5,
+    2023.75
+   ],
+   "y_input": [
+    4.31,
+    4.234,
+    4.021,
+    3.472,
+    3.765,
+    3.613,
+    3.864,
+    3.37
+   ],
+   "t_output": [
+    2024.0,
+    2024.25,
+    2024.5,
+    2024.75
+   ],
+   "target": [
+    3.444,
+    3.41,
+    4.409,
+    3.523
+   ],
+   "predictions": {
+    "Hybrid": [
+     3.8489254864056903,
+     3.170360709428787,
+     3.288263574441274,
+     3.494454956501722
+    ],
+    "Pooled LSTNet": [
+     3.4578333333333333,
+     3.5032666666666668,
+     3.5360333333333336,
+     3.6400666666666672
+    ],
+    "Local linear": [
+     3.8292,
+     3.4933,
+     3.5453,
+     3.8829
+    ]
+   },
+   "bands": {
+    "Hybrid simultaneous band": [
+     [
+      2.754072771310806,
+      1.489979486957451,
+      1.1154327495967884,
+      0.8228213379769556
+     ],
+     [
+      4.9437782015005745,
+      4.850741931900123,
+      5.461094399285759,
+      6.166088575026489
+     ]
+    ],
+    "Per-horizon intervals (Ec. 10)": [
+     [
+      3.0566254864056894,
+      2.0046607094287876,
+      2.0036635744412745,
+      2.1045549565017225
+     ],
+     [
+      4.641225486405691,
+      4.336060709428786,
+      4.572863574441273,
+      4.8843549565017215
+     ]
+    ]
+   },
+   "band_methods": {
+    "Hybrid simultaneous band": "TR4: split-conformal 90% quantile of the max-normalized score by group, calibration 2017 to the year before the fold",
+    "Per-horizon intervals (Ec. 10)": "E11: conformal by horizon and group, 90%, half-width centred on the trajectory's forecast (v11 TR3)"
+   }
+  },
+  "MNE": {
+   "group": "Balkans",
+   "e16_group": "Balkans",
+   "origin": "2023Q4",
+   "t_input": [
+    2022.0,
+    2022.25,
+    2022.5,
+    2022.75,
+    2023.0,
+    2023.25,
+    2023.5,
+    2023.75
+   ],
+   "y_input": [
+    16.882,
+    14.586,
+    13.257,
+    14.806,
+    13.146,
+    13.146,
+    13.146,
+    13.146
+   ],
+   "t_output": [
+    2024.0,
+    2024.25,
+    2024.5,
+    2024.75
+   ],
+   "target": [
+    11.988,
+    11.405,
+    11.059,
+    11.692
+   ],
+   "predictions": {
+    "Hybrid": [
+     12.913810463905335,
+     12.260167094230653,
+     11.812669527689616,
+     12.438009929815928
+    ],
+    "Pooled LSTNet": [
+     12.921566666666665,
+     12.557733333333333,
+     12.400933333333333,
+     12.1866
+    ],
+    "Local linear": [
+     13.2505,
+     12.6279,
+     13.1006,
+     14.1081
+    ]
+   },
+   "bands": {
+    "Hybrid simultaneous band": [
+     [
+      10.429114453760121,
+      8.874901596473649,
+      7.732712546536777,
+      8.240794674396515
+     ],
+     [
+      15.39850647405055,
+      15.645432591987657,
+      15.892626508842454,
+      16.635225185235342
+     ]
+    ],
+    "Per-horizon intervals (Ec. 10)": [
+     [
+      11.061210463905335,
+      9.923567094230652,
+      9.030769527689616,
+      9.65100992981593
+     ],
+     [
+      14.766410463905336,
+      14.596767094230653,
+      14.594569527689616,
+      15.225009929815927
+     ]
+    ]
+   },
+   "band_methods": {
+    "Hybrid simultaneous band": "TR4: split-conformal 90% quantile of the max-normalized score by group, calibration 2017 to the year before the fold",
+    "Per-horizon intervals (Ec. 10)": "E11: conformal by horizon and group, 90%, half-width centred on the trajectory's forecast (v11 TR3)"
+   }
+  },
+  "CHL": {
+   "group": "Pacific Alliance",
+   "e16_group": "Latin America",
+   "origin": "2023Q4",
+   "t_input": [
+    2022.0,
+    2022.25,
+    2022.5,
+    2022.75,
+    2023.0,
+    2023.25,
+    2023.5,
+    2023.75
+   ],
+   "y_input": [
+    8.271,
+    8.264,
+    8.475,
+    8.314,
+    9.207,
+    8.896,
+    9.359,
+    8.904
+   ],
+   "t_output": [
+    2024.0,
+    2024.25,
+    2024.5,
+    2024.75
+   ],
+   "target": [
+    9.049,
+    8.598,
+    8.96,
+    8.416
+   ],
+   "predictions": {
+    "Hybrid": [
+     9.301236903508505,
+     9.522696957826614,
+     9.258818056027094,
+     8.505247310638428
+    ],
+    "Pooled LSTNet": [
+     8.843200000000001,
+     8.786399999999999,
+     8.621133333333335,
+     8.6714
+    ],
+    "Local linear": [
+     9.0383,
+     8.7104,
+     8.6188,
+     7.9372
+    ]
+   },
+   "bands": {
+    "Hybrid simultaneous band": [
+     [
+      4.973285719257014,
+      4.837993866894092,
+      3.9498539711236953,
+      2.6526358318910868
+     ],
+     [
+      13.629188087759996,
+      14.207400048759137,
+      14.567782140930493,
+      14.35785878938577
+     ]
+    ],
+    "Per-horizon intervals (Ec. 10)": [
+     [
+      8.601636903508506,
+      8.580196957826615,
+      7.967518056027094,
+      6.963647310638429
+     ],
+     [
+      10.000836903508503,
+      10.465196957826613,
+      10.550118056027094,
+      10.046847310638427
+     ]
+    ]
+   },
+   "band_methods": {
+    "Hybrid simultaneous band": "TR4: split-conformal 90% quantile of the max-normalized score by group, calibration 2017 to the year before the fold",
+    "Per-horizon intervals (Ec. 10)": "E11: conformal by horizon and group, 90%, half-width centred on the trajectory's forecast (v11 TR3)"
+   }
+  },
+  "DOM": {
+   "group": "Other Latin America",
+   "e16_group": "Latin America",
+   "origin": "2023Q4",
+   "t_input": [
+    2022.0,
+    2022.25,
+    2022.5,
+    2022.75,
+    2023.0,
+    2023.25,
+    2023.5,
+    2023.75
+   ],
+   "y_input": [
+    6.651,
+    5.385,
+    5.048,
+    4.928,
+    5.556,
+    5.84,
+    5.692,
+    5.142
+   ],
+   "t_output": [
+    2024.0,
+    2024.25,
+    2024.5,
+    2024.75
+   ],
+   "target": [
+    5.387,
+    5.588,
+    5.377,
+    4.908
+   ],
+   "predictions": {
+    "Hybrid": [
+     5.454895158926647,
+     5.168645064353943,
+     5.387621273914974,
+     5.131526602129142
+    ],
+    "Pooled LSTNet": [
+     5.1987,
+     5.1733,
+     5.1402,
+     5.166466666666667
+    ],
+    "Local linear": [
+     5.8616,
+     5.7118,
+     6.4153,
+     6.1889
+    ]
+   },
+   "bands": {
+    "Hybrid simultaneous band": [
+     [
+      1.1269439746751555,
+      0.48394197342142053,
+      0.07865718901157503,
+      -0.7210848766181988
+     ],
+     [
+      9.782846343178138,
+      9.853348155286465,
+      10.696585358818371,
+      10.984138080876484
+     ]
+    ],
+    "Per-horizon intervals (Ec. 10)": [
+     [
+      4.286395158926646,
+      3.903045064353943,
+      3.881821273914973,
+      3.6211266021291415
+     ],
+     [
+      6.623395158926647,
+      6.434245064353943,
+      6.893421273914974,
+      6.641926602129143
+     ]
+    ]
+   },
+   "band_methods": {
+    "Hybrid simultaneous band": "TR4: split-conformal 90% quantile of the max-normalized score by group, calibration 2017 to the year before the fold",
+    "Per-horizon intervals (Ec. 10)": "E11: conformal by horizon and group, 90%, half-width centred on the trajectory's forecast (v11 TR3)"
+   }
+  }
+ },
+ "readings": {
+  "coverage_interval": "two-sided 95% economy bootstrap (draws 50 and 1949 of 2,000)",
+  "contrast_p": "one-sided bootstrap p per unit, BH over the 20 unit p-values of the family",
+  "tr3_intervals": "E11's half-widths by horizon and group centred on the trajectory's own forecast (v11); the intervals as built are reported beside it, no verdict",
+  "tr4_status": "inside / outside when the group's economy-bootstrap interval lies wholly inside / outside [0.85, 0.95], undecided when it spans an end (inconclusive)",
+  "scale_set": "trajectories of fold models 2012-2016"
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "fold": 2025,
+ "cutoff": 8104,
+ "arm": "LSTNet core + highway",
+ "passes": 50,
+ "season_init": true,
+ "seeds": [
+  801,
+  802,
+  803
+ ],
+ "kappa2": 3.002,
+ "efficiency_max_residual": 8.074770718735635e-08,
+ "masking_max_residual": 0.0,
+ "unrounded_cells_checked": 8064,
+ "seconds_hybrid": 314.1,
+ "seconds_comparators": 185.9,
+ "seconds_factorial": 613.9,
+ "code": {
+  "arch.py": "fce92d119ece22c308bf5d5fc70bd79336084d5063bbd65551f8f29226d6ff23",
+  "archsummary.py": "a100e5df988903edecc156cbfd1cf13d17c65b011cdcd3e6d4c252bea35fd3f4",
+  "build.py": "e3414f058205567b401e97d21877f65a3b91b73a468ae1bd8cdfd3680769c86a",
+  "checks.py": "565319edb50a0391f1c51d1b6f28bc3ca7e594ce99c0aca0a5353719431dfa3b",
+  "compete.py": "03fb5301c8a70e78a6f62d28391bf03a31aacfbd69bdb6964cd55c766734e35d",
+  "control.py": "3927abc5cfce86d6952971de9216a7978bcf445bb8ccaa336012680e8afe1862",
+  "covid.py": "09d698bbf96724d07798a6d3a8a48efb581e0d355b36a641d0aba39e1f2aa2a2",
+  "covidsummary.py": "3ce47ec12e407ea05b94827be9ecab9937a23231557281fd1b1c5fecb4f546bf",
+  "devpoc.py": "3c3d73d67d9fcd4955efd7168c3f7f9a104958c38b8354847176a0fd4ce232d8",
+  "dissipation.py": "97af90b9a753cb6a6c21257bc99cee0f6fee3f6d89768d9d92ef41fff53f52c0",
+  "eurostat.py": "b681460507eb795a7fc51a9fddc445de06b460b150abac06c5e86ba4562ba165",
+  "explain.py": "367a86ceeeb57817fc0057cfdccd3cadc9a409e6e8df16592a2bbf70a30ad55b",
+  "explain2.py": "63bd91824d99d253791f2e73b7524d11a3e5b471e835eb3ab61a1eea5a9f6b2d",
+  "explain3.py": "5673715faa1239761ac2bebd5d8794ab4016ef596bf21074ab69e8662db42d3a",
+  "fetch.py": "808657401b28ef06d1cdd1e1a350a4890e1227fb0ba22ee6726e852f3547df31",
+  "final.py": "5e93609711f626ef08ca46bdf18e6d627f661c0665347a76293871cbc4946279",
+  "finalsummary.py": "cb84b6d6cc7710d5527a07162741fc00b8fbdc39d8b47ba6e07e9d101a810be1",
+  "graph.py": "9ea69c898a0e1f7bf9884297523c30d66fb284d8a12a1fe068af279baf00eabc",
+  "heldout_fetch.py": "e502671a843dbfbdbda90e85c3dd34ca04d089b9441bb16c75540dfca54ac0ae",
+  "lstnet.py": "774e7ade01a6833ebc07949df946a063d3cafafd9634b03765be560684e24cf5",
+  "mixed.py": "b89bfab768db47d42f0baef84872b9284f64cd654f51a02bff84ed8cb832b33b",
+  "paired.py": "8b58f89015bb6afa318d6ca896f6b44be8ae8ff0965e0440b059e8479c883edd",
+  "posthoc.py": "1956cf9f6a18552ff8f4cedb7696a0baf3b5500c9f33ba0bed699757462d2941",
+  "posthoc2.py": "00c163cd019a3ba60af8839fb9e542495b62885b171fe188c1dd96fe524d2329",
+  "seasonal.py": "c624ccf657531687131e29d1515040cdbaf872121ddba969a1e4ab6feeecc907",
+  "seasonfix.py": "3b3f0c82d33cfbdd8a33976ba1568598a94a941885b97f8cb8bf247dfa1eb877",
+  "sfsummary.py": "0ba2b205f1ddec9af705f3b3da770246e56907a3bb2edb3057cc5e18acc7c06f",
+  "sources.py": "273dea58159878639f4ef54ee7ad3277eb2a9c1607936e5b97259b3deb97fe7c",
+  "summarize.py": "15aec08c6c5786424e1a1767c0ca5a0d4dddec9e99d8ef63d99e43b5b9a3b32d",
+  "test_arch.py": "0523d72d451a573d2baebdc8b78ad69b29f0678d5276c2793788a2fe4be08199",
+  "test_build.py": "8b3c804eca956bcf704ed8b2c88ae6c83c4e8ca7043c867ccefa01bf72813dcf",
+  "test_explain3.py": "0754d68d77a097bfbaf7cd5f9623034b7794d04ce5d7d38328af33cd7396b74d",
+  "test_final.py": "90211b468c68bcd7a1ab41c0bc7c1f7e5cbe64dd0dfa6f83a4ca8a5f4663bc28",
+  "test_graph.py": "ac6c33def94e5365a9383f9c70fe9b17c358f507b63c17771105d1538ae448d1",
+  "test_lstnet.py": "e9bb03ddd23a47f2733bd31861b8f67af8df2836b1e827eed00b22dbda9685ac",
+  "test_mixed.py": "8e146e4ffb7df6b56845570bbecead46dfb592c343fbcf2639e6424335806a84",
+  "test_seasonal.py": "42773a7bee77211a91203768ab724d54bde8988156ce62487ce85b7897563fcc",
+  "test_seasonfix.py": "75ad8d3e91cb7ed2fd91baa681990c2e27711c6eb4721803e468115a7b0c4f56",
+  "test_uncertainty.py": "3642158f4abf438017296cf422ff6d90a2b5336fd1336f5e8c3f2551b517e3db",
+  "uncertainty.py": "aae301e6e1521c5227a16e94f609c8423031e9753c3cc3a63c41045f596549eb"
+ },
+ "git": {
+  "target": {
+   "commit": "37f9952906d0b6d439476fa6d3c24cc5c008ac29",
+   "dirty": []
+  },
+  "workspace": {
+   "commit": "5ab01991549587969831be3c719f57e1745ac446",
+   "dirty": []
+  }
+ },
+ "module": "5f194b28e521f9ccc05955fed1d5e7e840f832d131b6a25b555c2ee8e3c60d4f",
+ "finished_utc": "2026-12-24T01:16:34.507749+00:00"
+}

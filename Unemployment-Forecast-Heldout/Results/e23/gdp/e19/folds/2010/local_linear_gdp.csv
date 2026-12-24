@@ -1,0 +1,385 @@
+fold,held,model,seed,country,group,origin,h,y,pred
+2010,,"local linear, per country",0,AUT,Europe,8036,4,5.303,6.8201
+2010,,"local linear, per country",0,AUT,Europe,8037,3,5.303,6.9094
+2010,,"local linear, per country",0,AUT,Europe,8037,4,4.985,7.135
+2010,,"local linear, per country",0,AUT,Europe,8038,2,5.303,6.1136
+2010,,"local linear, per country",0,AUT,Europe,8038,3,4.985,6.115
+2010,,"local linear, per country",0,AUT,Europe,8038,4,4.836,6.5626
+2010,,"local linear, per country",0,AUT,Europe,8039,1,5.303,5.4356
+2010,,"local linear, per country",0,AUT,Europe,8039,2,4.985,5.0759
+2010,,"local linear, per country",0,AUT,Europe,8039,3,4.836,5.3358
+2010,,"local linear, per country",0,AUT,Europe,8039,4,4.417,5.1609
+2010,,"local linear, per country",0,AUT,Europe,8040,1,4.985,4.6738
+2010,,"local linear, per country",0,AUT,Europe,8040,2,4.836,5.0214
+2010,,"local linear, per country",0,AUT,Europe,8040,3,4.417,5.0716
+2010,,"local linear, per country",0,AUT,Europe,8041,1,4.836,4.6212
+2010,,"local linear, per country",0,AUT,Europe,8041,2,4.417,4.802
+2010,,"local linear, per country",0,AUT,Europe,8042,1,4.417,4.5863
+2010,,"local linear, per country",0,BEL,Europe,8036,4,8.598,9.3791
+2010,,"local linear, per country",0,BEL,Europe,8037,3,8.598,9.1596
+2010,,"local linear, per country",0,BEL,Europe,8037,4,8.096,8.6438
+2010,,"local linear, per country",0,BEL,Europe,8038,2,8.598,9.4265
+2010,,"local linear, per country",0,BEL,Europe,8038,3,8.096,8.8215
+2010,,"local linear, per country",0,BEL,Europe,8038,4,8.632,9.6015
+2010,,"local linear, per country",0,BEL,Europe,8039,1,8.598,8.2025
+2010,,"local linear, per country",0,BEL,Europe,8039,2,8.096,7.6199
+2010,,"local linear, per country",0,BEL,Europe,8039,3,8.632,8.3263
+2010,,"local linear, per country",0,BEL,Europe,8039,4,7.845,6.9765
+2010,,"local linear, per country",0,BEL,Europe,8040,1,8.096,8.4548
+2010,,"local linear, per country",0,BEL,Europe,8040,2,8.632,9.0995
+2010,,"local linear, per country",0,BEL,Europe,8040,3,7.845,8.0265
+2010,,"local linear, per country",0,BEL,Europe,8041,1,8.632,9.0763
+2010,,"local linear, per country",0,BEL,Europe,8041,2,7.845,7.8307
+2010,,"local linear, per country",0,BEL,Europe,8042,1,7.845,8.0427
+2010,,"local linear, per country",0,CHE,Europe,8040,1,4.641,
+2010,,"local linear, per country",0,CHE,Europe,8040,2,4.922,
+2010,,"local linear, per country",0,CHE,Europe,8040,3,4.277,
+2010,,"local linear, per country",0,CHE,Europe,8041,1,4.922,
+2010,,"local linear, per country",0,CHE,Europe,8041,2,4.277,
+2010,,"local linear, per country",0,CHE,Europe,8042,1,4.277,
+2010,,"local linear, per country",0,CHL,Pacific Alliance,8040,1,8.852,
+2010,,"local linear, per country",0,CHL,Pacific Alliance,8040,2,8.318,
+2010,,"local linear, per country",0,CHL,Pacific Alliance,8040,3,7.468,
+2010,,"local linear, per country",0,CHL,Pacific Alliance,8041,1,8.318,
+2010,,"local linear, per country",0,CHL,Pacific Alliance,8041,2,7.468,
+2010,,"local linear, per country",0,CHL,Pacific Alliance,8042,1,7.468,
+2010,,"local linear, per country",0,COL,Pacific Alliance,8040,1,11.306,11.248
+2010,,"local linear, per country",0,COL,Pacific Alliance,8040,2,10.821,10.6581
+2010,,"local linear, per country",0,COL,Pacific Alliance,8040,3,10.12,10.1802
+2010,,"local linear, per country",0,COL,Pacific Alliance,8041,1,10.821,10.9339
+2010,,"local linear, per country",0,COL,Pacific Alliance,8041,2,10.12,9.848
+2010,,"local linear, per country",0,COL,Pacific Alliance,8042,1,10.12,10.0098
+2010,,"local linear, per country",0,CYP,Europe,8036,4,7.495,7.6794
+2010,,"local linear, per country",0,CYP,Europe,8037,3,7.495,8.6954
+2010,,"local linear, per country",0,CYP,Europe,8037,4,6.532,8.6717
+2010,,"local linear, per country",0,CYP,Europe,8038,2,7.495,7.3829
+2010,,"local linear, per country",0,CYP,Europe,8038,3,6.532,8.3192
+2010,,"local linear, per country",0,CYP,Europe,8038,4,5.857,9.6619
+2010,,"local linear, per country",0,CYP,Europe,8039,1,7.495,6.2547
+2010,,"local linear, per country",0,CYP,Europe,8039,2,6.532,5.8209
+2010,,"local linear, per country",0,CYP,Europe,8039,3,5.857,6.9414
+2010,,"local linear, per country",0,CYP,Europe,8039,4,5.572,8.944
+2010,,"local linear, per country",0,CYP,Europe,8040,1,6.532,5.4856
+2010,,"local linear, per country",0,CYP,Europe,8040,2,5.857,5.2061
+2010,,"local linear, per country",0,CYP,Europe,8040,3,5.572,5.9489
+2010,,"local linear, per country",0,CYP,Europe,8041,1,5.857,6.2119
+2010,,"local linear, per country",0,CYP,Europe,8041,2,5.572,5.8365
+2010,,"local linear, per country",0,CYP,Europe,8042,1,5.572,5.3663
+2010,,"local linear, per country",0,CZE,Europe,8036,4,8.048,8.2587
+2010,,"local linear, per country",0,CZE,Europe,8037,3,8.048,9.0196
+2010,,"local linear, per country",0,CZE,Europe,8037,4,7.129,9.9783
+2010,,"local linear, per country",0,CZE,Europe,8038,2,8.048,9.4882
+2010,,"local linear, per country",0,CZE,Europe,8038,3,7.129,10.7333
+2010,,"local linear, per country",0,CZE,Europe,8038,4,7.079,12.4872
+2010,,"local linear, per country",0,CZE,Europe,8039,1,8.048,7.8427
+2010,,"local linear, per country",0,CZE,Europe,8039,2,7.129,9.1296
+2010,,"local linear, per country",0,CZE,Europe,8039,3,7.079,11.1043
+2010,,"local linear, per country",0,CZE,Europe,8039,4,6.873,12.607
+2010,,"local linear, per country",0,CZE,Europe,8040,1,7.129,7.8324
+2010,,"local linear, per country",0,CZE,Europe,8040,2,7.079,9.7106
+2010,,"local linear, per country",0,CZE,Europe,8040,3,6.873,11.2105
+2010,,"local linear, per country",0,CZE,Europe,8041,1,7.079,7.5313
+2010,,"local linear, per country",0,CZE,Europe,8041,2,6.873,8.9508
+2010,,"local linear, per country",0,CZE,Europe,8042,1,6.873,7.3311
+2010,,"local linear, per country",0,DEU,Europe,8036,4,7.859,10.4338
+2010,,"local linear, per country",0,DEU,Europe,8037,3,7.859,8.1248
+2010,,"local linear, per country",0,DEU,Europe,8037,4,6.927,11.1344
+2010,,"local linear, per country",0,DEU,Europe,8038,2,7.859,8.1077
+2010,,"local linear, per country",0,DEU,Europe,8038,3,6.927,8.8144
+2010,,"local linear, per country",0,DEU,Europe,8038,4,6.592,11.6671
+2010,,"local linear, per country",0,DEU,Europe,8039,1,7.859,7.5197
+2010,,"local linear, per country",0,DEU,Europe,8039,2,6.927,7.8241
+2010,,"local linear, per country",0,DEU,Europe,8039,3,6.592,9.5123
+2010,,"local linear, per country",0,DEU,Europe,8039,4,6.274,10.9951
+2010,,"local linear, per country",0,DEU,Europe,8040,1,6.927,7.2666
+2010,,"local linear, per country",0,DEU,Europe,8040,2,6.592,7.9466
+2010,,"local linear, per country",0,DEU,Europe,8040,3,6.274,10.5445
+2010,,"local linear, per country",0,DEU,Europe,8041,1,6.592,6.6317
+2010,,"local linear, per country",0,DEU,Europe,8041,2,6.274,7.7452
+2010,,"local linear, per country",0,DEU,Europe,8042,1,6.274,6.9396
+2010,,"local linear, per country",0,DOM,Other Latin America,8037,4,5.288,5.2618
+2010,,"local linear, per country",0,DOM,Other Latin America,8039,2,5.288,5.494
+2010,,"local linear, per country",0,DOM,Other Latin America,8039,4,5.136,5.8688
+2010,,"local linear, per country",0,DOM,Other Latin America,8041,2,5.136,5.7906
+2010,,"local linear, per country",0,FIN,Europe,8036,4,9.264,10.8414
+2010,,"local linear, per country",0,FIN,Europe,8037,3,9.264,10.8101
+2010,,"local linear, per country",0,FIN,Europe,8037,4,9.564,12.842
+2010,,"local linear, per country",0,FIN,Europe,8038,2,9.264,9.7252
+2010,,"local linear, per country",0,FIN,Europe,8038,3,9.564,11.6922
+2010,,"local linear, per country",0,FIN,Europe,8038,4,7.277,8.9397
+2010,,"local linear, per country",0,FIN,Europe,8039,1,9.264,9.7059
+2010,,"local linear, per country",0,FIN,Europe,8039,2,9.564,10.9774
+2010,,"local linear, per country",0,FIN,Europe,8039,3,7.277,8.3201
+2010,,"local linear, per country",0,FIN,Europe,8039,4,7.439,8.1232
+2010,,"local linear, per country",0,FIN,Europe,8040,1,9.564,10.0708
+2010,,"local linear, per country",0,FIN,Europe,8040,2,7.277,7.5929
+2010,,"local linear, per country",0,FIN,Europe,8040,3,7.439,7.0785
+2010,,"local linear, per country",0,FIN,Europe,8041,1,7.277,7.3656
+2010,,"local linear, per country",0,FIN,Europe,8041,2,7.439,7.508
+2010,,"local linear, per country",0,FIN,Europe,8042,1,7.439,7.8847
+2010,,"local linear, per country",0,GRC,Europe,8036,4,11.904,10.1007
+2010,,"local linear, per country",0,GRC,Europe,8037,3,11.904,10.3974
+2010,,"local linear, per country",0,GRC,Europe,8037,4,11.943,10.1217
+2010,,"local linear, per country",0,GRC,Europe,8038,2,11.904,10.4456
+2010,,"local linear, per country",0,GRC,Europe,8038,3,11.943,10.3105
+2010,,"local linear, per country",0,GRC,Europe,8038,4,12.495,10.4712
+2010,,"local linear, per country",0,GRC,Europe,8039,1,11.904,11.1883
+2010,,"local linear, per country",0,GRC,Europe,8039,2,11.943,10.7845
+2010,,"local linear, per country",0,GRC,Europe,8039,3,12.495,10.9216
+2010,,"local linear, per country",0,GRC,Europe,8039,4,14.547,11.4548
+2010,,"local linear, per country",0,GRC,Europe,8040,1,11.943,11.4406
+2010,,"local linear, per country",0,GRC,Europe,8040,2,12.495,11.4758
+2010,,"local linear, per country",0,GRC,Europe,8040,3,14.547,12.1129
+2010,,"local linear, per country",0,GRC,Europe,8041,1,12.495,11.9033
+2010,,"local linear, per country",0,GRC,Europe,8041,2,14.547,12.6723
+2010,,"local linear, per country",0,GRC,Europe,8042,1,14.547,13.1218
+2010,,"local linear, per country",0,HUN,Europe,8036,4,11.839,12.3263
+2010,,"local linear, per country",0,HUN,Europe,8037,3,11.839,11.0963
+2010,,"local linear, per country",0,HUN,Europe,8037,4,11.209,12.4477
+2010,,"local linear, per country",0,HUN,Europe,8038,2,11.839,11.5585
+2010,,"local linear, per country",0,HUN,Europe,8038,3,11.209,12.3299
+2010,,"local linear, per country",0,HUN,Europe,8038,4,10.844,14.3048
+2010,,"local linear, per country",0,HUN,Europe,8039,1,11.839,11.153
+2010,,"local linear, per country",0,HUN,Europe,8039,2,11.209,11.598
+2010,,"local linear, per country",0,HUN,Europe,8039,3,10.844,13.0789
+2010,,"local linear, per country",0,HUN,Europe,8039,4,10.803,15.0211
+2010,,"local linear, per country",0,HUN,Europe,8040,1,11.209,11.6623
+2010,,"local linear, per country",0,HUN,Europe,8040,2,10.844,12.8802
+2010,,"local linear, per country",0,HUN,Europe,8040,3,10.803,14.2817
+2010,,"local linear, per country",0,HUN,Europe,8041,1,10.844,11.8273
+2010,,"local linear, per country",0,HUN,Europe,8041,2,10.803,12.7089
+2010,,"local linear, per country",0,HUN,Europe,8042,1,10.803,10.899
+2010,,"local linear, per country",0,ITA,Europe,8036,4,9.023,9.3178
+2010,,"local linear, per country",0,ITA,Europe,8037,3,9.023,8.5459
+2010,,"local linear, per country",0,ITA,Europe,8037,4,8.291,8.0999
+2010,,"local linear, per country",0,ITA,Europe,8038,2,9.023,8.7657
+2010,,"local linear, per country",0,ITA,Europe,8038,3,8.291,7.8129
+2010,,"local linear, per country",0,ITA,Europe,8038,4,7.506,7.2194
+2010,,"local linear, per country",0,ITA,Europe,8039,1,9.023,8.7995
+2010,,"local linear, per country",0,ITA,Europe,8039,2,8.291,7.8841
+2010,,"local linear, per country",0,ITA,Europe,8039,3,7.506,7.0451
+2010,,"local linear, per country",0,ITA,Europe,8039,4,8.617,7.6608
+2010,,"local linear, per country",0,ITA,Europe,8040,1,8.291,8.4222
+2010,,"local linear, per country",0,ITA,Europe,8040,2,7.506,7.6081
+2010,,"local linear, per country",0,ITA,Europe,8040,3,8.617,7.838
+2010,,"local linear, per country",0,ITA,Europe,8041,1,7.506,7.7554
+2010,,"local linear, per country",0,ITA,Europe,8041,2,8.617,8.0965
+2010,,"local linear, per country",0,ITA,Europe,8042,1,8.617,8.0773
+2010,,"local linear, per country",0,LTU,Europe,8036,4,18.216,20.2386
+2010,,"local linear, per country",0,LTU,Europe,8037,3,18.216,18.2447
+2010,,"local linear, per country",0,LTU,Europe,8037,4,18.191,19.5226
+2010,,"local linear, per country",0,LTU,Europe,8038,2,18.216,13.7949
+2010,,"local linear, per country",0,LTU,Europe,8038,3,18.191,13.1972
+2010,,"local linear, per country",0,LTU,Europe,8038,4,17.658,14.5659
+2010,,"local linear, per country",0,LTU,Europe,8039,1,18.216,15.3317
+2010,,"local linear, per country",0,LTU,Europe,8039,2,18.191,11.7719
+2010,,"local linear, per country",0,LTU,Europe,8039,3,17.658,8.5422
+2010,,"local linear, per country",0,LTU,Europe,8039,4,17.212,9.2814
+2010,,"local linear, per country",0,LTU,Europe,8040,1,18.191,13.3308
+2010,,"local linear, per country",0,LTU,Europe,8040,2,17.658,8.0229
+2010,,"local linear, per country",0,LTU,Europe,8040,3,17.212,3.9858
+2010,,"local linear, per country",0,LTU,Europe,8041,1,17.658,13.3111
+2010,,"local linear, per country",0,LTU,Europe,8041,2,17.212,9.4316
+2010,,"local linear, per country",0,LTU,Europe,8042,1,17.212,13.5681
+2010,,"local linear, per country",0,MEX,Pacific Alliance,8036,4,5.266,6.1083
+2010,,"local linear, per country",0,MEX,Pacific Alliance,8037,3,5.266,6.0937
+2010,,"local linear, per country",0,MEX,Pacific Alliance,8037,4,5.138,6.3323
+2010,,"local linear, per country",0,MEX,Pacific Alliance,8038,2,5.266,6.1285
+2010,,"local linear, per country",0,MEX,Pacific Alliance,8038,3,5.138,6.449
+2010,,"local linear, per country",0,MEX,Pacific Alliance,8038,4,5.541,7.5149
+2010,,"local linear, per country",0,MEX,Pacific Alliance,8039,1,5.266,5.6859
+2010,,"local linear, per country",0,MEX,Pacific Alliance,8039,2,5.138,5.5037
+2010,,"local linear, per country",0,MEX,Pacific Alliance,8039,3,5.541,6.7919
+2010,,"local linear, per country",0,MEX,Pacific Alliance,8039,4,5.267,6.9095
+2010,,"local linear, per country",0,MEX,Pacific Alliance,8040,1,5.138,4.7564
+2010,,"local linear, per country",0,MEX,Pacific Alliance,8040,2,5.541,5.5608
+2010,,"local linear, per country",0,MEX,Pacific Alliance,8040,3,5.267,5.8695
+2010,,"local linear, per country",0,MEX,Pacific Alliance,8041,1,5.541,5.8559
+2010,,"local linear, per country",0,MEX,Pacific Alliance,8041,2,5.267,6.1437
+2010,,"local linear, per country",0,MEX,Pacific Alliance,8042,1,5.267,5.8547
+2010,,"local linear, per country",0,MKD,Balkans,8036,4,35.476,32.4512
+2010,,"local linear, per country",0,MKD,Balkans,8037,3,35.476,31.7003
+2010,,"local linear, per country",0,MKD,Balkans,8037,4,32.391,30.5494
+2010,,"local linear, per country",0,MKD,Balkans,8038,2,35.476,32.8089
+2010,,"local linear, per country",0,MKD,Balkans,8038,3,32.391,31.5489
+2010,,"local linear, per country",0,MKD,Balkans,8038,4,32.899,31.7766
+2010,,"local linear, per country",0,MKD,Balkans,8039,1,35.476,33.5721
+2010,,"local linear, per country",0,MKD,Balkans,8039,2,32.391,34.1488
+2010,,"local linear, per country",0,MKD,Balkans,8039,3,32.899,33.8078
+2010,,"local linear, per country",0,MKD,Balkans,8039,4,31.892,35.159
+2010,,"local linear, per country",0,MKD,Balkans,8040,1,32.391,35.2671
+2010,,"local linear, per country",0,MKD,Balkans,8040,2,32.899,36.3158
+2010,,"local linear, per country",0,MKD,Balkans,8040,3,31.892,36.2112
+2010,,"local linear, per country",0,MKD,Balkans,8041,1,32.899,33.373
+2010,,"local linear, per country",0,MKD,Balkans,8041,2,31.892,32.671
+2010,,"local linear, per country",0,MKD,Balkans,8042,1,31.892,32.7592
+2010,,"local linear, per country",0,MNE,Balkans,8040,1,19.818,
+2010,,"local linear, per country",0,MNE,Balkans,8040,2,19.245,
+2010,,"local linear, per country",0,MNE,Balkans,8040,3,19.68,
+2010,,"local linear, per country",0,MNE,Balkans,8041,1,19.245,
+2010,,"local linear, per country",0,MNE,Balkans,8041,2,19.68,
+2010,,"local linear, per country",0,MNE,Balkans,8042,1,19.68,
+2010,,"local linear, per country",0,NLD,Europe,8036,4,5.401,5.4725
+2010,,"local linear, per country",0,NLD,Europe,8037,3,5.401,5.8064
+2010,,"local linear, per country",0,NLD,Europe,8037,4,4.974,5.8744
+2010,,"local linear, per country",0,NLD,Europe,8038,2,5.401,5.8714
+2010,,"local linear, per country",0,NLD,Europe,8038,3,4.974,5.9548
+2010,,"local linear, per country",0,NLD,Europe,8038,4,4.754,6.1465
+2010,,"local linear, per country",0,NLD,Europe,8039,1,5.401,5.9189
+2010,,"local linear, per country",0,NLD,Europe,8039,2,4.974,6.1426
+2010,,"local linear, per country",0,NLD,Europe,8039,3,4.754,6.2267
+2010,,"local linear, per country",0,NLD,Europe,8039,4,4.827,6.6522
+2010,,"local linear, per country",0,NLD,Europe,8040,1,4.974,5.6642
+2010,,"local linear, per country",0,NLD,Europe,8040,2,4.754,5.8872
+2010,,"local linear, per country",0,NLD,Europe,8040,3,4.827,6.1993
+2010,,"local linear, per country",0,NLD,Europe,8041,1,4.754,5.2156
+2010,,"local linear, per country",0,NLD,Europe,8041,2,4.827,5.6667
+2010,,"local linear, per country",0,NLD,Europe,8042,1,4.827,5.3142
+2010,,"local linear, per country",0,NOR,Europe,8036,4,3.615,3.8794
+2010,,"local linear, per country",0,NOR,Europe,8037,3,3.615,3.9039
+2010,,"local linear, per country",0,NOR,Europe,8037,4,3.833,4.2168
+2010,,"local linear, per country",0,NOR,Europe,8038,2,3.615,3.3327
+2010,,"local linear, per country",0,NOR,Europe,8038,3,3.833,3.7182
+2010,,"local linear, per country",0,NOR,Europe,8038,4,3.421,3.8059
+2010,,"local linear, per country",0,NOR,Europe,8039,1,3.615,3.4563
+2010,,"local linear, per country",0,NOR,Europe,8039,2,3.833,3.6371
+2010,,"local linear, per country",0,NOR,Europe,8039,3,3.421,3.7379
+2010,,"local linear, per country",0,NOR,Europe,8039,4,3.215,3.5692
+2010,,"local linear, per country",0,NOR,Europe,8040,1,3.833,3.8995
+2010,,"local linear, per country",0,NOR,Europe,8040,2,3.421,3.9179
+2010,,"local linear, per country",0,NOR,Europe,8040,3,3.215,3.6781
+2010,,"local linear, per country",0,NOR,Europe,8041,1,3.421,3.8113
+2010,,"local linear, per country",0,NOR,Europe,8041,2,3.215,3.4894
+2010,,"local linear, per country",0,NOR,Europe,8042,1,3.215,2.9584
+2010,,"local linear, per country",0,PER,Pacific Alliance,8036,4,8.727,9.3529
+2010,,"local linear, per country",0,PER,Pacific Alliance,8037,3,8.727,10.0675
+2010,,"local linear, per country",0,PER,Pacific Alliance,8037,4,7.11,9.1027
+2010,,"local linear, per country",0,PER,Pacific Alliance,8038,2,8.727,10.0252
+2010,,"local linear, per country",0,PER,Pacific Alliance,8038,3,7.11,9.6591
+2010,,"local linear, per country",0,PER,Pacific Alliance,8038,4,7.352,9.0629
+2010,,"local linear, per country",0,PER,Pacific Alliance,8039,1,8.727,9.7876
+2010,,"local linear, per country",0,PER,Pacific Alliance,8039,2,7.11,9.5234
+2010,,"local linear, per country",0,PER,Pacific Alliance,8039,3,7.352,9.408
+2010,,"local linear, per country",0,PER,Pacific Alliance,8039,4,6.8,8.9667
+2010,,"local linear, per country",0,PER,Pacific Alliance,8040,1,7.11,8.9336
+2010,,"local linear, per country",0,PER,Pacific Alliance,8040,2,7.352,9.1638
+2010,,"local linear, per country",0,PER,Pacific Alliance,8040,3,6.8,8.85
+2010,,"local linear, per country",0,PER,Pacific Alliance,8041,1,7.352,8.1738
+2010,,"local linear, per country",0,PER,Pacific Alliance,8041,2,6.8,8.1966
+2010,,"local linear, per country",0,PER,Pacific Alliance,8042,1,6.8,7.6591
+2010,,"local linear, per country",0,POL,Europe,8036,4,10.528,10.8255
+2010,,"local linear, per country",0,POL,Europe,8037,3,10.528,9.9503
+2010,,"local linear, per country",0,POL,Europe,8037,4,9.476,10.1166
+2010,,"local linear, per country",0,POL,Europe,8038,2,10.528,9.4216
+2010,,"local linear, per country",0,POL,Europe,8038,3,9.476,9.0467
+2010,,"local linear, per country",0,POL,Europe,8038,4,9.082,10.0776
+2010,,"local linear, per country",0,POL,Europe,8039,1,10.528,9.0335
+2010,,"local linear, per country",0,POL,Europe,8039,2,9.476,7.8951
+2010,,"local linear, per country",0,POL,Europe,8039,3,9.082,8.1331
+2010,,"local linear, per country",0,POL,Europe,8039,4,9.24,9.6197
+2010,,"local linear, per country",0,POL,Europe,8040,1,9.476,10.0456
+2010,,"local linear, per country",0,POL,Europe,8040,2,9.082,10.1802
+2010,,"local linear, per country",0,POL,Europe,8040,3,9.24,11.5428
+2010,,"local linear, per country",0,POL,Europe,8041,1,9.082,9.2294
+2010,,"local linear, per country",0,POL,Europe,8041,2,9.24,9.7602
+2010,,"local linear, per country",0,POL,Europe,8042,1,9.24,9.3501
+2010,,"local linear, per country",0,PRT,Europe,8036,4,10.557,10.2267
+2010,,"local linear, per country",0,PRT,Europe,8037,3,10.557,10.3744
+2010,,"local linear, per country",0,PRT,Europe,8037,4,10.563,10.0953
+2010,,"local linear, per country",0,PRT,Europe,8038,2,10.557,10.3514
+2010,,"local linear, per country",0,PRT,Europe,8038,3,10.563,10.154
+2010,,"local linear, per country",0,PRT,Europe,8038,4,10.899,10.2307
+2010,,"local linear, per country",0,PRT,Europe,8039,1,10.557,10.2806
+2010,,"local linear, per country",0,PRT,Europe,8039,2,10.563,10.1134
+2010,,"local linear, per country",0,PRT,Europe,8039,3,10.899,10.2401
+2010,,"local linear, per country",0,PRT,Europe,8039,4,11.067,10.4189
+2010,,"local linear, per country",0,PRT,Europe,8040,1,10.563,10.1343
+2010,,"local linear, per country",0,PRT,Europe,8040,2,10.899,10.2642
+2010,,"local linear, per country",0,PRT,Europe,8040,3,11.067,10.2972
+2010,,"local linear, per country",0,PRT,Europe,8041,1,10.899,10.7171
+2010,,"local linear, per country",0,PRT,Europe,8041,2,11.067,10.9318
+2010,,"local linear, per country",0,PRT,Europe,8042,1,11.067,11.0637
+2010,,"local linear, per country",0,ROU,Europe,8036,4,7.781,8.2736
+2010,,"local linear, per country",0,ROU,Europe,8037,3,7.781,9.2813
+2010,,"local linear, per country",0,ROU,Europe,8037,4,6.538,8.5132
+2010,,"local linear, per country",0,ROU,Europe,8038,2,7.781,9.7994
+2010,,"local linear, per country",0,ROU,Europe,8038,3,6.538,9.0695
+2010,,"local linear, per country",0,ROU,Europe,8038,4,6.571,9.0565
+2010,,"local linear, per country",0,ROU,Europe,8039,1,7.781,9.2042
+2010,,"local linear, per country",0,ROU,Europe,8039,2,6.538,9.0972
+2010,,"local linear, per country",0,ROU,Europe,8039,3,6.571,9.2577
+2010,,"local linear, per country",0,ROU,Europe,8039,4,6.988,8.9772
+2010,,"local linear, per country",0,ROU,Europe,8040,1,6.538,7.7763
+2010,,"local linear, per country",0,ROU,Europe,8040,2,6.571,8.4385
+2010,,"local linear, per country",0,ROU,Europe,8040,3,6.988,9.0978
+2010,,"local linear, per country",0,ROU,Europe,8041,1,6.571,7.0013
+2010,,"local linear, per country",0,ROU,Europe,8041,2,6.988,7.9555
+2010,,"local linear, per country",0,ROU,Europe,8042,1,6.988,7.2331
+2010,,"local linear, per country",0,SRB,Balkans,8037,4,19.206,
+2010,,"local linear, per country",0,SRB,Balkans,8039,2,19.206,
+2010,,"local linear, per country",0,SRB,Balkans,8039,4,19.202,
+2010,,"local linear, per country",0,SRB,Balkans,8041,2,19.202,
+2010,,"local linear, per country",0,SVN,Europe,8036,4,7.115,9.2663
+2010,,"local linear, per country",0,SVN,Europe,8037,3,7.115,9.3088
+2010,,"local linear, per country",0,SVN,Europe,8037,4,7.089,10.8482
+2010,,"local linear, per country",0,SVN,Europe,8038,2,7.115,8.1545
+2010,,"local linear, per country",0,SVN,Europe,8038,3,7.089,10.2191
+2010,,"local linear, per country",0,SVN,Europe,8038,4,7.011,12.6458
+2010,,"local linear, per country",0,SVN,Europe,8039,1,7.115,6.6095
+2010,,"local linear, per country",0,SVN,Europe,8039,2,7.089,7.7452
+2010,,"local linear, per country",0,SVN,Europe,8039,3,7.011,11.1707
+2010,,"local linear, per country",0,SVN,Europe,8039,4,7.729,13.0117
+2010,,"local linear, per country",0,SVN,Europe,8040,1,7.089,6.5982
+2010,,"local linear, per country",0,SVN,Europe,8040,2,7.011,8.2189
+2010,,"local linear, per country",0,SVN,Europe,8040,3,7.729,11.2303
+2010,,"local linear, per country",0,SVN,Europe,8041,1,7.011,6.9022
+2010,,"local linear, per country",0,SVN,Europe,8041,2,7.729,8.1863
+2010,,"local linear, per country",0,SVN,Europe,8042,1,7.729,6.9326
+2010,,"local linear, per country",0,SWE,Europe,8036,4,9.399,10.1232
+2010,,"local linear, per country",0,SWE,Europe,8037,3,9.399,10.7793
+2010,,"local linear, per country",0,SWE,Europe,8037,4,9.5,11.382
+2010,,"local linear, per country",0,SWE,Europe,8038,2,9.399,9.6264
+2010,,"local linear, per country",0,SWE,Europe,8038,3,9.5,10.3882
+2010,,"local linear, per country",0,SWE,Europe,8038,4,7.957,9.9609
+2010,,"local linear, per country",0,SWE,Europe,8039,1,9.399,8.9633
+2010,,"local linear, per country",0,SWE,Europe,8039,2,9.5,9.229
+2010,,"local linear, per country",0,SWE,Europe,8039,3,7.957,8.487
+2010,,"local linear, per country",0,SWE,Europe,8039,4,7.585,8.92
+2010,,"local linear, per country",0,SWE,Europe,8040,1,9.5,9.2718
+2010,,"local linear, per country",0,SWE,Europe,8040,2,7.957,8.1626
+2010,,"local linear, per country",0,SWE,Europe,8040,3,7.585,8.1861
+2010,,"local linear, per country",0,SWE,Europe,8041,1,7.957,8.075
+2010,,"local linear, per country",0,SWE,Europe,8041,2,7.585,7.9079
+2010,,"local linear, per country",0,SWE,Europe,8042,1,7.585,7.4703
+2010,,"local linear, per country",0,TUR,Europe,8036,4,13.0,19.1468
+2010,,"local linear, per country",0,TUR,Europe,8037,3,13.0,12.6032
+2010,,"local linear, per country",0,TUR,Europe,8037,4,9.9,18.3867
+2010,,"local linear, per country",0,TUR,Europe,8038,2,13.0,11.6522
+2010,,"local linear, per country",0,TUR,Europe,8038,3,9.9,10.1056
+2010,,"local linear, per country",0,TUR,Europe,8038,4,10.2,16.8803
+2010,,"local linear, per country",0,TUR,Europe,8039,1,13.0,10.8697
+2010,,"local linear, per country",0,TUR,Europe,8039,2,9.9,8.8102
+2010,,"local linear, per country",0,TUR,Europe,8039,3,10.2,9.7355
+2010,,"local linear, per country",0,TUR,Europe,8039,4,9.8,16.6916
+2010,,"local linear, per country",0,TUR,Europe,8040,1,9.9,8.9139
+2010,,"local linear, per country",0,TUR,Europe,8040,2,10.2,9.9457
+2010,,"local linear, per country",0,TUR,Europe,8040,3,9.8,10.8552
+2010,,"local linear, per country",0,TUR,Europe,8041,1,10.2,9.3472
+2010,,"local linear, per country",0,TUR,Europe,8041,2,9.8,11.1695
+2010,,"local linear, per country",0,TUR,Europe,8042,1,9.8,9.84
+2010,,"local linear, per country",0,URY,Other Latin America,8036,4,7.762,7.3735
+2010,,"local linear, per country",0,URY,Other Latin America,8037,3,7.762,8.1416
+2010,,"local linear, per country",0,URY,Other Latin America,8037,4,7.685,7.6796
+2010,,"local linear, per country",0,URY,Other Latin America,8038,2,7.762,7.5827
+2010,,"local linear, per country",0,URY,Other Latin America,8038,3,7.685,7.8068
+2010,,"local linear, per country",0,URY,Other Latin America,8038,4,6.969,8.9295
+2010,,"local linear, per country",0,URY,Other Latin America,8039,1,7.762,7.963
+2010,,"local linear, per country",0,URY,Other Latin America,8039,2,7.685,8.2948
+2010,,"local linear, per country",0,URY,Other Latin America,8039,3,6.969,8.645
+2010,,"local linear, per country",0,URY,Other Latin America,8039,4,6.328,7.564
+2010,,"local linear, per country",0,URY,Other Latin America,8040,1,7.685,8.056
+2010,,"local linear, per country",0,URY,Other Latin America,8040,2,6.969,8.0054
+2010,,"local linear, per country",0,URY,Other Latin America,8040,3,6.328,7.1655
+2010,,"local linear, per country",0,URY,Other Latin America,8041,1,6.969,7.4926
+2010,,"local linear, per country",0,URY,Other Latin America,8041,2,6.328,6.4646
+2010,,"local linear, per country",0,URY,Other Latin America,8042,1,6.328,6.4761

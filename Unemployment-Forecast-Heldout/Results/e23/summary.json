@@ -1,0 +1,206 @@
+{
+ "experiment": "E23",
+ "reading": "exploratory; the verdicts of E10-E12 without GDP stay on record",
+ "targets": "2023-2025",
+ "verdicts_with_gdp": {
+  "E10_to_E15": {
+   "E10_H8": "inconclusive",
+   "E11_H13": "not_supported",
+   "E12_H9": "not_supported",
+   "E12_H12": "not_supported",
+   "E13_H10": "not repeated",
+   "E15_H11_beveridge": "inconclusive",
+   "E15_H11_goodwin": "inconclusive",
+   "E15_H14": "supported",
+   "E14_efficiency": "holds"
+  },
+  "E16": {
+   "E16-TR1-lstnet": "supported",
+   "E16-TR1-local-linear": "supported",
+   "E16-TR1-ridge-country": "supported",
+   "E16-TR1-ridge-seasonal": "supported",
+   "E16-TR1-seasonal-naive": "supported",
+   "E16-TR1-persistence": "supported",
+   "E16-TR2-lstnet": "supported",
+   "E16-TR2-local-linear": "partially_supported",
+   "E16-TR2-ridge-country": "partially_supported",
+   "E16-TR2-ridge-seasonal": "partially_supported",
+   "TR3-europe": "inconclusive",
+   "TR3-balkans": "not_supported",
+   "TR3-latin-america": "inconclusive",
+   "TR4": "not_supported"
+  },
+  "E17": {
+   "TA1": "inconclusive",
+   "TA2": "supported",
+   "seconds": 36.7
+  }
+ },
+ "mae": {
+  "1": {
+   "cells": 324,
+   "mae": {
+    "Hybrid with GDP": 0.31460411522633747,
+    "Hybrid without GDP": 0.3192019547325103,
+    "Pooled LSTNet": 0.3868827160493827,
+    "Ridge with country seasonal effects": 0.36761172839506173,
+    "Ridge with country effects": 0.3680978395061728,
+    "Local linear": 0.35717469135802465,
+    "SARIMA regression": 0.3282200617283951,
+    "Seasonal naive": 0.5352808641975308,
+    "Persistence": 0.44177469135802466,
+    "attention + ridge": 0.3347606995884774,
+    "LSTNet core + ridge": 0.34158456790123454,
+    "attention + highway": 0.31490699588477356,
+    "LSTNet core + highway": 0.34302232510288067
+   }
+  },
+  "2": {
+   "cells": 336,
+   "mae": {
+    "Hybrid with GDP": 0.42140585317460316,
+    "Hybrid without GDP": 0.4180560515873015,
+    "Pooled LSTNet": 0.4774003968253968,
+    "Ridge with country seasonal effects": 0.47332291666666665,
+    "Ridge with country effects": 0.47386934523809526,
+    "Local linear": 0.48223095238095237,
+    "Seasonal naive": 0.5425535714285714,
+    "Persistence": 0.5637023809523809,
+    "attention + ridge": 0.4321397817460317,
+    "LSTNet core + ridge": 0.43884632936507934,
+    "attention + highway": 0.4075438492063492,
+    "LSTNet core + highway": 0.47784831349206347
+   }
+  },
+  "3": {
+   "cells": 336,
+   "mae": {
+    "Hybrid with GDP": 0.4736914682539682,
+    "Hybrid without GDP": 0.47438174603174604,
+    "Pooled LSTNet": 0.5026212301587302,
+    "Ridge with country seasonal effects": 0.5087318452380952,
+    "Ridge with country effects": 0.5089366071428572,
+    "Local linear": 0.5941351190476191,
+    "Seasonal naive": 0.5425535714285714,
+    "Persistence": 0.5690624999999999,
+    "attention + ridge": 0.5028097222222222,
+    "LSTNet core + ridge": 0.5057372023809524,
+    "attention + highway": 0.4549229166666666,
+    "LSTNet core + highway": 0.5343053571428571
+   }
+  },
+  "4": {
+   "cells": 336,
+   "mae": {
+    "Hybrid with GDP": 0.49733859126984126,
+    "Hybrid without GDP": 0.4885889880952381,
+    "Pooled LSTNet": 0.5018717261904763,
+    "Ridge with country seasonal effects": 0.545852380952381,
+    "Ridge with country effects": 0.5457354166666667,
+    "Local linear": 0.6622461309523809,
+    "Seasonal naive": 0.5425535714285714,
+    "Persistence": 0.5425535714285714,
+    "attention + ridge": 0.5533825396825397,
+    "LSTNet core + ridge": 0.5541368055555554,
+    "attention + highway": 0.491633134920635,
+    "LSTNet core + highway": 0.521652777777778
+   }
+  }
+ },
+ "paired": [
+  {
+   "h": 1,
+   "cells": 336,
+   "mean": -0.004387500000000004,
+   "economy": [
+    -0.01715426587301596,
+    0.008482440476190558
+   ],
+   "quarter": [
+    -0.012195337301587348,
+    0.004762698412698401
+   ]
+  },
+  {
+   "h": 2,
+   "cells": 336,
+   "mean": 0.003349801587301606,
+   "economy": [
+    -0.015381746031746071,
+    0.021818154761904827
+   ],
+   "quarter": [
+    -0.006754067460317513,
+    0.013530853174603204
+   ]
+  },
+  {
+   "h": 3,
+   "cells": 336,
+   "mean": -0.0006902777777777903,
+   "economy": [
+    -0.020837202380952383,
+    0.018307638888888925
+   ],
+   "quarter": [
+    -0.011709325396825445,
+    0.01132380952380954
+   ]
+  },
+  {
+   "h": 4,
+   "cells": 336,
+   "mean": 0.008749603174603202,
+   "economy": [
+    -0.01489345238095229,
+    0.03163640873015875
+   ],
+   "quarter": [
+    -0.008667361111111053,
+    0.03045357142857145
+   ]
+  }
+ ],
+ "tables": [
+  "e10.md",
+  "e11.md",
+  "e12.md",
+  "e14.md",
+  "e15.md",
+  "e16-contrasts.md",
+  "e16-coverage.md",
+  "e16-refits.md",
+  "e16-significance.md",
+  "e17-a2.md",
+  "e17-checks.md",
+  "e17-clusters.md",
+  "e17-e14-reference-groups.md",
+  "e17-e14-reference.md",
+  "e17-parameters.md",
+  "e17-shares.md",
+  "e17-significance.md",
+  "e17-stability.md",
+  "e18-counts.md",
+  "e18-economies.md",
+  "e18-persons.md",
+  "e19-mae.md",
+  "e19-paired.md",
+  "e20-mae.md",
+  "e20-paired.md"
+ ],
+ "protocol": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v16.md",
+ "protocol_sha256": "f0b66c52d1a375a7ac3619d889040429630285b7d36d4f469aaa874670a86a2e",
+ "git": {
+  "target": {
+   "commit": "37f9952906d0b6d439476fa6d3c24cc5c008ac29",
+   "dirty": []
+  },
+  "workspace": {
+   "commit": "5ab01991549587969831be3c719f57e1745ac446",
+   "dirty": []
+  }
+ },
+ "module": "82f7c1850fb2bd7036e6107386d565f7a7a2736ce667fd297ffd7ce6cde6a8fb",
+ "gdp_input": "43a456d06fff386d0462e1ee8e1e49271c5ce76e55af17fff8fe89726170a699",
+ "finished_utc": "2026-12-24T01:21:17.128966+00:00"
+}

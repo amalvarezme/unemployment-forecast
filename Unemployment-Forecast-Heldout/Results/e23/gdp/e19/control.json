@@ -1,0 +1,380 @@
+{
+ "admitted": true,
+ "decides": "the development forecasts with GDP are this run's own refits",
+ "folds": {
+  "2012": {
+   "Hybrid": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Pooled LSTNet": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Ridge with country seasonal effects": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Ridge with country effects": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Local linear": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "SARIMA regression": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Seasonal naive": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Persistence": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   }
+  },
+  "2013": {
+   "Hybrid": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Pooled LSTNet": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Ridge with country seasonal effects": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Ridge with country effects": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Local linear": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "SARIMA regression": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Seasonal naive": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Persistence": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   }
+  },
+  "2014": {
+   "Hybrid": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Pooled LSTNet": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Ridge with country seasonal effects": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Ridge with country effects": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Local linear": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "SARIMA regression": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Seasonal naive": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Persistence": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   }
+  },
+  "2015": {
+   "Hybrid": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Pooled LSTNet": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Ridge with country seasonal effects": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Ridge with country effects": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Local linear": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "SARIMA regression": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Seasonal naive": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Persistence": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   }
+  },
+  "2016": {
+   "Hybrid": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Pooled LSTNet": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Ridge with country seasonal effects": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Ridge with country effects": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Local linear": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "SARIMA regression": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Seasonal naive": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Persistence": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   }
+  },
+  "2017": {
+   "Hybrid": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Pooled LSTNet": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Ridge with country seasonal effects": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Ridge with country effects": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Local linear": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "SARIMA regression": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Seasonal naive": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Persistence": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   }
+  },
+  "2018": {
+   "Hybrid": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Pooled LSTNet": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Ridge with country seasonal effects": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Ridge with country effects": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Local linear": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "SARIMA regression": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Seasonal naive": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Persistence": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   }
+  },
+  "2019": {
+   "Hybrid": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Pooled LSTNet": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Ridge with country seasonal effects": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Ridge with country effects": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Local linear": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "SARIMA regression": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Seasonal naive": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Persistence": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   }
+  },
+  "2020": {
+   "Hybrid": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Pooled LSTNet": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Ridge with country seasonal effects": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Ridge with country effects": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Local linear": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "SARIMA regression": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Seasonal naive": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Persistence": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   }
+  },
+  "2021": {
+   "Hybrid": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Pooled LSTNet": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Ridge with country seasonal effects": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Ridge with country effects": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Local linear": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "SARIMA regression": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Seasonal naive": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Persistence": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   }
+  },
+  "2022": {
+   "Hybrid": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Pooled LSTNet": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Ridge with country seasonal effects": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Ridge with country effects": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Local linear": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "SARIMA regression": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Seasonal naive": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   },
+   "Persistence": {
+    "admitted": true,
+    "largest_deviation": 0.0
+   }
+  }
+ }
+}

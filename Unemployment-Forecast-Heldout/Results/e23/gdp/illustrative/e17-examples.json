@@ -1,0 +1,202 @@
+{
+ "SVN": {
+  "group": "Europe",
+  "e16_group": "Europe",
+  "origin": "2023Q4",
+  "path": [
+   3.8489254864056903,
+   3.170360709428787,
+   3.288263574441274,
+   3.494454956501722
+  ],
+  "target": [
+   3.444,
+   3.41,
+   4.409,
+   3.523
+  ],
+  "empty": [
+   0.5576696991920471,
+   0.2147037535905838,
+   -0.26955804228782654,
+   -0.18330295383930206
+  ],
+  "origin_level": 3.37,
+  "path_level": 3.450501181694368,
+  "path_shape": -0.3544705299039683,
+  "level": {
+   "Own unemployment history": 0.06701726395719258,
+   "Youth and prime-age unemployment": 0.01599088571046871,
+   "Participation and employment": -0.0041547306542182956,
+   "Long-term share": -0.0015285903521994508,
+   "Education composition": -0.044601339804491616,
+   "Unemployment by education": 0.03931703041914443,
+   "Flows": 0.022584369749875325,
+   "Country identity": -0.096390960914808,
+   "Break and pandemic flags": 0.0,
+   "GDP growth": 0.0023891329091547306
+  },
+  "shape": {
+   "Own unemployment history": 0.4100371097253325,
+   "Youth and prime-age unemployment": -0.03727625185031987,
+   "Participation and employment": 0.006150890686538662,
+   "Long-term share": 0.00869962518964999,
+   "Education composition": -0.015562319562339631,
+   "Unemployment by education": -0.03184341864164253,
+   "Flows": -0.037354639155315304,
+   "Country identity": 0.08030881236603211,
+   "Break and pandemic flags": 0.0,
+   "GDP growth": 0.003342371934841104
+  }
+ },
+ "MNE": {
+  "group": "Balkans",
+  "e16_group": "Balkans",
+  "origin": "2023Q4",
+  "path": [
+   12.913810463905335,
+   12.260167094230653,
+   11.812669527689616,
+   12.438009929815928
+  ],
+  "target": [
+   11.988,
+   11.405,
+   11.059,
+   11.692
+  ],
+  "empty": [
+   0.36706313490867615,
+   -0.37458571791648865,
+   -0.7426607012748718,
+   -0.21068906784057617
+  ],
+  "origin_level": 13.146,
+  "path_level": 12.356164253910382,
+  "path_shape": -0.4758005340894069,
+  "level": {
+   "Own unemployment history": -0.10105480314814486,
+   "Youth and prime-age unemployment": -0.083069340756795,
+   "Participation and employment": -0.027943973092083258,
+   "Long-term share": -0.04177154114684593,
+   "Education composition": -0.044031658566851206,
+   "Unemployment by education": -0.10202303439751384,
+   "Flows": 0.0,
+   "Country identity": -0.1297739872522167,
+   "Break and pandemic flags": 0.0,
+   "GDP growth": -0.019949345458211216
+  },
+  "shape": {
+   "Own unemployment history": -0.3354500082544594,
+   "Youth and prime-age unemployment": 0.08810054385428737,
+   "Participation and employment": 0.027342408959896147,
+   "Long-term share": 0.06626559220228974,
+   "Education composition": -0.019592595429761175,
+   "Unemployment by education": 0.10537016296452367,
+   "Flows": 0.0,
+   "Country identity": 0.1452432717414922,
+   "Break and pandemic flags": 0.0,
+   "GDP growth": 0.024672277436906143
+  }
+ },
+ "CHL": {
+  "group": "Pacific Alliance",
+  "e16_group": "Latin America",
+  "origin": "2023Q4",
+  "path": [
+   9.301236903508505,
+   9.522696957826614,
+   9.258818056027094,
+   8.505247310638428
+  ],
+  "target": [
+   9.049,
+   8.598,
+   8.96,
+   8.416
+  ],
+  "empty": [
+   1.0662387609481812,
+   0.7924885749816895,
+   0.45547452569007874,
+   -0.2708986699581146
+  ],
+  "origin_level": 8.904,
+  "path_level": 9.14699980700016,
+  "path_shape": -0.7959895928700771,
+  "level": {
+   "Own unemployment history": -0.011763143595696116,
+   "Youth and prime-age unemployment": -0.029469721167277346,
+   "Participation and employment": -0.02346495589504919,
+   "Long-term share": 0.003366821400006066,
+   "Education composition": -0.033489548676293765,
+   "Unemployment by education": -0.02809954742917853,
+   "Flows": 0.0,
+   "Country identity": -0.14286782957924515,
+   "Break and pandemic flags": 0.0,
+   "GDP growth": -0.0020380594695981052
+  },
+  "shape": {
+   "Own unemployment history": -0.03387213379755849,
+   "Youth and prime-age unemployment": 0.01209293080146168,
+   "Participation and employment": 0.018493578394097668,
+   "Long-term share": -0.006867320409327249,
+   "Education composition": 0.003215693204928982,
+   "Unemployment by education": 0.04440221046206716,
+   "Flows": 0.0,
+   "Country identity": 0.5003213310264982,
+   "Break and pandemic flags": 0.0,
+   "GDP growth": 0.003361480618393161
+  }
+ },
+ "DOM": {
+  "group": "Other Latin America",
+  "e16_group": "Latin America",
+  "origin": "2023Q4",
+  "path": [
+   5.454895158926647,
+   5.168645064353943,
+   5.387621273914974,
+   5.131526602129142
+  ],
+  "target": [
+   5.387,
+   5.588,
+   5.377,
+   4.908
+  ],
+  "empty": [
+   0.41960397362709045,
+   0.42609310150146484,
+   0.2081037014722824,
+   -0.20092333853244781
+  ],
+  "origin_level": 5.142,
+  "path_level": 5.285672024831176,
+  "path_shape": -0.3233685567975044,
+  "level": {
+   "Own unemployment history": 0.03463153772842512,
+   "Youth and prime-age unemployment": 0.013945163349963579,
+   "Participation and employment": -0.01856081939047745,
+   "Long-term share": -0.0046961978035158225,
+   "Education composition": -0.007286298693958876,
+   "Unemployment by education": 0.013377083621762893,
+   "Flows": 0.0,
+   "Country identity": -0.10095781214719561,
+   "Break and pandemic flags": 0.0,
+   "GDP growth": 0.0
+  },
+  "shape": {
+   "Own unemployment history": 0.25295983258365595,
+   "Youth and prime-age unemployment": -0.03466178783679238,
+   "Participation and employment": -0.007218241641605044,
+   "Long-term share": 0.0007591950085329806,
+   "Education composition": 0.04199646294841901,
+   "Unemployment by education": -0.010295870418682776,
+   "Flows": 0.0,
+   "Country identity": 0.05361919709685026,
+   "Break and pandemic flags": 0.0,
+   "GDP growth": 0.0
+  }
+ }
+}

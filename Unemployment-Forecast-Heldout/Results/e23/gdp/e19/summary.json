@@ -1,0 +1,2608 @@
+{
+ "protocol": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v14.md",
+ "experiment": "E19",
+ "reading": "exploratory and post-hoc; decides nothing",
+ "episodes": {
+  "Great Recession": [
+   "2008Q1",
+   "2009Q4"
+  ],
+  "Euro-area debt crisis": [
+   "2011Q1",
+   "2013Q4"
+  ],
+  "Calm 2014-2019": [
+   "2014Q1",
+   "2019Q4"
+  ],
+  "Pandemic": [
+   "2020Q1",
+   "2021Q4"
+  ],
+  "Held-out 2023-2025": [
+   "2023Q1",
+   "2025Q4"
+  ]
+ },
+ "scoring": "seed-mean forecast",
+ "limits": [
+  "The hybrid was selected on folds 2012-2022: its errors there are optimistic.",
+  "Folds 2008-2011 took no part in that selection; the design was chosen knowing later data and their training series are short.",
+  "Pandemic targets carry no reduced weight before they are observed."
+ ],
+ "control": {
+  "admitted": true,
+  "decides": "the development forecasts with GDP are this run's own refits",
+  "folds": {
+   "2012": {
+    "Hybrid": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Pooled LSTNet": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Ridge with country seasonal effects": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Ridge with country effects": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Local linear": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "SARIMA regression": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Seasonal naive": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Persistence": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    }
+   },
+   "2013": {
+    "Hybrid": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Pooled LSTNet": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Ridge with country seasonal effects": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Ridge with country effects": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Local linear": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "SARIMA regression": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Seasonal naive": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Persistence": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    }
+   },
+   "2014": {
+    "Hybrid": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Pooled LSTNet": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Ridge with country seasonal effects": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Ridge with country effects": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Local linear": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "SARIMA regression": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Seasonal naive": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Persistence": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    }
+   },
+   "2015": {
+    "Hybrid": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Pooled LSTNet": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Ridge with country seasonal effects": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Ridge with country effects": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Local linear": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "SARIMA regression": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Seasonal naive": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Persistence": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    }
+   },
+   "2016": {
+    "Hybrid": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Pooled LSTNet": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Ridge with country seasonal effects": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Ridge with country effects": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Local linear": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "SARIMA regression": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Seasonal naive": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Persistence": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    }
+   },
+   "2017": {
+    "Hybrid": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Pooled LSTNet": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Ridge with country seasonal effects": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Ridge with country effects": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Local linear": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "SARIMA regression": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Seasonal naive": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Persistence": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    }
+   },
+   "2018": {
+    "Hybrid": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Pooled LSTNet": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Ridge with country seasonal effects": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Ridge with country effects": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Local linear": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "SARIMA regression": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Seasonal naive": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Persistence": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    }
+   },
+   "2019": {
+    "Hybrid": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Pooled LSTNet": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Ridge with country seasonal effects": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Ridge with country effects": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Local linear": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "SARIMA regression": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Seasonal naive": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Persistence": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    }
+   },
+   "2020": {
+    "Hybrid": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Pooled LSTNet": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Ridge with country seasonal effects": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Ridge with country effects": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Local linear": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "SARIMA regression": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Seasonal naive": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Persistence": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    }
+   },
+   "2021": {
+    "Hybrid": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Pooled LSTNet": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Ridge with country seasonal effects": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Ridge with country effects": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Local linear": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "SARIMA regression": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Seasonal naive": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Persistence": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    }
+   },
+   "2022": {
+    "Hybrid": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Pooled LSTNet": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Ridge with country seasonal effects": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Ridge with country effects": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Local linear": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "SARIMA regression": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Seasonal naive": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    },
+    "Persistence": {
+     "admitted": true,
+     "largest_deviation": 0.0
+    }
+   }
+  }
+ },
+ "new_folds": {
+  "2008": {
+   "evaluated": [
+    "AUT",
+    "BEL",
+    "CHE",
+    "COL",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DOM",
+    "FIN",
+    "GRC",
+    "HUN",
+    "ITA",
+    "LTU",
+    "MEX",
+    "MKD",
+    "NLD",
+    "NOR",
+    "PER",
+    "POL",
+    "PRT",
+    "ROU",
+    "SRB",
+    "SVN",
+    "SWE",
+    "TUR",
+    "URY"
+   ],
+   "training": [
+    "AUT",
+    "BEL",
+    "CHE",
+    "COL",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DOM",
+    "FIN",
+    "GRC",
+    "HUN",
+    "ITA",
+    "LTU",
+    "MEX",
+    "MKD",
+    "NLD",
+    "NOR",
+    "PER",
+    "POL",
+    "PRT",
+    "ROU",
+    "SVN",
+    "SWE",
+    "TUR",
+    "URY"
+   ],
+   "without_inner_target": [
+    "SRB"
+   ],
+   "without_training": [
+    "SRB"
+   ],
+   "training_samples": 644,
+   "seconds": 198.3
+  },
+  "2009": {
+   "evaluated": [
+    "AUT",
+    "BEL",
+    "CHE",
+    "COL",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DOM",
+    "FIN",
+    "GRC",
+    "HUN",
+    "ITA",
+    "LTU",
+    "MEX",
+    "MKD",
+    "NLD",
+    "NOR",
+    "PER",
+    "POL",
+    "PRT",
+    "ROU",
+    "SRB",
+    "SVN",
+    "SWE",
+    "TUR",
+    "URY"
+   ],
+   "training": [
+    "AUT",
+    "BEL",
+    "CHE",
+    "COL",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DOM",
+    "FIN",
+    "GRC",
+    "HUN",
+    "ITA",
+    "LTU",
+    "MEX",
+    "MKD",
+    "NLD",
+    "NOR",
+    "PER",
+    "POL",
+    "PRT",
+    "ROU",
+    "SRB",
+    "SVN",
+    "SWE",
+    "TUR",
+    "URY"
+   ],
+   "without_inner_target": [],
+   "without_training": [],
+   "training_samples": 740,
+   "seconds": 150.3
+  },
+  "2010": {
+   "evaluated": [
+    "AUT",
+    "BEL",
+    "CHE",
+    "CHL",
+    "COL",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DOM",
+    "FIN",
+    "GRC",
+    "HUN",
+    "ITA",
+    "LTU",
+    "MEX",
+    "MKD",
+    "MNE",
+    "NLD",
+    "NOR",
+    "PER",
+    "POL",
+    "PRT",
+    "ROU",
+    "SRB",
+    "SVN",
+    "SWE",
+    "TUR",
+    "URY"
+   ],
+   "training": [
+    "AUT",
+    "BEL",
+    "CHE",
+    "COL",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DOM",
+    "FIN",
+    "GRC",
+    "HUN",
+    "ITA",
+    "LTU",
+    "MEX",
+    "MKD",
+    "NLD",
+    "NOR",
+    "PER",
+    "POL",
+    "PRT",
+    "ROU",
+    "SRB",
+    "SVN",
+    "SWE",
+    "TUR",
+    "URY"
+   ],
+   "without_inner_target": [
+    "CHL",
+    "MNE"
+   ],
+   "without_training": [
+    "CHL",
+    "MNE"
+   ],
+   "training_samples": 836,
+   "seconds": 192.5
+  },
+  "2011": {
+   "evaluated": [
+    "AUT",
+    "BEL",
+    "CHE",
+    "CHL",
+    "COL",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DOM",
+    "FIN",
+    "GRC",
+    "HUN",
+    "ITA",
+    "LTU",
+    "MEX",
+    "MKD",
+    "MNE",
+    "NLD",
+    "NOR",
+    "PER",
+    "POL",
+    "PRT",
+    "ROU",
+    "SRB",
+    "SVN",
+    "SWE",
+    "TUR",
+    "URY"
+   ],
+   "training": [
+    "AUT",
+    "BEL",
+    "CHE",
+    "CHL",
+    "COL",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DOM",
+    "FIN",
+    "GRC",
+    "HUN",
+    "ITA",
+    "LTU",
+    "MEX",
+    "MKD",
+    "MNE",
+    "NLD",
+    "NOR",
+    "PER",
+    "POL",
+    "PRT",
+    "ROU",
+    "SRB",
+    "SVN",
+    "SWE",
+    "TUR",
+    "URY"
+   ],
+   "without_inner_target": [],
+   "without_training": [],
+   "training_samples": 940,
+   "seconds": 262.1
+  }
+ },
+ "readings": {
+  "Great Recession": {
+   "1": {
+    "common_cells": 168,
+    "common_economies": 22,
+    "forecasters": {
+     "Hybrid": {
+      "mae": 0.4688996031746032,
+      "own_mae": 0.4707932971014493,
+      "own_cells": 184,
+      "own_economies": 23,
+      "missing_economies": []
+     },
+     "Pooled LSTNet": {
+      "mae": 0.5225458333333333,
+      "own_mae": 0.5313608695652173,
+      "own_cells": 184,
+      "own_economies": 23,
+      "missing_economies": []
+     },
+     "Ridge with country seasonal effects": {
+      "mae": 0.4923267857142858,
+      "own_mae": 0.5306684782608696,
+      "own_cells": 184,
+      "own_economies": 23,
+      "missing_economies": []
+     },
+     "Ridge with country effects": {
+      "mae": 0.49347678571428577,
+      "own_mae": 0.5318809782608697,
+      "own_cells": 184,
+      "own_economies": 23,
+      "missing_economies": []
+     },
+     "Local linear": {
+      "mae": 0.5469410714285714,
+      "own_mae": 0.5356284090909091,
+      "own_cells": 176,
+      "own_economies": 22,
+      "missing_economies": [
+       "TUR"
+      ]
+     },
+     "SARIMA regression": {
+      "mae": 0.5148065476190476,
+      "own_mae": 0.549225,
+      "own_cells": 176,
+      "own_economies": 23,
+      "missing_economies": []
+     },
+     "Seasonal naive": {
+      "mae": 1.2049761904761904,
+      "own_mae": 1.1995652173913043,
+      "own_cells": 184,
+      "own_economies": 23,
+      "missing_economies": []
+     },
+     "Persistence": {
+      "mae": 0.6511428571428571,
+      "own_mae": 0.6947934782608696,
+      "own_cells": 184,
+      "own_economies": 23,
+      "missing_economies": []
+     }
+    },
+    "paired": {
+     "Pooled LSTNet": {
+      "difference": -0.053646230158730095,
+      "quarter_bootstrap": [
+       -0.09556607142857125,
+       -0.0037168674698796517
+      ],
+      "economy_bootstrap": [
+       -0.09862936507936479,
+       -0.013510317460317531
+      ]
+     },
+     "Ridge with country seasonal effects": {
+      "difference": -0.023427182539682557,
+      "quarter_bootstrap": [
+       -0.08186425702811242,
+       0.039653571428571385
+      ],
+      "economy_bootstrap": [
+       -0.09415232558139527,
+       0.043375581395348806
+      ]
+     },
+     "Ridge with country effects": {
+      "difference": -0.02457718253968256,
+      "quarter_bootstrap": [
+       -0.08330301204819271,
+       0.0384428571428571
+      ],
+      "economy_bootstrap": [
+       -0.09587154471544716,
+       0.042769886363636336
+      ]
+     },
+     "Local linear": {
+      "difference": -0.07804146825396831,
+      "quarter_bootstrap": [
+       -0.12498055555555565,
+       -0.02935694444444446
+      ],
+      "economy_bootstrap": [
+       -0.2007110465116279,
+       0.0002678294573642522
+      ]
+     },
+     "SARIMA regression": {
+      "difference": -0.045906944444444465,
+      "quarter_bootstrap": [
+       -0.11259705882352937,
+       0.01211544715447147
+      ],
+      "economy_bootstrap": [
+       -0.09452689393939391,
+       0.0018534552845528892
+      ]
+     },
+     "Seasonal naive": {
+      "difference": -0.7360765873015873,
+      "quarter_bootstrap": [
+       -1.0652067049808427,
+       -0.4237289682539682
+      ],
+      "economy_bootstrap": [
+       -1.0611489583333333,
+       -0.5139369047619048
+      ]
+     },
+     "Persistence": {
+      "difference": -0.1822432539682539,
+      "quarter_bootstrap": [
+       -0.3033873015873016,
+       -0.06637380952380936
+      ],
+      "economy_bootstrap": [
+       -0.2738323170731707,
+       -0.10609810606060605
+      ]
+     }
+    }
+   },
+   "2": {
+    "common_cells": 180,
+    "common_economies": 23,
+    "forecasters": {
+     "Hybrid": {
+      "mae": 0.7223887037037037,
+      "own_mae": 0.7458361256544502,
+      "own_cells": 191,
+      "own_economies": 25,
+      "missing_economies": []
+     },
+     "Pooled LSTNet": {
+      "mae": 0.7609751851851851,
+      "own_mae": 0.8066418848167539,
+      "own_cells": 191,
+      "own_economies": 25,
+      "missing_economies": []
+     },
+     "Ridge with country seasonal effects": {
+      "mae": 0.7068088888888889,
+      "own_mae": 0.7609963350785341,
+      "own_cells": 191,
+      "own_economies": 25,
+      "missing_economies": []
+     },
+     "Ridge with country effects": {
+      "mae": 0.7078438888888888,
+      "own_mae": 0.76197277486911,
+      "own_cells": 191,
+      "own_economies": 25,
+      "missing_economies": []
+     },
+     "Local linear": {
+      "mae": 0.8322344444444443,
+      "own_mae": 0.8322344444444444,
+      "own_cells": 180,
+      "own_economies": 23,
+      "missing_economies": [
+       "SRB",
+       "TUR"
+      ]
+     },
+     "Seasonal naive": {
+      "mae": 1.1555944444444444,
+      "own_mae": 1.1989473684210528,
+      "own_cells": 190,
+      "own_economies": 25,
+      "missing_economies": []
+     },
+     "Persistence": {
+      "mae": 0.8744888888888889,
+      "own_mae": 0.9283298429319371,
+      "own_cells": 191,
+      "own_economies": 25,
+      "missing_economies": []
+     }
+    }
+   },
+   "3": {
+    "common_cells": 176,
+    "common_economies": 22,
+    "forecasters": {
+     "Hybrid": {
+      "mae": 0.9339532196969699,
+      "own_mae": 0.939783152173913,
+      "own_cells": 184,
+      "own_economies": 23,
+      "missing_economies": []
+     },
+     "Pooled LSTNet": {
+      "mae": 0.940992234848485,
+      "own_mae": 0.9638956521739132,
+      "own_cells": 184,
+      "own_economies": 23,
+      "missing_economies": []
+     },
+     "Ridge with country seasonal effects": {
+      "mae": 0.9997380681818182,
+      "own_mae": 1.0362315217391305,
+      "own_cells": 184,
+      "own_economies": 23,
+      "missing_economies": []
+     },
+     "Ridge with country effects": {
+      "mae": 1.0002681818181818,
+      "own_mae": 1.0367608695652173,
+      "own_cells": 184,
+      "own_economies": 23,
+      "missing_economies": []
+     },
+     "Local linear": {
+      "mae": 1.1452034090909093,
+      "own_mae": 1.1452034090909093,
+      "own_cells": 176,
+      "own_economies": 22,
+      "missing_economies": [
+       "TUR"
+      ]
+     },
+     "Seasonal naive": {
+      "mae": 1.1694318181818182,
+      "own_mae": 1.1995652173913043,
+      "own_cells": 184,
+      "own_economies": 23,
+      "missing_economies": []
+     },
+     "Persistence": {
+      "mae": 1.0778863636363636,
+      "own_mae": 1.1190652173913045,
+      "own_cells": 184,
+      "own_economies": 23,
+      "missing_economies": []
+     }
+    }
+   },
+   "4": {
+    "common_cells": 180,
+    "common_economies": 23,
+    "forecasters": {
+     "Hybrid": {
+      "mae": 1.0723433333333334,
+      "own_mae": 1.0897986111111113,
+      "own_cells": 192,
+      "own_economies": 26,
+      "missing_economies": []
+     },
+     "Pooled LSTNet": {
+      "mae": 1.0721114814814814,
+      "own_mae": 1.0960204861111114,
+      "own_cells": 192,
+      "own_economies": 26,
+      "missing_economies": []
+     },
+     "Ridge with country seasonal effects": {
+      "mae": 1.199645,
+      "own_mae": 1.2227,
+      "own_cells": 192,
+      "own_economies": 26,
+      "missing_economies": []
+     },
+     "Ridge with country effects": {
+      "mae": 1.1995127777777779,
+      "own_mae": 1.2225708333333334,
+      "own_cells": 192,
+      "own_economies": 26,
+      "missing_economies": []
+     },
+     "Local linear": {
+      "mae": 1.3750294444444444,
+      "own_mae": 1.3750294444444444,
+      "own_cells": 180,
+      "own_economies": 23,
+      "missing_economies": [
+       "CHE",
+       "SRB",
+       "TUR"
+      ]
+     },
+     "Seasonal naive": {
+      "mae": 1.1555944444444444,
+      "own_mae": 1.1919270833333333,
+      "own_cells": 192,
+      "own_economies": 26,
+      "missing_economies": []
+     },
+     "Persistence": {
+      "mae": 1.1555944444444444,
+      "own_mae": 1.1919270833333333,
+      "own_cells": 192,
+      "own_economies": 26,
+      "missing_economies": []
+     }
+    },
+    "paired": {
+     "Pooled LSTNet": {
+      "difference": 0.00023185185185180412,
+      "quarter_bootstrap": [
+       -0.03770313075506461,
+       0.04005425925925932
+      ],
+      "economy_bootstrap": [
+       -0.049543888888888825,
+       0.04465471014492751
+      ]
+     },
+     "Ridge with country seasonal effects": {
+      "difference": -0.1273016666666667,
+      "quarter_bootstrap": [
+       -0.18585629629629632,
+       -0.057503985507246405
+      ],
+      "economy_bootstrap": [
+       -0.3446981060606061,
+       0.04291286231884055
+      ]
+     },
+     "Ridge with country effects": {
+      "difference": -0.12716944444444442,
+      "quarter_bootstrap": [
+       -0.1857718518518519,
+       -0.05741322463768118
+      ],
+      "economy_bootstrap": [
+       -0.34468390151515144,
+       0.043082427536231906
+      ]
+     },
+     "Local linear": {
+      "difference": -0.3026861111111112,
+      "quarter_bootstrap": [
+       -0.5021683241252304,
+       -0.10437985347985354
+      ],
+      "economy_bootstrap": [
+       -0.46825738636363656,
+       -0.15159314814814817
+      ]
+     },
+     "Seasonal naive": {
+      "difference": -0.08325111111111105,
+      "quarter_bootstrap": [
+       -0.19415512104283034,
+       0.007023333333333381
+      ],
+      "economy_bootstrap": [
+       -0.21141811594202883,
+       0.029193659420289828
+      ]
+     },
+     "Persistence": {
+      "difference": -0.08325111111111105,
+      "quarter_bootstrap": [
+       -0.19415512104283034,
+       0.007023333333333381
+      ],
+      "economy_bootstrap": [
+       -0.21141811594202883,
+       0.029193659420289828
+      ]
+     }
+    }
+   }
+  },
+  "Euro-area debt crisis": {
+   "1": {
+    "common_cells": 264,
+    "common_economies": 24,
+    "forecasters": {
+     "Hybrid": {
+      "mae": 0.405803409090909,
+      "own_mae": 0.42885688172043007,
+      "own_cells": 310,
+      "own_economies": 26,
+      "missing_economies": []
+     },
+     "Pooled LSTNet": {
+      "mae": 0.4694121212121212,
+      "own_mae": 0.48790129032258067,
+      "own_cells": 310,
+      "own_economies": 26,
+      "missing_economies": []
+     },
+     "Ridge with country seasonal effects": {
+      "mae": 0.4788522727272727,
+      "own_mae": 0.48586419354838717,
+      "own_cells": 310,
+      "own_economies": 26,
+      "missing_economies": []
+     },
+     "Ridge with country effects": {
+      "mae": 0.4818094696969697,
+      "own_mae": 0.4893458064516129,
+      "own_cells": 310,
+      "own_economies": 26,
+      "missing_economies": []
+     },
+     "Local linear": {
+      "mae": 0.4146704545454545,
+      "own_mae": 0.42370035971223013,
+      "own_cells": 278,
+      "own_economies": 24,
+      "missing_economies": [
+       "CHL",
+       "MNE"
+      ]
+     },
+     "SARIMA regression": {
+      "mae": 0.44530000000000003,
+      "own_mae": 0.478918661971831,
+      "own_cells": 284,
+      "own_economies": 26,
+      "missing_economies": []
+     },
+     "Seasonal naive": {
+      "mae": 1.0776136363636364,
+      "own_mae": 1.0759548387096771,
+      "own_cells": 310,
+      "own_economies": 26,
+      "missing_economies": []
+     },
+     "Persistence": {
+      "mae": 0.6374053030303031,
+      "own_mae": 0.6462225806451614,
+      "own_cells": 310,
+      "own_economies": 26,
+      "missing_economies": []
+     }
+    },
+    "paired": {
+     "Pooled LSTNet": {
+      "difference": -0.0636087121212122,
+      "quarter_bootstrap": [
+       -0.0882208805031447,
+       -0.037399236641221356
+      ],
+      "economy_bootstrap": [
+       -0.13038547979798,
+       0.004454166666666635
+      ]
+     },
+     "Ridge with country seasonal effects": {
+      "difference": -0.07304886363636375,
+      "quarter_bootstrap": [
+       -0.11357969924812045,
+       -0.034004010025062675
+      ],
+      "economy_bootstrap": [
+       -0.13157890625000015,
+       -0.019382857142857368
+      ]
+     },
+     "Ridge with country effects": {
+      "difference": -0.07600606060606067,
+      "quarter_bootstrap": [
+       -0.11587259259259255,
+       -0.037751204055767006
+      ],
+      "economy_bootstrap": [
+       -0.13522539062500005,
+       -0.021805845771144364
+      ]
+     },
+     "Local linear": {
+      "difference": -0.008867045454545436,
+      "quarter_bootstrap": [
+       -0.05318365261813525,
+       0.041490440251572246
+      ],
+      "economy_bootstrap": [
+       -0.06894847222222221,
+       0.04873776881720432
+      ]
+     },
+     "SARIMA regression": {
+      "difference": -0.03949659090909103,
+      "quarter_bootstrap": [
+       -0.10425267175572529,
+       0.025910727969348565
+      ],
+      "economy_bootstrap": [
+       -0.10340952380952391,
+       0.02194469696969695
+      ]
+     },
+     "Seasonal naive": {
+      "difference": -0.6718102272727273,
+      "quarter_bootstrap": [
+       -0.7765800766283526,
+       -0.5615603233830847
+      ],
+      "economy_bootstrap": [
+       -1.1501620238095238,
+       -0.316517876344086
+      ]
+     },
+     "Persistence": {
+      "difference": -0.23160189393939404,
+      "quarter_bootstrap": [
+       -0.3431136363636365,
+       -0.14279255050505066
+      ],
+      "economy_bootstrap": [
+       -0.34694848484848495,
+       -0.12228553921568644
+      ]
+     }
+    }
+   },
+   "2": {
+    "common_cells": 282,
+    "common_economies": 25,
+    "forecasters": {
+     "Hybrid": {
+      "mae": 0.5789489361702127,
+      "own_mae": 0.6569035416666666,
+      "own_cells": 320,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Pooled LSTNet": {
+      "mae": 0.6046229314420802,
+      "own_mae": 0.6636810416666664,
+      "own_cells": 320,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country seasonal effects": {
+      "mae": 0.6563787234042555,
+      "own_mae": 0.69630375,
+      "own_cells": 320,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country effects": {
+      "mae": 0.6596567375886524,
+      "own_mae": 0.6995425,
+      "own_cells": 320,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Local linear": {
+      "mae": 0.633940425531915,
+      "own_mae": 0.633940425531915,
+      "own_cells": 282,
+      "own_economies": 25,
+      "missing_economies": [
+       "CHL",
+       "MNE",
+       "SRB"
+      ]
+     },
+     "Seasonal naive": {
+      "mae": 1.0724539007092198,
+      "own_mae": 1.09241875,
+      "own_cells": 320,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Persistence": {
+      "mae": 0.8932163120567375,
+      "own_mae": 0.9090062499999998,
+      "own_cells": 320,
+      "own_economies": 28,
+      "missing_economies": []
+     }
+    }
+   },
+   "3": {
+    "common_cells": 274,
+    "common_economies": 24,
+    "forecasters": {
+     "Hybrid": {
+      "mae": 0.6824504866180048,
+      "own_mae": 0.7255888888888888,
+      "own_cells": 306,
+      "own_economies": 26,
+      "missing_economies": []
+     },
+     "Pooled LSTNet": {
+      "mae": 0.6623765206812653,
+      "own_mae": 0.6959225490196078,
+      "own_cells": 306,
+      "own_economies": 26,
+      "missing_economies": []
+     },
+     "Ridge with country seasonal effects": {
+      "mae": 0.7793051094890511,
+      "own_mae": 0.80954477124183,
+      "own_cells": 306,
+      "own_economies": 26,
+      "missing_economies": []
+     },
+     "Ridge with country effects": {
+      "mae": 0.7809781021897811,
+      "own_mae": 0.8108124183006536,
+      "own_cells": 306,
+      "own_economies": 26,
+      "missing_economies": []
+     },
+     "Local linear": {
+      "mae": 0.8432288321167883,
+      "own_mae": 0.8432288321167883,
+      "own_cells": 274,
+      "own_economies": 24,
+      "missing_economies": [
+       "CHL",
+       "MNE"
+      ]
+     },
+     "Seasonal naive": {
+      "mae": 1.0716313868613137,
+      "own_mae": 1.062313725490196,
+      "own_cells": 306,
+      "own_economies": 26,
+      "missing_economies": []
+     },
+     "Persistence": {
+      "mae": 0.9938795620437956,
+      "own_mae": 0.9974313725490196,
+      "own_cells": 306,
+      "own_economies": 26,
+      "missing_economies": []
+     }
+    }
+   },
+   "4": {
+    "common_cells": 286,
+    "common_economies": 25,
+    "forecasters": {
+     "Hybrid": {
+      "mae": 0.7734621212121212,
+      "own_mae": 0.8471738396624474,
+      "own_cells": 316,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Pooled LSTNet": {
+      "mae": 0.697163986013986,
+      "own_mae": 0.7739551687763713,
+      "own_cells": 316,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country seasonal effects": {
+      "mae": 0.8845321678321677,
+      "own_mae": 0.971247151898734,
+      "own_cells": 316,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country effects": {
+      "mae": 0.8840174825174827,
+      "own_mae": 0.970629746835443,
+      "own_cells": 316,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Local linear": {
+      "mae": 1.0648384615384616,
+      "own_mae": 1.0648384615384614,
+      "own_cells": 286,
+      "own_economies": 25,
+      "missing_economies": [
+       "CHL",
+       "MNE",
+       "SRB"
+      ]
+     },
+     "Seasonal naive": {
+      "mae": 1.0360489510489508,
+      "own_mae": 1.079126582278481,
+      "own_cells": 316,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Persistence": {
+      "mae": 1.0360489510489508,
+      "own_mae": 1.079126582278481,
+      "own_cells": 316,
+      "own_economies": 28,
+      "missing_economies": []
+     }
+    },
+    "paired": {
+     "Pooled LSTNet": {
+      "difference": 0.07629813519813526,
+      "quarter_bootstrap": [
+       0.027858592848904382,
+       0.12349779326364692
+      ],
+      "economy_bootstrap": [
+       0.004948148148148136,
+       0.15260724637681158
+      ]
+     },
+     "Ridge with country seasonal effects": {
+      "difference": -0.11107004662004659,
+      "quarter_bootstrap": [
+       -0.225195406360424,
+       -0.0034718492343933714
+      ],
+      "economy_bootstrap": [
+       -0.21500388127853884,
+       -0.009930787037037066
+      ]
+     },
+     "Ridge with country effects": {
+      "difference": -0.11055536130536134,
+      "quarter_bootstrap": [
+       -0.22532826855123675,
+       -0.0026676089517079257
+      ],
+      "economy_bootstrap": [
+       -0.2147507990867582,
+       -0.009187234042553087
+      ]
+     },
+     "Local linear": {
+      "difference": -0.2913763403263403,
+      "quarter_bootstrap": [
+       -0.4084428739693758,
+       -0.17203239436619705
+      ],
+      "economy_bootstrap": [
+       -0.52808682983683,
+       -0.06860035460992908
+      ]
+     },
+     "Seasonal naive": {
+      "difference": -0.2625868298368298,
+      "quarter_bootstrap": [
+       -0.41359356725146196,
+       -0.10939312354312336
+      ],
+      "economy_bootstrap": [
+       -0.5718415555555557,
+       -0.012778832116788206
+      ]
+     },
+     "Persistence": {
+      "difference": -0.2625868298368298,
+      "quarter_bootstrap": [
+       -0.41359356725146196,
+       -0.10939312354312336
+      ],
+      "economy_bootstrap": [
+       -0.5718415555555557,
+       -0.012778832116788206
+      ]
+     }
+    }
+   }
+  },
+  "Calm 2014-2019": {
+   "1": {
+    "common_cells": 612,
+    "common_economies": 28,
+    "forecasters": {
+     "Hybrid": {
+      "mae": 0.37815969498910673,
+      "own_mae": 0.39466349446122867,
+      "own_cells": 662,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Pooled LSTNet": {
+      "mae": 0.39485702614379087,
+      "own_mae": 0.4142674219536758,
+      "own_cells": 662,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country seasonal effects": {
+      "mae": 0.4508292483660131,
+      "own_mae": 0.46026933534743203,
+      "own_cells": 662,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country effects": {
+      "mae": 0.45357663398692805,
+      "own_mae": 0.46357371601208464,
+      "own_cells": 662,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Local linear": {
+      "mae": 0.41288774509803927,
+      "own_mae": 0.40875484375000004,
+      "own_cells": 640,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "SARIMA regression": {
+      "mae": 0.40106633986928103,
+      "own_mae": 0.40843516129032253,
+      "own_cells": 620,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Seasonal naive": {
+      "mae": 0.8388758169934639,
+      "own_mae": 0.8574575757575758,
+      "own_cells": 660,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Persistence": {
+      "mae": 0.6157516339869281,
+      "own_mae": 0.6272129909365558,
+      "own_cells": 662,
+      "own_economies": 28,
+      "missing_economies": []
+     }
+    },
+    "paired": {
+     "Pooled LSTNet": {
+      "difference": -0.016697331154684112,
+      "quarter_bootstrap": [
+       -0.03785557386051618,
+       0.004236947141316103
+      ],
+      "economy_bootstrap": [
+       -0.04407483221476516,
+       0.008650548245613955
+      ]
+     },
+     "Ridge with country seasonal effects": {
+      "difference": -0.0726695533769063,
+      "quarter_bootstrap": [
+       -0.0958255610290093,
+       -0.04957166392092255
+      ],
+      "economy_bootstrap": [
+       -0.12422275641025628,
+       -0.031076277777777873
+      ]
+     },
+     "Ridge with country effects": {
+      "difference": -0.07541693899782133,
+      "quarter_bootstrap": [
+       -0.09899620596205959,
+       -0.05243420765027332
+      ],
+      "economy_bootstrap": [
+       -0.128183814102564,
+       -0.033156884057971035
+      ]
+     },
+     "Local linear": {
+      "difference": -0.03472805010893247,
+      "quarter_bootstrap": [
+       -0.06240524891774889,
+       -0.010196763754045305
+      ],
+      "economy_bootstrap": [
+       -0.06796070675105498,
+       -0.007698704954955
+      ]
+     },
+     "SARIMA regression": {
+      "difference": -0.022906644880174246,
+      "quarter_bootstrap": [
+       -0.05874433709071384,
+       0.010271669385535712
+      ],
+      "economy_bootstrap": [
+       -0.0628265410958904,
+       0.011818414918415
+      ]
+     },
+     "Seasonal naive": {
+      "difference": -0.46071612200435724,
+      "quarter_bootstrap": [
+       -0.5121479234972677,
+       -0.4076646566164153
+      ],
+      "economy_bootstrap": [
+       -0.6385077743902438,
+       -0.30757605555555556
+      ]
+     },
+     "Persistence": {
+      "difference": -0.23759193899782138,
+      "quarter_bootstrap": [
+       -0.298431182795699,
+       -0.18365363984674327
+      ],
+      "economy_bootstrap": [
+       -0.3397265202702703,
+       -0.14938503184713384
+      ]
+     }
+    }
+   },
+   "2": {
+    "common_cells": 655,
+    "common_economies": 28,
+    "forecasters": {
+     "Hybrid": {
+      "mae": 0.5053819847328244,
+      "own_mae": 0.5109218844984802,
+      "own_cells": 658,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Pooled LSTNet": {
+      "mae": 0.5068136386768448,
+      "own_mae": 0.5137086626139818,
+      "own_cells": 658,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country seasonal effects": {
+      "mae": 0.5673914503816795,
+      "own_mae": 0.5723586626139817,
+      "own_cells": 658,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country effects": {
+      "mae": 0.5701658015267176,
+      "own_mae": 0.5750603343465046,
+      "own_cells": 658,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Local linear": {
+      "mae": 0.6140258015267176,
+      "own_mae": 0.614570731707317,
+      "own_cells": 656,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Seasonal naive": {
+      "mae": 0.8496320610687023,
+      "own_mae": 0.8531844512195121,
+      "own_cells": 656,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Persistence": {
+      "mae": 0.8049893129770993,
+      "own_mae": 0.8129726443768995,
+      "own_cells": 658,
+      "own_economies": 28,
+      "missing_economies": []
+     }
+    }
+   },
+   "3": {
+    "common_cells": 632,
+    "common_economies": 28,
+    "forecasters": {
+     "Hybrid": {
+      "mae": 0.5406025843881856,
+      "own_mae": 0.558522358974359,
+      "own_cells": 650,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Pooled LSTNet": {
+      "mae": 0.543602900843882,
+      "own_mae": 0.5619241025641026,
+      "own_cells": 650,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country seasonal effects": {
+      "mae": 0.683859493670886,
+      "own_mae": 0.7059381538461538,
+      "own_cells": 650,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country effects": {
+      "mae": 0.6859313291139241,
+      "own_mae": 0.7081273846153846,
+      "own_cells": 650,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Local linear": {
+      "mae": 0.7251397151898735,
+      "own_mae": 0.7251397151898734,
+      "own_cells": 632,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Seasonal naive": {
+      "mae": 0.8331598101265824,
+      "own_mae": 0.8539615384615385,
+      "own_cells": 650,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Persistence": {
+      "mae": 0.855887658227848,
+      "own_mae": 0.8767707692307694,
+      "own_cells": 650,
+      "own_economies": 28,
+      "missing_economies": []
+     }
+    }
+   },
+   "4": {
+    "common_cells": 646,
+    "common_economies": 28,
+    "forecasters": {
+     "Hybrid": {
+      "mae": 0.5511013931888544,
+      "own_mae": 0.5511013931888545,
+      "own_cells": 646,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Pooled LSTNet": {
+      "mae": 0.5800296697626419,
+      "own_mae": 0.5800296697626419,
+      "own_cells": 646,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country seasonal effects": {
+      "mae": 0.7591114551083591,
+      "own_mae": 0.7591114551083592,
+      "own_cells": 646,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country effects": {
+      "mae": 0.7591035603715172,
+      "own_mae": 0.759103560371517,
+      "own_cells": 646,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Local linear": {
+      "mae": 0.8990657894736843,
+      "own_mae": 0.8990657894736841,
+      "own_cells": 646,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Seasonal naive": {
+      "mae": 0.8491656346749227,
+      "own_mae": 0.8491656346749227,
+      "own_cells": 646,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Persistence": {
+      "mae": 0.8491656346749227,
+      "own_mae": 0.8491656346749227,
+      "own_cells": 646,
+      "own_economies": 28,
+      "missing_economies": []
+     }
+    },
+    "paired": {
+     "Pooled LSTNet": {
+      "difference": -0.02892827657378738,
+      "quarter_bootstrap": [
+       -0.04938667687595708,
+       -0.008184599483204043
+      ],
+      "economy_bootstrap": [
+       -0.062366563786008196,
+       0.0002758130081301247
+      ]
+     },
+     "Ridge with country seasonal effects": {
+      "difference": -0.20801006191950466,
+      "quarter_bootstrap": [
+       -0.2689680103359173,
+       -0.15236261538461537
+      ],
+      "economy_bootstrap": [
+       -0.3009242002063984,
+       -0.12725245398773022
+      ]
+     },
+     "Ridge with country effects": {
+      "difference": -0.20800216718266257,
+      "quarter_bootstrap": [
+       -0.2686838242894057,
+       -0.15230184615384618
+      ],
+      "economy_bootstrap": [
+       -0.3005710031347961,
+       -0.1272170267489712
+      ]
+     },
+     "Local linear": {
+      "difference": -0.3479643962848297,
+      "quarter_bootstrap": [
+       -0.4117928721174004,
+       -0.289425257201646
+      ],
+      "economy_bootstrap": [
+       -0.5371444270833333,
+       -0.19489207818930035
+      ]
+     },
+     "Seasonal naive": {
+      "difference": -0.2980642414860681,
+      "quarter_bootstrap": [
+       -0.3701790758047767,
+       -0.23016843473738946
+      ],
+      "economy_bootstrap": [
+       -0.4507514537902389,
+       -0.16069941983122357
+      ]
+     },
+     "Persistence": {
+      "difference": -0.2980642414860681,
+      "quarter_bootstrap": [
+       -0.3701790758047767,
+       -0.23016843473738946
+      ],
+      "economy_bootstrap": [
+       -0.4507514537902389,
+       -0.16069941983122357
+      ]
+     }
+    }
+   }
+  },
+  "Pandemic": {
+   "1": {
+    "common_cells": 173,
+    "common_economies": 24,
+    "forecasters": {
+     "Hybrid": {
+      "mae": 0.6687125240847785,
+      "own_mae": 0.678370634920635,
+      "own_cells": 210,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Pooled LSTNet": {
+      "mae": 0.7402073217726397,
+      "own_mae": 0.7686288888888888,
+      "own_cells": 210,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country seasonal effects": {
+      "mae": 0.7843121387283236,
+      "own_mae": 0.8138380952380952,
+      "own_cells": 210,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country effects": {
+      "mae": 0.7842566473988439,
+      "own_mae": 0.8138419047619048,
+      "own_cells": 210,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Local linear": {
+      "mae": 0.7082335260115606,
+      "own_mae": 0.7410280952380953,
+      "own_cells": 210,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "SARIMA regression": {
+      "mae": 0.8191017341040461,
+      "own_mae": 0.8191017341040464,
+      "own_cells": 173,
+      "own_economies": 24,
+      "missing_economies": [
+       "CHL",
+       "DEU",
+       "DOM",
+       "URY"
+      ]
+     },
+     "Seasonal naive": {
+      "mae": 1.3278670520231215,
+      "own_mae": 1.4361014492753625,
+      "own_cells": 207,
+      "own_economies": 27,
+      "missing_economies": [
+       "DEU"
+      ]
+     },
+     "Persistence": {
+      "mae": 0.8194739884393062,
+      "own_mae": 0.8425523809523809,
+      "own_cells": 210,
+      "own_economies": 28,
+      "missing_economies": []
+     }
+    },
+    "paired": {
+     "Pooled LSTNet": {
+      "difference": -0.0714947976878612,
+      "quarter_bootstrap": [
+       -0.14998394308943075,
+       0.015305400372439487
+      ],
+      "economy_bootstrap": [
+       -0.10590957642725589,
+       -0.034287862318840366
+      ]
+     },
+     "Ridge with country seasonal effects": {
+      "difference": -0.1155996146435452,
+      "quarter_bootstrap": [
+       -0.21999836400817985,
+       0.0017621973929235364
+      ],
+      "economy_bootstrap": [
+       -0.18449942196531777,
+       -0.04336142322097383
+      ]
+     },
+     "Ridge with country effects": {
+      "difference": -0.1155441233140654,
+      "quarter_bootstrap": [
+       -0.22016393762183223,
+       0.0020364990689012304
+      ],
+      "economy_bootstrap": [
+       -0.1847716763005779,
+       -0.04320910852713167
+      ]
+     },
+     "Local linear": {
+      "difference": -0.03952100192678224,
+      "quarter_bootstrap": [
+       -0.08651189083820655,
+       0.006324224806201532
+      ],
+      "economy_bootstrap": [
+       -0.10205166666666667,
+       0.015415285451197048
+      ]
+     },
+     "SARIMA regression": {
+      "difference": -0.15038921001926772,
+      "quarter_bootstrap": [
+       -0.31833413173652675,
+       -0.00754438095238089
+      ],
+      "economy_bootstrap": [
+       -0.2585164502164501,
+       -0.06410634920634914
+      ]
+     },
+     "Seasonal naive": {
+      "difference": -0.6591545279383428,
+      "quarter_bootstrap": [
+       -0.824,
+       -0.44952124542124533
+      ],
+      "economy_bootstrap": [
+       -0.9506974683544301,
+       -0.41673003875968984
+      ]
+     },
+     "Persistence": {
+      "difference": -0.15076146435452784,
+      "quarter_bootstrap": [
+       -0.27182534113060414,
+       -0.00398268156424572
+      ],
+      "economy_bootstrap": [
+       -0.2602635802469135,
+       -0.04928731060606069
+      ]
+     }
+    }
+   },
+   "2": {
+    "common_cells": 199,
+    "common_economies": 27,
+    "forecasters": {
+     "Hybrid": {
+      "mae": 0.9951306532663317,
+      "own_mae": 0.9887378109452735,
+      "own_cells": 201,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Pooled LSTNet": {
+      "mae": 1.0995862646566164,
+      "own_mae": 1.0969009950248756,
+      "own_cells": 201,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country seasonal effects": {
+      "mae": 1.2287346733668343,
+      "own_mae": 1.222405472636816,
+      "own_cells": 201,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country effects": {
+      "mae": 1.2288085427135678,
+      "own_mae": 1.222479104477612,
+      "own_cells": 201,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Local linear": {
+      "mae": 1.1308522613065326,
+      "own_mae": 1.1203965174129353,
+      "own_cells": 201,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Seasonal naive": {
+      "mae": 1.4137537688442217,
+      "own_mae": 1.4137537688442217,
+      "own_cells": 199,
+      "own_economies": 27,
+      "missing_economies": [
+       "DEU"
+      ]
+     },
+     "Persistence": {
+      "mae": 1.1776884422110554,
+      "own_mae": 1.1719253731343284,
+      "own_cells": 201,
+      "own_economies": 28,
+      "missing_economies": []
+     }
+    }
+   },
+   "3": {
+    "common_cells": 191,
+    "common_economies": 27,
+    "forecasters": {
+     "Hybrid": {
+      "mae": 1.1422204188481677,
+      "own_mae": 1.1399289930555556,
+      "own_cells": 192,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Pooled LSTNet": {
+      "mae": 1.3209469458987784,
+      "own_mae": 1.3198473958333334,
+      "own_cells": 192,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country seasonal effects": {
+      "mae": 1.3739020942408378,
+      "own_mae": 1.3717354166666667,
+      "own_cells": 192,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country effects": {
+      "mae": 1.3740732984293194,
+      "own_mae": 1.3719057291666665,
+      "own_cells": 192,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Local linear": {
+      "mae": 1.3230513089005234,
+      "own_mae": 1.3170421875000002,
+      "own_cells": 192,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Seasonal naive": {
+      "mae": 1.3881780104712045,
+      "own_mae": 1.3881780104712045,
+      "own_cells": 191,
+      "own_economies": 27,
+      "missing_economies": [
+       "DEU"
+      ]
+     },
+     "Persistence": {
+      "mae": 1.2815078534031412,
+      "own_mae": 1.2795625,
+      "own_cells": 192,
+      "own_economies": 28,
+      "missing_economies": []
+     }
+    }
+   },
+   "4": {
+    "common_cells": 184,
+    "common_economies": 27,
+    "forecasters": {
+     "Hybrid": {
+      "mae": 1.2379523550724638,
+      "own_mae": 1.2379523550724638,
+      "own_cells": 184,
+      "own_economies": 27,
+      "missing_economies": []
+     },
+     "Pooled LSTNet": {
+      "mae": 1.4530123188405797,
+      "own_mae": 1.45301231884058,
+      "own_cells": 184,
+      "own_economies": 27,
+      "missing_economies": []
+     },
+     "Ridge with country seasonal effects": {
+      "mae": 1.4746951086956523,
+      "own_mae": 1.4746951086956523,
+      "own_cells": 184,
+      "own_economies": 27,
+      "missing_economies": []
+     },
+     "Ridge with country effects": {
+      "mae": 1.4747315217391304,
+      "own_mae": 1.4747315217391304,
+      "own_cells": 184,
+      "own_economies": 27,
+      "missing_economies": []
+     },
+     "Local linear": {
+      "mae": 1.440946739130435,
+      "own_mae": 1.440946739130435,
+      "own_cells": 184,
+      "own_economies": 27,
+      "missing_economies": []
+     },
+     "Seasonal naive": {
+      "mae": 1.3674565217391306,
+      "own_mae": 1.3674565217391306,
+      "own_cells": 184,
+      "own_economies": 27,
+      "missing_economies": []
+     },
+     "Persistence": {
+      "mae": 1.3674565217391306,
+      "own_mae": 1.3674565217391306,
+      "own_cells": 184,
+      "own_economies": 27,
+      "missing_economies": []
+     }
+    },
+    "paired": {
+     "Pooled LSTNet": {
+      "difference": -0.21505996376811598,
+      "quarter_bootstrap": [
+       -0.4222351254480287,
+       -0.027304347826086924
+      ],
+      "economy_bootstrap": [
+       -0.3358607553366173,
+       -0.09327313725490209
+      ]
+     },
+     "Ridge with country seasonal effects": {
+      "difference": -0.23674275362318847,
+      "quarter_bootstrap": [
+       -0.37371027027027026,
+       -0.09110326086956526
+      ],
+      "economy_bootstrap": [
+       -0.4214645724258289,
+       -0.06803942652329757
+      ]
+     },
+     "Ridge with country effects": {
+      "difference": -0.2367791666666667,
+      "quarter_bootstrap": [
+       -0.373741081081081,
+       -0.09112282608695656
+      ],
+      "economy_bootstrap": [
+       -0.42151902268760905,
+       -0.06808727598566314
+      ]
+     },
+     "Local linear": {
+      "difference": -0.20299438405797104,
+      "quarter_bootstrap": [
+       -0.4981041666666667,
+       0.09725561594202899
+      ],
+      "economy_bootstrap": [
+       -0.3345490598290598,
+       -0.07975555555555569
+      ]
+     },
+     "Seasonal naive": {
+      "difference": -0.12950416666666661,
+      "quarter_bootstrap": [
+       -0.30566083788706755,
+       0.07836431159420294
+      ],
+      "economy_bootstrap": [
+       -0.26213519553072634,
+       0.0012831560283688443
+      ]
+     },
+     "Persistence": {
+      "difference": -0.12950416666666661,
+      "quarter_bootstrap": [
+       -0.30566083788706755,
+       0.07836431159420294
+      ],
+      "economy_bootstrap": [
+       -0.26213519553072634,
+       0.0012831560283688443
+      ]
+     }
+    }
+   }
+  },
+  "Held-out 2023-2025": {
+   "1": {
+    "common_cells": 324,
+    "common_economies": 28,
+    "forecasters": {
+     "Hybrid": {
+      "mae": 0.31460411522633747,
+      "own_mae": 0.3161123015873016,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Pooled LSTNet": {
+      "mae": 0.3868827160493827,
+      "own_mae": 0.395095634920635,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country seasonal effects": {
+      "mae": 0.36761172839506173,
+      "own_mae": 0.37194851190476186,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country effects": {
+      "mae": 0.3680978395061728,
+      "own_mae": 0.3725294642857143,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Local linear": {
+      "mae": 0.35717469135802465,
+      "own_mae": 0.3578764880952381,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "SARIMA regression": {
+      "mae": 0.3282200617283951,
+      "own_mae": 0.3282200617283951,
+      "own_cells": 324,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Seasonal naive": {
+      "mae": 0.5352808641975308,
+      "own_mae": 0.5425535714285714,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Persistence": {
+      "mae": 0.44177469135802466,
+      "own_mae": 0.4486339285714286,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     }
+    },
+    "paired": {
+     "Pooled LSTNet": {
+      "difference": -0.07227860082304526,
+      "quarter_bootstrap": [
+       -0.12459580712788265,
+       -0.02859350104821807
+      ],
+      "economy_bootstrap": [
+       -0.12407833333333329,
+       -0.035441260162601636
+      ]
+     },
+     "Ridge with country seasonal effects": {
+      "difference": -0.05300761316872426,
+      "quarter_bootstrap": [
+       -0.09476582809224318,
+       -0.01649781931464173
+      ],
+      "economy_bootstrap": [
+       -0.10261975308641967,
+       -0.013778963414634148
+      ]
+     },
+     "Ridge with country effects": {
+      "difference": -0.05349372427983537,
+      "quarter_bootstrap": [
+       -0.09534626262626261,
+       -0.016912772585669734
+      ],
+      "economy_bootstrap": [
+       -0.10329535864978902,
+       -0.014133333333333267
+      ]
+     },
+     "Local linear": {
+      "difference": -0.04257057613168721,
+      "quarter_bootstrap": [
+       -0.05996760124610585,
+       -0.024237654320987605
+      ],
+      "economy_bootstrap": [
+       -0.0766309071729957,
+       -0.014031041666666615
+      ]
+     },
+     "SARIMA regression": {
+      "difference": -0.013615946502057571,
+      "quarter_bootstrap": [
+       -0.041955864197530744,
+       0.015190927624872598
+      ],
+      "economy_bootstrap": [
+       -0.07284145569620243,
+       0.03896148373983742
+      ]
+     },
+     "Seasonal naive": {
+      "difference": -0.22067674897119338,
+      "quarter_bootstrap": [
+       -0.2645632323232323,
+       -0.17658693415637863
+      ],
+      "economy_bootstrap": [
+       -0.3313399176954734,
+       -0.12841162280701757
+      ]
+     },
+     "Persistence": {
+      "difference": -0.12717057613168725,
+      "quarter_bootstrap": [
+       -0.18221900311526484,
+       -0.0755518867924528
+      ],
+      "economy_bootstrap": [
+       -0.20248510416666674,
+       -0.06411412601626018
+      ]
+     }
+    }
+   },
+   "2": {
+    "common_cells": 336,
+    "common_economies": 28,
+    "forecasters": {
+     "Hybrid": {
+      "mae": 0.42140585317460316,
+      "own_mae": 0.4214058531746031,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Pooled LSTNet": {
+      "mae": 0.4774003968253968,
+      "own_mae": 0.4774003968253968,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country seasonal effects": {
+      "mae": 0.47332291666666665,
+      "own_mae": 0.47332291666666665,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country effects": {
+      "mae": 0.47386934523809526,
+      "own_mae": 0.47386934523809526,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Local linear": {
+      "mae": 0.48223095238095237,
+      "own_mae": 0.48223095238095237,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Seasonal naive": {
+      "mae": 0.5425535714285714,
+      "own_mae": 0.5425535714285714,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Persistence": {
+      "mae": 0.5637023809523809,
+      "own_mae": 0.5637023809523809,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     }
+    }
+   },
+   "3": {
+    "common_cells": 336,
+    "common_economies": 28,
+    "forecasters": {
+     "Hybrid": {
+      "mae": 0.4736914682539682,
+      "own_mae": 0.4736914682539682,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Pooled LSTNet": {
+      "mae": 0.5026212301587302,
+      "own_mae": 0.5026212301587302,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country seasonal effects": {
+      "mae": 0.5087318452380952,
+      "own_mae": 0.5087318452380952,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country effects": {
+      "mae": 0.5089366071428572,
+      "own_mae": 0.5089366071428572,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Local linear": {
+      "mae": 0.5941351190476191,
+      "own_mae": 0.5941351190476191,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Seasonal naive": {
+      "mae": 0.5425535714285714,
+      "own_mae": 0.5425535714285714,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Persistence": {
+      "mae": 0.5690624999999999,
+      "own_mae": 0.5690624999999999,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     }
+    }
+   },
+   "4": {
+    "common_cells": 336,
+    "common_economies": 28,
+    "forecasters": {
+     "Hybrid": {
+      "mae": 0.49733859126984126,
+      "own_mae": 0.4973385912698413,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Pooled LSTNet": {
+      "mae": 0.5018717261904763,
+      "own_mae": 0.5018717261904763,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country seasonal effects": {
+      "mae": 0.545852380952381,
+      "own_mae": 0.545852380952381,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Ridge with country effects": {
+      "mae": 0.5457354166666667,
+      "own_mae": 0.5457354166666667,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Local linear": {
+      "mae": 0.6622461309523809,
+      "own_mae": 0.6622461309523809,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Seasonal naive": {
+      "mae": 0.5425535714285714,
+      "own_mae": 0.5425535714285714,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     },
+     "Persistence": {
+      "mae": 0.5425535714285714,
+      "own_mae": 0.5425535714285714,
+      "own_cells": 336,
+      "own_economies": 28,
+      "missing_economies": []
+     }
+    },
+    "paired": {
+     "Pooled LSTNet": {
+      "difference": -0.004533134920634945,
+      "quarter_bootstrap": [
+       -0.03599880952380954,
+       0.02265178571428574
+      ],
+      "economy_bootstrap": [
+       -0.0447344246031746,
+       0.03794920634920628
+      ]
+     },
+     "Ridge with country seasonal effects": {
+      "difference": -0.048513789682539644,
+      "quarter_bootstrap": [
+       -0.08093234126984131,
+       -0.020468452380952323
+      ],
+      "economy_bootstrap": [
+       -0.08587916666666665,
+       -0.010708134920634941
+      ]
+     },
+     "Ridge with country effects": {
+      "difference": -0.048396825396825355,
+      "quarter_bootstrap": [
+       -0.0808963293650794,
+       -0.02030803571428555
+      ],
+      "economy_bootstrap": [
+       -0.08598273809523806,
+       -0.01059861111111113
+      ]
+     },
+     "Local linear": {
+      "difference": -0.16490753968253968,
+      "quarter_bootstrap": [
+       -0.21909345238095246,
+       -0.11236170634920632
+      ],
+      "economy_bootstrap": [
+       -0.30798720238095234,
+       -0.046646428571428616
+      ]
+     },
+     "Seasonal naive": {
+      "difference": -0.04521498015873015,
+      "quarter_bootstrap": [
+       -0.07520664682539684,
+       -0.01232996031746023
+      ],
+      "economy_bootstrap": [
+       -0.1512844246031746,
+       0.046351686507936474
+      ]
+     },
+     "Persistence": {
+      "difference": -0.04521498015873015,
+      "quarter_bootstrap": [
+       -0.07520664682539684,
+       -0.01232996031746023
+      ],
+      "economy_bootstrap": [
+       -0.1512844246031746,
+       0.046351686507936474
+      ]
+     }
+    }
+   }
+  }
+ },
+ "git": {
+  "target": {
+   "commit": "37f9952906d0b6d439476fa6d3c24cc5c008ac29",
+   "dirty": []
+  },
+  "workspace": {
+   "commit": "5ab01991549587969831be3c719f57e1745ac446",
+   "dirty": []
+  }
+ },
+ "module": "ff9d572feb7fe706dfad7cbb48de0fbd60881f3c7b5f12df90de9c6d423e06d9",
+ "finished_utc": "2026-12-24T01:21:17.001245+00:00"
+}
