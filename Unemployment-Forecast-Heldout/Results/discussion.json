@@ -2,7 +2,7 @@
  "schema": 1,
  "stage": "full",
  "protocol": "experiments/experiments-retrospective-unemployment-forecasting-and-selective-shapley-v14.md",
- "generated_at": "2026-12-23T23:52:57Z",
+ "generated_at": "2026-12-24T00:10:37Z",
  "summary": "Single held-out evaluation of the frozen r25 hybrid on 2023 Q1-2025 Q4 (28 economies, run once on 2026-12-18). The hybrid has the lowest MAE at one to three quarters (h1 0.320 pp against 0.328 for SARIMA), but H8 is inconclusive: all seven mean differences are negative and five contrasts pass under both bootstraps, while the two ridge contrasts at three quarters pass under neither. The conformal intervals over-cover in every group (0.955 to 0.993), so H13 is not supported. The data start keeps the seasonal profiles stable and lowers the one-quarter error in the five most seasonal economies under both bootstraps (H9 and H12 supported). H10 is inconclusive under the literal rule (three planes meet, informality has six economies), H11 is inconclusive and H14 is supported on development data. Exact group Shapley holds efficiency within 1.1e-7 pp. E16, an exploratory post-hoc reading of the same forecasts as 252 four-quarter trajectories (refits reproduce the stored cells within 5e-5 pp), finds the hybrid's horizon-averaged path error lower than the pooled LSTNet's under both bootstraps (-0.073 pp) and its increment error too (-0.066 pp), the only contrasts inside one forecasting strategy; against the per-horizon linear models the gains hold under one bootstrap only. A simultaneous conformal band calibrated by group over-covers in every group (0.971 to 1.000), so TR4 is not supported, and the per-horizon intervals miss no Balkan trajectory, so TR3 is not supported there and undecided elsewhere. E17, also post-hoc, attributes those trajectories exactly by level and shape: education composition and country identity lead in Europe, unemployment by education and country identity in Latin America. Nine European economies hold both missed and covered paths, below the declared ten, so TA1 is inconclusive; the attribution clusters agree weakly with the groups of economies (AMI 0.127, p 0.027 at seed 0) in two of five UMAP seeds, so TA2 is partially supported.",
  "discussion_type": [
   "comparative",
@@ -391,6 +391,13 @@
    "method": "Per-economy MAE at one and four quarters from the recorded held-out forecasts, converted to thousands of persons with the labour force held at its observed 2023-2025 mean",
    "reading": "At one quarter the hybrid has the lower error than the pooled LSTNet in 21 of 28 economies, than the pooled ridges in 20, than the local linear model in 19 and than the per-country SARIMA in 14 of 28. At four quarters the counts against the pooled LSTNet, the ridges and the local linear model are 15, 18 and 19. The persons figures are an accounting translation of the error, not a forecast of persons.",
    "figure": "Results/e18/tables/e18-economies.md"
+  },
+  {
+   "title": "E19: error by episode, 2008-2025 (exploratory, post hoc, no verdict)",
+   "kind": "qualitative",
+   "method": "Common-cell MAE by episode at one and four quarters, folds 2008-2011 newly run, folds 2012-2022 from stored forecasts or a refit where the frozen code does not reproduce them; quarter and economy bootstraps, 2000 draws, seed 0",
+   "reading": "At one quarter the hybrid has a lower error than the pooled LSTNet in the Great Recession (0.473 against 0.586 pp), the euro-area debt crisis (0.430 against 0.493), the pandemic (0.689 against 0.775) and the held-out years (0.319 against 0.404), and not in the calm years 2014-2019 (0.396 against 0.391). At four quarters it is behind in the debt crisis (0.803 against 0.739). Folds 2012-2022 took part in selecting the design and their errors are optimistic.",
+   "figure": "Results/e19/tables/e19-mae.md"
   },
   {
    "title": "E20: annual rate against IMF World Economic Outlook projections (exploratory, post hoc, no verdict)",
