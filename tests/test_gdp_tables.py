@@ -79,7 +79,7 @@ def test_the_stored_e17_wording_of_the_gdp_run_reads_ten_groups():
 
 @pytest.mark.parametrize("root,count", [(H.RESULTS, 9), (GR.R.gdp_root(), 10)])
 def test_channel_shares_of_each_version_add_to_one_hundred(root, count):
-    shares = json.loads((root / "illustrative" / "e14-shares.json").read_text())
+    shares = GR.e14_shares(root)
     assert len(shares["groups"]) == count
     for renormalised in (False, True):
         names, totals = GR.channel_shares_of(shares, "all", renormalised)

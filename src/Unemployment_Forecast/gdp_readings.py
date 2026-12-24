@@ -345,20 +345,26 @@ def e23() -> dict:
     return verdicts
 
 
+def e14_shares(root: Path) -> dict:
+    """E14's unrounded shares (fractions) of the run under `root`, for all economies and per group of economies."""
+    H.load_groups()
+    names, shares = H.attribution_shares([root / "runs" / str(y) / "shapley.npz" for y in H.FOLDS])
+    return dict(groups=[str(g) for g in names], **shares)
+
+
 def channel_shares_of(shares: dict, cut: str, renormalised: bool = False) -> tuple:
     """(channels, percentage shares by horizon) of one cut of an E14 share file, optionally without country identity."""
     groups, values = shares["groups"], np.asarray(shares[cut], dtype=float)
     if renormalised:
         groups, values = CS.renormalise(groups, values)
-        values = 100 * values
-    return CS.channel_totals(groups, values)
+    return CS.channel_totals(groups, 100 * values)
 
 
 def channel_table(gdp: Path, record: Path) -> str:
     """E14's shares summed by economic channel, with and without country identity, for both versions."""
     out = []
     for version, root in (("With GDP growth", gdp), ("Without GDP growth (on record)", record)):
-        shares = json.loads((root / "illustrative" / "e14-shares.json").read_text())
+        shares = e14_shares(root)
         out.append(f"## {version}\n")
         for renormalised, how in ((False, "all channels"), (True, "without country identity, renormalised")):
             for cut, name in CUTS:
