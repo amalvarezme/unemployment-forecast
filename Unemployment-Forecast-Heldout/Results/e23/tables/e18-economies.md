@@ -4,7 +4,7 @@
 
 #### h = 1
 
-| Economy | Group | Hybrid | Pooled LSTNet | Ridge with country seasonal effects | Ridge with country effects | Local linear | SARIMA regression | Seasonal naive | Persistence |
+| Economy | Group | Hybrid | Pooled LSTNet with GDP | Ridge with country seasonal effects with GDP | Ridge with country effects with GDP | Local linear | SARIMA regression | Seasonal naive | Persistence |
 |---|---|---|---|---|---|---|---|---|---|
 | AUT | Europe | 0.156 (12) | 0.345 (12) | 0.222 (12) | 0.222 (12) | 0.183 (12) | 0.214 (12) | 0.275 (12) | 0.381 (12) |
 | BEL | Europe | 0.142 (12) | 0.206 (12) | 0.222 (12) | 0.223 (12) | 0.112 (12) | 0.198 (12) | 0.297 (12) | 0.257 (12) |
@@ -41,7 +41,7 @@
 
 #### h = 2
 
-| Economy | Group | Hybrid | Pooled LSTNet | Ridge with country seasonal effects | Ridge with country effects | Local linear | Seasonal naive | Persistence |
+| Economy | Group | Hybrid | Pooled LSTNet with GDP | Ridge with country seasonal effects with GDP | Ridge with country effects with GDP | Local linear | Seasonal naive | Persistence |
 |---|---|---|---|---|---|---|---|---|
 | AUT | Europe | 0.212 (12) | 0.377 (12) | 0.267 (12) | 0.267 (12) | 0.223 (12) | 0.275 (12) | 0.370 (12) |
 | BEL | Europe | 0.222 (12) | 0.213 (12) | 0.293 (12) | 0.294 (12) | 0.134 (12) | 0.297 (12) | 0.210 (12) |
@@ -78,7 +78,7 @@
 
 #### h = 3
 
-| Economy | Group | Hybrid | Pooled LSTNet | Ridge with country seasonal effects | Ridge with country effects | Local linear | Seasonal naive | Persistence |
+| Economy | Group | Hybrid | Pooled LSTNet with GDP | Ridge with country seasonal effects with GDP | Ridge with country effects with GDP | Local linear | Seasonal naive | Persistence |
 |---|---|---|---|---|---|---|---|---|
 | AUT | Europe | 0.315 (12) | 0.426 (12) | 0.369 (12) | 0.369 (12) | 0.312 (12) | 0.275 (12) | 0.487 (12) |
 | BEL | Europe | 0.322 (12) | 0.220 (12) | 0.344 (12) | 0.345 (12) | 0.206 (12) | 0.297 (12) | 0.279 (12) |
@@ -115,7 +115,7 @@
 
 #### h = 4
 
-| Economy | Group | Hybrid | Pooled LSTNet | Ridge with country seasonal effects | Ridge with country effects | Local linear | Seasonal naive | Persistence |
+| Economy | Group | Hybrid | Pooled LSTNet with GDP | Ridge with country seasonal effects with GDP | Ridge with country effects with GDP | Local linear | Seasonal naive | Persistence |
 |---|---|---|---|---|---|---|---|---|
 | AUT | Europe | 0.306 (12) | 0.304 (12) | 0.347 (12) | 0.347 (12) | 0.334 (12) | 0.275 (12) | 0.275 (12) |
 | BEL | Europe | 0.367 (12) | 0.221 (12) | 0.373 (12) | 0.373 (12) | 0.269 (12) | 0.297 (12) | 0.297 (12) |

@@ -24,5 +24,57 @@
   "alpha": 0.05,
   "correction": "none (no claim)",
   "resampled_unit": "economy"
+ },
+ {
+  "comparison": "E22-Hybrid without GDP minus Pooled LSTNet without GDP-2026 Q1-Q3-h1-economy",
+  "experiment": "E22",
+  "test": "paired bootstrap over economies, 2,000 draws, seed 0, two-sided 95% interval (no claim)",
+  "effect_size": -0.031021917808219224,
+  "effect_size_name": "mean paired absolute-error difference (pp)",
+  "ci_low": -0.12702755555555564,
+  "ci_high": 0.05757155555555563,
+  "n": 73,
+  "alpha": 0.05,
+  "correction": "none (no claim)",
+  "resampled_unit": "economy"
+ },
+ {
+  "comparison": "E22-Hybrid without GDP minus Pooled LSTNet without GDP-2026 Q1-Q3-h2-economy",
+  "experiment": "E22",
+  "test": "paired bootstrap over economies, 2,000 draws, seed 0, two-sided 95% interval (no claim)",
+  "effect_size": 0.02465342465753418,
+  "effect_size_name": "mean paired absolute-error difference (pp)",
+  "ci_low": -0.04393377192982463,
+  "ci_high": 0.09928738738738743,
+  "n": 73,
+  "alpha": 0.05,
+  "correction": "none (no claim)",
+  "resampled_unit": "economy"
+ },
+ {
+  "comparison": "E22-Hybrid without GDP minus Pooled LSTNet without GDP-2026 Q1-Q3-h3-economy",
+  "experiment": "E22",
+  "test": "paired bootstrap over economies, 2,000 draws, seed 0, two-sided 95% interval (no claim)",
+  "effect_size": 0.07700776255707764,
+  "effect_size_name": "mean paired absolute-error difference (pp)",
+  "ci_low": 0.015223880597014839,
+  "ci_high": 0.13439824561403527,
+  "n": 73,
+  "alpha": 0.05,
+  "correction": "none (no claim)",
+  "resampled_unit": "economy"
+ },
+ {
+  "comparison": "E22-Hybrid without GDP minus Pooled LSTNet without GDP-2026 Q1-Q3-h4-economy",
+  "experiment": "E22",
+  "test": "paired bootstrap over economies, 2,000 draws, seed 0, two-sided 95% interval (no claim)",
+  "effect_size": 0.020078995433789944,
+  "effect_size_name": "mean paired absolute-error difference (pp)",
+  "ci_low": -0.021741228070175575,
+  "ci_high": 0.05937207207207208,
+  "n": 73,
+  "alpha": 0.05,
+  "correction": "none (no claim)",
+  "resampled_unit": "economy"
  }
 ]

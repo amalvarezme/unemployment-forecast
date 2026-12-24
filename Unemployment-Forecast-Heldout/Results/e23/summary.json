@@ -42,17 +42,20 @@
    "mae": {
     "Hybrid with GDP": 0.31460411522633747,
     "Hybrid without GDP": 0.3192019547325103,
-    "Pooled LSTNet": 0.3868827160493827,
-    "Ridge with country seasonal effects": 0.36761172839506173,
-    "Ridge with country effects": 0.3680978395061728,
+    "Pooled LSTNet with GDP": 0.3868827160493827,
+    "Pooled LSTNet without GDP": 0.40419989711934157,
+    "Ridge with country seasonal effects with GDP": 0.36761172839506173,
+    "Ridge with country seasonal effects without GDP": 0.36293425925925926,
+    "Ridge with country effects with GDP": 0.3680978395061728,
+    "Ridge with country effects without GDP": 0.36343179012345683,
     "Local linear": 0.35717469135802465,
     "SARIMA regression": 0.3282200617283951,
     "Seasonal naive": 0.5352808641975308,
     "Persistence": 0.44177469135802466,
-    "attention + ridge": 0.3347606995884774,
-    "LSTNet core + ridge": 0.34158456790123454,
-    "attention + highway": 0.31490699588477356,
-    "LSTNet core + highway": 0.34302232510288067
+    "attention + ridge with GDP": 0.3347606995884774,
+    "LSTNet core + ridge with GDP": 0.34158456790123454,
+    "attention + highway with GDP": 0.31490699588477356,
+    "LSTNet core + highway with GDP": 0.34302232510288067
    }
   },
   "2": {
@@ -60,16 +63,19 @@
    "mae": {
     "Hybrid with GDP": 0.42140585317460316,
     "Hybrid without GDP": 0.4180560515873015,
-    "Pooled LSTNet": 0.4774003968253968,
-    "Ridge with country seasonal effects": 0.47332291666666665,
-    "Ridge with country effects": 0.47386934523809526,
+    "Pooled LSTNet with GDP": 0.4774003968253968,
+    "Pooled LSTNet without GDP": 0.49501954365079354,
+    "Ridge with country seasonal effects with GDP": 0.47332291666666665,
+    "Ridge with country seasonal effects without GDP": 0.46893065476190476,
+    "Ridge with country effects with GDP": 0.47386934523809526,
+    "Ridge with country effects without GDP": 0.4694145833333333,
     "Local linear": 0.48223095238095237,
     "Seasonal naive": 0.5425535714285714,
     "Persistence": 0.5637023809523809,
-    "attention + ridge": 0.4321397817460317,
-    "LSTNet core + ridge": 0.43884632936507934,
-    "attention + highway": 0.4075438492063492,
-    "LSTNet core + highway": 0.47784831349206347
+    "attention + ridge with GDP": 0.4321397817460317,
+    "LSTNet core + ridge with GDP": 0.43884632936507934,
+    "attention + highway with GDP": 0.4075438492063492,
+    "LSTNet core + highway with GDP": 0.47784831349206347
    }
   },
   "3": {
@@ -77,16 +83,19 @@
    "mae": {
     "Hybrid with GDP": 0.4736914682539682,
     "Hybrid without GDP": 0.47438174603174604,
-    "Pooled LSTNet": 0.5026212301587302,
-    "Ridge with country seasonal effects": 0.5087318452380952,
-    "Ridge with country effects": 0.5089366071428572,
+    "Pooled LSTNet with GDP": 0.5026212301587302,
+    "Pooled LSTNet without GDP": 0.5132359126984127,
+    "Ridge with country seasonal effects with GDP": 0.5087318452380952,
+    "Ridge with country seasonal effects without GDP": 0.5032053571428572,
+    "Ridge with country effects with GDP": 0.5089366071428572,
+    "Ridge with country effects without GDP": 0.503416369047619,
     "Local linear": 0.5941351190476191,
     "Seasonal naive": 0.5425535714285714,
     "Persistence": 0.5690624999999999,
-    "attention + ridge": 0.5028097222222222,
-    "LSTNet core + ridge": 0.5057372023809524,
-    "attention + highway": 0.4549229166666666,
-    "LSTNet core + highway": 0.5343053571428571
+    "attention + ridge with GDP": 0.5028097222222222,
+    "LSTNet core + ridge with GDP": 0.5057372023809524,
+    "attention + highway with GDP": 0.4549229166666666,
+    "LSTNet core + highway with GDP": 0.5343053571428571
    }
   },
   "4": {
@@ -94,16 +103,19 @@
    "mae": {
     "Hybrid with GDP": 0.49733859126984126,
     "Hybrid without GDP": 0.4885889880952381,
-    "Pooled LSTNet": 0.5018717261904763,
-    "Ridge with country seasonal effects": 0.545852380952381,
-    "Ridge with country effects": 0.5457354166666667,
+    "Pooled LSTNet with GDP": 0.5018717261904763,
+    "Pooled LSTNet without GDP": 0.4865251984126985,
+    "Ridge with country seasonal effects with GDP": 0.545852380952381,
+    "Ridge with country seasonal effects without GDP": 0.537089880952381,
+    "Ridge with country effects with GDP": 0.5457354166666667,
+    "Ridge with country effects without GDP": 0.5369604166666667,
     "Local linear": 0.6622461309523809,
     "Seasonal naive": 0.5425535714285714,
     "Persistence": 0.5425535714285714,
-    "attention + ridge": 0.5533825396825397,
-    "LSTNet core + ridge": 0.5541368055555554,
-    "attention + highway": 0.491633134920635,
-    "LSTNet core + highway": 0.521652777777778
+    "attention + ridge with GDP": 0.5533825396825397,
+    "LSTNet core + ridge with GDP": 0.5541368055555554,
+    "attention + highway with GDP": 0.491633134920635,
+    "LSTNet core + highway with GDP": 0.521652777777778
    }
   }
  },
