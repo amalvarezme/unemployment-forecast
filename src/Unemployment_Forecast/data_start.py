@@ -33,7 +33,8 @@ def interval(diff: dict, unit, draws: int, seed: int = 0) -> list:
 
 def contrast(data: dict, zero: dict, h: int, draws: int = 2000) -> dict:
     diff = differences(data, zero, h)
-    return dict(h=h, cells=len(diff), difference=sum(diff.values()) / len(diff),
+    mae = lambda cells: sum(abs(cells[k][0] - cells[k][1]) for k in diff) / len(diff)
+    return dict(h=h, cells=len(diff), mae_data=mae(data), mae_zero=mae(zero), difference=sum(diff.values()) / len(diff),
                 quarter_interval=interval(diff, lambda k: k[1] + k[2], draws),
                 economy_interval=interval(diff, lambda k: k[0], draws))
 
@@ -52,8 +53,9 @@ def table(rows: list, share: dict) -> str:
 
     md = ["### Data start minus zero start, all economies, 2023-2025 (exploratory, post hoc; decides nothing)", "",
           "Seed-mean forecasts; absolute error in pp; two-sided 95% intervals, 2,000 draws, seed 0.", "",
-          "| h | cells | difference | quarter bootstrap | economy bootstrap |", "|---|---|---|---|---|"]
-    md += [f"| {r['h']} | {r['cells']} | {r['difference']:.3f} | {pair(r['quarter_interval'])} | "
+          "| h | cells | MAE data start | MAE zero start | difference | quarter bootstrap | economy bootstrap |",
+          "|---|---|---|---|---|---|---|"]
+    md += [f"| {r['h']} | {r['cells']} | {r['mae_data']:.3f} | {r['mae_zero']:.3f} | {r['difference']:.3f} | {pair(r['quarter_interval'])} | "
            f"{pair(r['economy_interval'])} |" for r in rows]
     md += ["", f"One-quarter gain over the pooled LSTNet: {share['difference']:.3f} pp; {share['economy']} supplies "
            f"{100 * share['share']:.1f}% of it; without {share['economy']} it is {share['difference_without']:.3f} pp.",
