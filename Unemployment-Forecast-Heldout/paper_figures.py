@@ -466,10 +466,18 @@ def fig_ulbiplot():
         ax.text(*centre, cname.split()[-1], ha="center", va="center", fontweight="bold", zorder=7, fontsize=small,
                 bbox=dict(boxstyle="circle,pad=0.12", fc="white", ec="0.2", lw=0.6))
     low, high = coords[:, 1].min(), coords[:, 1].max()
+    gap = (high - low) / 7.5                # room for a two-line name
+    # D's flow arrow points slightly right, but a right-margin leader would cross cluster C's arrow: it is
+    # named in the left margin, one line-step below D's other name, so its leader passes under D's long arrow
+    d_flows = [r for r in labels[1] if r["cluster"] == "D" and r["base"] == "flows"]
+    d_other = [r for r in labels[-1] if r["cluster"] == "D"]
+    if d_flows and d_other:
+        labels[1] = [r for r in labels[1] if r is not d_flows[0]]
+        d_flows[0]["y"] = float(d_other[0]["tip"][1]) - gap
+        labels[-1].append(d_flows[0])
     for side, recs in labels.items():
-        recs.sort(key=lambda r: r["tip"][1])
-        ys = [float(r["tip"][1]) for r in recs]
-        gap = (high - low) / 7.5            # room for a two-line name
+        recs.sort(key=lambda r: float(r.get("y", r["tip"][1])))
+        ys = [float(r.get("y", r["tip"][1])) for r in recs]
         for k in range(1, len(ys)):
             ys[k] = max(ys[k], ys[k - 1] + gap)
         shift = max(0.0, ys[-1] - high) if ys else 0.0
