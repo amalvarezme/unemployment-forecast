@@ -79,10 +79,10 @@ def pilot_draws(arch):
         arch.ArchNet = original
 
 
-def fit_network(ns, d, s, arm, seed):
+def fit_network(ns, d, s, arm, seed, data_start=True):
     with pilot_draws(ns.arch):
-        _, epochs = ns.arch.fit(d, s["itr"], s["y_in"], s["iva"], s["y_tr"], s["istats"], seed, s["Wi"], 300, arm, cw=s["icw"])
-        net, _ = ns.arch.fit(d, s["tr"], s["y_tr"], None, None, s["stats"], seed, s["W"], epochs, arm, cw=s["cw"])
+        _, epochs = ns.arch.fit(d, s["itr"], s["y_in"], s["iva"], s["y_tr"], s["istats"], seed, s["Wi"], 300, arm, init=data_start, cw=s["icw"])
+        net, _ = ns.arch.fit(d, s["tr"], s["y_tr"], None, None, s["stats"], seed, s["W"], epochs, arm, init=data_start, cw=s["cw"])
     net.eval()
     return net
 
@@ -92,19 +92,23 @@ def network(ns, d, s, arm, seed):
     return lambda q: net.forward_all(*ns.ph.tensors(q, s["ev"], s["stats"], d["y"], q["x"], q["country"])[:7]).detach().numpy().astype(float)
 
 
-def comparators(ns, d, s):
-    """The pooled LSTNet and ridge with the inner choice cut by the origin: {(name, seed): forecast changes}."""
+def comparator_models(ns, d, s):
+    """The pooled LSTNet and ridge with the inner choice cut by the origin: {(name, seed): samples -> forecast changes}."""
     m, sz, ls, out = ns.m, ns.sz, ns.lstnet, {}
     for seed in m.SEEDS:
         _, epochs = ls.fit(d, s["itr"], s["y_in"], s["iva"], s["y_tr"], s["istats"], seed, ls.EPOCHS)
         net, _ = ls.fit(d, s["tr"], s["y_tr"], None, None, s["stats"], seed, epochs)
         net.eval()
-        out["LSTNet", seed] = net(ls.inputs(d, s["ev"], s["stats"], d["y"])[0]).detach().numpy().astype(float)
+        out["LSTNet", seed] = lambda q, net=net: net(ls.inputs(q, s["ev"], s["stats"], d["y"])[0]).detach().numpy().astype(float)
     error = lambda l: np.nanmean(np.abs(sz.ridge_seasonal_predict(
         d, s["iva"], s["istats"], sz.ridge_seasonal(d, s["itr"], s["istats"], s["y_in"], l)) - s["y_tr"][s["iva"]]))
-    out["Ridge", 0] = sz.ridge_seasonal_predict(d, s["ev"], s["stats"], sz.ridge_seasonal(
-        d, s["tr"], s["stats"], s["y_tr"], min(m.RIDGE, key=error)))
+    W = sz.ridge_seasonal(d, s["tr"], s["stats"], s["y_tr"], min(m.RIDGE, key=error))
+    out["Ridge", 0] = lambda q: sz.ridge_seasonal_predict(q, s["ev"], s["stats"], W)
     return out
+
+
+def comparators(ns, d, s):
+    return {k: f(d) for k, f in comparator_models(ns, d, s).items()}
 
 
 # ---------------------------------------------------------------- SARIMA masked by input group
