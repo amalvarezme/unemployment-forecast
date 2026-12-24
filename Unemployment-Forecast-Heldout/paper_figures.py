@@ -318,13 +318,66 @@ def fig_shares():
     for i, (ax, g) in enumerate(zip(axes, GROUP_LABEL)):
         rows = [d["joined_shares"][g][k] for k in order]
         heatmap_plot(ax, rows, x_labels=["h1", "h2", "h3", "h4"], y_labels=[n for _, n in JOINED] if i == 0 else None, colorbar=False)
+        ax.images[0].set_cmap("Blues")
         ax.images[0].set_clim(0, top)
         ax.set_xlabel(f"({'abcd'[i]}) " + GROUP_LABEL[g])
         for r, row in enumerate(rows):
             for q, v in enumerate(row):
-                ax.text(q, r, f"{v:.0f}", ha="center", va="center", color="black" if v > top * .5 else "white")
+                ax.text(q, r, f"{v:.0f}", ha="center", va="center", color=shade(ax.images[0], v))
     fig.colorbar(axes[-1].images[0], ax=list(axes), pad=0.02, fraction=0.05, label="Share of absolute attribution (%)")
     save(fig, "rd-shares")
+
+
+def shade(image, value):
+    """Text ink over a cell: white on the dark end of the ramp, black elsewhere."""
+    r, g, b, _ = image.cmap(image.norm(value))
+    return "white" if .299 * r + .587 * g + .114 * b < .5 else "black"
+
+
+ECONOMY_COLUMNS = [("the two rate groups together", "Main rates"), ("country identity", "Level, season"), ("unemployment by education", "Unemp. by educ."),
+                   ("education composition", "Education shares"), ("youth and prime-age unemployment", "Youth, prime-age"),
+                   ("long-term unemployment share", "Long-term share"), ("labour-market flows", "Worker flows"), ("regime flags (break, COVID)", "Regime flags")]
+RATIO_COLUMNS = [("PSANH", "PSANH"), ("Ridge", "Ridge"), ("Gradient boosting", "Boosting"), ("LSTNet", "LSTNet")]
+
+
+def fig_economies():
+    """Rows are economies in the order of their groups; (a) shares over the path, (b) first-group deletion ratios."""
+    d = js(RESULTS / "e32" / "by_economy.json")
+    rows = [(g, c) for g in GROUP_LABEL for c in sorted(d["group"]) if d["group"][c] == g]
+    pick = [d["names"].index(k) for k, _ in ECONOMY_COLUMNS]
+    shares = np.array([[d["shares"]["path"][c][j] for j in pick] for _, c in rows])
+    ratios = np.array([[d["ratios"][v][m][c] for v in ("h1", "path") for m, _ in RATIO_COLUMNS] for _, c in rows])
+    w, h = style(1.0, 1.13)
+    fig, axes = plt.subplots(1, 2, figsize=(w, h), sharey=True)
+    short = [n for _, n in RATIO_COLUMNS]
+    for ax, data, names, cmap, form, title in ((axes[0], shares, [n for _, n in ECONOMY_COLUMNS], "Blues", "{:.0f}", "(a) Share of attribution over the path (%)"),
+                                               (axes[1], ratios, short * 2, "Oranges", "{:.1f}", "(b) Deletion ratio of the first group")):
+        heatmap_plot(ax, data, x_labels=names, y_labels=[c for _, c in rows], colorbar=False)
+        image = ax.images[0]
+        image.set_cmap(cmap)
+        image.set_clim(0, data.max())
+        ax.tick_params(axis="x", rotation=90, length=0)
+        ax.tick_params(axis="y", length=0)
+        ax.set_xlabel(title)
+        ax.xaxis.set_label_coords(.5, -.21)
+        for r, row in enumerate(data):
+            for q, v in enumerate(row):
+                ax.text(q, r, form.format(v), ha="center", va="center", color=shade(image, v))
+        for r in range(1, len(rows)):
+            if rows[r][0] != rows[r - 1][0]:
+                ax.axhline(r - .5, color="black", linewidth=1.4)
+    ax = axes[1]
+    ax.axvline(3.5, color="black", linewidth=1.4)
+    for x, name in ((1.5, "One quarter"), (5.5, "Whole path")):
+        ax.text(x, len(rows) + 3.7, name, ha="center", va="top")
+    for r, row in enumerate(ratios):
+        for start in (0, 4):
+            q = start + int(np.argmax(row[start:start + 4]))
+            ax.add_patch(plt.Rectangle((q - .44, r - .42), .88, .84, fill=False, edgecolor="black", linewidth=1.1))
+    for g in GROUP_LABEL:
+        at = [r for r, (k, _) in enumerate(rows) if k == g]
+        ax.text(7.75, np.mean(at), GROUP_LABEL[g], rotation=270 if len(at) > 2 else 0, ha="left", va="center")
+    save(fig, "rd-economies-map")
 
 
 def fig_trajshares():
@@ -512,7 +565,7 @@ def fig_ulbiplot():
 
 ALL = {"rd-loss-terms": fig_loss, "rd-decomposition": fig_decomposition, "rd-examples": fig_examples,
        "rd-profiles": fig_profiles, "rd-contrasts": fig_forest, "rd-ablation": fig_ablation,
-       "rd-coverage": fig_coverage, "rd-planes": fig_planes, "rd-shares": fig_shares, "rd-trajshares": fig_trajshares, "rd-lenses": fig_lenses,
+       "rd-coverage": fig_coverage, "rd-planes": fig_planes, "rd-shares": fig_shares, "rd-economies-map": fig_economies, "rd-trajshares": fig_trajshares, "rd-lenses": fig_lenses,
        "rd-cost": fig_cost, "rd-trajectories": fig_trajectories, "rd-ulbiplot": fig_ulbiplot}
 
 if __name__ == "__main__":
