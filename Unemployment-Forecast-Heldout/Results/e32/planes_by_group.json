@@ -1,0 +1,994 @@
+{
+ "declared": false,
+ "note": "Not declared in v22; added at the request of the operator once the results were known. The fit, the bootstrap and the surrogates are those of the pooled planes (explain3.py and check C5 of the pipeline), applied to subsets of economies: groups Europe, the Balkans and Latin America (Pacific Alliance and the rest together); economies each economy alone; its surrogate p-value counts every admissible shift once, since few exist, and is corrected by Benjamini and Hochberg over all economies and planes; contrast rotation of each group minus that of the other economies, with a bootstrap over economies within each side. A group with fewer than ten economies is inconclusive by the rule of the pooled planes.",
+ "git": {
+  "target": {
+   "commit": "58e4b246e8d044ad4d84816edcff44c0bb4ad259",
+   "dirty": [
+    "?? src/Unemployment_Forecast/planes_by_group.py",
+    "?? tests/test_planes_by_group.py"
+   ]
+  },
+  "workspace": {
+   "commit": "6b056799c27560f4fe59a3b082b39d22353eccd7",
+   "dirty": []
+  }
+ },
+ "draws": 500,
+ "planes": {
+  "LTU plane (u, long-term share)": {
+   "pooled": {
+    "economies": 26,
+    "pairs": 1750,
+    "rotation": 0.1100061789783707,
+    "real": -0.04180045590375549,
+    "imaginary": 0.08850757906418369,
+    "spiral": true,
+    "years": 17.747591148728525,
+    "interval": [
+     0.08926936287631784,
+     0.1328391793579334
+    ],
+    "decay_interval": [
+     0.03193781972970221,
+     0.05495191271633309
+    ],
+    "surrogate": 0.0
+   },
+   "groups": {
+    "Europe": {
+     "economies": 19,
+     "pairs": 1476,
+     "rotation": 0.11637740229727342,
+     "real": -0.03721053007659242,
+     "imaginary": 0.09225294560371462,
+     "spiral": true,
+     "years": 17.027058773195936,
+     "interval": [
+      0.09989046961523985,
+      0.13676796657326673
+     ],
+     "decay_interval": [
+      0.027283038403340867,
+      0.0484297420906668
+     ],
+     "surrogate": 0.0,
+     "with_pooled_sign": 19,
+     "conclusive": true
+    },
+    "Balkans": {
+     "economies": 2,
+     "pairs": 72,
+     "rotation": -0.03596090851207384,
+     "real": -0.10108813242487932,
+     "imaginary": 0.0,
+     "spiral": false,
+     "years": null,
+     "interval": [
+      -0.060742384961708265,
+      0.016330095477495504
+     ],
+     "decay_interval": [
+      0.023441325262539617,
+      0.08370559314463215
+     ],
+     "surrogate": 0.484,
+     "with_pooled_sign": 1,
+     "conclusive": false
+    },
+    "Latin America": {
+     "economies": 5,
+     "pairs": 202,
+     "rotation": 0.11045294755760766,
+     "real": -0.06743390118607898,
+     "imaginary": 0.10103945344452467,
+     "spiral": true,
+     "years": 15.546366030743984,
+     "interval": [
+      0.036177091048367846,
+      0.26857745798251603
+     ],
+     "decay_interval": [
+      0.03657453329589553,
+      0.15286960256753424
+     ],
+     "surrogate": 0.0,
+     "with_pooled_sign": 4,
+     "conclusive": false
+    }
+   },
+   "contrasts": {
+    "Europe": {
+     "difference": 0.03744801707666463,
+     "interval": [
+      -0.07418971030831954,
+      0.1338245853831236
+     ]
+    },
+    "Balkans": {
+     "difference": -0.15110472687539753,
+     "interval": [
+      -0.19288327768752148,
+      -0.0865380723204818
+     ]
+    },
+    "Latin America": {
+     "difference": 1.3764202285757032e-05,
+     "interval": [
+      -0.06741159838172986,
+      0.14138674217275338
+     ]
+    }
+   },
+   "economies": {
+    "AUT": {
+     "group": "Europe",
+     "quarters": 74,
+     "rotation": 0.11765131663780673,
+     "spiral": true,
+     "years": 13.608407091802693,
+     "surrogate": 0.01694915254237288,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "BEL": {
+     "group": "Europe",
+     "quarters": 77,
+     "rotation": 0.1578401949376736,
+     "spiral": true,
+     "years": 19.671988815191735,
+     "surrogate": 0.016129032258064516,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "CHE": {
+     "group": "Europe",
+     "quarters": 49,
+     "rotation": 0.3197779569145674,
+     "spiral": true,
+     "years": 4.933959040390895,
+     "surrogate": 0.029411764705882353,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "CHL": {
+     "group": "Latin America",
+     "quarters": 43,
+     "rotation": 0.23771044222294602,
+     "spiral": true,
+     "years": 10.768769085089712,
+     "surrogate": 0.03571428571428571,
+     "surrogate_bh": 0.08866995073891625
+    },
+    "COL": {
+     "group": "Latin America",
+     "quarters": 67,
+     "rotation": 0.028252379946598287,
+     "spiral": false,
+     "years": null,
+     "surrogate": 0.5576923076923077,
+     "surrogate_bh": 0.6805736636245111
+    },
+    "CYP": {
+     "group": "Europe",
+     "quarters": 72,
+     "rotation": 0.15820494652106543,
+     "spiral": true,
+     "years": 18.2647692218828,
+     "surrogate": 0.017543859649122806,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "CZE": {
+     "group": "Europe",
+     "quarters": 89,
+     "rotation": 0.11547626762165958,
+     "spiral": true,
+     "years": 19.893233358450146,
+     "surrogate": 0.013513513513513514,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "DEU": {
+     "group": "Europe",
+     "quarters": 62,
+     "rotation": 0.08958621771660241,
+     "spiral": false,
+     "years": null,
+     "surrogate": 0.02127659574468085,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "DOM": {
+     "group": "Latin America",
+     "quarters": 26,
+     "rotation": 0.4344191507072126,
+     "spiral": true,
+     "years": 4.795983057971456,
+     "surrogate": 0.09090909090909091,
+     "surrogate_bh": 0.17690417690417692
+    },
+    "FIN": {
+     "group": "Europe",
+     "quarters": 83,
+     "rotation": 0.20898314446213762,
+     "spiral": true,
+     "years": 10.214196251202473,
+     "surrogate": 0.014705882352941176,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "GRC": {
+     "group": "Europe",
+     "quarters": 86,
+     "rotation": 0.12224670037141655,
+     "spiral": true,
+     "years": 19.145095806193662,
+     "surrogate": 0.014084507042253521,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "HUN": {
+     "group": "Europe",
+     "quarters": 89,
+     "rotation": 0.07531054572020753,
+     "spiral": true,
+     "years": 42.00630053110153,
+     "surrogate": 0.14864864864864866,
+     "surrogate_bh": 0.23783783783783785
+    },
+    "ITA": {
+     "group": "Europe",
+     "quarters": 86,
+     "rotation": 0.11943571219802905,
+     "spiral": true,
+     "years": 21.55062861404267,
+     "surrogate": 0.014084507042253521,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "LTU": {
+     "group": "Europe",
+     "quarters": 82,
+     "rotation": 0.16447400116528804,
+     "spiral": true,
+     "years": 11.026635296728916,
+     "surrogate": 0.014925373134328358,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "MEX": {
+     "group": "Latin America",
+     "quarters": 62,
+     "rotation": 0.07808572541283787,
+     "spiral": true,
+     "years": 20.751343293917422,
+     "surrogate": 0.1276595744680851,
+     "surrogate_bh": 0.21375556655121225
+    },
+    "MNE": {
+     "group": "Balkans",
+     "quarters": 45,
+     "rotation": -0.060742384961708265,
+     "spiral": false,
+     "years": null,
+     "surrogate": 0.3,
+     "surrogate_bh": 0.4075471698113207
+    },
+    "NLD": {
+     "group": "Europe",
+     "quarters": 89,
+     "rotation": 0.10545747745717338,
+     "spiral": true,
+     "years": 16.302753964522996,
+     "surrogate": 0.06756756756756757,
+     "surrogate_bh": 0.14742014742014742
+    },
+    "NOR": {
+     "group": "Europe",
+     "quarters": 89,
+     "rotation": 0.09872652373570084,
+     "spiral": true,
+     "years": 18.220880023826176,
+     "surrogate": 0.0945945945945946,
+     "surrogate_bh": 0.17923186344238978
+    },
+    "POL": {
+     "group": "Europe",
+     "quarters": 86,
+     "rotation": 0.09495962692130275,
+     "spiral": true,
+     "years": 39.28736288845367,
+     "surrogate": 0.014084507042253521,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "PRT": {
+     "group": "Europe",
+     "quarters": 89,
+     "rotation": 0.11072188227137147,
+     "spiral": true,
+     "years": 26.403480789399406,
+     "surrogate": 0.013513513513513514,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "ROU": {
+     "group": "Europe",
+     "quarters": 89,
+     "rotation": 0.06876254202229425,
+     "spiral": true,
+     "years": 27.24696556771483,
+     "surrogate": 0.43243243243243246,
+     "surrogate_bh": 0.5462304409672831
+    },
+    "SRB": {
+     "group": "Balkans",
+     "quarters": 30,
+     "rotation": 0.016330095477495504,
+     "spiral": true,
+     "years": 99.2583770825002,
+     "surrogate": 0.8666666666666667,
+     "surrogate_bh": 0.9176470588235295
+    },
+    "SVN": {
+     "group": "Europe",
+     "quarters": 86,
+     "rotation": 0.09158519586098252,
+     "spiral": true,
+     "years": 25.56105572484074,
+     "surrogate": 0.15492957746478872,
+     "surrogate_bh": 0.2424984690753215
+    },
+    "SWE": {
+     "group": "Europe",
+     "quarters": 74,
+     "rotation": 0.15269287692578387,
+     "spiral": true,
+     "years": 10.43322506486004,
+     "surrogate": 0.01694915254237288,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "TUR": {
+     "group": "Europe",
+     "quarters": 59,
+     "rotation": 0.10941789807583563,
+     "spiral": true,
+     "years": 19.685705812600766,
+     "surrogate": 0.022727272727272728,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "URY": {
+     "group": "Latin America",
+     "quarters": 20,
+     "rotation": -0.47872608229139685,
+     "spiral": true,
+     "years": 11.966174104663894,
+     "surrogate": 0.2,
+     "surrogate_bh": 0.2938775510204082
+    }
+   }
+  },
+  "Beveridge (u, vacancies)": {
+   "pooled": {
+    "economies": 19,
+    "pairs": 1075,
+    "rotation": 0.07992846441349669,
+    "real": -0.021822197821296945,
+    "imaginary": 0.04516138342904626,
+    "spiral": true,
+    "years": 34.78184695698702,
+    "interval": [
+     0.04022047409320621,
+     0.1288047870659056
+    ],
+    "decay_interval": [
+     0.00735221245591489,
+     0.03617878930357881
+    ],
+    "surrogate": 0.0
+   },
+   "groups": {
+    "Europe": {
+     "economies": 18,
+     "pairs": 1035,
+     "rotation": 0.08286892228410392,
+     "real": -0.02068666718281129,
+     "imaginary": 0.048765250124427444,
+     "spiral": true,
+     "years": 32.21138664903627,
+     "interval": [
+      0.03902417034943374,
+      0.12216482232171842
+     ],
+     "decay_interval": [
+      0.0072198946760796065,
+      0.03607668362598442
+     ],
+     "surrogate": 0.0,
+     "with_pooled_sign": 14,
+     "conclusive": true
+    },
+    "Balkans": {
+     "economies": 1,
+     "pairs": 40,
+     "rotation": -0.1174696006185508,
+     "real": -0.006903388584392711,
+     "imaginary": 0.0,
+     "spiral": false,
+     "years": null,
+     "interval": null,
+     "decay_interval": null,
+     "surrogate": 0.0,
+     "with_pooled_sign": 0,
+     "conclusive": false
+    }
+   },
+   "contrasts": {},
+   "economies": {
+    "AUT": {
+     "group": "Europe",
+     "quarters": 53,
+     "rotation": 0.12070058873195712,
+     "spiral": true,
+     "years": 17.0882197930875,
+     "surrogate": 0.02631578947368421,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "BEL": {
+     "group": "Europe",
+     "quarters": 40,
+     "rotation": 0.05960503213518878,
+     "spiral": false,
+     "years": null,
+     "surrogate": 0.72,
+     "surrogate_bh": 0.8144796380090499
+    },
+    "CHE": {
+     "group": "Europe",
+     "quarters": 49,
+     "rotation": 0.24720327036690587,
+     "spiral": true,
+     "years": 9.638072120847518,
+     "surrogate": 0.029411764705882353,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "CYP": {
+     "group": "Europe",
+     "quarters": 69,
+     "rotation": 0.002644372719701294,
+     "spiral": false,
+     "years": null,
+     "surrogate": 0.9814814814814815,
+     "surrogate_bh": 0.9953051643192489
+    },
+    "CZE": {
+     "group": "Europe",
+     "quarters": 57,
+     "rotation": -0.19262793368601536,
+     "spiral": true,
+     "years": 65.75116666300394,
+     "surrogate": 0.023809523809523808,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "DEU": {
+     "group": "Europe",
+     "quarters": 58,
+     "rotation": 0.04071405128203325,
+     "spiral": false,
+     "years": null,
+     "surrogate": 0.16279069767441862,
+     "surrogate_bh": 0.24938149430974768
+    },
+    "FIN": {
+     "group": "Europe",
+     "quarters": 71,
+     "rotation": 0.2556864889320949,
+     "spiral": true,
+     "years": 10.2119777100511,
+     "surrogate": 0.017857142857142856,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "GRC": {
+     "group": "Europe",
+     "quarters": 46,
+     "rotation": -0.042295065320418226,
+     "spiral": false,
+     "years": null,
+     "surrogate": 0.7096774193548387,
+     "surrogate_bh": 0.8144796380090499
+    },
+    "HUN": {
+     "group": "Europe",
+     "quarters": 65,
+     "rotation": 0.03023335314137867,
+     "spiral": false,
+     "years": null,
+     "surrogate": 0.98,
+     "surrogate_bh": 0.9953051643192489
+    },
+    "ITA": {
+     "group": "Europe",
+     "quarters": 25,
+     "rotation": 0.09320212296009402,
+     "spiral": false,
+     "years": null,
+     "surrogate": 0.3,
+     "surrogate_bh": 0.4075471698113207
+    },
+    "LTU": {
+     "group": "Europe",
+     "quarters": 73,
+     "rotation": -0.011621760241991186,
+     "spiral": false,
+     "years": null,
+     "surrogate": 0.6379310344827587,
+     "surrogate_bh": 0.7655172413793104
+    },
+    "MKD": {
+     "group": "Balkans",
+     "quarters": 41,
+     "rotation": -0.1174696006185508,
+     "spiral": false,
+     "years": null,
+     "surrogate": 0.038461538461538464,
+     "surrogate_bh": 0.0923076923076923
+    },
+    "NLD": {
+     "group": "Europe",
+     "quarters": 85,
+     "rotation": 0.12035038886571714,
+     "spiral": false,
+     "years": 23.73576551268716,
+     "surrogate": 0.04285714285714286,
+     "surrogate_bh": 0.09642857142857143
+    },
+    "NOR": {
+     "group": "Europe",
+     "quarters": 53,
+     "rotation": 0.21489366202357388,
+     "spiral": true,
+     "years": 11.444883193647138,
+     "surrogate": 0.02631578947368421,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "POL": {
+     "group": "Europe",
+     "quarters": 58,
+     "rotation": -0.013507811330312081,
+     "spiral": false,
+     "years": null,
+     "surrogate": 0.9767441860465116,
+     "surrogate_bh": 0.9953051643192489
+    },
+    "PRT": {
+     "group": "Europe",
+     "quarters": 85,
+     "rotation": 0.07297905942786295,
+     "spiral": false,
+     "years": null,
+     "surrogate": 0.32857142857142857,
+     "surrogate_bh": 0.4380952380952381
+    },
+    "ROU": {
+     "group": "Europe",
+     "quarters": 69,
+     "rotation": 0.04953154729558847,
+     "spiral": true,
+     "years": 31.765491137871773,
+     "surrogate": 0.6666666666666666,
+     "surrogate_bh": 0.7868852459016393
+    },
+    "SVN": {
+     "group": "Europe",
+     "quarters": 54,
+     "rotation": 0.11472464290206699,
+     "spiral": true,
+     "years": 22.10318474683617,
+     "surrogate": 0.358974358974359,
+     "surrogate_bh": 0.4699300699300699
+    },
+    "SWE": {
+     "group": "Europe",
+     "quarters": 53,
+     "rotation": 0.1146806669209672,
+     "spiral": true,
+     "years": 20.409920456105844,
+     "surrogate": 0.07894736842105263,
+     "surrogate_bh": 0.16589861751152074
+    }
+   }
+  },
+  "Goodwin (employment rate, wage share)": {
+   "pooled": {
+    "economies": 21,
+    "pairs": 1580,
+    "rotation": 0.06773557259680674,
+    "real": -0.02347258288242808,
+    "imaginary": 0.06758533204071132,
+    "spiral": true,
+    "years": 23.241675070098008,
+    "interval": [
+     0.05165846326229366,
+     0.08740709961783094
+    ],
+    "decay_interval": [
+     0.016553069337985282,
+     0.0334528491582673
+    ],
+    "surrogate": 0.0
+   },
+   "groups": {
+    "Europe": {
+     "economies": 19,
+     "pairs": 1504,
+     "rotation": 0.06431346134597636,
+     "real": -0.02156466346399751,
+     "imaginary": 0.06426703208312312,
+     "spiral": true,
+     "years": 24.441712583883213,
+     "interval": [
+      0.05049646732355099,
+      0.08380489519010247
+     ],
+     "decay_interval": [
+      0.015004764032991832,
+      0.02927176866588669
+     ],
+     "surrogate": 0.0,
+     "with_pooled_sign": 19,
+     "conclusive": true
+    },
+    "Balkans": {
+     "economies": 2,
+     "pairs": 76,
+     "rotation": 0.15787110232303725,
+     "real": -0.06547186631019156,
+     "imaginary": 0.13815588794912018,
+     "spiral": true,
+     "years": 11.369738562089998,
+     "interval": [
+      0.09075144872936758,
+      0.1795095195817702
+     ],
+     "decay_interval": [
+      0.06395413141757737,
+      0.09744925408217169
+     ],
+     "surrogate": 0.0,
+     "with_pooled_sign": 2,
+     "conclusive": false
+    }
+   },
+   "contrasts": {
+    "Europe": {
+     "difference": -0.09355764097706089,
+     "interval": [
+      -0.12349726100486619,
+      -0.016056751696003978
+     ]
+    },
+    "Balkans": {
+     "difference": 0.09355764097706089,
+     "interval": [
+      0.015371868971669717,
+      0.12290645742318454
+     ]
+    }
+   },
+   "economies": {
+    "AUT": {
+     "group": "Europe",
+     "quarters": 86,
+     "rotation": 0.08021335805097798,
+     "spiral": true,
+     "years": 20.51317193785561,
+     "surrogate": 0.04225352112676056,
+     "surrogate_bh": 0.09642857142857143
+    },
+    "BEL": {
+     "group": "Europe",
+     "quarters": 77,
+     "rotation": 0.09793474533643654,
+     "spiral": true,
+     "years": 18.393264354442493,
+     "surrogate": 0.08064516129032258,
+     "surrogate_bh": 0.16589861751152074
+    },
+    "CHE": {
+     "group": "Europe",
+     "quarters": 49,
+     "rotation": 0.21717089667657935,
+     "spiral": true,
+     "years": 7.822281952220487,
+     "surrogate": 0.029411764705882353,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "CYP": {
+     "group": "Europe",
+     "quarters": 72,
+     "rotation": 0.09527766309083288,
+     "spiral": true,
+     "years": 16.506153660577574,
+     "surrogate": 0.12280701754385964,
+     "surrogate_bh": 0.21375556655121225
+    },
+    "CZE": {
+     "group": "Europe",
+     "quarters": 89,
+     "rotation": 0.07617764937982263,
+     "spiral": true,
+     "years": 71.0061843877366,
+     "surrogate": 0.013513513513513514,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "DEU": {
+     "group": "Europe",
+     "quarters": 62,
+     "rotation": 0.10025391016244034,
+     "spiral": true,
+     "years": 73.02223676609795,
+     "surrogate": 0.02127659574468085,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "FIN": {
+     "group": "Europe",
+     "quarters": 83,
+     "rotation": 0.08181936484402935,
+     "spiral": true,
+     "years": 19.416280075759854,
+     "surrogate": 0.014705882352941176,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "GRC": {
+     "group": "Europe",
+     "quarters": 86,
+     "rotation": 0.0164636983692713,
+     "spiral": true,
+     "years": 103.46490969144853,
+     "surrogate": 0.8591549295774648,
+     "surrogate_bh": 0.9176470588235295
+    },
+    "HUN": {
+     "group": "Europe",
+     "quarters": 89,
+     "rotation": 0.04082813031957626,
+     "spiral": true,
+     "years": 47.01475325230687,
+     "surrogate": 0.8108108108108109,
+     "surrogate_bh": 0.8845208845208845
+    },
+    "ITA": {
+     "group": "Europe",
+     "quarters": 86,
+     "rotation": 0.028296457859566436,
+     "spiral": true,
+     "years": 57.68079050276144,
+     "surrogate": 0.7323943661971831,
+     "surrogate_bh": 0.8144796380090499
+    },
+    "LTU": {
+     "group": "Europe",
+     "quarters": 82,
+     "rotation": 0.09850744836456907,
+     "spiral": true,
+     "years": 17.91341603937276,
+     "surrogate": 0.014925373134328358,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "MNE": {
+     "group": "Balkans",
+     "quarters": 49,
+     "rotation": 0.1795095195817702,
+     "spiral": true,
+     "years": 9.366528463419336,
+     "surrogate": 0.029411764705882353,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "NLD": {
+     "group": "Europe",
+     "quarters": 89,
+     "rotation": 0.09632975149423675,
+     "spiral": true,
+     "years": 17.302193921219892,
+     "surrogate": 0.013513513513513514,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "NOR": {
+     "group": "Europe",
+     "quarters": 89,
+     "rotation": 0.1951867012715484,
+     "spiral": false,
+     "years": 10.798035131953506,
+     "surrogate": 0.013513513513513514,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "POL": {
+     "group": "Europe",
+     "quarters": 86,
+     "rotation": 0.05877036125163916,
+     "spiral": true,
+     "years": 30.804966281254096,
+     "surrogate": 0.1267605633802817,
+     "surrogate_bh": 0.21375556655121225
+    },
+    "PRT": {
+     "group": "Europe",
+     "quarters": 89,
+     "rotation": 0.09226915618508644,
+     "spiral": true,
+     "years": 22.93708620982311,
+     "surrogate": 0.02702702702702703,
+     "surrogate_bh": 0.07563025210084033
+    },
+    "ROU": {
+     "group": "Europe",
+     "quarters": 89,
+     "rotation": 0.03494237402661879,
+     "spiral": true,
+     "years": 47.14479622367291,
+     "surrogate": 0.4189189189189189,
+     "surrogate_bh": 0.5386100386100386
+    },
+    "SRB": {
+     "group": "Balkans",
+     "quarters": 30,
+     "rotation": 0.09075144872936758,
+     "spiral": true,
+     "years": 59.76693699774801,
+     "surrogate": 0.13333333333333333,
+     "surrogate_bh": 0.21818181818181817
+    },
+    "SVN": {
+     "group": "Europe",
+     "quarters": 86,
+     "rotation": 0.09973790147062582,
+     "spiral": true,
+     "years": 19.31084869152711,
+     "surrogate": 0.11267605633802817,
+     "surrogate_bh": 0.20454545454545453
+    },
+    "SWE": {
+     "group": "Europe",
+     "quarters": 89,
+     "rotation": 0.05290898111846732,
+     "spiral": true,
+     "years": 34.95226403737545,
+     "surrogate": 0.24324324324324326,
+     "surrogate_bh": 0.343402225755167
+    },
+    "TUR": {
+     "group": "Europe",
+     "quarters": 59,
+     "rotation": 0.06534296535205003,
+     "spiral": true,
+     "years": 29.17435490351964,
+     "surrogate": 0.11363636363636363,
+     "surrogate_bh": 0.20454545454545453
+    }
+   }
+  },
+  "Informality (u, informal employment share)": {
+   "pooled": {
+    "economies": 6,
+    "pairs": 208,
+    "rotation": 0.08226389434755516,
+    "real": -0.05378886374656565,
+    "imaginary": 0.07495853792230103,
+    "spiral": true,
+    "years": 20.955535824659762,
+    "interval": [
+     0.043283496234660795,
+     0.16114890907473156
+    ],
+    "decay_interval": [
+     0.019111028153638167,
+     0.09701772560932892
+    ],
+    "surrogate": 0.02
+   },
+   "groups": {
+    "Balkans": {
+     "economies": 2,
+     "pairs": 80,
+     "rotation": 0.07408811697744157,
+     "real": -0.006530312859212767,
+     "imaginary": 0.0,
+     "spiral": false,
+     "years": null,
+     "interval": [
+      0.05877303264694461,
+      0.09892599916702043
+     ],
+     "decay_interval": [
+      0.05675488051078532,
+      0.08264134205843884
+     ],
+     "surrogate": 0.098,
+     "with_pooled_sign": 2,
+     "conclusive": false
+    },
+    "Latin America": {
+     "economies": 4,
+     "pairs": 128,
+     "rotation": 0.10918785798852709,
+     "real": -0.07129173017376514,
+     "imaginary": 0.1091490538611283,
+     "spiral": true,
+     "years": 14.391295858537081,
+     "interval": [
+      0.062260539381111396,
+      0.2203828424110723
+     ],
+     "decay_interval": [
+      0.025813290010533816,
+      0.18826502651931729
+     ],
+     "surrogate": 0.014,
+     "with_pooled_sign": 4,
+     "conclusive": false
+    }
+   },
+   "contrasts": {
+    "Balkans": {
+     "difference": -0.035099741011085525,
+     "interval": [
+      -0.17357028852056194,
+      0.033780422367976376
+     ]
+    },
+    "Latin America": {
+     "difference": 0.035099741011085525,
+     "interval": [
+      -0.033780422367976376,
+      0.14873240633098306
+     ]
+    }
+   },
+   "economies": {
+    "CHL": {
+     "group": "Latin America",
+     "quarters": 16,
+     "rotation": 0.4734273893240081,
+     "spiral": true,
+     "years": 8.383070053026813,
+     "surrogate": 1.0,
+     "surrogate_bh": 1.0
+    },
+    "COL": {
+     "group": "Latin America",
+     "quarters": 49,
+     "rotation": 0.05398642949017704,
+     "spiral": true,
+     "years": 30.105259032099,
+     "surrogate": 0.7352941176470589,
+     "surrogate_bh": 0.8144796380090499
+    },
+    "DOM": {
+     "group": "Latin America",
+     "quarters": 26,
+     "rotation": 0.2826771756990297,
+     "spiral": true,
+     "years": 5.840247356106142,
+     "surrogate": 0.09090909090909091,
+     "surrogate_bh": 0.17690417690417692
+    },
+    "MKD": {
+     "group": "Balkans",
+     "quarters": 53,
+     "rotation": 0.05877303264694461,
+     "spiral": false,
+     "years": null,
+     "surrogate": 0.21052631578947367,
+     "surrogate_bh": 0.30315789473684207
+    },
+    "SRB": {
+     "group": "Balkans",
+     "quarters": 30,
+     "rotation": 0.09892599916702043,
+     "spiral": false,
+     "years": null,
+     "surrogate": 0.2,
+     "surrogate_bh": 0.2938775510204082
+    },
+    "URY": {
+     "group": "Latin America",
+     "quarters": 50,
+     "rotation": 0.08666754839198243,
+     "spiral": true,
+     "years": 20.7155601591298,
+     "surrogate": 0.5142857142857142,
+     "surrogate_bh": 0.638423645320197
+    }
+   }
+  }
+ }
+}

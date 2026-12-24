@@ -16,7 +16,8 @@ origin, so no model reads data dated after the quarter it forecasts from.
 | `adopted.py` | intervals, path band, attribution, biplot, episodes, IMF comparison | `e31/` |
 | `matched.py` | comparison under one inner choice and the zero-start ablation | `e32/` |
 | `by_economy.py` | attribution and deletion ratios by economy | `e32/by_economy.json` |
-| `closing.py` | deletion ratios without the average and with every forecaster averaged with SARIMA, the zero-start ablation with 2020 and 2021, and the paired tests without Montenegro | `e32/closing.json`, `e32/closing/` |
+| `closing.py` | deletion ratios without the average and with every forecaster averaged with SARIMA, the zero-start ablation with 2020 and 2021, the paired tests without Montenegro and the baseline of the attributions | `e32/closing.json`, `e32/closing/` |
+| `planes_by_group.py` | phase planes within Europe, the Balkans and Latin America and for each economy alone | `e32/planes_by_group.json` |
 
 Each module prints its commands with `python -m Unemployment_Forecast.<module>`.
 The stored outputs can be read and tested as they are. Refitting the held-out
