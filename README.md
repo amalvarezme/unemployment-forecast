@@ -18,6 +18,10 @@ origin, so no model reads data dated after the quarter it forecasts from.
 | `by_economy.py` | attribution and deletion ratios by economy | `e32/by_economy.json` |
 
 Each module prints its commands with `python -m Unemployment_Forecast.<module>`.
+The stored outputs can be read and tested as they are. Refitting the held-out
+years also needs the experiment plans that `combined.py`, `families.py`,
+`adopted.py` and `matched.py` look for under `experiments/` of the companion
+workspace. Those plans are not in either repository; ask the authors for them.
 `Unemployment-Forecast-Heldout/paper_figures.py` draws the figures of the paper.
 The folders `e21/` to `e25/` hold further readings, among them a version with
 GDP growth as an input, which the reported model does not use. The choice of the
