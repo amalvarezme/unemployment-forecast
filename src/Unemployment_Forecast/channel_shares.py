@@ -2,13 +2,16 @@
 
 A share table has one row per input group and one column per horizon. The seasonal shift cancels at four quarters
 by construction, so country identity is also removed and the other shares renormalised, to see how much of the
-difference between horizons is left without it. No channel carries aggregate demand: no input measures it.
+difference between horizons is left without it. Only the input of protocol v15 (GDP growth) measures aggregate
+demand; its channel appears only in a table that holds it.
 """
 from __future__ import annotations
 
 import numpy as np
 
 COUNTRY = "country identity"
+#: the tenth input group of protocol v15 (GDP growth), read as its own channel only where a table holds it
+DEMAND = ("Aggregate demand", ("GDP growth",))
 
 CHANNELS = (
     ("Own dynamics", ("own unemployment history",)),
@@ -37,12 +40,12 @@ def renormalise(groups, shares) -> tuple:
 def channel_order(groups) -> list:
     """Row indices of `groups` in channel order."""
     groups = list(groups)
-    return [groups.index(g) for _, members in CHANNELS for g in members if g in groups]
+    return [groups.index(g) for _, members in CHANNELS + (DEMAND,) for g in members if g in groups]
 
 
 def channel_totals(groups, shares) -> tuple:
     """Sum of the group shares of each channel present in `groups`."""
     groups, shares = list(groups), np.asarray(shares, dtype=float)
-    present = [(name, [groups.index(g) for g in members if g in groups]) for name, members in CHANNELS]
+    present = [(name, [groups.index(g) for g in members if g in groups]) for name, members in CHANNELS + (DEMAND,)]
     present = [(name, rows) for name, rows in present if rows]
     return [name for name, _ in present], np.array([shares[rows].sum(axis=0) for _, rows in present])

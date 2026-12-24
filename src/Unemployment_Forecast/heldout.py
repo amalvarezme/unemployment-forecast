@@ -61,6 +61,7 @@ DEV_CUTOFF = 2023 * 4
 MODEL_FILES = ("arch.py", "covid.py", "final.py", "graph.py", "lstnet.py", "mixed.py", "posthoc.py", "seasonal.py",
                "sources.py")
 FROZEN_RUN = PIPELINE / "Results" / "final0-fullweight" / "2022" / "run.json"
+DEV_RESULTS = None                     # development results read beside a run; None: the frozen pipeline's own
 GROUPS = ("Europe", "Balkans", "Pacific Alliance", "Other Latin America")
 FIVE = ("FIN", "COL", "TUR", "PER", "SRB")               # fixed by r25 on development data, never re-chosen
 EFFICIENCY_TOL = 1e-6
@@ -108,6 +109,11 @@ FORECASTERS = (("Hybrid", "predictions.csv", "final"), ("Pooled LSTNet", "compar
                ("SARIMA regression", "comparators.csv", "SARIMA regression, per country (h=1)"),
                ("Seasonal naive", "comparators.csv", "seasonal naive"),
                ("Persistence", "comparators.csv", "persistence"))
+
+
+def dev_results() -> Path:
+    """The development runs (folds 2012-2022) read for calibration, E12 and E14; E23 points them at its GDP runs."""
+    return PIPELINE / "Results" if DEV_RESULTS is None else Path(DEV_RESULTS)
 
 
 def sha256(path: Path) -> str:
@@ -683,7 +689,7 @@ def e11() -> tuple:
     if str(PIPELINE) not in sys.path:
         sys.path.insert(0, str(PIPELINE))
     import uncertainty as u
-    rows = u.load_rows(str(PIPELINE / "Results" / "final"), str(RESULTS / "runs"))
+    rows = u.load_rows(str(dev_results() / "final"), str(RESULTS / "runs"))
     pairs = u.intervals(rows, FOLDS)["conformal, by horizon and group"]
     pairs = [(r, iv) for r, iv in pairs if r["fold"] in FOLDS]
     res, lines, sig = {}, [], []
@@ -721,7 +727,7 @@ def e12(paired) -> tuple:
         mins[y] = (seed_pair_min(prof, "final")[0], seed_pair_min(prof, "zero start")[0])
         lines.append([y, f"{mins[y][0]:.3f}", f"{mins[y][1]:.3f}"])
     r = contrast(paired, errors("predictions.csv", "final"), errors("predictions.csv", "zero start"), 1, only=FIVE)
-    dev = PIPELINE / "Results"
+    dev = dev_results()
     p20 = np.load(dev / "final/2020/profiles.npz")
     mean = lambda p: np.mean([p[f"final|{s}"] for s in (801, 802, 803)], 0).ravel()
     readings = {}
@@ -804,7 +810,7 @@ def child_lenses() -> dict:
         script, out = Path(tmp) / "child.py", Path(tmp) / "out.json"
         script.write_text(CHILD)
         env = dict(os.environ, MIXED_PANEL_EUROSTAT_RAW=str(RAW / "eurostat"))
-        subprocess.run([sys.executable, str(script), str(RESULTS / "runs"), str(PIPELINE / "Results" / "final"), str(out),
+        subprocess.run([sys.executable, str(script), str(RESULTS / "runs"), str(dev_results() / "final"), str(out),
                         json.dumps(list(FOLDS))],
                        cwd=PIPELINE, env=env, check=True)
         return json.loads(out.read_text())
@@ -925,15 +931,15 @@ def e15(lens) -> tuple:
 def attribution_shares(files) -> tuple:
     """Shares of absolute group Shapley value per input group and horizon, over the scored cells of `files`,
     for all economies and per group of economies (seed-mean attributions, as stored)."""
-    names, by = None, defaultdict(lambda: np.zeros((9, 4)))
+    names, by = None, {}
     for f in files:
         z = np.load(f)
         names = list(z["groups"]) if "groups" in z else list(paired_names())
         for i, key in enumerate(z["keys"]):
             c = str(key).split("|")[0]
             phi = np.nan_to_num(np.abs(z["phi"][i]) * ~np.isnan(z["y"][i])[None, :])
-            by["all"] += phi
-            by[GROUP_OF[c]] += phi
+            for g in ("all", GROUP_OF[c]):
+                by[g] = by.get(g, 0) + phi
     return names, {g: v / v.sum(0, keepdims=True) for g, v in by.items()}
 
 
@@ -946,7 +952,7 @@ def paired_names():
 
 def e14() -> tuple:
     names, shares = attribution_shares([RESULTS / "runs" / str(y) / "shapley.npz" for y in FOLDS])
-    _, dev = attribution_shares(sorted((PIPELINE / "Results" / "final").glob("*/shapley.npz")))
+    _, dev = attribution_shares(sorted((dev_results() / "final").glob("*/shapley.npz")))
     eff = max(json.loads((RESULTS / "runs" / str(y) / "run.json").read_text())["efficiency_max_residual"] for y in FOLDS)
     pct = lambda x: f"{100 * x:.0f}%"
     lines = [[n] + [pct(shares["all"][i, j]) for j in range(4)] + [pct(dev["all"][i, j]) for j in range(4)]
@@ -976,7 +982,7 @@ def load_groups():
 
 def examples() -> dict:
     """One economy per group: the median fold-2022 seasonal amplitude in its group (lower median), data start."""
-    prof = np.load(PIPELINE / "Results" / "final" / "2022" / "profiles.npz")
+    prof = np.load(dev_results() / "final" / "2022" / "profiles.npz")
     cs = list(prof["countries"])
     P = np.mean([prof[f"final|{s}"] for s in (801, 802, 803)], 0)
     amp = {c: float(P[i].max() - P[i].min()) for i, c in enumerate(cs)}
@@ -987,20 +993,23 @@ def examples() -> dict:
     return out
 
 
-def report() -> dict:
+def report(planes: bool = True) -> dict:
+    """E10-E15 from the run under RESULTS. `planes=False` leaves E13 out (its planes do not use the forecaster)."""
     load_groups()
     paired = paired_module()
     md10, sig10, res10, v10, second10 = e10(paired)
     md11, sig11, res11, v11, conformal = e11()
     md12, sig12, res12, v12 = e12(paired)
     lens = child_lenses()
-    md13, sig13, res13, v13 = e13(lens)
+    md13, sig13, res13, v13 = e13(lens) if planes else (None, [], {}, "not repeated")
     md14, names, shares, eff, eff_ok, dev_shares = e14()
     md15, sig15, res15, v15 = e15(lens)
     (RESULTS / "tables").mkdir(parents=True, exist_ok=True)
     for k, md in (("e10", md10), ("e11", md11), ("e12", md12), ("e13", md13), ("e14", md14), ("e15", md15)):
-        (RESULTS / "tables" / f"{k}.md").write_text(md)
-    (RESULTS / "tables" / "e13-planes-raw.md").write_text(lens["text"])
+        if md is not None:
+            (RESULTS / "tables" / f"{k}.md").write_text(md)
+    if planes:
+        (RESULTS / "tables" / "e13-planes-raw.md").write_text(lens["text"])
     sig14 = [dict(comparison="E14-efficiency", test="deterministic efficiency check, |sum of group values - (full - empty)| "
                   "per forecast, seed and horizon (Ec. 7)", statistic=float(eff), p_value=None, p_adjusted=None,
                   correction="none (deterministic)", effect_size=float(eff), effect_size_name="largest efficiency residual (pp)",
@@ -1020,13 +1029,13 @@ def report() -> dict:
                    e15={k: list(v) for k, v in res15.items()}, examples=EXAMPLES,
                    examples_recomputed_equal=examples() == EXAMPLES, decisions=DECISIONS)
     (RESULTS / "summary.json").write_text(json.dumps(summary, indent=1, default=float) + "\n")
-    figures(lens, conformal, names, shares if eff_ok else None, EXAMPLES)
+    figures(lens, conformal, names, shares if eff_ok else None, EXAMPLES, planes)
     return summary["verdicts"]
 
 
 # ---------------------------------------------------------------- figures and illustrative raw material
 
-def figures(lens, conformal, names, shares, ex) -> None:
+def figures(lens, conformal, names, shares, ex, planes: bool = True) -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -1143,7 +1152,7 @@ def figures(lens, conformal, names, shares, ex) -> None:
     axes[1].set_ylabel("Inner-validation MAE")
     save(fig, "e10-convergence")
 
-    dev = np.load(PIPELINE / "Results" / "final" / "2022" / "profiles.npz")
+    dev = np.load(dev_results() / "final" / "2022" / "profiles.npz")
     last = np.load(RESULTS / "runs" / str(FOLDS[-1]) / "profiles.npz")
     cs = list(dev["countries"])
     order = sorted(range(len(cs)), key=lambda i: (GROUPS.index(GROUP_OF[cs[i]]), cs[i]))
@@ -1160,22 +1169,23 @@ def figures(lens, conformal, names, shares, ex) -> None:
     json.dump(dict(rows=[cs[i] for i in order], profiles=mats), open(ill / "e12-profiles.json", "w"))
     save(fig, "e12-profiles")
 
-    w, h = apply_style(10, 1.0, aspect=1.0)
-    fig, axes = plt.subplots(2, 2, figsize=(w, h))
-    for ax, (name, p) in zip(axes.ravel(), lens["planes"].items()):
-        Z, DZ, A = np.array(p["Z"]), np.array(p["DZ"]), np.array(p["A"])
-        g = np.linspace(-2.5, 2.5, 9)
-        X, Y = np.meshgrid(g, g)
-        U = A[0, 0] * X + A[0, 1] * Y
-        V = A[1, 0] * X + A[1, 1] * Y
-        ax.quiver(X, Y, U, V, color="0.6", angles="xy")
-        own = np.array(p["own"])
-        for c in sorted(set(own))[:8]:
-            ax.plot(Z[own == c, 0], Z[own == c, 1], linewidth=0.6)
-        ax.set_xlabel(name.split(" (")[1].rstrip(")").split(",")[0] + " (std.)")
-        ax.set_ylabel(name.split(", ")[-1].rstrip(")") + " (std.)")
-    json.dump({k: dict(A=v["A"]) for k, v in lens["planes"].items()}, open(ill / "e13-planes.json", "w"))
-    save(fig, "e13-planes")
+    if planes:
+        w, h = apply_style(10, 1.0, aspect=1.0)
+        fig, axes = plt.subplots(2, 2, figsize=(w, h))
+        for ax, (name, p) in zip(axes.ravel(), lens["planes"].items()):
+            Z, DZ, A = np.array(p["Z"]), np.array(p["DZ"]), np.array(p["A"])
+            g = np.linspace(-2.5, 2.5, 9)
+            X, Y = np.meshgrid(g, g)
+            U = A[0, 0] * X + A[0, 1] * Y
+            V = A[1, 0] * X + A[1, 1] * Y
+            ax.quiver(X, Y, U, V, color="0.6", angles="xy")
+            own = np.array(p["own"])
+            for c in sorted(set(own))[:8]:
+                ax.plot(Z[own == c, 0], Z[own == c, 1], linewidth=0.6)
+            ax.set_xlabel(name.split(" (")[1].rstrip(")").split(",")[0] + " (std.)")
+            ax.set_ylabel(name.split(", ")[-1].rstrip(")") + " (std.)")
+        json.dump({k: dict(A=v["A"]) for k, v in lens["planes"].items()}, open(ill / "e13-planes.json", "w"))
+        save(fig, "e13-planes")
 
     if shares is not None:                              # E14 is read only when the efficiency check holds
         w, h = apply_style(10, 1.0, aspect=1.1)

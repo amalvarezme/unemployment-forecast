@@ -331,7 +331,7 @@ def development_file(label: str, year: int, record: dict) -> Path:
     if entry is None:
         raise SystemExit(f"E19_CONTROL_MISSING: no control of {label} on fold {year}; run e19-control")
     if entry["admitted"]:
-        return H.PIPELINE / "Results" / DEV_FOLDER[label] / str(year) / "predictions.csv"
+        return H.dev_results() / DEV_FOLDER[label] / str(year) / "predictions.csv"
     path = fold_dir(year) / ("predictions.csv" if label == HYBRID else "comparators.csv")
     if not path.exists():
         raise SystemExit(f"E19_STORED_FOLD_REFUSED: {label} on fold {year} failed its control and has no refit")

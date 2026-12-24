@@ -68,8 +68,9 @@ GROUP_ROWS = (("own unemployment history", "Own unemployment history", "own-hist
               ("country identity", "Country identity", "country-identity"),
               ("regime flags (break, COVID)", "Break and pandemic flags", "flags"))
 LABELS = tuple(label for _, label, _ in GROUP_ROWS)
-SHORT = dict(zip(LABELS, ("Own history", "Youth, prime-age", "Participation", "Long-term share", "Education comp.",
-                          "Unemp. by education", "Flows", "Country identity", "Flags")))
+GDP_ROW = ("GDP growth", "GDP growth", "gdp-growth")            # the tenth group of protocol v15, when stored
+SHORT = dict(zip(LABELS + (GDP_ROW[1],), ("Own history", "Youth, prime-age", "Participation", "Long-term share", "Education comp.",
+                          "Unemp. by education", "Flows", "Country identity", "Flags", "GDP growth")))
 TOLERANCE = 1e-6                    # efficiency and reproduction, percentage points
 MIN_PAIRS = 10
 BOOT_DRAWS = 2000
@@ -150,6 +151,11 @@ def origin_level(outcome_row, delta_row) -> tuple:
 
 
 # ---------------------------------------------------------------- stored attributions
+
+def rows_for(names) -> tuple:
+    """The protocol's table rows for the stored input groups: nine, plus GDP growth when the run holds it."""
+    return GROUP_ROWS + (GDP_ROW,) if GDP_ROW[0] in names else GROUP_ROWS
+
 
 def shapley_files() -> dict:
     return {y: H.RESULTS / "runs" / str(y) / "shapley.npz" for y in H.FOLDS}
@@ -356,9 +362,11 @@ def report(out: Path | None = None, seeds=U.SEEDS, relabellings: int = U.RELABEL
         d.mkdir(parents=True, exist_ok=True)
     trajs, recs = load()
     names = recs[0]["names"]
-    if any(r["names"] != names for r in recs) or set(names) != {g for g, _, _ in GROUP_ROWS}:
+    rows = rows_for(names)
+    labels = tuple(label for _, label, _ in rows)
+    if any(r["names"] != names for r in recs) or set(names) != {g for g, _, _ in rows}:
         raise SystemExit(f"E17_GROUPS: the stored input groups {names} are not the nine groups of the protocol")
-    order = [names.index(g) for g, _, _ in GROUP_ROWS]           # stored order -> protocol order
+    order = [names.index(g) for g, _, _ in rows]           # stored order -> protocol order
     keys = [(r["country"], r["origin"]) for r in recs]
     phi = np.stack([r["phi"] for r in recs])[:, order]
     empty = np.stack([r["empty"] for r in recs])
@@ -379,7 +387,7 @@ def report(out: Path | None = None, seeds=U.SEEDS, relabellings: int = U.RELABEL
                           reading="the h1 values are the rows E14 stored for these cells (the same fold file), "
                                   "so this reproduction holds by construction; it is re-read and checked anyway"),
                   per_horizon=dict(largest_residual=per_h,
-                                   reading="sum of the nine group values plus the empty value plus the origin level "
+                                   reading="sum of the group values plus the empty value plus the origin level "
                                            "against the forecast at each of h = 1 to 4; reported beside the check rows, "
                                            "excludes nothing"))
     _write_table(tables, "e17-checks", "E17. Reproduction and efficiency rule (pp, tolerance 1e-6)",
@@ -398,7 +406,7 @@ def report(out: Path | None = None, seeds=U.SEEDS, relabellings: int = U.RELABEL
               ["Bootstrap draws", f"{draws:,}"], ["Minimum paired economies for A2", MIN_PAIRS]]
     _write_table(tables, "e17-parameters", "E17. Parameters", ["Parameter", "Value"], params, params)
     if excl["stopped"]:
-        return _stopped(out, e17, checks, seeds, t0)
+        return _stopped(out, e17, checks, seeds, t0, rows)
 
     groups = np.array([r["group"] for r in recs])
     lvl, shp = level(phi), shape(phi)
@@ -407,32 +415,32 @@ def report(out: Path | None = None, seeds=U.SEEDS, relabellings: int = U.RELABEL
     sh_s = abs_shares(shp[keep], groups[keep], T.E16_GROUPS)
     all_l, all_s = abs_shares(lvl[keep], np.zeros(keep.sum()), (0,))[0], abs_shares(shp[keep], np.zeros(keep.sum()), (0,))[0]
     pct = lambda x: "" if not math.isfinite(x) else f"{100 * x:.1f}%"
-    a1_md = [[LABELS[i]] + [pct(sh_l[g][i]) for g in T.E16_GROUPS] + [pct(sh_s[g][i]) for g in T.E16_GROUPS] for i in range(9)]
-    a1_csv = [[LABELS[i]] + [float(sh_l[g][i]) for g in T.E16_GROUPS] + [float(sh_s[g][i]) for g in T.E16_GROUPS] for i in range(9)]
+    a1_md = [[labels[i]] + [pct(sh_l[g][i]) for g in T.E16_GROUPS] + [pct(sh_s[g][i]) for g in T.E16_GROUPS] for i in range(len(labels))]
+    a1_csv = [[labels[i]] + [float(sh_l[g][i]) for g in T.E16_GROUPS] + [float(sh_s[g][i]) for g in T.E16_GROUPS] for i in range(len(labels))]
     _write_table(tables, "e17-shares", "E17. A1, share of the absolute level and shape attribution by input group and group of economies",
                  ["Input group", "Level share Europe", "Level share Balkans", "Level share Latin America",
                   "Shape share Europe", "Shape share Balkans", "Shape share Latin America"], a1_md, a1_csv,
                  note=f"Pooled over the {int(keep.sum())} held-out trajectories: per group of economies, the sum over its "
-                      "trajectories of |group value| divided by the sum over all nine groups. E14's per-horizon shares "
+                      "trajectories of |group value| divided by the sum over all input groups. E14's per-horizon shares "
                       "are in `e17-e14-reference`.")
     names14, sh14 = H.attribution_shares(list(shapley_files().values()))
-    o14 = [list(names14).index(g) for g, _, _ in GROUP_ROWS]
+    o14 = [list(names14).index(g) for g, _, _ in rows]
     ref_head = ["Input group", "Share h1", "Share h2", "Share h3", "Share h4"]
     _write_table(tables, "e17-e14-reference", "E17. A1 reference, E14 shares of the absolute attribution by horizon (all held-out forecasts)",
-                 ref_head, [[LABELS[i]] + [pct(sh14["all"][o14[i], h]) for h in range(4)] for i in range(9)],
-                 [[LABELS[i]] + [float(sh14["all"][o14[i], h]) for h in range(4)] for i in range(9)],
+                 ref_head, [[labels[i]] + [pct(sh14["all"][o14[i], h]) for h in range(4)] for i in range(len(labels))],
+                 [[labels[i]] + [float(sh14["all"][o14[i], h]) for h in range(4)] for i in range(len(labels))],
                  note="E14 pools every scored cell in the fold of its target year (`heldout.attribution_shares`); the shares "
                       "by E16 group of economies are in `e17-e14-reference-groups`.")
     names3, sh3 = e14_shares_by(list(shapley_files().values()), T.group_of)
-    o3 = [names3.index(g) for g, _, _ in GROUP_ROWS]
+    o3 = [names3.index(g) for g, _, _ in rows]
     head3 = ["Input group"] + [f"{grp} h{h + 1}" for grp in T.E16_GROUPS for h in range(4)]
     _write_table(tables, "e17-e14-reference-groups",
                  "E17. A1 reference, E14 shares of the absolute attribution by horizon and E16 group of economies",
-                 head3, [[LABELS[i]] + [pct(sh3[grp][o3[i], h]) for grp in T.E16_GROUPS for h in range(4)] for i in range(9)],
-                 [[LABELS[i]] + [float(sh3[grp][o3[i], h]) for grp in T.E16_GROUPS for h in range(4)] for i in range(9)],
+                 head3, [[labels[i]] + [pct(sh3[grp][o3[i], h]) for grp in T.E16_GROUPS for h in range(4)] for i in range(len(labels))],
+                 [[labels[i]] + [float(sh3[grp][o3[i], h]) for grp in T.E16_GROUPS for h in range(4)] for i in range(len(labels))],
                  note="E14's stored attributions pooled over E16's three groups (scored cells in the fold of their "
                       "target year); shares are ratios of pooled sums.")
-    e14_groups = {g: {LABELS[i]: [float(v) for v in sh3[g][o3[i]]] for i in range(9)} for g in T.E16_GROUPS}
+    e14_groups = {g: {labels[i]: [float(v) for v in sh3[g][o3[i]]] for i in range(len(labels))} for g in T.E16_GROUPS}
 
     # A2 / TA1
     iv = T.per_horizon_intervals()
@@ -440,7 +448,7 @@ def report(out: Path | None = None, seeds=U.SEEDS, relabellings: int = U.RELABEL
     status = [T.tr3_hit(trajs[i], iv, centred=True) for i in europe]
     rows_sh = row_shares(lvl[europe])
     pairs = economy_pairs(rows_sh, [recs[i]["country"] for i in europe], status)
-    a2 = a2_test(pairs, LABELS, draws=draws, seed=BOOT_SEED)
+    a2 = a2_test(pairs, labels, draws=draws, seed=BOOT_SEED)
     n_pairs = len(pairs)
     ta1 = ta1_verdict(a2, n_pairs, stopped=False)
     ta1_reason = (f"{n_pairs} paired European economies, fewer than {MIN_PAIRS}: shares reported without a test"
@@ -462,7 +470,7 @@ def report(out: Path | None = None, seeds=U.SEEDS, relabellings: int = U.RELABEL
                       f"descriptive. TA1: **{ta1}** ({ta1_reason}).")
 
     # Part B
-    X, fnames = U.features(lvl[keep], shp[keep], LABELS)
+    X, fnames = U.features(lvl[keep], shp[keep], labels)
     kept = [k for k, m in zip(keys, keep) if m]
     econs = sorted({c for c, _ in kept})
     point_econ = np.array([econs.index(c) for c, _ in kept])
@@ -507,7 +515,7 @@ def report(out: Path | None = None, seeds=U.SEEDS, relabellings: int = U.RELABEL
 
     # significance rows
     sig, sig_md = [], []
-    for (_, label, slug) in GROUP_ROWS:
+    for (_, label, slug) in rows:
         r = a2[label]
         row = dict(comparison=f"E17-TA1-{slug}", test=TA1_TEST, statistic=r["statistic"], p_value=r["p_value"],
                    p_adjusted=r["p_adjusted"], correction=CORRECTION, effect_size=r["rank_biserial"],
@@ -537,7 +545,7 @@ def report(out: Path | None = None, seeds=U.SEEDS, relabellings: int = U.RELABEL
 
     # illustrative raw material: (c) examples, (d) the seed-0 embedding with its overlays
     cyc = U.cycle_points(kept)
-    examples = _examples(recs, lvl, shp)
+    examples = _examples(recs, lvl, shp, labels)
     _dump(ill / "e17-examples.json", examples)
     st_all = {k: None for k in kept}
     for i, s in zip(europe, status):
@@ -559,9 +567,9 @@ def report(out: Path | None = None, seeds=U.SEEDS, relabellings: int = U.RELABEL
                         phase_degrees=np.array([np.nan if p is None else p for p in phase]),
                         **{f"arrows_{letters[d]}": b["arrows"] for d, b in pb["biplots"].items()},
                         **{f"centre_{letters[d]}": b["centre"] for d, b in pb["biplots"].items()})
-    shares_json = dict(groups=T.E16_GROUPS, input_groups=LABELS,
+    shares_json = dict(groups=T.E16_GROUPS, input_groups=labels,
                        level={g: sh_l[g] for g in T.E16_GROUPS}, shape={g: sh_s[g] for g in T.E16_GROUPS},
-                       level_all=all_l, shape_all=all_s, e14_by_horizon_all={LABELS[i]: sh14["all"][o14[i]] for i in range(9)})
+                       level_all=all_l, shape_all=all_s, e14_by_horizon_all={labels[i]: sh14["all"][o14[i]] for i in range(len(labels))})
     _dump(ill / "e17-shares.json", shares_json)
     if figures:
         draw(out, shares_json, emb, examples)
@@ -586,9 +594,9 @@ def report(out: Path | None = None, seeds=U.SEEDS, relabellings: int = U.RELABEL
                                  efficiency_shape=checks["shape"]["largest_residual"],
                                  h1_reproduction=checks["h1"]["largest_residual"],
                                  efficiency_per_horizon=checks["per_horizon"]["largest_residual"]),
-                   a1=dict(level={g: dict(zip(LABELS, sh_l[g])) for g in T.E16_GROUPS},
-                           shape={g: dict(zip(LABELS, sh_s[g])) for g in T.E16_GROUPS},
-                           level_all=dict(zip(LABELS, all_l)), shape_all=dict(zip(LABELS, all_s)),
+                   a1=dict(level={g: dict(zip(labels, sh_l[g])) for g in T.E16_GROUPS},
+                           shape={g: dict(zip(labels, sh_s[g])) for g in T.E16_GROUPS},
+                           level_all=dict(zip(labels, all_l)), shape_all=dict(zip(labels, all_s)),
                            e14_reference_by_group=e14_groups),
                    a2=a2, clusters=clusters,
                    silhouettes_by_seed={str(s): pb["seeds"][s]["silhouettes"] for s in seeds},
@@ -647,12 +655,12 @@ READINGS = dict(
 )
 
 
-def _stopped(out: Path, e17: Path, checks: dict, seeds, t0: float) -> dict:
+def _stopped(out: Path, e17: Path, checks: dict, seeds, t0: float, rows=GROUP_ROWS) -> dict:
     """More than one excluded trajectory: the reading stops as an implementation fault."""
     sig = [dict(comparison=f"E17-TA1-{slug}", test=TA1_TEST, statistic=None, p_value=None, p_adjusted=None,
                 correction=CORRECTION, effect_size=None, effect_size_name="rank-biserial correlation", ci_low=None,
                 ci_high=None, n=None, alpha=ALPHA, hypothesis="TA1", experiment="E17", verdict="inconclusive")
-           for _, _, slug in GROUP_ROWS]
+           for _, _, slug in rows]
     sig.append(dict(comparison="E17-TA2-ami", test=TA2_TEST, statistic=None, p_value=None, p_adjusted=None,
                     correction="none", effect_size=None, effect_size_name="adjusted mutual information", ci_low=None,
                     ci_high=None, n=None, alpha=ALPHA, hypothesis="TA2", experiment="E17", verdict="inconclusive"))
@@ -666,7 +674,7 @@ def _stopped(out: Path, e17: Path, checks: dict, seeds, t0: float) -> dict:
     return dict(TA1="inconclusive", TA2="inconclusive", stopped=True)
 
 
-def _examples(recs: list, lvl: np.ndarray, shp: np.ndarray) -> dict:
+def _examples(recs: list, lvl: np.ndarray, shp: np.ndarray, labels=LABELS) -> dict:
     """Item (c): the level and shape attributions of the four E10 example economies from origin 2023 Q4."""
     by = {(r["country"], r["origin"]): i for i, r in enumerate(recs)}
     out = {}
@@ -678,7 +686,7 @@ def _examples(recs: list, lvl: np.ndarray, shp: np.ndarray) -> dict:
         out[c] = dict(group=g, e16_group=r["group"], origin=T.quarter(T.EXAMPLE_ORIGIN), path=r["path"],
                       target=r["y"], empty=r["empty"], origin_level=r["origin_level"],
                       path_level=float(level(r["path"])), path_shape=float(shape(r["path"])),
-                      level=dict(zip(LABELS, lvl[i])), shape=dict(zip(LABELS, shp[i])))
+                      level=dict(zip(labels, lvl[i])), shape=dict(zip(labels, shp[i])))
     return out
 
 
@@ -698,7 +706,8 @@ def draw(out: Path, shares: dict, emb: dict, examples: dict) -> None:
             shutil.copyfile(fig_dir / f"{name}.png", ill / f"{name}.png")
         plt.close(fig)
 
-    short = [SHORT[label] for label in LABELS]
+    groups_in = list(shares["input_groups"])
+    short = [SHORT[label] for label in groups_in]
     w, h = apply_style(10, 1.0, aspect=0.95)
     fig, axes = plt.subplots(2, 1, figsize=(w, h), constrained_layout=True, sharex=True)
     for ax, key, name in ((axes[0], "level", "Level share"), (axes[1], "shape", "Shape share")):
@@ -760,7 +769,7 @@ def draw(out: Path, shares: dict, emb: dict, examples: dict) -> None:
         fig, axes = plt.subplots(1, 2, figsize=(w, h), constrained_layout=True)
         names = list(examples)
         for ax, key, label in ((axes[0], "level", "Level attribution (pp)"), (axes[1], "shape", "Shape attribution (pp)")):
-            M = [[float(examples[c][key][lab]) for c in names] for lab in LABELS]
+            M = [[float(examples[c][key][lab]) for c in names] for lab in groups_in]
             heatmap_plot(ax, M, x_labels=names, y_labels=short)
             ax.set_xlabel(label)
         axes[1].set_yticklabels([])
@@ -779,14 +788,15 @@ def probe(out: Path | None = None, fold: int = H.FOLDS[0], relabellings: int = U
     trajs = [t for t in T.scored(T.trajectories(paths, outcomes)) if t["fold"] == fold]
     recs = read_attributions(trajs, shapley_files(), T.heldout_files())
     names = recs[0]["names"]
-    order = [names.index(g) for g, _, _ in GROUP_ROWS]
+    rows = rows_for(names)
+    order = [names.index(g) for g, _, _ in rows]
     phi = np.stack([r["phi"] for r in recs])[:, order]
     efficiency_residuals(phi, np.stack([r["empty"] for r in recs]), np.array([r["origin_level"] for r in recs]),
                          np.stack([r["path"] for r in recs]))
     h1_reproduction(recs, shapley_files())
     abs_shares(level(phi), [r["group"] for r in recs], T.E16_GROUPS)
     t1 = time.time()
-    X, fnames = U.features(level(phi), shape(phi), LABELS)
+    X, fnames = U.features(level(phi), shape(phi), tuple(label for _, label, _ in rows))
     econs = sorted({r["country"] for r in recs})
     point_econ = np.array([econs.index(r["country"]) for r in recs])
     econ_groups = np.array([T.E16_GROUPS.index(T.group_of(c)) for c in econs])

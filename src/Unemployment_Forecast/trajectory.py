@@ -559,7 +559,7 @@ def per_horizon_intervals() -> dict:
     if str(PIPELINE) not in sys.path:
         sys.path.insert(0, str(PIPELINE))
     import uncertainty as u
-    rows = u.load_rows(str(PIPELINE / "Results" / "final"), str(H.RESULTS / "runs"))
+    rows = u.load_rows(str(H.dev_results() / "final"), str(H.RESULTS / "runs"))
     pairs = u.intervals(rows, FOLDS)["conformal, by horizon and group"]
     return {(r["country"], int(r["origin"]), int(r["h"])): (lo, hi, r["y"]) for r, (lo, hi) in pairs if r["fold"] in FOLDS}
 
