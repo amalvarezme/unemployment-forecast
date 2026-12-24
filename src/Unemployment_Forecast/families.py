@@ -107,6 +107,11 @@ def fit_country_lstnet(ns, d, tr, y_tr, va, y_va, stats, seed, W0, epochs):
     t.manual_seed(seed)
     a = ns.ph.tensors(d, tr, stats, y_tr)
     net = country_lstnet(ns, a[0].shape[-1], a[1].shape[-1], W0)
+    # PSANH's country embedding starts at zero under a zero head, where neither has a gradient, and never trains; here
+    # it starts from normal draws, like the group embedding, so that the comparator does know the economy.
+    with t.no_grad():
+        net.country.weight.normal_(generator=t.Generator().manual_seed(seed))
+        net.country.weight[0] = 0.
     w = t.tensor(1. / ns.sz.scales(d, tr, y_tr)[d["country"][tr]] ** 2, dtype=t.float32)
     w = w / w.mean()
     opt = t.optim.AdamW(net.parameters(), lr=.005, weight_decay=.01)
