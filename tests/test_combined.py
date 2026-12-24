@@ -6,9 +6,9 @@ from test_families import panel
 from Unemployment_Forecast import baselines, combined as B, families as F
 
 
-def test_no_heldout_fold_runs_before_v19_exists(monkeypatch, tmp_path):
-    monkeypatch.setattr(B, "PROTOCOL_FILE", tmp_path / "v19.md")
-    with pytest.raises(SystemExit, match="V19_GATE"):
+def test_no_heldout_fold_runs_before_v20_exists(monkeypatch, tmp_path):
+    monkeypatch.setattr(B, "PROTOCOL_FILE", tmp_path / "v20.md")
+    with pytest.raises(SystemExit, match="V20_GATE"):
         B.fold(2023, tmp_path / "x.npz")
     assert not (tmp_path / "x.npz").exists()
     B.require_protocol(2022)

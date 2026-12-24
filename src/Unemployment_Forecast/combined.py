@@ -1,4 +1,4 @@
-"""E29 and E30 (exploratory, protocol v19): the contrasts read with folds cut by the origin, and the combined PSANH.
+"""E29 and E30 (exploratory, protocols v19 and v20): the contrasts read with folds cut by the origin, and the combined PSANH.
 
 The combined PSANH is the average, with fixed weight 0.5, of two forecasts: PSANH's network with the pooled ridge in
 place of the autoregressive highway (`arch.py`, arm "LSTNet core + ridge"), and the per-country SARIMA iterated to four
@@ -25,7 +25,7 @@ from . import family_attribution as A
 from . import heldout as H
 from . import trajectory as T
 
-PROTOCOL_FILE = F.PROTOCOL_FILE.with_name(F.PROTOCOL_FILE.name.replace("-v18", "-v19"))
+PROTOCOL_FILE = F.PROTOCOL_FILE.with_name(F.PROTOCOL_FILE.name.replace("-v18", "-v20"))
 NETWORK, HIGHWAY = "LSTNet core + ridge", "LSTNet core + highway"
 OWN, WORK = "own unemployment history", "participation and employment"
 COMBINED = "Combined PSANH"
@@ -34,7 +34,7 @@ CONTROLS = ("LSTNet", "Ridge", "Gradient boosting")
 
 def require_protocol(year: int) -> None:
     if year >= F.FIRST_HELDOUT and not Path(PROTOCOL_FILE).exists():
-        raise SystemExit(f"V19_GATE: {Path(PROTOCOL_FILE).name} does not exist; the combined PSANH is not scored on "
+        raise SystemExit(f"V20_GATE: {Path(PROTOCOL_FILE).name} does not exist; the combined PSANH is not scored on "
                          f"{F.FIRST_HELDOUT} or later before it is published")
 
 
