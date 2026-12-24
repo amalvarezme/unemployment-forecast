@@ -337,16 +337,17 @@ def shade(image, value):
 ECONOMY_COLUMNS = [("the two rate groups together", "Main rates"), ("country identity", "Level, season"), ("unemployment by education", "Unemp. by educ."),
                    ("education composition", "Education shares"), ("youth and prime-age unemployment", "Youth, prime-age"),
                    ("long-term unemployment share", "Long-term share"), ("labour-market flows", "Worker flows"), ("regime flags (break, COVID)", "Regime flags")]
-RATIO_COLUMNS = [("PSANH", "PSANH"), ("Ridge", "Ridge"), ("Gradient boosting", "Boosting"), ("LSTNet", "LSTNet")]
+RATIO_COLUMNS = [("Network of PSANH", "PSANH net."), ("Ridge", "Ridge"), ("Gradient boosting", "Boosting"), ("LSTNet", "LSTNet")]
 
 
 def fig_economies():
     """Rows are economies in the order of their groups; (a) shares over the path, (b) first-group deletion ratios."""
     d = js(RESULTS / "e32" / "by_economy.json")
+    alone = js(RESULTS / "e32" / "closing.json")["ratios"]
     rows = [(g, c) for g in GROUP_LABEL for c in sorted(d["group"]) if d["group"][c] == g]
     pick = [d["names"].index(k) for k, _ in ECONOMY_COLUMNS]
     shares = np.array([[d["shares"]["path"][c][j] for j in pick] for _, c in rows])
-    ratios = np.array([[d["ratios"][v][m][c] for v in ("h1", "path") for m, _ in RATIO_COLUMNS] for _, c in rows])
+    ratios = np.array([[alone[v]["economies"][m][c] for v in ("h1", "path") for m, _ in RATIO_COLUMNS] for _, c in rows])
     w, h = style(1.0, 1.13)
     fig, axes = plt.subplots(1, 2, figsize=(w, h), sharey=True)
     short = [n for _, n in RATIO_COLUMNS]

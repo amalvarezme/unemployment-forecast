@@ -16,11 +16,12 @@ origin, so no model reads data dated after the quarter it forecasts from.
 | `adopted.py` | intervals, path band, attribution, biplot, episodes, IMF comparison | `e31/` |
 | `matched.py` | comparison under one inner choice and the zero-start ablation | `e32/` |
 | `by_economy.py` | attribution and deletion ratios by economy | `e32/by_economy.json` |
+| `closing.py` | deletion ratios without the average and with every forecaster averaged with SARIMA, the zero-start ablation with 2020 and 2021, and the paired tests without Montenegro | `e32/closing.json`, `e32/closing/` |
 
 Each module prints its commands with `python -m Unemployment_Forecast.<module>`.
 The stored outputs can be read and tested as they are. Refitting the held-out
 years also needs the experiment plans that `combined.py`, `families.py`,
-`adopted.py` and `matched.py` look for under `experiments/` of the companion
+`adopted.py`, `matched.py` and `closing.py` look for under `experiments/` of the companion
 workspace. Those plans are not in either repository; ask the authors for them.
 `Unemployment-Forecast-Heldout/paper_figures.py` draws the figures of the paper.
 The folders `e21/` to `e25/` hold further readings, among them a version with
