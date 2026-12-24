@@ -326,8 +326,9 @@ def e28() -> dict:
         top, n = cluster[c].most_common(1)[0]
         rows.append(dict(country=c, group=T.group_of(c), h1=h1[PSANH][c], h1_lstnet=h1["LSTNet"][c], path=whole[PSANH][c],
                          path_lstnet=whole["LSTNet"][c], season_share_h1=float(share[season, 0]),
-                         leading_h1=groups[max(others, key=lambda i: size[i, 0])],
-                         leading_path=groups[max(others, key=lambda i: size[i].mean())],
+                         leading_h1=groups[int(size[:, 0].argmax())], leading_path=groups[int(size.mean(1).argmax())],
+                         leading_after_season_h1=groups[max(others, key=lambda i: size[i, 0])],
+                         leading_after_season_path=groups[max(others, key=lambda i: size[i].mean())],
                          cluster=top if n > sum(cluster[c].values()) / 2 else "mixed",
                          **{name.split(" (")[0]: "with the panel" if np.sign(q["turn"][c]) == np.sign(q["w"]) else "against"
                             for name, q in pl.items() if c in q["turn"]}))
