@@ -3,7 +3,7 @@
  "stage": "full",
  "protocol": "experiments/experiments-retrospective-unemployment-forecasting-and-selective-shapley-v16.md",
  "generated_at": "2026-12-24T01:28:30Z",
- "summary": "Confirmatory, 2026 Q1-Q3, one quarter: H15 is not supported (hybrid with GDP growth minus pooled LSTNet with GDP +0.016 pp, upper bound +0.081; 73 cells, 27 economies). On 2023-2025 the hybrid without GDP, run once, leaves H8 inconclusive (seven negative differences, five pass under both bootstraps), H13 not supported (over-coverage), H9 and H12 supported, H10 and H11 inconclusive and H14 supported on development data; its one-quarter error is below the pooled LSTNet's (-0.088 pp), an advantage not confirmed on the later window: without GDP on both sides the 2026 difference is -0.031 [-0.127, +0.058], and at three quarters the hybrid is worse (+0.077 [+0.015, +0.134]). Both are exploratory. With GDP growth, exploratory on 2023-2025, no error there changes detectably, while H9 and H12 turn to not supported (seed-pair correlation 0.893, threshold 0.9). In 2026 GDP lowers the four-quarter error (-0.074 [-0.111, -0.039]), which the series lagged one quarter does not keep, so no real-time gain is claimed. A flow model, adapted and without Latin America, is worse at two to four quarters on 2023-2025; in 2026 it is better at one quarter and worse at three and four. E16 and E17 are exploratory, post-hoc readings of the trajectories; the port-Hamiltonian reading of the planes is not distinguished from smoothing.",
+ "summary": "Confirmatory, 2026 Q1-Q3, one quarter: H15 is not supported (hybrid with GDP growth minus pooled LSTNet with GDP +0.016 pp, upper bound +0.081; 73 cells, 27 economies). On 2023-2025 the hybrid without GDP, run once, leaves H8 inconclusive (seven negative differences, five pass under both bootstraps), H13 not supported (over-coverage), H9 and H12 supported, H10 and H11 inconclusive and H14 supported on development data; its one-quarter error is below the pooled LSTNet's (-0.088 pp), an advantage not confirmed on the later window; per-country SARIMA is level with it at one quarter (0.328 against 0.319 on 2023-2025, 0.347 against 0.348 in 2026): without GDP on both sides the 2026 difference is -0.031 [-0.127, +0.058], and at three quarters the hybrid is worse (+0.077 [+0.015, +0.134]). Both are exploratory. With GDP growth, exploratory on 2023-2025, no error there changes detectably, while H9 and H12 turn to not supported (seed-pair correlation 0.893, threshold 0.9). In 2026 GDP lowers the four-quarter error (-0.074 [-0.111, -0.039]), which the series lagged one quarter does not keep, so no real-time gain is claimed. A flow model, adapted and without Latin America, is worse at two to four quarters on 2023-2025; in 2026 it is better than the hybrid with GDP at one quarter, not detectably against the one without, and worse at three and four. E16 and E17 are exploratory, post-hoc readings of the trajectories; the port-Hamiltonian reading of the planes is not distinguished from smoothing.",
  "discussion_type": [
   "comparative",
   "ablation",
@@ -120,7 +120,7 @@
     "Results/tables/e11.md"
    ],
    "verdict": "not_supported",
-   "rationale": "v05 criterion: 'Coverage between 85% and 95% in each of the four groups.' All four groups lie above 0.95, so two or more are outside and H13 is not supported. The miss is over-coverage: calibration residuals that include the pandemic years are wider than the calmer 2023-2025 errors."
+   "rationale": "v05 criterion: 'Coverage between 85% and 95% in each of the four groups.' All four groups lie above 0.95, so two or more are outside and H13 is not supported. The miss is over-coverage. Calibration residuals that include the pandemic years may explain it; no arm without them was run on the held-out folds."
   },
   {
    "id": "H3",
@@ -145,7 +145,7 @@
     "Results/figures/e12-profiles.png"
    ],
    "verdict": "supported",
-   "rationale": "v05 criterion: 'H9: every held-out fold's lowest seed-pair correlation at or above 0.9 with the data start, and the h1 upper bound below zero under both bootstraps in the five economies. H12: every correlation at or above 0.9.' Both hold. The economy bootstrap over five economies is coarse (126 distinct resamples), as v05 states."
+   "rationale": "v05 criterion: 'H9: every held-out fold's lowest seed-pair correlation at or above 0.9 with the data start, and the h1 upper bound below zero under both bootstraps in the five economies. H12: every correlation at or above 0.9.' Both hold. The economy bootstrap over five economies is coarse (126 distinct resamples), as v05 states. The stability is not credited to the data start: the zero start also stays above 0.9 in every held-out fold, without GDP growth (0.992, 0.988, 0.930) and with it (0.984, 0.995, 0.951). What the data start changes is the one-quarter error in the five economies."
   },
   {
    "id": "H4",
@@ -355,7 +355,7 @@
    "metric": "MAE by horizon (pp); paired differences; coverage and width of 90% intervals",
    "test": "Economy bootstrap, 2,000 draws, seed 0, two-sided 95%",
    "criterion": "None: secondary, no verdict.",
-   "observed": "Hybrid with / without GDP: h1 0.351 / 0.348, h4 0.388 / 0.463. Pooled LSTNet with / without GDP: h1 0.335 / 0.379, h4 0.447 / 0.442. With minus without GDP: h1 +0.003 [-0.022, +0.029], h4 -0.074 [-0.111, -0.039]. Coverage of all 292 outcomes 0.949 with GDP and 0.942 without. Exploratory, post hoc, neither side with GDP, hybrid minus pooled LSTNet: h1 -0.031 [-0.127, +0.058], h2 +0.025 [-0.044, +0.099], h3 +0.077 [+0.015, +0.134], h4 +0.020 [-0.022, +0.059].",
+   "observed": "Hybrid with / without GDP: h1 0.351 / 0.348, h4 0.388 / 0.463. Pooled LSTNet with / without GDP: h1 0.335 / 0.379, h4 0.447 / 0.442. With minus without GDP: h1 +0.003 [-0.022, +0.029], h4 -0.074 [-0.111, -0.039]. Coverage of all 292 outcomes 0.949 with GDP and 0.942 without. Exploratory, post hoc, neither side with GDP, hybrid minus pooled LSTNet: h1 -0.031 [-0.127, +0.058], h2 +0.025 [-0.044, +0.099], h3 +0.077 [+0.015, +0.134], h4 +0.020 [-0.022, +0.059]. Against the ridge with country seasonal effects the hybrid trails at two and three quarters with GDP in both (0.391 and 0.421 against 0.350 and 0.359) and leads at four (0.388 against 0.418); without GDP in both it trails at two, three and four (0.404, 0.466 and 0.463 against 0.365, 0.368 and 0.416). SARIMA at one quarter 0.347; persistence at four 0.410. These are point errors without a paired interval.",
    "evidence": [
     "significance:E22-Hybrid with GDP minus Hybrid without GDP-2026 Q1-Q3-h4-economy",
     "Results/e22/tables/e22-mae.md",
@@ -373,7 +373,7 @@
    "metric": "MAE by horizon (pp) and the repeated readings",
    "test": "The definitions of E10 to E20; economy and quarter bootstraps",
    "criterion": "None: exploratory, no confirmatory verdict.",
-   "observed": "Hybrid with / without GDP: 0.315 / 0.319, 0.421 / 0.418, 0.474 / 0.474, 0.497 / 0.489 at h1 to h4; no paired difference excludes zero. Pooled LSTNet without GDP 0.404, 0.495, 0.513, 0.487; both ridges without GDP 0.363, 0.469, 0.503, 0.537. The readings with GDP stand beside E10 to E17 above; H9 and H12 turn to not supported.",
+   "observed": "Hybrid with / without GDP: 0.315 / 0.319, 0.421 / 0.418, 0.474 / 0.474, 0.497 / 0.489 at h1 to h4; no paired difference excludes zero. Pooled LSTNet without GDP 0.404, 0.495, 0.513, 0.487; both ridges without GDP 0.363, 0.469, 0.503, 0.537. The readings with GDP stand beside E10 to E17 above; H9 and H12 turn to not supported. The simpler arm with attention and highway, with GDP, has errors of 0.315, 0.408, 0.455 and 0.492; its paired intervals against the hybrid include zero, so the LSTNet core shows no measured gain over it.",
    "evidence": [
     "significance:E23-Hybrid with GDP minus Hybrid without GDP-2023-2025-h1-economy",
     "Results/e23/tables/e23-mae.md",
@@ -420,7 +420,7 @@
   }
  ],
  "novelty": {
-  "claim": "On targets of 2023 to 2025, the proposal's own additions over LSTNet (country and group embeddings, in-model seasonal term with a data-driven start, scaled loss) lower the one-quarter error against the pooled LSTNet; on the later 2026 window that advantage was not confirmed.",
+  "claim": "On targets of 2023 to 2025, the hybrid without GDP growth, which adds country and group embeddings and an in-model seasonal term with a data-driven start to LSTNet, lowers the one-quarter error against the pooled LSTNet; on the later 2026 window, tested with GDP growth in both models, that advantage was not confirmed. The additions are tested together, not one by one.",
   "verdict": "partially_justified",
   "evidence": [
    "significance:E10-H8-lstnet-h1-quarter",
@@ -432,7 +432,7 @@
    "Results/e22/tables/e22-paired.md",
    "Results/e23/tables/e23-mae.md"
   ],
-  "rationale": "Held-out h1 difference against the pooled LSTNet -0.088 pp with both upper bounds below zero (-0.057, -0.054), and the data start alone lowers h1 error by 0.159 pp in the five most seasonal economies. The gain fades with the horizon (LSTNet h4 +0.002 [-0.026, +0.031]) and H8 as a whole is inconclusive, so the claim holds at one quarter only. Exploratory (E16, post-hoc): over whole trajectories the hybrid's path error and increment error are lower than the pooled LSTNet's under both bootstraps (-0.073 and -0.066 pp), so the gain over LSTNet appears in the shape of the four-quarter path, not only at one quarter; this reading supports no claim. New results bound the claim to 2023-2025. H15, the confirmatory test on 2026 with GDP on both sides, is not supported (+0.016, upper bound +0.081). Without GDP on both sides (exploratory) 2026 gives -0.031 [-0.127, +0.058] at one quarter and +0.077 [+0.015, +0.134] at three. Three quarters are too few to conclude equality. With GDP the data start no longer passes H9's stability threshold, and the GDP input itself has no established gain: none detectable on 2023-2025, and its 2026 four-quarter gain is not kept by the lagged series."
+  "rationale": "Held-out h1 difference against the pooled LSTNet -0.088 pp with both upper bounds below zero (-0.057, -0.054), and the data start alone lowers h1 error by 0.159 pp in the five most seasonal economies. The gain fades with the horizon (LSTNet h4 +0.002 [-0.026, +0.031]) and H8 as a whole is inconclusive, so the claim is made at one quarter only; the two-quarter gain over LSTNet (-0.077 [-0.121, -0.039] over quarters, [-0.144, -0.022] over economies) carries no claim. The scaled loss is common to both models and is not one of the additions. Exploratory (E16, post-hoc): over whole trajectories the hybrid's path error and increment error are lower than the pooled LSTNet's under both bootstraps (-0.073 and -0.066 pp), so the gain over LSTNet appears in the shape of the four-quarter path, not only at one quarter; this reading supports no claim. New results bound the claim to 2023-2025. H15, the confirmatory test on 2026 with GDP on both sides, is not supported (+0.016, upper bound +0.081). Without GDP on both sides (exploratory) 2026 gives -0.031 [-0.127, +0.058] at one quarter and +0.077 [+0.015, +0.134] at three. Three quarters are too few to conclude equality. With GDP the data start no longer passes H9's stability threshold, and the GDP input itself has no established gain: none detectable on 2023-2025, and its 2026 four-quarter gain is not kept by the lagged series."
  },
  "qualitative": [
   {
@@ -440,14 +440,14 @@
    "kind": "interpretability",
    "method": "Mean highway, core and seasonal components by horizon from the hybrid's own forward pass (Ec. 1-4), economies fixed before the run",
    "figure": "Results/qualitative/e10-decomposition.png",
-   "reading": "The highway carries most of each forecast; the seasonal term is small but signed by quarter, largest in the seasonal Latin American example."
+   "reading": "Neither component dominates: the core exceeds the highway in absolute size in 7 of the 16 mean components, most clearly in the Balkan example at four quarters (-0.894 against 0.176). The seasonal means are zero because they average over the four quarters, so this figure says nothing about the size or sign of the seasonal term."
   },
   {
    "title": "Seasonal profile heat maps, data and zero start",
    "kind": "interpretability",
    "method": "Seed-mean 28 x 4 country profiles for fold 2022 and fold 2025 under both starts",
    "figure": "Results/qualitative/e12-profiles.png",
-   "reading": "The data-start profiles keep their pattern between 2022 and 2025; the zero start reaches weaker, less stable profiles (lowest seed pair 0.930 in 2025). This is the version without GDP growth; with it the lowest data-start seed pair is 0.893 in fold 2023."
+   "reading": "The data-start profiles keep their pattern between 2022 and 2025; the zero start reaches weaker profiles. Neither start is more stable across seeds in every fold: the lowest seed pair is 0.963, 0.996 and 0.993 with the data start and 0.992, 0.988 and 0.930 with the zero start (2023, 2024, 2025). This is the version without GDP growth; with it the lowest data-start seed pair is 0.893 in fold 2023."
   },
   {
    "title": "Post-hoc phase portraits",
@@ -504,7 +504,7 @@
   "Three held-out years (12 quarters) give few independent quarters; the quarter bootstrap ignores serial dependence, which the block bootstrap complement shows is mild here.",
   "The two pooled ridges are nearly identical, so their contrasts are not two independent tests.",
   "Montenegro's four 2023 quarters carry one repeated value in the frozen ILOSTAT download, which flattens its seasonal targets for that year.",
-  "The conformal calibration includes the pandemic years, which widens the intervals and explains the over-coverage.",
+  "The conformal calibration includes the pandemic years, which may explain the over-coverage; no arm calibrated without them was run on the held-out folds.",
   "H12 and E13's combination rule rest on readings the operator chose before the run where v05 was ambiguous; the other readings are reported beside them.",
   "The local-linear development file predates the committed code (differences at most 0.074 pp); the held-out run uses the committed code.",
   "E16 is exploratory and was declared after the per-horizon held-out results were seen; its verdicts support no claim.",
@@ -950,29 +950,29 @@
  },
  "contribution_type": {
   "type": "Use-Inspired",
-  "why": "The held-out findings support a forecaster for 28 economies judged against econometric comparators, not a general method. H1 (H8) is inconclusive: five of seven contrasts pass, the h3 ridge ones do not (+0.015/+0.009). H3 (H9, H12) is supported; novelty is partially_justified at h1 only (LSTNet -0.088). H2 and H10 over-cover. v13's E13 check finds surrogate R PSD in every draw, so the port-Hamiltonian reading is not distinguished from smoothing; H4 stays inconclusive. That weakens the economic reading and leaves the forecasting use as the worth.",
+  "why": "The worth is a pooled forecaster for 28 economies judged against econometric models, not a general method. Fresh test E21 fails: H13 (H15) not_supported, +0.016 pp, upper bound +0.081. On 2023-2025 H1 (H8) is inconclusive, five of seven contrasts pass; H3 (H9, H12) is supported without GDP growth and 'both read NOT supported' with it (0.893). H2 not_supported, H4 inconclusive. The novelty verdict partially_justified rests on -0.088 pp at one quarter, 'on the later 2026 window' 'that advantage was not confirmed'. What remains is an honest, documented account of where pooling helps.",
   "affinity": {
    "Use-Inspired": {
-    "score": 72,
-    "why": "28 economies judged against SARIMA, local linear and pooled ridge; per-country seasonal profiles hold (H3 supported) and Shapley efficiency holds (H5). Lower than v12: E13 shows the planes' port-Hamiltonian reading is not distinguished from smoothing, so the economist-facing reading thins."
+    "score": 64,
+    "why": "A real use, quarterly unemployment for 28 economies, set against SARIMA, local linear, ridge, a flow model and IMF projections. Lower than v13: H13 (H15) is not_supported, SARIMA is level at h1 (-0.009 [-0.043, +0.023]), and H3 fails with GDP growth, the reported model."
    },
    "Negative Results": {
-    "score": 31,
-    "why": "Higher than v12: E13 is a deeper analysis, surrogate R PSD in every draw and 0.878-1.000 of surrogates reaching the observed smallest eigenvalue. But it is post hoc, H4 stays inconclusive, not not_supported, and the over-coverage (H2, H10) traces to pandemic calibration, not an overturned belief."
-   },
-   "General": {
-    "score": 28,
-    "why": "Lowest MAE at h1-h3 (h1 0.320 vs SARIMA 0.328), but H1 (H8) is inconclusive, the LSTNet gain fades by h4 (+0.002) and E16's path gains are exploratory (H7, H8 partially_supported). One panel in one domain cannot carry a general-method claim."
+    "score": 42,
+    "why": "Higher than v13: the one fresh test fails (H13), GDP growth has no gain kept by the lagged series (H16), and the port-Hamiltonian reading matches surrogates (H4). But 73 cells do not establish equality, and no diagnosis overturns a held belief."
    },
    "Concept & Feasibility": {
-    "score": 24,
-    "why": "Not pilot scale: one held-out run over 28 economies and 12 quarters. The data-start seasonal term works (H3), but novelty partially_justified at h1 only and an undistinguished Hamiltonian reading fall short of the high bar of changing how the problem is approached."
+    "score": 22,
+    "why": "Not a pilot: full runs over 28 economies and two windows. The type needs strongly supported claims and a changed approach; the novelty is partially_justified, bounded to 2023-2025 at one quarter, and its fresh confirmation failed."
+   },
+   "General": {
+    "score": 18,
+    "why": "Lower than v13: the gain over the pooled LSTNet does not carry to 2026 (H13 not_supported; h3 worse without GDP, +0.077 [+0.015, +0.134]), H1 is inconclusive, and one panel in one domain cannot carry a general-method claim."
    },
    "Theory": {
-    "score": 5,
-    "why": "No theorem or proof: Ec. 7 is the standard Shapley formula with an efficiency check, and Ec. 8's planes and E13's R are fitted eigenvalues and surrogate shares, not derivations."
+    "score": 4,
+    "why": "No theorem or proof: Ec. 7 is the standard Shapley formula with a numerical efficiency check (H5), and Ec. 8's planes are fitted eigenvalues that surrogates reproduce (H4)."
    }
   }
  },
- "contribution_type_protocol": "experiments/experiments-retrospective-unemployment-forecasting-and-selective-shapley-v13.md"
+ "contribution_type_protocol": "experiments/experiments-retrospective-unemployment-forecasting-and-selective-shapley-v16.md"
 }
