@@ -51,18 +51,22 @@ def country_series(panel, country, origin):
     return out
 
 
-def sarima_path(series, origin, steps=4):
+def sarima_path(series, origin, steps=4, trace=None):
     """Unemployment one to `steps` quarters ahead. The regressors of a target are dated four quarters before it, so up to
-    four quarters ahead they are observed at the origin; the autoregressive errors use the model's own earlier steps."""
+    four quarters ahead they are observed at the origin; the autoregressive errors use the model's own earlier steps.
+    A list given as `trace` receives the unemployment equation of each step."""
     series, out = {q: v for q, v in series.items() if q <= origin}, np.full(steps, np.nan)
     if origin not in series:
         return out
     for h in range(1, steps + 1):
+        equations = None if trace is None else []
         try:
-            row = baselines.sarima_regression(series, origin + h, PERIOD, min_length=MIN_LENGTH)
+            row = baselines.sarima_regression(series, origin + h, PERIOD, min_length=MIN_LENGTH, trace=equations)
         except (ValueError, KeyError, IndexError):
             break
         out[h - 1] = row[2]
+        if trace is not None:
+            trace.append(equations[2])
         series[origin + h] = (row, False)
     return out
 

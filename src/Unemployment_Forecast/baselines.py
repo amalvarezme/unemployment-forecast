@@ -303,13 +303,14 @@ _SHORT, _SEASONAL = (axis.ravel() for axis in np.meshgrid(_GRID, _GRID))
 INNOVATION_WEIGHTS = np.column_stack((np.ones_like(_SHORT), -_SHORT, -_SEASONAL, _SHORT * _SEASONAL))
 
 
-def sarima_regression(series, target, period, min_length=None):
+def sarima_regression(series, target, period, min_length=None, trace=None):
     """Regression with SARIMA(1,0,0)x(1,0,0)[period] errors, conditional on a pole grid.
 
     Three separate regressions on the other two rates at lag `period`, estimated
     from the origin prefix with presample errors reset to zero at each break;
     generalises the national monthly regression to any period. Returns the
-    clipped (P, E, U) forecast of the target.
+    clipped (P, E, U) forecast of the target. A list given as `trace` receives
+    the fitted equation of each rate.
     """
     origin = target - 1
     segments, _ = history_segments(series, origin)
@@ -347,6 +348,9 @@ def sarima_regression(series, target, period, min_length=None):
         last = obs[-(len(segments[-1]) - period):]
         resid = np.r_[0., last[:, 0] - last[:, 1:] @ coef]
         exog = (segments[-1][-period, keep] - centre) / spread
+        if trace is not None:
+            trace.append(dict(level=level, coef=coef, centre=centre, spread=spread, weights=weights[best], keep=keep,
+                              start=origin - len(segments[-1]) + 1))
         predictions.append(level + coef[0] + exog @ coef[1:] - weights[best, 1:] @ resid[[-1, -period, -period - 1]])
     return np.clip(predictions, 0., 100.)
 
