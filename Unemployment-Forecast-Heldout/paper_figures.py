@@ -417,7 +417,6 @@ PLAIN = {"Own unemployment history": "own unemployment history", "Youth and prim
          "Flows": "flows", "Country identity": "economy identity", "Break and pandemic flags": "break flags"}
 
 
-NUDGE = {("Cluster C", "own unemployment history"): (-6, 2, "right"), ("Cluster D", "flows"): (-62, -2, "left")}
 
 
 def plain(name):
@@ -432,22 +431,25 @@ def fig_ulbiplot():
     miss = np.array(d["tr3"])
     cols = palette()
     small = 8
-    w, h = style(1.0, 0.56)
-    fig, axes = plt.subplots(1, 2, figsize=(w, h), gridspec_kw={"width_ratios": [1.75, 1.0]})
+    w, h = style(1.0, 0.72)
+    fig, axes = plt.subplots(1, 2, figsize=(w, h), gridspec_kw={"width_ratios": [3.0, 1.0]})
     ax = axes[0]
     for j, g in enumerate(("Europe", "Balkans", "Latin America")):
         m = grp == g
         ax.scatter(coords[m, 0], coords[m, 1], s=7, color=cols[j], label=g, linewidths=0)
     span = float(np.ptp(coords, axis=0).max())
+    feats = d["features"]
+    left, right = coords[:, 0].min() - 4, coords[:, 0].max() + 4
+    labels = {-1: [], 1: []}              # names sit in the two margins, clear of the points
     for cname, b in d["biplots"].items():
         centre, arrows = np.array(b["centre"]), np.array(b["arrows"])
-        feats = d["features"]
         idx = [feats.index(f) for f in b["leading"]]
-        scale = 0.2 * span / max(float(np.linalg.norm(arrows[idx], axis=1).max()), 1e-12)
+        scale = 0.3 * span / max(float(np.linalg.norm(arrows[idx], axis=1).max()), 1e-12)
         placed = []                       # arrows pointing the same way share one label: "flows, level and shape"
         for i, f in zip(idx, b["leading"]):
             tip = centre + scale * arrows[i]
-            ax.annotate("", xy=tip, xytext=centre, arrowprops=dict(arrowstyle="->", color="0.1", lw=0.9), zorder=6)
+            ax.annotate("", xy=tip, xytext=centre, zorder=6,
+                        arrowprops=dict(arrowstyle="-|>", color="0.05", lw=1.3, mutation_scale=9, shrinkA=6, shrinkB=0))
             ux = (tip - centre) / max(np.linalg.norm(tip - centre), 1e-9)
             base, kind = plain(f).rsplit(", ", 1)
             for rec in placed:
@@ -455,18 +457,27 @@ def fig_ulbiplot():
                     rec["kinds"].append(kind)
                     break
             else:
-                placed.append(dict(base=base, kinds=[kind], tip=tip, ux=ux))
+                placed.append(dict(base=base, kinds=[kind], tip=tip, ux=ux, cluster=cname.split()[-1]))
         for rec in placed:
-            text = rec["base"] + ", " + " and ".join(sorted(rec["kinds"], reverse=True))
-            ux = rec["ux"]
-            dx, dy, *ha = NUDGE.get((cname, rec["base"]), (0, 0))
-            ax.annotate(text, xy=rec["tip"], xytext=(2 * np.sign(ux[0]) + dx, 2 * np.sign(ux[1]) + dy), textcoords="offset points",
-                        ha=ha[0] if ha else ("left" if ux[0] >= 0 else "right"), va="bottom" if ux[1] >= 0 else "top",
-                        zorder=8, fontsize=small, bbox=dict(boxstyle="round,pad=0.05", fc="white", ec="none", alpha=0.7))
+            labels[1 if rec["ux"][0] >= 0 else -1].append(rec)
         ax.text(*centre, cname.split()[-1], ha="center", va="center", fontweight="bold", zorder=7, fontsize=small,
                 bbox=dict(boxstyle="circle,pad=0.12", fc="white", ec="0.2", lw=0.6))
+    low, high = coords[:, 1].min(), coords[:, 1].max()
+    for side, recs in labels.items():
+        recs.sort(key=lambda r: r["tip"][1])
+        ys = [float(r["tip"][1]) for r in recs]
+        gap = (high - low) / 7.5            # room for a two-line name
+        for k in range(1, len(ys)):
+            ys[k] = max(ys[k], ys[k - 1] + gap)
+        shift = max(0.0, ys[-1] - high) if ys else 0.0
+        for rec, y in zip(recs, ys):
+            text = f"{rec['cluster']}: {rec['base']},\n{' and '.join(sorted(rec['kinds'], reverse=True))}"
+            ax.annotate(text, xy=rec["tip"], xytext=(left if side < 0 else right, y - shift), textcoords="data",
+                        ha="right" if side < 0 else "left", va="center", fontsize=small, zorder=5,
+                        arrowprops=dict(arrowstyle="-", color="0.6", lw=0.5, shrinkA=1, shrinkB=2))
     ax.set_xlabel("(a) Layout of the 252 trajectories, by group of economies")
-    ax.set_xlim(coords[:, 0].min() - 27, coords[:, 0].max() + 10)
+    pad = 3.0 * float(np.ptp(coords[:, 0]))
+    ax.set_xlim(left - pad / 2 - 6, right + pad / 2 + 6)
     ax.set_ylim(coords[:, 1].min() - 3.5, coords[:, 1].max() + 3.5)
     ax = axes[1]
     ax.scatter(coords[miss == "not applicable", 0], coords[miss == "not applicable", 1], s=7, color="0.85",
