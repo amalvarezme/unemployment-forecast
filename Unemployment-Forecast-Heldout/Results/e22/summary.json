@@ -1,0 +1,242 @@
+{
+ "experiment": "E22",
+ "reading": "secondary, no claim",
+ "mae": {
+  "1": {
+   "cells": 73,
+   "mae": {
+    "Hybrid with GDP": 0.35091050228310516,
+    "Hybrid without GDP": 0.3478191780821917,
+    "Pooled LSTNet": 0.33459041095890407,
+    "Ridge with country seasonal effects": 0.3740027397260274,
+    "Ridge with country effects": 0.37494520547945215,
+    "Local linear": 0.37177945205479446,
+    "SARIMA regression": 0.3467164383561644,
+    "Seasonal naive": 0.4100000000000001,
+    "Persistence": 0.48175342465753423,
+    "attention + ridge": 0.36710684931506843,
+    "LSTNet core + ridge": 0.36603059360730605,
+    "attention + highway": 0.34337716894977177,
+    "LSTNet core + highway": 0.36689315068493156
+   }
+  },
+  "2": {
+   "cells": 73,
+   "mae": {
+    "Hybrid with GDP": 0.39097123287671237,
+    "Hybrid without GDP": 0.40422602739726027,
+    "Pooled LSTNet": 0.37918356164383565,
+    "Ridge with country seasonal effects": 0.35031369863013706,
+    "Ridge with country effects": 0.35091232876712336,
+    "Local linear": 0.47432054794520545,
+    "Seasonal naive": 0.4100000000000001,
+    "Persistence": 0.4857671232876713,
+    "attention + ridge": 0.41654474885844744,
+    "LSTNet core + ridge": 0.4102890410958903,
+    "attention + highway": 0.36955707762557094,
+    "LSTNet core + highway": 0.4111625570776256
+   }
+  },
+  "3": {
+   "cells": 73,
+   "mae": {
+    "Hybrid with GDP": 0.42075570776255716,
+    "Hybrid without GDP": 0.4663762557077627,
+    "Pooled LSTNet": 0.4254210045662102,
+    "Ridge with country seasonal effects": 0.3589123287671233,
+    "Ridge with country effects": 0.35924931506849317,
+    "Local linear": 0.5629232876712329,
+    "Seasonal naive": 0.4100000000000001,
+    "Persistence": 0.4258767123287672,
+    "attention + ridge": 0.4520100456621005,
+    "LSTNet core + ridge": 0.4468401826484018,
+    "attention + highway": 0.3975232876712329,
+    "LSTNet core + highway": 0.4338986301369863
+   }
+  },
+  "4": {
+   "cells": 73,
+   "mae": {
+    "Hybrid with GDP": 0.38811187214611875,
+    "Hybrid without GDP": 0.4625392694063929,
+    "Pooled LSTNet": 0.44683515981735167,
+    "Ridge with country seasonal effects": 0.41842602739726037,
+    "Ridge with country effects": 0.41857123287671233,
+    "Local linear": 0.6601616438356165,
+    "Seasonal naive": 0.4100000000000001,
+    "Persistence": 0.4100000000000001,
+    "attention + ridge": 0.42116666666666674,
+    "LSTNet core + ridge": 0.4254438356164384,
+    "attention + highway": 0.4227018264840184,
+    "LSTNet core + highway": 0.4523488584474888
+   }
+  }
+ },
+ "local_linear_apart": {
+  "1": {
+   "cells": 73,
+   "mae": {
+    "Local linear with GDP": 0.3531301369863014,
+    "Local linear": 0.37177945205479446,
+    "Hybrid with GDP": 0.35091050228310516,
+    "Hybrid without GDP": 0.3478191780821917
+   }
+  },
+  "2": {
+   "cells": 73,
+   "mae": {
+    "Local linear with GDP": 0.4404452054794521,
+    "Local linear": 0.47432054794520545,
+    "Hybrid with GDP": 0.39097123287671237,
+    "Hybrid without GDP": 0.40422602739726027
+   }
+  },
+  "3": {
+   "cells": 73,
+   "mae": {
+    "Local linear with GDP": 0.523127397260274,
+    "Local linear": 0.5629232876712329,
+    "Hybrid with GDP": 0.42075570776255716,
+    "Hybrid without GDP": 0.4663762557077627
+   }
+  },
+  "4": {
+   "cells": 73,
+   "mae": {
+    "Local linear with GDP": 0.6476849315068494,
+    "Local linear": 0.6601616438356165,
+    "Hybrid with GDP": 0.38811187214611875,
+    "Hybrid without GDP": 0.4625392694063929
+   }
+  }
+ },
+ "paired": {
+  "1": {
+   "cells": 73,
+   "mean": 0.003091324200913437,
+   "economy": [
+    -0.02242368421052603,
+    0.02919863013698644
+   ]
+  },
+  "4": {
+   "cells": 73,
+   "mean": -0.07442739726027396,
+   "economy": [
+    -0.11063600000000008,
+    -0.038957207207207106
+   ]
+  }
+ },
+ "intervals": {
+  "Hybrid with GDP": {
+   "All": {
+    "n": 292,
+    "coverage": 0.9486301369863014,
+    "width": 2.355332876712328
+   },
+   "Europe": {
+    "n": 220,
+    "coverage": 0.9409090909090909,
+    "width": 2.2464999999999993
+   },
+   "Balkans": {
+    "n": 16,
+    "coverage": 1.0,
+    "width": 4.495149999999999
+   },
+   "Pacific Alliance": {
+    "n": 40,
+    "coverage": 0.95,
+    "width": 2.033500000000001
+   },
+   "Other Latin America": {
+    "n": 16,
+    "coverage": 1.0,
+    "width": 2.5165499999999996
+   },
+   "h=1": {
+    "n": 73,
+    "coverage": 0.9178082191780822,
+    "width": 1.6602493150684892
+   },
+   "h=2": {
+    "n": 73,
+    "coverage": 0.958904109589041,
+    "width": 2.3383178082191796
+   },
+   "h=3": {
+    "n": 73,
+    "coverage": 0.9452054794520548,
+    "width": 2.651452054794521
+   },
+   "h=4": {
+    "n": 73,
+    "coverage": 0.9726027397260274,
+    "width": 2.7713123287671237
+   }
+  },
+  "Hybrid without GDP": {
+   "All": {
+    "n": 292,
+    "coverage": 0.9417808219178082,
+    "width": 2.414894520547945
+   },
+   "Europe": {
+    "n": 220,
+    "coverage": 0.9318181818181818,
+    "width": 2.3213999999999997
+   },
+   "Balkans": {
+    "n": 16,
+    "coverage": 1.0,
+    "width": 4.75885
+   },
+   "Pacific Alliance": {
+    "n": 40,
+    "coverage": 0.95,
+    "width": 2.04085
+   },
+   "Other Latin America": {
+    "n": 16,
+    "coverage": 1.0,
+    "width": 2.2916000000000003
+   },
+   "h=1": {
+    "n": 73,
+    "coverage": 0.9041095890410958,
+    "width": 1.717221917808219
+   },
+   "h=2": {
+    "n": 73,
+    "coverage": 0.958904109589041,
+    "width": 2.3518986301369855
+   },
+   "h=3": {
+    "n": 73,
+    "coverage": 0.9452054794520548,
+    "width": 2.7349945205479442
+   },
+   "h=4": {
+    "n": 73,
+    "coverage": 0.958904109589041,
+    "width": 2.8554630136986305
+   }
+  }
+ },
+ "protocol": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v16.md",
+ "protocol_sha256": "f0b66c52d1a375a7ac3619d889040429630285b7d36d4f469aaa874670a86a2e",
+ "git": {
+  "target": {
+   "commit": "37f9952906d0b6d439476fa6d3c24cc5c008ac29",
+   "dirty": []
+  },
+  "workspace": {
+   "commit": "5ab01991549587969831be3c719f57e1745ac446",
+   "dirty": []
+  }
+ },
+ "module": "82f7c1850fb2bd7036e6107386d565f7a7a2736ce667fd297ffd7ce6cde6a8fb",
+ "gdp_input": "43a456d06fff386d0462e1ee8e1e49271c5ce76e55af17fff8fe89726170a699",
+ "finished_utc": "2026-12-24T01:20:23.141903+00:00"
+}

@@ -1,0 +1,21 @@
+[
+ {
+  "comparison": "E21-H15-lstnet-h1-economy",
+  "experiment": "E21",
+  "hypothesis": "H15",
+  "test": "paired bootstrap over economies, 2,000 draws, seed 0, one-sided upper 95% bound",
+  "statistic": 0.01632009132420109,
+  "p_value": 0.6756621689155422,
+  "p_adjusted": 0.6756621689155422,
+  "correction": "none (single contrast)",
+  "effect_size": 0.01632009132420109,
+  "effect_size_name": "mean paired absolute-error difference (pp)",
+  "ci_low": null,
+  "ci_high": 0.08121523809523847,
+  "n": 73,
+  "alpha": 0.05,
+  "resampled_unit": "economy",
+  "economies": 27,
+  "verdict": "not_supported"
+ }
+]

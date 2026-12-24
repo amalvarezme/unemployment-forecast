@@ -1,0 +1,28 @@
+[
+ {
+  "comparison": "E22-Hybrid with GDP minus Hybrid without GDP-2026 Q1-Q3-h1-economy",
+  "experiment": "E22",
+  "test": "paired bootstrap over economies, 2,000 draws, seed 0, two-sided 95% interval (no claim)",
+  "effect_size": 0.003091324200913437,
+  "effect_size_name": "mean paired absolute-error difference (pp)",
+  "ci_low": -0.02242368421052603,
+  "ci_high": 0.02919863013698644,
+  "n": 73,
+  "alpha": 0.05,
+  "correction": "none (no claim)",
+  "resampled_unit": "economy"
+ },
+ {
+  "comparison": "E22-Hybrid with GDP minus Hybrid without GDP-2026 Q1-Q3-h4-economy",
+  "experiment": "E22",
+  "test": "paired bootstrap over economies, 2,000 draws, seed 0, two-sided 95% interval (no claim)",
+  "effect_size": -0.07442739726027396,
+  "effect_size_name": "mean paired absolute-error difference (pp)",
+  "ci_low": -0.11063600000000008,
+  "ci_high": -0.038957207207207106,
+  "n": 73,
+  "alpha": 0.05,
+  "correction": "none (no claim)",
+  "resampled_unit": "economy"
+ }
+]

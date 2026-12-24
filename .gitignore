@@ -13,3 +13,8 @@ Unemployment-Forecast-Heldout/Results/e20/raw/
 Unemployment-Forecast-Heldout/Results/e21/raw/
 Unemployment-Forecast-Heldout/Results/e23/dev/
 Unemployment-Forecast-Heldout/Results/e23/gdp/e20/raw/
+# kept on disk only (their hashes: Results/e23/local-only-sha256.json)
+Unemployment-Forecast-Heldout/Results/e23/**/checkpoints.pt
+Unemployment-Forecast-Heldout/Results/e23/**/losses.csv
+Unemployment-Forecast-Heldout/Results/e24/**/checkpoints.pt
+Unemployment-Forecast-Heldout/Results/e24/**/losses.csv

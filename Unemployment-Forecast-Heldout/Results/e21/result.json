@@ -1,0 +1,77 @@
+{
+ "experiment": "E21",
+ "hypothesis": "H15",
+ "protocol": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v16.md",
+ "protocol_sha256": "f0b66c52d1a375a7ac3619d889040429630285b7d36d4f469aaa874670a86a2e",
+ "n": 73,
+ "economies": 27,
+ "mean": 0.01632009132420109,
+ "upper": 0.08121523809523847,
+ "verdict": "not_supported",
+ "bootstrap": "2,000 draws over economies, seed 0, one-sided upper 95% bound",
+ "hybrid": 0.35091050228310516,
+ "lstnet": 0.33459041095890407,
+ "hybrid_without_gdp": 0.3478191780821917,
+ "quarters": [
+  {
+   "quarter": "2026Q1",
+   "cells": 27,
+   "economies": 27,
+   "missing": [
+    "MNE"
+   ],
+   "hybrid": 0.37840000000000035,
+   "lstnet": 0.3010407407407407,
+   "difference": 0.07735925925925963,
+   "hybrid_without_gdp": 0.3824444444444445
+  },
+  {
+   "quarter": "2026Q2",
+   "cells": 26,
+   "economies": 26,
+   "missing": [
+    "MNE",
+    "SRB"
+   ],
+   "hybrid": 0.3464538461538463,
+   "lstnet": 0.42068717948717954,
+   "difference": -0.07423333333333326,
+   "hybrid_without_gdp": 0.3424423076923076
+  },
+  {
+   "quarter": "2026Q3",
+   "cells": 20,
+   "economies": 20,
+   "missing": [
+    "CHL",
+    "COL",
+    "DOM",
+    "MNE",
+    "POL",
+    "SRB",
+    "TUR",
+    "URY"
+   ],
+   "hybrid": 0.3195933333333333,
+   "lstnet": 0.26795666666666645,
+   "difference": 0.05163666666666683,
+   "hybrid_without_gdp": 0.3080649999999998
+  }
+ ],
+ "sha256": {
+  "with GDP, predictions": "4d7949e27a2146e718ab445d43db660b43a56c53bf192d8a774da193da439d42",
+  "with GDP, comparators": "a2fdc786cb7e9629358cf4db19d2c78ff0f3193d8ff721fcdf765e5abe620fe2",
+  "without GDP, predictions": "829e2f3b550acce77a1d75dfe548d557f9212adb9578946ab4d32833af2f9775"
+ },
+ "scored_utc": "2026-12-24T01:20:22.726494+00:00",
+ "git": {
+  "target": {
+   "commit": "37f9952906d0b6d439476fa6d3c24cc5c008ac29",
+   "dirty": []
+  },
+  "workspace": {
+   "commit": "5ab01991549587969831be3c719f57e1745ac446",
+   "dirty": []
+  }
+ }
+}
