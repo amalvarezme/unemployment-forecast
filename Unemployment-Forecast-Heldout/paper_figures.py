@@ -111,42 +111,37 @@ def fig_decomposition():
     save(fig, "rd-decomposition")
 
 
+def adopted():
+    """The readings of the adopted PSANH (E31)."""
+    return js(RESULTS / "e31" / "summary.json")
+
+
 def fig_examples():
-    d = js(ILL / "e10-examples.json")
-    w, h = style(1.0, 0.78)
+    d = adopted()["examples"]
+    w, h = style(1.0, 0.72)
     fig, axes = plt.subplots(2, 2, figsize=(w, h))
     for i, (ax, (c, e)) in enumerate(zip(axes.ravel(), d.items())):
-        # The proposal is named by its acronym on the figure, as in the text.
-        name = lambda k: "PSANH" if k == "Hybrid" else k
-        bands = {name(k): (v[0], v[1]) for k, v in e["bands"].items()}
-        preds = {name(k): v for k, v in e["predictions"].items()}
-        forecast_plot(ax, e["t_input"], e["y_input"], e["t_output"], e["target"], preds, bands=bands)
-        # The dropout mean nearly coincides with PSANH's point forecast: draw PSANH on top, slightly
-        # thicker, and the dropout mean dotted, so neither line hides the other.
+        centre, half, band = (np.array(x) for x in (e["predictions"]["PSANH"], e["interval"], e["band"]))
+        forecast_plot(ax, e["t_input"], e["y_input"], e["t_output"], e["target"], e["predictions"])
         for line in ax.get_lines():
             if line.get_label() == "PSANH":
                 line.set_zorder(5)
-                line.set_linewidth(line.get_linewidth() * 2.2)
-            elif line.get_label() == "MC dropout mean":
-                line.set_linestyle((0, (3, 2)))
-                line.set_linewidth(line.get_linewidth() * 0.6)
-                line.set_zorder(6)
-        ax.legend()
-        if i:
-            ax.get_legend().remove()
-        else:
-            handles, labels = ax.get_legend_handles_labels()
-            ax.get_legend().remove()
+                line.set_linewidth(line.get_linewidth() * 2)
+        ax.fill_between(e["t_output"], centre - band, centre + band, color="0.8", alpha=.6, linewidth=0, zorder=0,
+                        label="90% band for the whole path")
+        ax.errorbar(e["t_output"], centre, yerr=half, fmt="none", ecolor="0.35", elinewidth=1., capsize=2.5, zorder=4,
+                    label="90% interval by horizon")
         ax.set_xlabel(f"({'abcd'[i]}) {c} ({e['group']})")
         ax.set_xticks([2021, 2022, 2023])
         if i % 2 == 0:
             ax.set_ylabel("Unemployment rate (%)")
-    # One vertical span for every panel (the widest panel's, rounded up to whole points), centred on each
-    # panel's own data, so a change of one percentage point has the same height in all four panels.
+    handles, labels = axes[0, 0].get_legend_handles_labels()
     limits = [ax.get_ylim() for ax in axes.ravel()]
-    span = float(np.ceil(max(hi - lo for lo, hi in limits)))
+    span = float(np.ceil(max(hi - lo for lo, hi in limits)))     # one vertical span for the four panels
     for ax, (lo, hi) in zip(axes.ravel(), limits):
-        low = max((lo + hi) / 2 - span / 2, 0.0)      # a rate below zero is never on the axis
+        if ax.get_legend():
+            ax.get_legend().remove()
+        low = max((lo + hi) / 2 - span / 2, 0.)
         ax.set_ylim(low, low + span)
     fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 0.0))
     fig.tight_layout()
@@ -154,53 +149,49 @@ def fig_examples():
 
 
 def fig_profiles():
-    d = js(ILL / "e12-profiles.json")
-    names = (("2022 data", "Fold 2022\ndata start"), ("2022 zero", "Fold 2022\nzero start"),
-             ("2025 data", "Fold 2025\ndata start"), ("2025 zero", "Fold 2025\nzero start"))
-    w, h = style(1.0, 0.6)
-    fig, axes = plt.subplots(1, 4, figsize=(w, h), sharey=True)
-    for i, (ax, (k, lab)) in enumerate(zip(axes, names)):
-        heatmap_plot(ax, d["profiles"][k], x_labels=["Q1", "Q2", "Q3", "Q4"], y_labels=d["rows"] if i == 0 else None,
-                     colorbar=False)
-        ax.set_xlabel(f"({'abcd'[i]}) " + lab)
-    top = max(abs(v) for k, _ in names for row in d["profiles"][k] for v in row)
-    for ax in axes:
-        ax.images[0].set_clim(-top, top)  # one scale: panels are compared with each other
-    fig.colorbar(axes[-1].images[0], ax=list(axes), pad=0.02, fraction=0.04, label="Seasonal level (pp)")
+    """Seed-mean seasonal levels of the adopted network, economies across and quarters down, one scale."""
+    folds = {y: js(RESULTS / "e31" / "levels" / f"{y}.json")["levels"] for y in (2023, 2025)}
+    names = sorted(folds[2023]["801"])
+    data = {y: np.mean([[v[c] for c in names] for v in f.values()], 0).T for y, f in folds.items()}
+    top = max(np.abs(v).max() for v in data.values())
+    w, h = style(1.0, 0.36)
+    fig, axes = plt.subplots(2, 1, figsize=(w, h), sharex=True)
+    for i, (ax, (y, v)) in enumerate(zip(axes, data.items())):
+        heatmap_plot(ax, v, x_labels=names if i else None, y_labels=["Q1", "Q2", "Q3", "Q4"], colorbar=False)
+        ax.images[0].set_clim(-top, top)
+        ax.set_ylabel(f"({'ab'[i]}) {y}")
+    axes[1].tick_params(axis="x", rotation=90)
+    fig.colorbar(axes[1].images[0], ax=list(axes), pad=0.02, fraction=0.04, label="Level (pp)")
     save(fig, "rd-profiles")
 
 
 def fig_forest():
-    s = js(RESULTS / "summary.json")["e10"]
-    nc = {r["comparison"]: r for r in js(RESULTS / "significance_no_claim.json")}
-    conf = [("Local linear, h3", "local-linear-h3"), ("Local linear, h4", "local-linear-h4"),
-            ("Ridge, country effects, h3", "ridge-country-h3"), ("Ridge, country effects, h4", "ridge-country-h4"),
-            ("Ridge, country seasonal, h3", "ridge-seasonal-h3"), ("Ridge, country seasonal, h4", "ridge-seasonal-h4"),
-            ("Pooled LSTNet, h1", "lstnet-h1")]
-    rows = []
-    for lab, key in conf:
-        r = s[f"E10-H8-{key}"]
-        rows.append((lab, r["mean"], r["quarter_two_sided"], r["economy_two_sided"]))
-    for lab, key in (("SARIMA regression, h1", "sarima-h1"), ("Pooled LSTNet, h2", "lstnet-h2"),
-                     ("Pooled LSTNet, h3", "lstnet-h3"), ("Pooled LSTNet, h4", "lstnet-h4")):
-        q, e = nc[f"E10-{key}-quarter"], nc[f"E10-{key}-economy"]
-        rows.append((lab, q["effect_size"], [q["ci_low"], q["ci_high"]], [e["ci_low"], e["ci_high"]]))
-    w, h = style(1.0, 0.8)
-    fig, ax = plt.subplots(figsize=(w, h))
+    s = js(RESULTS / "e30" / "summary.json")
+    rename = {"PSANH": "PSANH-AR", "Ridge": "Pooled ridge", "LSTNet": "Pooled LSTNet"}
+    order = ["PSANH", "SARIMA", "Gradient boosting", "Local linear", "Ridge", "LSTNet", "Persistence", "Seasonal naive"]
+    controls = ["Gradient boosting and SARIMA", "LSTNet and SARIMA", "Ridge and SARIMA", "network alone"]
+    w, h = style(1.0, 0.62)
+    fig, axes = plt.subplots(1, 2, figsize=(w, h), sharey=True)
     c = palette()
-    for i, (lab, m, q, e) in enumerate(rows):
-        ax.plot(q, [i - .17] * 2, color=c[0], lw=1.4)
-        ax.plot(e, [i + .17] * 2, color=c[1], lw=1.4)
-        ax.plot([m], [i - .17], "o", color=c[0])
-        ax.plot([m], [i + .17], "s", color=c[1], markerfacecolor="white")
-    ax.axvline(0, color="0.4", ls="--", lw=.8)
-    ax.axhline(6.5, color="0.7", lw=.6)
-    ax.set_yticks(range(len(rows)), [r[0] for r in rows])
-    ax.set_ylim(len(rows) - .5, -.7)
-    ax.set_xlabel("PSANH minus comparator, mean absolute error (pp)")
-    ax.plot([], [], "o-", color=c[0], label="Quarter bootstrap")
-    ax.plot([], [], "s-", color=c[1], markerfacecolor="white", label="Economy bootstrap")
-    ax.legend(loc="lower left", frameon=False)
+    for i, (ax, view, title) in enumerate(zip(axes, ("h1", "path"), ("One quarter", "Whole path"))):
+        tests = {t["forecaster"]: t for t in s[view]["tests"]}
+        rows = [tests[k] for k in order] + [s[view]["controls"][k] for k in controls]
+        for r, t in enumerate(rows):
+            ax.plot(t["quarter"], [r - .17] * 2, color=c[0], lw=1.4)
+            ax.plot(t["economy"], [r + .17] * 2, color=c[1], lw=1.4)
+            ax.plot([t["mean"]], [r - .17], "o", color=c[0], ms=4)
+            ax.plot([t["mean"]], [r + .17], "s", color=c[1], markerfacecolor="white", ms=4)
+        ax.axvline(0, color="0.4", ls="--", lw=.8)
+        ax.axhline(len(order) - .5, color="0.7", lw=.6)
+        ax.set_xlabel(f"({'ab'[i]}) {title} (pp)")
+    axes[0].set_yticks(range(len(rows)), [rename.get(k, k) for k in order] + ["Boosting and SARIMA", "LSTNet and SARIMA", "Ridge and SARIMA",
+                                                                             "PSANH's network alone"])
+    axes[0].set_ylim(len(rows) - .5, -.6)
+    axes[0].plot([], [], "o-", color=c[0], label="Quarter bootstrap")
+    axes[0].plot([], [], "s-", color=c[1], markerfacecolor="white", label="Economy bootstrap")
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=2, frameon=False, bbox_to_anchor=(0.5, 0.0))
+    fig.tight_layout()
     save(fig, "rd-contrasts")
 
 
@@ -309,7 +300,8 @@ def channel_rules(ax, names):
 
 
 def fig_shares():
-    d = js(ILL / "e14-shares.json")
+    a = adopted()["attribution"]
+    d = dict(a["shares"], groups=a["names"])
     order, names = channel_rows(d["groups"])
     w, h = style(1.0, 0.58)
     fig, axes = plt.subplots(1, 4, figsize=(w, h), sharey=True)
@@ -424,11 +416,11 @@ PLAIN = {"Own unemployment history": "own unemployment history", "Youth and prim
 
 def plain(name):
     base, kind = name.rsplit(" (", 1)
-    return f"{PLAIN[base]}, {kind.rstrip(')')}"
+    return f"{ {v: PLAIN[k] for k, v in E17_GROUP.items()}[base]}, {kind.rstrip(')')}"
 
 
 def fig_ulbiplot():
-    d = js(ILL / "e17-embedding.json")
+    d = adopted()["biplot"]
     coords = np.array(d["coords"])
     grp = np.array(d["group"])
     miss = np.array(d["tr3"])
