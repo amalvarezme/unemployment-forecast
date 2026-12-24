@@ -79,11 +79,16 @@ def pilot_draws(arch):
         arch.ArchNet = original
 
 
-def network(ns, d, s, arm, seed):
+def fit_network(ns, d, s, arm, seed):
     with pilot_draws(ns.arch):
         _, epochs = ns.arch.fit(d, s["itr"], s["y_in"], s["iva"], s["y_tr"], s["istats"], seed, s["Wi"], 300, arm, cw=s["icw"])
         net, _ = ns.arch.fit(d, s["tr"], s["y_tr"], None, None, s["stats"], seed, s["W"], epochs, arm, cw=s["cw"])
     net.eval()
+    return net
+
+
+def network(ns, d, s, arm, seed):
+    net = fit_network(ns, d, s, arm, seed)
     return lambda q: net.forward_all(*ns.ph.tensors(q, s["ev"], s["stats"], d["y"], q["x"], q["country"])[:7]).detach().numpy().astype(float)
 
 

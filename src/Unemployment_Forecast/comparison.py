@@ -262,8 +262,8 @@ json.dump(out, open(sys.argv[1], "w"))
 '''
 
 
-def planes(keys) -> dict:
-    out = H.RESULTS / "e28" / "planes.json"
+def planes(keys, out=None) -> dict:
+    out = out or H.RESULTS / "e28" / "planes.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     env = dict(os.environ, MIXED_PANEL_EUROSTAT_RAW=str(H.RAW / "eurostat"), PYTHONDONTWRITEBYTECODE="1")
     subprocess.run([sys.executable, "-c", PLANE_JOB, str(out), str(H.WINDOW[1])], input=json.dumps(keys), text=True,
