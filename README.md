@@ -1,8 +1,33 @@
 # Pooled seasonal hybrid forecasting of unemployment in 28 economies
 
-## Final evaluation: proposal r25, protocol v05
+## The reported model: PSANH
 
-The current product is `Unemployment-Forecast-Heldout/`: the single held-out
+PSANH averages, with equal weights, a pooled network and a seasonal
+autoregressive model of each economy (the network alone where the latter gives
+no forecast). The network joins a linear skip started at a ridge fit, an
+LSTNet-style core, a group embedding and seasonal levels started from the
+training data; seeds 801-803 are averaged. Folds are cut by the forecast
+origin, so no model reads data dated after the quarter it forecasts from.
+
+| Module | What it does | Output under `Unemployment-Forecast-Heldout/Results/` |
+|---|---|---|
+| `combined.py` | fits PSANH, its network and the pooled comparators on each fold | `e30/` |
+| `families.py`, `comparison.py` | gradient boosting, the other forecasters, paired tests and ranks | `e26/`, `e27/` |
+| `adopted.py` | intervals, path band, attribution, biplot, episodes, IMF comparison | `e31/` |
+| `matched.py` | comparison under one inner choice and the zero-start ablation | `e32/` |
+| `by_economy.py` | attribution and deletion ratios by economy | `e32/by_economy.json` |
+
+Each module prints its commands with `python -m Unemployment_Forecast.<module>`.
+`Unemployment-Forecast-Heldout/paper_figures.py` draws the figures of the paper.
+The folders `e21/` to `e25/` hold further readings, among them a version with
+GDP growth as an input, which the reported model does not use. The choice of the
+configuration on 2012 to 2018 and the reading of 2019 to 2022 are in
+`datasets/path-pilot` of the companion workspace repository.
+
+## Earlier evaluation: the network with the highway skip
+
+
+`Unemployment-Forecast-Heldout/` began as the single held-out
 evaluation of the frozen r25 hybrid (highway skip, LSTNet-style core,
 country and group embeddings, in-model seasonal term with a data-driven
 start) on ILOSTAT unemployment targets from 2023 Q1 to 2025 Q4 for 28
@@ -19,7 +44,7 @@ economies, annual folds 2023-2025, seeds 801-803.
 - The model, the panel builder and the comparators live in the companion
   workspace repository, folder `datasets/mixed-panel`
   (https://github.com/amalvarezme/hamiltonianEconomia, branch
-  `feat/ia-hln-v5`), which also holds the frozen data download
+  `main`), which also holds the frozen data download
   (`raw-v05/`, ILOSTAT and Eurostat, with its manifest of hashes). Clone it
   and place this repository at `implementations/unemployment-forecast`.
 
