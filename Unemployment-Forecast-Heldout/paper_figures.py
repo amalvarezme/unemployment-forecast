@@ -118,6 +118,10 @@ def adopted():
 
 def fig_examples():
     d = adopted()["examples"]
+    z = np.load(RESULTS / "e30" / "folds" / "2023.npz")          # the LSTNet with the inner choice of every forecaster
+    at = {(str(c), int(o)): i for i, (c, o) in enumerate(zip(z["country"], z["origin"]))}
+    for c, e in d.items():
+        e["predictions"]["Pooled LSTNet"] = np.mean([z[f"LSTNet|{s}"][at[c, int(e["origin"])]] for s in (801, 802, 803)], 0).tolist()
     w, h = style(1.0, 0.72)
     fig, axes = plt.subplots(2, 2, figsize=(w, h))
     for i, (ax, (c, e)) in enumerate(zip(axes.ravel(), d.items())):
@@ -166,10 +170,10 @@ def fig_profiles():
 
 
 def fig_forest():
-    s = js(RESULTS / "e30" / "summary.json")
-    rename = {"PSANH": "PSANH-AR", "Ridge": "Pooled ridge", "LSTNet": "Pooled LSTNet"}
-    order = ["PSANH", "SARIMA", "Gradient boosting", "Local linear", "Ridge", "LSTNet", "Persistence", "Seasonal naive"]
-    controls = ["Gradient boosting and SARIMA", "LSTNet and SARIMA", "Ridge and SARIMA", "network alone"]
+    s = js(RESULTS / "e32" / "summary.json")["accuracy"]
+    rename = {"Ridge": "Pooled ridge", "LSTNet": "Pooled LSTNet"}
+    order = ["SARIMA", "Gradient boosting", "Local linear", "LSTNet", "Ridge", "Persistence", "Seasonal naive"]
+    controls = ["Gradient boosting and SARIMA", "LSTNet and SARIMA", "Ridge and SARIMA", "network alone", "network with the highway"]
     w, h = style(1.0, 0.62)
     fig, axes = plt.subplots(1, 2, figsize=(w, h), sharey=True)
     c = palette()
@@ -185,7 +189,7 @@ def fig_forest():
         ax.axhline(len(order) - .5, color="0.7", lw=.6)
         ax.set_xlabel(f"({'ab'[i]}) {title} (pp)")
     axes[0].set_yticks(range(len(rows)), [rename.get(k, k) for k in order] + ["Boosting and SARIMA", "LSTNet and SARIMA", "Ridge and SARIMA",
-                                                                             "PSANH's network alone"])
+                                                                             "PSANH's network alone", "Network with highway"])
     axes[0].set_ylim(len(rows) - .5, -.6)
     axes[0].plot([], [], "o-", color=c[0], label="Quarter bootstrap")
     axes[0].plot([], [], "s-", color=c[1], markerfacecolor="white", label="Economy bootstrap")
