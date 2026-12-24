@@ -163,7 +163,10 @@ def fig_profiles():
         heatmap_plot(ax, d["profiles"][k], x_labels=["Q1", "Q2", "Q3", "Q4"], y_labels=d["rows"] if i == 0 else None,
                      colorbar=False)
         ax.set_xlabel(f"({'abcd'[i]}) " + lab)
-    fig.colorbar(ax.images[0], ax=list(axes), pad=0.02, fraction=0.04, label="Seasonal level")
+    top = max(abs(v) for k, _ in names for row in d["profiles"][k] for v in row)
+    for ax in axes:
+        ax.images[0].set_clim(-top, top)  # one scale: panels are compared with each other
+    fig.colorbar(axes[-1].images[0], ax=list(axes), pad=0.02, fraction=0.04, label="Seasonal level (pp)")
     save(fig, "rd-profiles")
 
 
