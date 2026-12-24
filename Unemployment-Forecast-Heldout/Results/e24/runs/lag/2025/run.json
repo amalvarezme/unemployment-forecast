@@ -1,0 +1,21 @@
+{
+ "kind": "lag",
+ "fold": 2025,
+ "cutoff": 8104,
+ "seconds": 235.6,
+ "protocol": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v16.md",
+ "protocol_sha256": "f0b66c52d1a375a7ac3619d889040429630285b7d36d4f469aaa874670a86a2e",
+ "git": {
+  "target": {
+   "commit": "37f9952906d0b6d439476fa6d3c24cc5c008ac29",
+   "dirty": []
+  },
+  "workspace": {
+   "commit": "5ab01991549587969831be3c719f57e1745ac446",
+   "dirty": []
+  }
+ },
+ "module": "82f7c1850fb2bd7036e6107386d565f7a7a2736ce667fd297ffd7ce6cde6a8fb",
+ "gdp_input": "43a456d06fff386d0462e1ee8e1e49271c5ce76e55af17fff8fe89726170a699",
+ "finished_utc": "2026-12-24T01:14:13.206061+00:00"
+}

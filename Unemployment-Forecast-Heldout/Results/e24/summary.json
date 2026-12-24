@@ -1,0 +1,548 @@
+{
+ "experiment": "E24",
+ "reading": "exploratory sensitivity",
+ "mae": {
+  "2023-2025": {
+   "1": {
+    "cells": 336,
+    "mae": {
+     "Hybrid without GDP": 0.3204998015873016,
+     "Hybrid with GDP": 0.31611230158730164,
+     "Hybrid, GDP lagged one quarter": 0.3220488095238095,
+     "Hybrid, placebo GDP": 0.33247688492063493
+    }
+   },
+   "2": {
+    "cells": 336,
+    "mae": {
+     "Hybrid without GDP": 0.4180560515873015,
+     "Hybrid with GDP": 0.42140585317460316,
+     "Hybrid, GDP lagged one quarter": 0.4222578373015872,
+     "Hybrid, placebo GDP": 0.4448372023809524
+    }
+   },
+   "3": {
+    "cells": 336,
+    "mae": {
+     "Hybrid without GDP": 0.47438174603174604,
+     "Hybrid with GDP": 0.4736914682539682,
+     "Hybrid, GDP lagged one quarter": 0.47464434523809523,
+     "Hybrid, placebo GDP": 0.48898442460317454
+    }
+   },
+   "4": {
+    "cells": 336,
+    "mae": {
+     "Hybrid without GDP": 0.4885889880952381,
+     "Hybrid with GDP": 0.49733859126984126,
+     "Hybrid, GDP lagged one quarter": 0.48693095238095246,
+     "Hybrid, placebo GDP": 0.49499603174603174
+    }
+   }
+  },
+  "2026 Q1-Q3": {
+   "1": {
+    "cells": 73,
+    "mae": {
+     "Hybrid without GDP": 0.3478191780821917,
+     "Hybrid with GDP": 0.35091050228310516,
+     "Hybrid, GDP lagged one quarter": 0.3600369863013699,
+     "Hybrid, placebo GDP": 0.344727397260274
+    }
+   },
+   "2": {
+    "cells": 73,
+    "mae": {
+     "Hybrid without GDP": 0.40422602739726027,
+     "Hybrid with GDP": 0.39097123287671237,
+     "Hybrid, GDP lagged one quarter": 0.41046073059360727,
+     "Hybrid, placebo GDP": 0.4109698630136986
+    }
+   },
+   "3": {
+    "cells": 73,
+    "mae": {
+     "Hybrid without GDP": 0.4663762557077627,
+     "Hybrid with GDP": 0.42075570776255716,
+     "Hybrid, GDP lagged one quarter": 0.4449155251141553,
+     "Hybrid, placebo GDP": 0.46064931506849316
+    }
+   },
+   "4": {
+    "cells": 73,
+    "mae": {
+     "Hybrid without GDP": 0.4625392694063929,
+     "Hybrid with GDP": 0.38811187214611875,
+     "Hybrid, GDP lagged one quarter": 0.45588401826484026,
+     "Hybrid, placebo GDP": 0.4369223744292238
+    }
+   }
+  }
+ },
+ "paired": [
+  {
+   "targets": "2023-2025",
+   "a": "Hybrid with GDP",
+   "b": "Hybrid without GDP",
+   "h": 1,
+   "cells": 336,
+   "mean": -0.004387500000000004,
+   "economy": [
+    -0.01715426587301596,
+    0.008482440476190558
+   ],
+   "quarter": [
+    -0.012195337301587348,
+    0.004762698412698401
+   ]
+  },
+  {
+   "targets": "2023-2025",
+   "a": "Hybrid with GDP",
+   "b": "Hybrid without GDP",
+   "h": 2,
+   "cells": 336,
+   "mean": 0.003349801587301606,
+   "economy": [
+    -0.015381746031746071,
+    0.021818154761904827
+   ],
+   "quarter": [
+    -0.006754067460317513,
+    0.013530853174603204
+   ]
+  },
+  {
+   "targets": "2023-2025",
+   "a": "Hybrid with GDP",
+   "b": "Hybrid without GDP",
+   "h": 3,
+   "cells": 336,
+   "mean": -0.0006902777777777903,
+   "economy": [
+    -0.020837202380952383,
+    0.018307638888888925
+   ],
+   "quarter": [
+    -0.011709325396825445,
+    0.01132380952380954
+   ]
+  },
+  {
+   "targets": "2023-2025",
+   "a": "Hybrid with GDP",
+   "b": "Hybrid without GDP",
+   "h": 4,
+   "cells": 336,
+   "mean": 0.008749603174603202,
+   "economy": [
+    -0.01489345238095229,
+    0.03163640873015875
+   ],
+   "quarter": [
+    -0.008667361111111053,
+    0.03045357142857145
+   ]
+  },
+  {
+   "targets": "2023-2025",
+   "a": "Hybrid, GDP lagged one quarter",
+   "b": "Hybrid without GDP",
+   "h": 1,
+   "cells": 336,
+   "mean": 0.0015490079365078808,
+   "economy": [
+    -0.011318055555555604,
+    0.015057142857142828
+   ],
+   "quarter": [
+    -0.011347619047619101,
+    0.012829464285714283
+   ]
+  },
+  {
+   "targets": "2023-2025",
+   "a": "Hybrid, GDP lagged one quarter",
+   "b": "Hybrid without GDP",
+   "h": 2,
+   "cells": 336,
+   "mean": 0.0042017857142856736,
+   "economy": [
+    -0.02620932539682547,
+    0.033977777777777746
+   ],
+   "quarter": [
+    -0.015412500000000042,
+    0.022281448412698412
+   ]
+  },
+  {
+   "targets": "2023-2025",
+   "a": "Hybrid, GDP lagged one quarter",
+   "b": "Hybrid without GDP",
+   "h": 3,
+   "cells": 336,
+   "mean": 0.00026259920634920717,
+   "economy": [
+    -0.031286309523809536,
+    0.028804265873015898
+   ],
+   "quarter": [
+    -0.01736091269841276,
+    0.018278968253968294
+   ]
+  },
+  {
+   "targets": "2023-2025",
+   "a": "Hybrid, GDP lagged one quarter",
+   "b": "Hybrid without GDP",
+   "h": 4,
+   "cells": 336,
+   "mean": -0.0016580357142857067,
+   "economy": [
+    -0.038347619047619,
+    0.03220436507936506
+   ],
+   "quarter": [
+    -0.02097728174603178,
+    0.01662490079365072
+   ]
+  },
+  {
+   "targets": "2023-2025",
+   "a": "Hybrid, placebo GDP",
+   "b": "Hybrid without GDP",
+   "h": 1,
+   "cells": 336,
+   "mean": 0.011977083333333324,
+   "economy": [
+    -0.0031651785714286174,
+    0.029224107142857152
+   ],
+   "quarter": [
+    -0.0027826388888888658,
+    0.028491567460317436
+   ]
+  },
+  {
+   "targets": "2023-2025",
+   "a": "Hybrid, placebo GDP",
+   "b": "Hybrid without GDP",
+   "h": 2,
+   "cells": 336,
+   "mean": 0.026781150793650822,
+   "economy": [
+    0.00729394841269844,
+    0.04606101190476196
+   ],
+   "quarter": [
+    0.01535763888888895,
+    0.0397951388888888
+   ]
+  },
+  {
+   "targets": "2023-2025",
+   "a": "Hybrid, placebo GDP",
+   "b": "Hybrid without GDP",
+   "h": 3,
+   "cells": 336,
+   "mean": 0.014602678571428522,
+   "economy": [
+    -0.011318849206349273,
+    0.03867301587301586
+   ],
+   "quarter": [
+    0.0016124007936507106,
+    0.0299542658730158
+   ]
+  },
+  {
+   "targets": "2023-2025",
+   "a": "Hybrid, placebo GDP",
+   "b": "Hybrid without GDP",
+   "h": 4,
+   "cells": 336,
+   "mean": 0.006407043650793711,
+   "economy": [
+    -0.02039613095238099,
+    0.0334909722222222
+   ],
+   "quarter": [
+    -0.0111214285714285,
+    0.025557341269841286
+   ]
+  },
+  {
+   "targets": "2023-2025",
+   "a": "Hybrid with GDP",
+   "b": "Hybrid, placebo GDP",
+   "h": 1,
+   "cells": 336,
+   "mean": -0.016364583333333328,
+   "economy": [
+    -0.030890575396825423,
+    -0.0029904761904762166
+   ],
+   "quarter": [
+    -0.03506130952380952,
+    -0.0014216269841269345
+   ]
+  },
+  {
+   "targets": "2023-2025",
+   "a": "Hybrid with GDP",
+   "b": "Hybrid, placebo GDP",
+   "h": 2,
+   "cells": 336,
+   "mean": -0.023431349206349216,
+   "economy": [
+    -0.04708462301587304,
+    -0.002193452380952384
+   ],
+   "quarter": [
+    -0.04275486111111117,
+    -0.008208035714285682
+   ]
+  },
+  {
+   "targets": "2023-2025",
+   "a": "Hybrid with GDP",
+   "b": "Hybrid, placebo GDP",
+   "h": 3,
+   "cells": 336,
+   "mean": -0.015292956349206313,
+   "economy": [
+    -0.03813660714285715,
+    0.007050793650793673
+   ],
+   "quarter": [
+    -0.03351220238095245,
+    0.002517956349206473
+   ]
+  },
+  {
+   "targets": "2023-2025",
+   "a": "Hybrid with GDP",
+   "b": "Hybrid, placebo GDP",
+   "h": 4,
+   "cells": 336,
+   "mean": 0.002342559523809492,
+   "economy": [
+    -0.027233630952381002,
+    0.03268630952380948
+   ],
+   "quarter": [
+    -0.025782638888888897,
+    0.0356873015873016
+   ]
+  },
+  {
+   "targets": "2026 Q1-Q3",
+   "a": "Hybrid with GDP",
+   "b": "Hybrid without GDP",
+   "h": 1,
+   "cells": 73,
+   "mean": 0.003091324200913437,
+   "economy": [
+    -0.02242368421052603,
+    0.02919863013698644
+   ]
+  },
+  {
+   "targets": "2026 Q1-Q3",
+   "a": "Hybrid with GDP",
+   "b": "Hybrid without GDP",
+   "h": 2,
+   "cells": 73,
+   "mean": -0.013254794520547928,
+   "economy": [
+    -0.05730051282051271,
+    0.0300693693693694
+   ]
+  },
+  {
+   "targets": "2026 Q1-Q3",
+   "a": "Hybrid with GDP",
+   "b": "Hybrid without GDP",
+   "h": 3,
+   "cells": 73,
+   "mean": -0.045620547945205495,
+   "economy": [
+    -0.09531466666666676,
+    0.005329870129870258
+   ]
+  },
+  {
+   "targets": "2026 Q1-Q3",
+   "a": "Hybrid with GDP",
+   "b": "Hybrid without GDP",
+   "h": 4,
+   "cells": 73,
+   "mean": -0.07442739726027396,
+   "economy": [
+    -0.11063600000000008,
+    -0.038957207207207106
+   ]
+  },
+  {
+   "targets": "2026 Q1-Q3",
+   "a": "Hybrid, GDP lagged one quarter",
+   "b": "Hybrid without GDP",
+   "h": 1,
+   "cells": 73,
+   "mean": 0.012217808219178169,
+   "economy": [
+    -0.0018251141552510408,
+    0.02595164319248836
+   ]
+  },
+  {
+   "targets": "2026 Q1-Q3",
+   "a": "Hybrid, GDP lagged one quarter",
+   "b": "Hybrid without GDP",
+   "h": 2,
+   "cells": 73,
+   "mean": 0.006234703196347002,
+   "economy": [
+    -0.02338311688311673,
+    0.037522522522522375
+   ]
+  },
+  {
+   "targets": "2026 Q1-Q3",
+   "a": "Hybrid, GDP lagged one quarter",
+   "b": "Hybrid without GDP",
+   "h": 3,
+   "cells": 73,
+   "mean": -0.021460730593607397,
+   "economy": [
+    -0.06070234741784043,
+    0.019950222222222168
+   ]
+  },
+  {
+   "targets": "2026 Q1-Q3",
+   "a": "Hybrid, GDP lagged one quarter",
+   "b": "Hybrid without GDP",
+   "h": 4,
+   "cells": 73,
+   "mean": -0.006655251141552487,
+   "economy": [
+    -0.06230091324200912,
+    0.05728995433789943
+   ]
+  },
+  {
+   "targets": "2026 Q1-Q3",
+   "a": "Hybrid, placebo GDP",
+   "b": "Hybrid without GDP",
+   "h": 1,
+   "cells": 73,
+   "mean": -0.0030917808219177263,
+   "economy": [
+    -0.021992640692640644,
+    0.014244748858447641
+   ]
+  },
+  {
+   "targets": "2026 Q1-Q3",
+   "a": "Hybrid, placebo GDP",
+   "b": "Hybrid without GDP",
+   "h": 2,
+   "cells": 73,
+   "mean": 0.006743835616438371,
+   "economy": [
+    -0.02503968253968259,
+    0.03970303030303031
+   ]
+  },
+  {
+   "targets": "2026 Q1-Q3",
+   "a": "Hybrid, placebo GDP",
+   "b": "Hybrid without GDP",
+   "h": 3,
+   "cells": 73,
+   "mean": -0.005726940639269432,
+   "economy": [
+    -0.0461977168949772,
+    0.03460857142857158
+   ]
+  },
+  {
+   "targets": "2026 Q1-Q3",
+   "a": "Hybrid, placebo GDP",
+   "b": "Hybrid without GDP",
+   "h": 4,
+   "cells": 73,
+   "mean": -0.025616894977168868,
+   "economy": [
+    -0.058172146118721374,
+    0.007077625570776401
+   ]
+  },
+  {
+   "targets": "2026 Q1-Q3",
+   "a": "Hybrid with GDP",
+   "b": "Hybrid, placebo GDP",
+   "h": 1,
+   "cells": 73,
+   "mean": 0.0061831050228311635,
+   "economy": [
+    -0.013134285714285676,
+    0.027950234741784093
+   ]
+  },
+  {
+   "targets": "2026 Q1-Q3",
+   "a": "Hybrid with GDP",
+   "b": "Hybrid, placebo GDP",
+   "h": 2,
+   "cells": 73,
+   "mean": -0.019998630136986297,
+   "economy": [
+    -0.06526384976525824,
+    0.024592792792792768
+   ]
+  },
+  {
+   "targets": "2026 Q1-Q3",
+   "a": "Hybrid with GDP",
+   "b": "Hybrid, placebo GDP",
+   "h": 3,
+   "cells": 73,
+   "mean": -0.039893607305936066,
+   "economy": [
+    -0.0912463963963965,
+    0.007664473684210392
+   ]
+  },
+  {
+   "targets": "2026 Q1-Q3",
+   "a": "Hybrid with GDP",
+   "b": "Hybrid, placebo GDP",
+   "h": 4,
+   "cells": 73,
+   "mean": -0.04881050228310509,
+   "economy": [
+    -0.09470913242009138,
+    -0.0035689497716895973
+   ]
+  }
+ ],
+ "pilot_summary_sha256": "d9670944b1fa093da8833d63e3046204f8edd96bc708dc55c53d85b31b06251b",
+ "protocol": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v16.md",
+ "protocol_sha256": "f0b66c52d1a375a7ac3619d889040429630285b7d36d4f469aaa874670a86a2e",
+ "git": {
+  "target": {
+   "commit": "37f9952906d0b6d439476fa6d3c24cc5c008ac29",
+   "dirty": []
+  },
+  "workspace": {
+   "commit": "5ab01991549587969831be3c719f57e1745ac446",
+   "dirty": []
+  }
+ },
+ "module": "82f7c1850fb2bd7036e6107386d565f7a7a2736ce667fd297ffd7ce6cde6a8fb",
+ "gdp_input": "43a456d06fff386d0462e1ee8e1e49271c5ce76e55af17fff8fe89726170a699",
+ "finished_utc": "2026-12-24T01:21:18.184774+00:00"
+}

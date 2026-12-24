@@ -1,0 +1,29 @@
+{
+ "rows": 2392,
+ "pilot_code": {
+  "compare.py": "e6487d43e26624652825c120bedc1e4b5235a0648bbb51c41d666ce250b518fa",
+  "coverage.py": "aff51a640f4249fd4a6d6003fbde1ffc0809ab55cba5d01558971ef3d595500a",
+  "data.py": "f62447a5d830237b50d08624c5d20db826283a37f6d80e9d95862576a0d66af0",
+  "flow.py": "ce589c8d1e9c00d8bd09868980700d74524edc4c37f998672b79a5354b4321af",
+  "parity.py": "bc8a7257ae89e1f074a07a754615b354a94a019b7ce25109c128a76069bc2ac5",
+  "run.py": "59221968b379324ee2a01eddaab5906e4c3af8500ea7465ad8e7bff94371cb86",
+  "test_data.py": "fd4a5f8daf80d4c6aec7ccc1fd6b73822ca3926161e713825316002c6dfef4c9",
+  "test_flow.py": "c40e588591449a0b25db0fee202982b68ac86cf51e63b934440f5cd52a58f119",
+  "toy.py": "3a01adea5eca697a470259a66c2f881b0e211b0782acdc72a379422bd48be336"
+ },
+ "protocol": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v16.md",
+ "protocol_sha256": "f0b66c52d1a375a7ac3619d889040429630285b7d36d4f469aaa874670a86a2e",
+ "git": {
+  "target": {
+   "commit": "37f9952906d0b6d439476fa6d3c24cc5c008ac29",
+   "dirty": []
+  },
+  "workspace": {
+   "commit": "5ab01991549587969831be3c719f57e1745ac446",
+   "dirty": []
+  }
+ },
+ "module": "82f7c1850fb2bd7036e6107386d565f7a7a2736ce667fd297ffd7ce6cde6a8fb",
+ "gdp_input": "43a456d06fff386d0462e1ee8e1e49271c5ce76e55af17fff8fe89726170a699",
+ "finished_utc": "2026-12-24T01:14:51.820436+00:00"
+}
