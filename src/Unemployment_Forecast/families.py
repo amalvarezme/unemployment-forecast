@@ -24,12 +24,18 @@ SARIMA, BOOSTING, COUNTRY_LSTNET = "SARIMA, per country", "gradient boosting (po
 BOOST = dict(learning_rate=.05, max_iter=200, min_samples_leaf=20, random_state=0)
 TRIPLET = ("part15", "emp15", "une15")
 PERIOD, MIN_LENGTH = 4, 8
+FRESH, FRESH_CUTOFF = 2026, 2026 * 4 + 3        # targets 2026 Q1 to Q3
 
 
 def require_protocol(year: int) -> None:
     if year >= FIRST_HELDOUT and not Path(PROTOCOL_FILE).exists():
         raise SystemExit(f"V18_GATE: {Path(PROTOCOL_FILE).name} does not exist; no new comparator is scored on "
                          f"{FIRST_HELDOUT} or later before it is published")
+
+
+def cutoff_of(year: int) -> int:
+    """First quarter no target may reach: the development window, the test window, or 2026 Q4 for the fold of 2026."""
+    return 4 * FIRST_HELDOUT if year < FIRST_HELDOUT else FRESH_CUTOFF if year == FRESH else H.WINDOW[1]
 
 
 # ---------------------------------------------------------------- SARIMA
@@ -143,7 +149,7 @@ def fold(year: int, out: Path, ns=None) -> dict:
     out = Path(out)
     if out.exists():
         raise FileExistsError(out)
-    ns = ns or H.pipeline(H.WINDOW[1] if year >= FIRST_HELDOUT else 4 * FIRST_HELDOUT)
+    ns = ns or H.pipeline(cutoff_of(year))
     m, sz, t = ns.m, ns.sz, ns.torch
     d, panel, n = sz.prepare(), m.load(), None
     n = len(d["y"])
