@@ -25,6 +25,7 @@ import os
 import shutil
 import sys
 import time
+from concurrent.futures import as_completed
 from pathlib import Path
 
 import numpy as np
@@ -330,7 +331,21 @@ def pool(jobs: int):
     from concurrent.futures import ProcessPoolExecutor
     for name in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
         os.environ[name] = "1"
-    return ProcessPoolExecutor(max_workers=jobs, mp_context=multiprocessing.get_context("spawn"))
+    return ProcessPoolExecutor(max_workers=jobs, mp_context=multiprocessing.get_context("spawn"), max_tasks_per_child=1)
+
+
+def schedule(ex) -> None:
+    """Every fit and the flow model at once; a held-out comparator refit as soon as its fold with GDP is written,
+    since it is compared with that fold's own forecasts."""
+    first = {ex.submit(fold_job, kind, year): (kind, year) for kind, year in jobs_of()}
+    later = [ex.submit(flow)]
+    for done in as_completed(first):
+        print(done.result(), flush=True)
+        kind, year = first[done]
+        if kind == "gdp" and year in H.FOLDS:
+            later.append(ex.submit(comparator_refit, year))
+    for done in as_completed(later):
+        print(done.result(), flush=True)
 
 
 def run(jobs: int = 16) -> dict:
@@ -348,11 +363,7 @@ def run(jobs: int = 16) -> dict:
                     gdp_downloads=json.loads((raw_gdp() / "manifest.json").read_text()), **stamp())
     (where("e21") / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
     with pool(min(jobs, 16)) as ex:
-        for message in ex.map(fold_job, *zip(*jobs_of())):
-            print(message, flush=True)
-        for message in ex.map(comparator_refit, H.FOLDS):
-            print(message, flush=True)
-    print(flow(), flush=True)
+        schedule(ex)
     dev_records()
     out = dict(jobs=len(jobs_of()) + len(H.FOLDS) + 1, processes=min(jobs, 16), threads=1,
                wall_seconds=round(time.time() - start, 1), **stamp())

@@ -122,3 +122,15 @@ def test_the_flow_model_window_is_opened_from_the_caller_and_closed_again(monkey
     assert (data.CUTOFF, data.FOLDS) == before
     targets = {r["origin"] + r["h"] for r in rows}
     assert targets == {2026 * 4, 2026 * 4 + 1, 2026 * 4 + 2} and {r["fold"] for r in rows} == {2026}
+
+
+def test_every_fit_is_scheduled_and_each_comparator_refit_follows_its_own_fold(monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    log = []
+    monkeypatch.setattr(R, "fold_job", lambda kind, year: log.append((kind, year)) or "fit")
+    monkeypatch.setattr(R, "comparator_refit", lambda year: log.append(("refit", year)) or "refit")
+    monkeypatch.setattr(R, "flow", lambda: log.append(("flow", 0)) or "flow")
+    with ThreadPoolExecutor(1) as ex:
+        R.schedule(ex)
+    assert set(log) == set(R.jobs_of()) | {("flow", 0)} | {("refit", y) for y in H.FOLDS}
+    assert all(log.index(("gdp", y)) < log.index(("refit", y)) for y in H.FOLDS)
