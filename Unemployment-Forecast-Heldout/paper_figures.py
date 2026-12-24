@@ -254,15 +254,17 @@ def fig_planes():
            "Informality (u, informal employment share)": ("Unemployment rate (std.)", "Informal share (std.)")}
     w, h = style(1.0, 1.08)
     fig, axes = plt.subplots(2, 2, figsize=(w, h))
+    drawn = sorted({str(c) for p in lens["planes"].values() for c in sorted(set(p["own"]))[:5]})
+    ink = dict(zip(drawn, [c for k, c in enumerate(palette()) if k != 7] + ["black"], strict=True))     # one colour per economy; grey is the drift
     for i, (ax, (name, p)) in enumerate(zip(axes.ravel(), lens["planes"].items())):
         Z, A, own = np.array(p["Z"]), np.array(p["A"]), np.array(p["own"])
         g = np.linspace(-2.5, 2.5, 9)
         X, Y = np.meshgrid(g, g)
         ax.quiver(X, Y, A[0, 0] * X + A[0, 1] * Y, A[1, 0] * X + A[1, 1] * Y, color="0.55", angles="xy")
-        for ci in sorted(set(own))[:8]:
-            ax.plot(Z[own == ci, 0], Z[own == ci, 1], linewidth=0.6, label=str(ci))
-        ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=4, frameon=False, fontsize=8,
-                  handlelength=1.2, columnspacing=0.8, borderaxespad=0.2)
+        for ci in sorted(set(own))[:5]:
+            ax.plot(Z[own == ci, 0], Z[own == ci, 1], linewidth=0.9, color=ink[ci], label=str(ci))
+        ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=5, frameon=False, fontsize=8,
+                  handlelength=1.0, columnspacing=0.7, borderaxespad=0.2)
         ax.set_xlabel(f"({'abcd'[i]}) " + lab[name][0])
         ax.set_ylabel(lab[name][1])
     fig.tight_layout()
@@ -303,7 +305,7 @@ def channel_rules(ax, names):
             ax.axhline(r - 0.5, color="white", linewidth=1.6)
 
 
-JOINED = [("the two rate groups together", "Unemployment, participation,\nemployment rates"), ("country identity", "Country level, season"),
+JOINED = [("the two rate groups together", "Main rates"), ("country identity", "Level, season"),
           ("unemployment by education", "Unemployment by education"), ("education composition", "Education shares"),
           ("youth and prime-age unemployment", "Youth and prime-age"), ("long-term unemployment share", "Long-term share"),
           ("labour-market flows", "Worker flows"), ("regime flags (break, COVID)", "Regime flags")]
@@ -497,8 +499,7 @@ def fig_ulbiplot():
         ax.scatter(coords[m, 0], coords[m, 1], s=7, color=cols[j], label=g, linewidths=0)
     span = float(np.ptp(coords, axis=0).max())
     feats = d["features"]
-    left, right = coords[:, 0].min() - 4, coords[:, 0].max() + 4
-    labels = {-1: [], 1: []}              # names sit in the two margins, clear of the points
+    named = []                            # arrows are numbered at the head; the key names them
     for cname, b in d["biplots"].items():
         centre, arrows = np.array(b["centre"]), np.array(b["arrows"])
         idx = [feats.index(f) for f in b["leading"]]
@@ -516,47 +517,30 @@ def fig_ulbiplot():
                     break
             else:
                 placed.append(dict(base=base, kinds=[kind], tip=tip, ux=ux, cluster=cname.split()[-1]))
-        for rec in placed:
-            labels[1 if rec["ux"][0] >= 0 else -1].append(rec)
+        named += placed
         ax.text(*centre, cname.split()[-1], ha="center", va="center", fontweight="bold", zorder=7, fontsize=small,
                 bbox=dict(boxstyle="circle,pad=0.12", fc="white", ec="0.2", lw=0.6))
     low, high = coords[:, 1].min(), coords[:, 1].max()
-    gap = (high - low) / 7.5                # room for a two-line name
-    # D's flow arrow points slightly right, but a right-margin leader would cross cluster C's arrow: it is
-    # named in the left margin, one line-step below D's other name, so its leader passes under D's long arrow
-    d_flows = [r for r in labels[1] if r["cluster"] == "D" and r["base"] == "flows"]
-    d_other = [r for r in labels[-1] if r["cluster"] == "D"]
-    if d_flows and d_other:
-        labels[1] = [r for r in labels[1] if r is not d_flows[0]]
-        d_flows[0]["y"] = float(d_other[0]["tip"][1]) - gap
-        labels[-1].append(d_flows[0])
-    for side, recs in labels.items():
-        recs.sort(key=lambda r: float(r.get("y", r["tip"][1])))
-        ys = [float(r.get("y", r["tip"][1])) for r in recs]
-        for k in range(1, len(ys)):
-            ys[k] = max(ys[k], ys[k - 1] + gap)
-        shift = max(0.0, ys[-1] - high) if ys else 0.0
-        for rec, y in zip(recs, ys):
-            text = f"{rec['cluster']}: {rec['base']},\n{' and '.join(sorted(rec['kinds'], reverse=True))}"
-            ax.annotate(text, xy=rec["tip"], xytext=(left if side < 0 else right, y - shift), textcoords="data",
-                        ha="right" if side < 0 else "left", va="center", fontsize=small, zorder=5,
-                        # leaders leave the text's edge facing the points, so they do not cross
-                        arrowprops=dict(arrowstyle="-", color="0.6", lw=0.5, shrinkA=1, shrinkB=2,
-                                        relpos=(1.0, 0.5) if side < 0 else (0.0, 0.5)))
-    pad = 3.0 * float(np.ptp(coords[:, 0]))
-    ax.set_xlim(left - 0.17 * pad, right + pad / 2 + 6)     # the left names are shorter
-    ax.set_ylim(coords[:, 1].min() - 3.5, coords[:, 1].max() + 0.2)
+    key = coords[:, 0].max() + 0.10 * span
+    for n, rec in enumerate(named):
+        ax.text(*(rec["tip"] + 0.028 * span * rec["ux"]), str(n + 1), ha="center", va="center", fontsize=small, fontweight="bold", zorder=8,
+                bbox=dict(boxstyle="square,pad=0.08", fc="white", ec="none", alpha=0.85))
+        ax.text(key, high - (n + 0.5) * (high - low) / len(named), f"{n + 1}  {rec['cluster']}: {rec['base']},\n     {' and '.join(sorted(rec['kinds'], reverse=True))}",
+                ha="left", va="center", fontsize=small)
+    ax.set_xlim(coords[:, 0].min() - 0.03 * span, key + 0.62 * span)
+    ax.set_ylim(low - 0.03 * span, high + 0.008 * span)
     ax, whole = axes[1], adopted()["biplot"]
     for j, g in enumerate(("Europe", "Balkans", "Latin America")):
         m = np.array(whole["group"]) == g
         ax.scatter(*np.array(whole["coords"])[m].T, s=7, color=cols[j], linewidths=0)
+    ax.margins(y=0.008)
     ax.set_xlabel("(b) The whole of PSANH,\nits seasonal model included")
     for a in axes:
         a.set_xticks([])
         a.set_yticks([])
         for spine in a.spines.values():
             spine.set_visible(False)       # UMAP has no scale, and the margin names would cross a frame
-    axes[0].set_xlabel("(a) PSANH's network: clusters A to C and the inputs that\nlead each one (first UMAP axis across, second up)")
+    axes[0].set_xlabel("(a) PSANH's network: clusters A to C and the inputs that\nlead each one, numbered at the arrow heads")
     h0, l0 = axes[0].get_legend_handles_labels()
     fig.legend(h0, l0, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 0.0),
                handletextpad=0.2, columnspacing=1.0, markerscale=1.5)
