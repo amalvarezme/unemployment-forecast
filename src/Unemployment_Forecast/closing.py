@@ -3,7 +3,8 @@
   ratios    deletion ratios of the reported network alone, and of pooled LSTNet, the ridge and gradient boosting averaged
             with the same SARIMA as PSANH, so that the four averages are compared on equal terms;
   start     data start minus zero start of the seasonal levels with the folds of 2020 and 2021, which E32 left out;
-  economy   the paired tests of the comparison without Montenegro, whose 2023 rates repeat one value in the source.
+  economy   the paired tests of the comparison without Montenegro, whose 2023 rates repeat one value in the source;
+  baseline  size of the change that PSANH forecasts with every group missing, which no group receives in the attribution.
 
 Usage: python -m Unemployment_Forecast.closing fold YEAR | report      (`matched zero YEAR` first for 2020 and 2021)
 """
@@ -145,6 +146,30 @@ def agreement(folds: list) -> dict:
     return out
 
 
+def baseline_values(level: np.ndarray, last: np.ndarray, phi: np.ndarray) -> tuple:
+    """Forecast change [n, 4] and the part of it that no group receives: the change minus the sum of the group values."""
+    change = level - last[:, None]
+    return change, change - phi.sum(1)
+
+
+def baseline_reading(folds: list) -> dict:
+    """Mean absolute baseline and forecast change of PSANH by horizon on the scored cells, seeds averaged."""
+    rows = []
+    for year, f in zip(H.FOLDS, folds):
+        _, d, s = M.prepared(year)
+        keys = [(str(c), int(o)) for c, o in (d["keys"][k] for k in s["ev"])]
+        assert keys == f["keys"]
+        rows.append([baseline_values(f["z"][f"combined|{q}"], d["base"][s["ev"]], f["z"][f"phi|{q}"]) for q in SEEDS["PSANH"]])
+    change, rest = (np.concatenate([np.mean([x[i] for x in r], 0) for r in rows]) for i in (0, 1))
+    seen = np.isfinite(np.concatenate([f["y"] for f in folds]))
+    label = np.array([k[0] for f in folds for k in f["keys"]])
+    size = lambda x: [float(np.abs(x[seen[:, h], h]).mean()) for h in range(4)]
+    path = E.scored("path", folds)
+    return dict(cells=seen.sum(0).tolist(), baseline=size(rest), change=size(change),
+                path=dict(baseline=float(np.abs(rest[path]).mean()), change=float(np.abs(change[path]).mean())),
+                economies={c: [float(np.abs(x[(label == c) & seen[:, 0], 0]).mean()) for x in (rest, change)] for c in sorted(set(label))})
+
+
 def economy_reading(folds: list) -> dict:
     out = {}
     for view, d in M.view_errors(folds).items():
@@ -162,7 +187,7 @@ def report() -> dict:
                seeds_of_averaged_lstnet=agreement(folds),
                start={"2012 to 2022": M.start_reading(ELEVEN), "without 2020 and 2021": M.start_reading(M.DEVELOPMENT),
                       "2020 and 2021": M.start_reading((2020, 2021))},
-               without_montenegro=economy_reading(folds))
+               without_montenegro=economy_reading(folds), baseline=baseline_reading(folds))
     (OUT / "closing.json").write_text(json.dumps(out, indent=1) + "\n")
     return out
 

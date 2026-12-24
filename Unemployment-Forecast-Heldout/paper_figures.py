@@ -522,8 +522,15 @@ def fig_ulbiplot():
                 bbox=dict(boxstyle="circle,pad=0.12", fc="white", ec="0.2", lw=0.6))
     low, high = coords[:, 1].min(), coords[:, 1].max()
     key = coords[:, 0].max() + 0.10 * span
+    marks = []                            # two heads that meet push their numbers apart, across their arrows
     for n, rec in enumerate(named):
-        ax.text(*(rec["tip"] + 0.028 * span * rec["ux"]), str(n + 1), ha="center", va="center", fontsize=small, fontweight="bold", zorder=8,
+        at = rec["tip"] + 0.028 * span * rec["ux"]
+        for other in marks:
+            if np.linalg.norm(at - other) < 0.05 * span:
+                away = (at - other) / max(np.linalg.norm(at - other), 1e-9)
+                at = other + 0.055 * span * away
+        marks.append(at)
+        ax.text(*at, str(n + 1), ha="center", va="center", fontsize=small, fontweight="bold", zorder=8,
                 bbox=dict(boxstyle="square,pad=0.08", fc="white", ec="none", alpha=0.85))
         ax.text(key, high - (n + 0.5) * (high - low) / len(named), f"{n + 1}  {rec['cluster']}: {rec['base']},\n     {' and '.join(sorted(rec['kinds'], reverse=True))}",
                 ha="left", va="center", fontsize=small)

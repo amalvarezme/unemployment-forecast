@@ -34,3 +34,9 @@ def test_paired_counts_and_corrects_over_the_rivals():
     tests = K.paired(own, {"a": {c: 2. for c in own}, "b": {c: v * (1.1 if c % 2 else .9) for c, v in own.items()}})
     assert tests[0]["higher"] == 12 and tests[1]["higher"] == 6
     assert tests[0]["wilcoxon_holm"] == 2 * tests[0]["wilcoxon"]
+
+
+def test_the_baseline_is_what_the_groups_do_not_receive():
+    phi = np.full((2, 9, 4), .1)
+    change, rest = K.baseline_values(np.full((2, 4), 6.), np.array([5., 4.]), phi)
+    assert np.allclose(change, [[1.] * 4, [2.] * 4]) and np.allclose(rest, [[.1] * 4, [1.1] * 4])
