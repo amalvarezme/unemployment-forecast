@@ -482,7 +482,7 @@ def fig_ulbiplot():
                                         relpos=(1.0, 0.5) if side < 0 else (0.0, 0.5)))
     pad = 3.0 * float(np.ptp(coords[:, 0]))
     ax.set_xlim(left - pad / 2 - 6, right + pad / 2 + 6)
-    ax.set_ylim(coords[:, 1].min() - 3.5, coords[:, 1].max() + 3.5)
+    ax.set_ylim(coords[:, 1].min() - 3.5, coords[:, 1].max() + 0.2)
     ax = axes[1]
     ax.scatter(coords[miss == "not applicable", 0], coords[miss == "not applicable", 1], s=7, color="0.85",
                linewidths=0, label="Outside Europe")
