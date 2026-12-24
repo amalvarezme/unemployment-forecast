@@ -2,7 +2,7 @@
 
 Part A attributes the forecast path, not its error. The 252 held-out trajectories are E16's (`trajectory`: the fold
 model whose year holds the origin's first target, seeds 801-803 averaged), and their exact group Shapley values over
-the nine input groups (Ec. 7, P9) are READ from the stored E14 attributions `Results/runs/<Y>/shapley.npz` at the
+the input groups (Ec. 7, P9; nine without GDP growth, ten with it) are READ from the stored E14 attributions `Results/runs/<Y>/shapley.npz` at the
 trajectory's row of its own fold file Y = fold_of(origin): that row is the trajectory's own fold model at all four
 horizons under the same masks, seed-averaged (finding of 2026-12-19, S4), so nothing is recomputed. Shapley values
 are linear in the attributed output, so
@@ -22,7 +22,7 @@ A1: shares of the absolute level and shape attribution by input group and E16 gr
 E16's TR3 (per-horizon intervals centred on the trajectory, v11) gives the mean share of the absolute level attribution
 per input group over each kind; the exact two-sided Wilcoxon signed-rank test of missed minus covered per input group,
 the rank-biserial correlation with its economy-bootstrap 95% interval (2,000 draws, seed 0), Benjamini-Hochberg over
-the nine groups; run only with at least 10 paired economies. Part B (TA2) lives in `ulbiplot`.
+the groups (nine, or ten with GDP); run only with at least 10 paired economies. Part B (TA2) lives in `ulbiplot`.
 
 Commands (target interpreter, from the repository root, with PYTHONPATH=src):
     python -m Unemployment_Forecast.attribution probe [--out DIR]     timing probe on fold 2023 (Results/e17/timing.json)
@@ -365,7 +365,7 @@ def report(out: Path | None = None, seeds=U.SEEDS, relabellings: int = U.RELABEL
     rows = rows_for(names)
     labels = tuple(label for _, label, _ in rows)
     if any(r["names"] != names for r in recs) or set(names) != {g for g, _, _ in rows}:
-        raise SystemExit(f"E17_GROUPS: the stored input groups {names} are not the nine groups of the protocol")
+        raise SystemExit(group_count_error(names, [g for g, _, _ in rows]))
     order = [names.index(g) for g, _, _ in rows]           # stored order -> protocol order
     keys = [(r["country"], r["origin"]) for r in recs]
     phi = np.stack([r["phi"] for r in recs])[:, order]
@@ -601,7 +601,7 @@ def report(out: Path | None = None, seeds=U.SEEDS, relabellings: int = U.RELABEL
                    a2=a2, clusters=clusters,
                    silhouettes_by_seed={str(s): pb["seeds"][s]["silhouettes"] for s in seeds},
                    cycle_phase=dict(plane=U.LTU_PLANE, with_phase=sum(p is not None for p in phase), without_phase=sum(p is None for p in phase)),
-                   readings=READINGS, manifest=manifest(), seconds=round(time.time() - t0, 1),
+                   readings=readings_for(names), manifest=manifest(), seconds=round(time.time() - t0, 1),
                    finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
     _dump(e17 / "summary.json", summary)
     return dict(TA1=ta1, TA2=ta2, seconds=summary["seconds"])
@@ -655,6 +655,19 @@ READINGS = dict(
 )
 
 
+def readings_for(names) -> dict:
+    """`READINGS` worded for the input groups of one run: as written (nine groups, 16 level and shape values) without
+    GDP growth, ten groups and 18 values with it. Country identity is left out of the values."""
+    if GDP_ROW[0] not in names:
+        return dict(READINGS)
+    return {k: v.replace("nine", "ten").replace("16 raw values", "18 raw values") for k, v in READINGS.items()}
+
+
+def group_count_error(stored, groups) -> str:
+    count = "ten" if GDP_ROW[0] in groups else "nine"
+    return f"E17_GROUPS: the stored input groups {stored} are not the {count} groups of the protocol"
+
+
 def _stopped(out: Path, e17: Path, checks: dict, seeds, t0: float, rows=GROUP_ROWS) -> dict:
     """More than one excluded trajectory: the reading stops as an implementation fault."""
     sig = [dict(comparison=f"E17-TA1-{slug}", test=TA1_TEST, statistic=None, p_value=None, p_adjusted=None,
@@ -669,7 +682,7 @@ def _stopped(out: Path, e17: Path, checks: dict, seeds, t0: float, rows=GROUP_RO
     _dump(e17 / "summary.json", dict(stage="full", experiment="E17", exploratory=True, protocol=PROTOCOL,
                                      trajectories=checks["trajectories"], checks=checks,
                                      verdicts=dict(TA1="inconclusive", TA2="inconclusive"),
-                                     verdict_reasons=dict(TA1=reason, TA2=reason), readings=READINGS,
+                                     verdict_reasons=dict(TA1=reason, TA2=reason), readings=readings_for([g for g, _, _ in rows]),
                                      seconds=round(time.time() - t0, 1)))
     return dict(TA1="inconclusive", TA2="inconclusive", stopped=True)
 

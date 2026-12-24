@@ -84,7 +84,8 @@ writes `Unemployment-Forecast/Results/timing.json` (one epoch of one fold per ar
 
 ## E21-E25: GDP growth as an input (protocol v16)
 
-`gdp_input` adds the input, `gdp_runs` fits, `gdp_readings` scores. Gated commands refuse until protocol v16 exists.
+`gdp_input` adds the input, `gdp_runs` fits, `gdp_readings` scores. In the E22 and E23 tables a comparator that
+receives GDP growth says so; the pooled LSTNet and both ridges also appear without it. Gated commands refuse until protocol v16 exists.
 With `PYTHONPATH=src` and one thread per process, from the repository root:
 
 ```sh
@@ -95,4 +96,5 @@ python -m Unemployment_Forecast.gdp_runs run --jobs 16                      # ev
 python -m Unemployment_Forecast.gdp_runs moves                              # new download against arm B
 python -m Unemployment_Forecast.gdp_readings e21                            # first, written once
 python -m Unemployment_Forecast.gdp_readings e22                            # then e23, e24, e25
+python -m Unemployment_Forecast.gdp_readings e23-tables                     # E23's tables from stored files, no fit
 ```

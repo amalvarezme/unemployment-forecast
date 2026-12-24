@@ -1,4 +1,4 @@
-"""Attribution shares of the nine input groups read by economic channel.
+"""Attribution shares of the input groups (nine without GDP growth, ten with it) read by economic channel.
 
 A share table has one row per input group and one column per horizon. The seasonal shift cancels at four quarters
 by construction, so country identity is also removed and the other shares renormalised, to see how much of the

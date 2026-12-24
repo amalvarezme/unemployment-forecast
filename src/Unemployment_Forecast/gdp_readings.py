@@ -1,7 +1,7 @@
 """Readings of experiments protocol v15 from the fits of `gdp_runs`: E21 (confirmatory), E22 (secondary) and E23-E25
 (exploratory). Both hybrids, with and without GDP growth, appear in every table.
 
-    python -m Unemployment_Forecast.gdp_readings e21|e22|e23|e24|e25
+    python -m Unemployment_Forecast.gdp_readings e21|e22|e23|e23-tables|e24|e25
 
 E21 comes first and is written once; a second call refuses unless the predictions are byte-identical.
 """
@@ -17,6 +17,7 @@ from pathlib import Path
 import numpy as np
 
 from Unemployment_Forecast import attribution as A
+from Unemployment_Forecast import channel_shares as CS
 from Unemployment_Forecast import gdp_runs as R
 from Unemployment_Forecast import heldout as H
 from Unemployment_Forecast import readings as Rd
@@ -28,6 +29,29 @@ WITH, WITHOUT, FLOW = "Hybrid with GDP", "Hybrid without GDP", "Flow model"
 LSTNET = "LSTNet (pooled)"
 ARM_LABELS = {"current": WITH, "lag": "Hybrid, GDP lagged one quarter", "placebo": "Hybrid, placebo GDP"}
 HORIZONS = (1, 2, 3, 4)
+#: comparators that receive GDP growth in the GDP run, shown with and without it; the factorial arms receive it too
+BOTH = ("Pooled LSTNet", "Ridge with country seasonal effects", "Ridge with country effects")
+RECEIVE_GDP = BOTH + H.FACTORIAL
+CUTS = (("all", "All economies"),) + tuple((g, g) for g in H.GROUPS)
+
+
+def with_gdp(label: str) -> str:
+    return f"{label} with GDP"
+
+
+def without_gdp(label: str) -> str:
+    return f"{label} without GDP"
+
+
+def label_gdp(text: str) -> str:
+    """Add "with GDP" to every comparator that receives it, in the table rows of a report of the GDP run."""
+    out = []
+    for line in text.split("\n"):
+        if line.startswith("|"):
+            for label in RECEIVE_GDP:
+                line = line.replace(label, with_gdp(label))
+        out.append(line)
+    return "\n".join(out)
 
 
 def fmt_ci(v) -> str:
@@ -203,14 +227,26 @@ def e21() -> dict:
 # ---------------------------------------------------------------- E22
 
 def forecasters(targets) -> dict:
-    """Both hybrids and every comparator (with GDP where the protocol gives it), and the factorial arms."""
+    """Both hybrids, every comparator and the factorial arms. A comparator that receives GDP growth says so, and the
+    pooled LSTNet and both ridges also appear without it, from the frozen held-out runs and the 2026 run without GDP."""
     out = {WITH: cells_of(files("predictions.csv"), "final", targets),
            WITHOUT: cells_of(files("predictions.csv", gdp=False), "final", targets)}
     for label, file, model in H.FORECASTERS[1:]:
-        out[label] = cells_of(files(file), model, targets)
+        if label in BOTH:
+            out[with_gdp(label)] = cells_of(files(file), model, targets)
+            out[without_gdp(label)] = cells_of(files(file, gdp=False), model, targets)
+        else:
+            out[label] = cells_of(files(file), model, targets)
     for arm in H.FACTORIAL:
-        out[arm] = cells_of(files("factorial.csv"), arm, targets)
+        out[with_gdp(arm)] = cells_of(files("factorial.csv"), arm, targets)
     return out
+
+
+def without_gdp_pairs(by: dict) -> list:
+    """Hybrid minus pooled LSTNet, neither with GDP, on the 2026 targets, one to four quarters (exploratory)."""
+    other = without_gdp("Pooled LSTNet")
+    return [("2026 Q1-Q3", WITHOUT, other, h, paired_difference(by, WITHOUT, other, h, quarters=False))
+            for h in HORIZONS]
 
 
 def intervals(gdp: bool) -> dict:
@@ -245,14 +281,18 @@ def e22() -> dict:
     md2 = mae_table("E22. Local linear with GDP, reported apart", mae_by_horizon(apart))
     md3 = pair_table("E22. Hybrid with against without GDP (economy bootstrap, two-sided 95%)",
                      [p for p in pairs if p[4]])
+    fair = without_gdp_pairs(by)
+    md3 += "\n" + pair_table("E22. Hybrid without GDP minus pooled LSTNet without GDP (exploratory, post hoc, no claim; "
+                             "economy bootstrap, two-sided 95%)", fair)
     md4 = "### E22. 90% conformal intervals, 2026 Q1-Q3\n\n" + H.table(
         ["Model", "Cut", "Outcomes", "Coverage", "Mean width"],
         [[m, cut, v["n"], f"{v['coverage']:.3f}", f"{v['width']:.3f}"] for m, c in cover.items() for cut, v in c.items()])
     summary = dict(reading="secondary, no claim", mae=table, local_linear_apart=mae_by_horizon(apart),
-                   paired={h: d for _, _, _, h, d in pairs}, intervals=cover)
+                   paired={h: d for _, _, _, h, d in pairs},
+                   paired_without_gdp_exploratory={h: d for _, _, _, h, d in fair}, intervals=cover)
     write("e22", summary, {"e22-mae.md": md, "e22-local-linear.md": md2, "e22-paired.md": md3, "e22-coverage.md": md4})
     errors_file(R.where("e22") / "errors.csv", dict(by, **{"Local linear with GDP": apart["Local linear with GDP"]}))
-    significance("E22", [p for p in pairs if p[4]])
+    significance("E22", [p for p in pairs if p[4]] + fair)
     return summary
 
 
@@ -275,7 +315,7 @@ def beside(gdp: Path, record: Path, out: Path) -> list:
     for folder in ("tables", "e16/tables", "e17/tables", "e18/tables", "e19/tables", "e20/tables"):
         for f in sorted((gdp / folder).glob("*.md")):
             old = record / folder / f.name
-            text = f"## With GDP growth\n\n{f.read_text()}\n## Without GDP growth (on record)\n\n" + \
+            text = "## With GDP growth\n\n" + label_gdp(f.read_text()) + "\n## Without GDP growth (on record)\n\n" + \
                    (old.read_text() if old.exists() else "No table on record.\n")
             (out / f.name).write_text(text)
             names.append(f.name)
@@ -286,16 +326,6 @@ def e23() -> dict:
     """E10-E12 and E14-E20 repeated with GDP, each by its own code, then both versions side by side."""
     R.require_protocol()
     record = H.RESULTS
-    targets = PERIODS["2023-2025"]
-    by = forecasters(targets)
-    apart = {"Local linear with GDP": cells_of([R.gdp_root() / "runs" / str(y) / "local_linear_gdp.csv"
-                                                for y in H.FOLDS], R.LOCAL_LINEAR, targets),
-             "Local linear": by["Local linear"], WITH: by[WITH], WITHOUT: by[WITHOUT]}
-    both = pairs_over({"2023-2025": by}, [(WITH, WITHOUT)])
-    head = {"e23-mae.md": mae_table("E23. Mean absolute error by horizon, 2023-2025, common cells (pp)",
-                                    mae_by_horizon(by)),
-            "e23-local-linear.md": mae_table("E23. Local linear with GDP, reported apart", mae_by_horizon(apart)),
-            "e23-paired.md": pair_table("E23. Hybrid with against without GDP (two-sided 95%)", both)}
     (R.gdp_root() / "e20").mkdir(parents=True, exist_ok=True)
     shutil.copytree(record / "e20" / "raw", R.gdp_root() / "e20" / "raw", dirs_exist_ok=True)
     shutil.copyfile(record / "e20" / "raw-manifest.json", R.gdp_root() / "e20" / "raw-manifest.json")
@@ -308,14 +338,66 @@ def e23() -> dict:
         Rd.e20()
     finally:
         restore()
-    names = beside(R.gdp_root(), record, R.where("e23") / "tables")
     summary = dict(reading="exploratory; the verdicts of E10-E12 without GDP stay on record", targets="2023-2025",
-                   verdicts_with_gdp=verdicts, mae=mae_by_horizon(by),
+                   verdicts_with_gdp=verdicts, **R.stamp())
+    (R.where("e23") / "summary.json").write_text(json.dumps(dict(experiment="E23", **summary), indent=1) + "\n")
+    e23_tables()
+    return verdicts
+
+
+def channel_shares_of(shares: dict, cut: str, renormalised: bool = False) -> tuple:
+    """(channels, percentage shares by horizon) of one cut of an E14 share file, optionally without country identity."""
+    groups, values = shares["groups"], np.asarray(shares[cut], dtype=float)
+    if renormalised:
+        groups, values = CS.renormalise(groups, values)
+        values = 100 * values
+    return CS.channel_totals(groups, values)
+
+
+def channel_table(gdp: Path, record: Path) -> str:
+    """E14's shares summed by economic channel, with and without country identity, for both versions."""
+    out = []
+    for version, root in (("With GDP growth", gdp), ("Without GDP growth (on record)", record)):
+        shares = json.loads((root / "illustrative" / "e14-shares.json").read_text())
+        out.append(f"## {version}\n")
+        for renormalised, how in ((False, "all channels"), (True, "without country identity, renormalised")):
+            for cut, name in CUTS:
+                channels, values = channel_shares_of(shares, cut, renormalised)
+                out.append(f"### {name}, {how} (%)\n\n" + H.table(
+                    ["Channel"] + [f"h={h}" for h in HORIZONS],
+                    [[c] + [f"{v:.1f}" for v in row] for c, row in zip(channels, values)]))
+    return "\n".join(out)
+
+
+def e23_tables() -> dict:
+    """Every table of E23 from the stored predictions, attributions and reports. No fit and no verdict."""
+    record, targets = H.RESULTS, PERIODS["2023-2025"]
+    by = forecasters(targets)
+    apart = {"Local linear with GDP": cells_of([R.gdp_root() / "runs" / str(y) / "local_linear_gdp.csv"
+                                                for y in H.FOLDS], R.LOCAL_LINEAR, targets),
+             "Local linear": by["Local linear"], WITH: by[WITH], WITHOUT: by[WITHOUT]}
+    both = pairs_over({"2023-2025": by}, [(WITH, WITHOUT)])
+    head = {"e23-mae.md": mae_table("E23. Mean absolute error by horizon, 2023-2025, common cells (pp)",
+                                    mae_by_horizon(by)),
+            "e23-local-linear.md": mae_table("E23. Local linear with GDP, reported apart", mae_by_horizon(apart)),
+            "e23-paired.md": pair_table("E23. Hybrid with against without GDP (two-sided 95%)", both),
+            "e23-channels.md": channel_table(R.gdp_root(), record)}
+    out = R.where("e23")
+    names = beside(R.gdp_root(), record, out / "tables")
+    for file, text in head.items():
+        (out / "tables" / file).write_text(text)
+    # the stored wording of the GDP run's E17 names its own number of groups
+    e17 = R.gdp_root() / "e17" / "summary.json"
+    stored = json.loads(e17.read_text())
+    stored["readings"] = A.readings_for([g for g, _, _ in A.GROUP_ROWS + (A.GDP_ROW,)])
+    A._dump(e17, stored)
+    summary = json.loads((out / "summary.json").read_text())
+    summary.update(mae={str(h): v for h, v in mae_by_horizon(by).items()},
                    paired=[dict(h=h, **d) for _, _, _, h, d in both], tables=names)
-    write("e23", summary, head)
-    errors_file(R.where("e23") / "errors.csv", dict(by, **{"Local linear with GDP": apart["Local linear with GDP"]}))
+    (out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
+    errors_file(out / "errors.csv", dict(by, **{"Local linear with GDP": apart["Local linear with GDP"]}))
     significance("E23", both)
-    return summary["verdicts_with_gdp"]
+    return dict(written="e23-tables")
 
 
 # ---------------------------------------------------------------- E24
@@ -384,11 +466,12 @@ def main(argv=None):
     for name in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
         os.environ.setdefault(name, "1")
     a = argparse.ArgumentParser(prog="Unemployment_Forecast.gdp_readings", description="readings of protocol v15")
-    a.add_argument("experiment", choices=("e21", "e22", "e23", "e24", "e25"),
+    a.add_argument("experiment", choices=("e21", "e22", "e23", "e23-tables", "e24", "e25"),
                    help="e21: the one confirmatory contrast, written once (run it first); e22: the rest of 2026; "
-                        "e23: E10-E20 with GDP beside the record; e24: lagged and placebo GDP; e25: the flow model")
+                        "e23: E10-E20 with GDP beside the record; e23-tables: only its tables, "
+                        "from the stored files (no fit); e24: lagged and placebo GDP; e25: the flow model")
     o = a.parse_args(argv)
-    result = {"e21": e21, "e22": e22, "e23": e23, "e24": e24, "e25": e25}[o.experiment]()
+    result = {"e21": e21, "e22": e22, "e23": e23, "e23-tables": e23_tables, "e24": e24, "e25": e25}[o.experiment]()
     print(json.dumps(result if o.experiment in ("e21", "e23") else dict(written=o.experiment), indent=1))
 
 
