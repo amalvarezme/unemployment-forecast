@@ -1,0 +1,649 @@
+{
+ "protocol": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v18.md",
+ "protocol_sha256": "e371341058e126e82c4b3a45824c168492f1d5c6bd160040cb6db460b7b0d4c9",
+ "git": {
+  "target": {
+   "commit": "7b3da933c7b53bf3cd89977e30e6faccf7043ce5",
+   "dirty": [
+    "?? src/Unemployment_Forecast/horizon_errors.py"
+   ]
+  },
+  "workspace": {
+   "commit": "34808a0c97a9405332f4257ccc759e0f78f4878f",
+   "dirty": []
+  }
+ },
+ "tests": [
+  {
+   "plane": "LTU plane (u, long-term share)",
+   "target": "own-history attribution, four quarters",
+   "rho": 0.07956054440312312,
+   "interval": [
+    -0.1987825851575546,
+    0.3178726617887715
+   ],
+   "p": 0.6426786606696652,
+   "n": 231,
+   "economies": 26,
+   "p_bh": 0.823088455772114
+  },
+  {
+   "plane": "LTU plane (u, long-term share)",
+   "target": "forecast change, four quarters",
+   "rho": 0.052933273622928795,
+   "interval": [
+    -0.22993137078238704,
+    0.33764998752954856
+   ],
+   "p": 0.7316341829085458,
+   "n": 231,
+   "economies": 26,
+   "p_bh": 0.823088455772114
+  },
+  {
+   "plane": "LTU plane (u, long-term share)",
+   "target": "observed change, four quarters",
+   "rho": 0.030727398446934544,
+   "interval": [
+    -0.25333392966738016,
+    0.29410230237795865
+   ],
+   "p": 0.8455772113943029,
+   "n": 231,
+   "economies": 26,
+   "p_bh": 0.8455772113943029
+  },
+  {
+   "plane": "Beveridge (u, vacancies)",
+   "target": "own-history attribution, four quarters",
+   "rho": 0.12572319435516122,
+   "interval": [
+    -0.17373407352125245,
+    0.3547465432562418
+   ],
+   "p": 0.46676661669165415,
+   "n": 168,
+   "economies": 19,
+   "p_bh": 0.823088455772114
+  },
+  {
+   "plane": "Beveridge (u, vacancies)",
+   "target": "forecast change, four quarters",
+   "rho": 0.31120261590091164,
+   "interval": [
+    -0.09742088428390974,
+    0.5894900481191594
+   ],
+   "p": 0.13693153423288357,
+   "n": 168,
+   "economies": 19,
+   "p_bh": 0.4107946026986507
+  },
+  {
+   "plane": "Beveridge (u, vacancies)",
+   "target": "observed change, four quarters",
+   "rho": 0.25292284252707753,
+   "interval": [
+    -0.05921353859411793,
+    0.5090413607816359
+   ],
+   "p": 0.09395302348825588,
+   "n": 168,
+   "economies": 19,
+   "p_bh": 0.4107946026986507
+  },
+  {
+   "plane": "Goodwin (employment rate, wage share)",
+   "target": "own-history attribution, four quarters",
+   "rho": -0.23092000055946924,
+   "interval": [
+    -0.44962596547652006,
+    -0.02001527177999142
+   ],
+   "p": 0.030984507746126936,
+   "n": 186,
+   "economies": 21,
+   "p_bh": 0.27886056971514245
+  },
+  {
+   "plane": "Goodwin (employment rate, wage share)",
+   "target": "forecast change, four quarters",
+   "rho": -0.14264321247243447,
+   "interval": [
+    -0.4498077892523828,
+    0.18836144134481012
+   ],
+   "p": 0.367816091954023,
+   "n": 186,
+   "economies": 21,
+   "p_bh": 0.823088455772114
+  },
+  {
+   "plane": "Goodwin (employment rate, wage share)",
+   "target": "observed change, four quarters",
+   "rho": -0.0868018969793837,
+   "interval": [
+    -0.3229950462635215,
+    0.2070326228736111
+   ],
+   "p": 0.5787106446776612,
+   "n": 186,
+   "economies": 21,
+   "p_bh": 0.823088455772114
+  }
+ ],
+ "by_group": {
+  "LTU plane (u, long-term share)": {
+   "Europe": {
+    "rho": 0.11762696078679498,
+    "interval": [
+     -0.21315007966823923,
+     0.38306784324488324
+    ],
+    "p": 0.5077461269365318,
+    "n": 168,
+    "economies": 19
+   },
+   "Latin America": {
+    "rho": 0.4205533596837944,
+    "interval": [
+     -0.07806494367130551,
+     0.7840729001584786
+    ],
+    "p": 0.17091454272863568,
+    "n": 45,
+    "economies": 5
+   }
+  },
+  "Beveridge (u, vacancies)": {
+   "Europe": {
+    "rho": 0.2170766658705517,
+    "interval": [
+     -0.19559455811901263,
+     0.5126824989791852
+    ],
+    "p": 0.31284357821089454,
+    "n": 159,
+    "economies": 18
+   }
+  },
+  "Goodwin (employment rate, wage share)": {
+   "Europe": {
+    "rho": -0.13764862498165126,
+    "interval": [
+     -0.531416732018936,
+     0.25618703555842093
+    ],
+    "p": 0.4767616191904048,
+    "n": 168,
+    "economies": 19
+   }
+  }
+ },
+ "economies": [
+  {
+   "country": "AUT",
+   "group": "Europe",
+   "h1": 0.1716888888888887,
+   "h1_lstnet": 0.3226083333333332,
+   "path": 0.33519628396243945,
+   "path_lstnet": 0.3909722222222222,
+   "season_share_h1": 16.421947127513707,
+   "leading_h1": "own unemployment history",
+   "leading_path": "own unemployment history",
+   "leading_after_season_h1": "own unemployment history",
+   "leading_after_season_path": "own unemployment history",
+   "cluster": "A",
+   "LTU plane": "with the panel",
+   "Beveridge": "with the panel",
+   "Goodwin": "with the panel"
+  },
+  {
+   "country": "BEL",
+   "group": "Europe",
+   "h1": 0.1325861111111113,
+   "h1_lstnet": 0.2568527777777776,
+   "path": 0.2770321321277709,
+   "path_lstnet": 0.2935601851851852,
+   "season_share_h1": 28.255297543395564,
+   "leading_h1": "country identity",
+   "leading_path": "education composition",
+   "leading_after_season_h1": "own unemployment history",
+   "leading_after_season_path": "education composition",
+   "cluster": "A",
+   "LTU plane": "with the panel",
+   "Beveridge": "with the panel",
+   "Goodwin": "with the panel"
+  },
+  {
+   "country": "CHE",
+   "group": "Europe",
+   "h1": 0.1773444444444445,
+   "h1_lstnet": 0.23474444444444456,
+   "path": 0.24844622607142824,
+   "path_lstnet": 0.23682500000000012,
+   "season_share_h1": 27.75269640164486,
+   "leading_h1": "country identity",
+   "leading_path": "own unemployment history",
+   "leading_after_season_h1": "own unemployment history",
+   "leading_after_season_path": "own unemployment history",
+   "cluster": "A",
+   "LTU plane": "with the panel",
+   "Beveridge": "with the panel",
+   "Goodwin": "with the panel"
+  },
+  {
+   "country": "CHL",
+   "group": "Latin America",
+   "h1": 0.26189166666666663,
+   "h1_lstnet": 0.38760555555555554,
+   "path": 0.4487577338858886,
+   "path_lstnet": 0.5529814814814815,
+   "season_share_h1": 37.430149301486644,
+   "leading_h1": "country identity",
+   "leading_path": "unemployment by education",
+   "leading_after_season_h1": "unemployment by education",
+   "leading_after_season_path": "unemployment by education",
+   "cluster": "C",
+   "LTU plane": "with the panel",
+   "Informality": "with the panel"
+  },
+  {
+   "country": "COL",
+   "group": "Latin America",
+   "h1": 0.38283055555555556,
+   "h1_lstnet": 0.9607416666666667,
+   "path": 0.5939757311973306,
+   "path_lstnet": 0.9234824074074077,
+   "season_share_h1": 55.97609235391842,
+   "leading_h1": "country identity",
+   "leading_path": "country identity",
+   "leading_after_season_h1": "unemployment by education",
+   "leading_after_season_path": "own unemployment history",
+   "cluster": "C",
+   "LTU plane": "with the panel",
+   "Informality": "with the panel"
+  },
+  {
+   "country": "CYP",
+   "group": "Europe",
+   "h1": 0.27730000000000016,
+   "h1_lstnet": 0.3595027777777777,
+   "path": 0.513609694963804,
+   "path_lstnet": 0.6486527777777779,
+   "season_share_h1": 33.1825625213856,
+   "leading_h1": "country identity",
+   "leading_path": "education composition",
+   "leading_after_season_h1": "education composition",
+   "leading_after_season_path": "education composition",
+   "cluster": "A",
+   "LTU plane": "with the panel",
+   "Beveridge": "with the panel",
+   "Goodwin": "with the panel"
+  },
+  {
+   "country": "CZE",
+   "group": "Europe",
+   "h1": 0.20755555555555552,
+   "h1_lstnet": 0.22933611111111107,
+   "path": 0.20792509646189428,
+   "path_lstnet": 0.2661157407407407,
+   "season_share_h1": 12.502456944361612,
+   "leading_h1": "own unemployment history",
+   "leading_path": "own unemployment history",
+   "leading_after_season_h1": "own unemployment history",
+   "leading_after_season_path": "own unemployment history",
+   "cluster": "A",
+   "LTU plane": "with the panel",
+   "Beveridge": "against",
+   "Goodwin": "with the panel"
+  },
+  {
+   "country": "DEU",
+   "group": "Europe",
+   "h1": 0.26148055555555544,
+   "h1_lstnet": 0.22315277777777778,
+   "path": 0.3447752239499931,
+   "path_lstnet": 0.33254351851851854,
+   "season_share_h1": 8.838119526226553,
+   "leading_h1": "own unemployment history",
+   "leading_path": "own unemployment history",
+   "leading_after_season_h1": "own unemployment history",
+   "leading_after_season_path": "own unemployment history",
+   "cluster": "A",
+   "LTU plane": "with the panel",
+   "Beveridge": "with the panel",
+   "Goodwin": "with the panel"
+  },
+  {
+   "country": "DOM",
+   "group": "Latin America",
+   "h1": 0.2913694444444446,
+   "h1_lstnet": 0.2777527777777777,
+   "path": 0.4614341248908528,
+   "path_lstnet": 0.4409648148148147,
+   "season_share_h1": 12.71149431075522,
+   "leading_h1": "own unemployment history",
+   "leading_path": "own unemployment history",
+   "leading_after_season_h1": "own unemployment history",
+   "leading_after_season_path": "own unemployment history",
+   "cluster": "A",
+   "LTU plane": "with the panel",
+   "Informality": "with the panel"
+  },
+  {
+   "country": "FIN",
+   "group": "Europe",
+   "h1": 0.3967249999999997,
+   "h1_lstnet": 0.5893138888888885,
+   "path": 0.8064785254834975,
+   "path_lstnet": 0.9050925925925922,
+   "season_share_h1": 63.5623845963974,
+   "leading_h1": "country identity",
+   "leading_path": "country identity",
+   "leading_after_season_h1": "education composition",
+   "leading_after_season_path": "education composition",
+   "cluster": "C",
+   "LTU plane": "with the panel",
+   "Beveridge": "with the panel",
+   "Goodwin": "with the panel"
+  },
+  {
+   "country": "GRC",
+   "group": "Europe",
+   "h1": 0.5965944444444448,
+   "h1_lstnet": 0.759113888888889,
+   "path": 0.5572300140405143,
+   "path_lstnet": 0.7217481481481482,
+   "season_share_h1": 25.45458595044647,
+   "leading_h1": "country identity",
+   "leading_path": "country identity",
+   "leading_after_season_h1": "unemployment by education",
+   "leading_after_season_path": "youth and prime-age unemployment",
+   "cluster": "C",
+   "LTU plane": "with the panel",
+   "Beveridge": "against",
+   "Goodwin": "with the panel"
+  },
+  {
+   "country": "HUN",
+   "group": "Europe",
+   "h1": 0.22688055555555542,
+   "h1_lstnet": 0.18211111111111108,
+   "path": 0.32761733243421276,
+   "path_lstnet": 0.2803953703703703,
+   "season_share_h1": 10.069735971550076,
+   "leading_h1": "own unemployment history",
+   "leading_path": "own unemployment history",
+   "leading_after_season_h1": "own unemployment history",
+   "leading_after_season_path": "own unemployment history",
+   "cluster": "A",
+   "LTU plane": "with the panel",
+   "Beveridge": "with the panel",
+   "Goodwin": "with the panel"
+  },
+  {
+   "country": "ITA",
+   "group": "Europe",
+   "h1": 0.3972749999999998,
+   "h1_lstnet": 0.47971388888888905,
+   "path": 0.6026354416506712,
+   "path_lstnet": 0.7166259259259262,
+   "season_share_h1": 36.82575563656421,
+   "leading_h1": "country identity",
+   "leading_path": "participation and employment",
+   "leading_after_season_h1": "participation and employment",
+   "leading_after_season_path": "participation and employment",
+   "cluster": "mixed",
+   "LTU plane": "with the panel",
+   "Beveridge": "with the panel",
+   "Goodwin": "with the panel"
+  },
+  {
+   "country": "LTU",
+   "group": "Europe",
+   "h1": 0.5761750000000001,
+   "h1_lstnet": 0.6857138888888888,
+   "path": 0.8052623192905274,
+   "path_lstnet": 0.9061749999999998,
+   "season_share_h1": 31.027333626849824,
+   "leading_h1": "country identity",
+   "leading_path": "education composition",
+   "leading_after_season_h1": "education composition",
+   "leading_after_season_path": "education composition",
+   "cluster": "C",
+   "LTU plane": "with the panel",
+   "Beveridge": "against",
+   "Goodwin": "with the panel"
+  },
+  {
+   "country": "MEX",
+   "group": "Latin America",
+   "h1": 0.20615555555555556,
+   "h1_lstnet": 0.19462499999999996,
+   "path": 0.25184788719067974,
+   "path_lstnet": 0.2697518518518518,
+   "season_share_h1": 32.5487222716501,
+   "leading_h1": "country identity",
+   "leading_path": "own unemployment history",
+   "leading_after_season_h1": "own unemployment history",
+   "leading_after_season_path": "own unemployment history",
+   "cluster": "A",
+   "LTU plane": "with the panel"
+  },
+  {
+   "country": "MKD",
+   "group": "Balkans",
+   "h1": 0.31088055555555566,
+   "h1_lstnet": 0.2943611111111113,
+   "path": 0.37579438375654034,
+   "path_lstnet": 0.2690027777777777,
+   "season_share_h1": 13.49717698591337,
+   "leading_h1": "own unemployment history",
+   "leading_path": "unemployment by education",
+   "leading_after_season_h1": "own unemployment history",
+   "leading_after_season_path": "unemployment by education",
+   "cluster": "C",
+   "Beveridge": "against",
+   "Informality": "with the panel"
+  },
+  {
+   "country": "MNE",
+   "group": "Balkans",
+   "h1": 0.5835500000000002,
+   "h1_lstnet": 0.6889472222222222,
+   "path": 0.7599929904739064,
+   "path_lstnet": 0.7756555555555555,
+   "season_share_h1": 16.33200468900308,
+   "leading_h1": "own unemployment history",
+   "leading_path": "youth and prime-age unemployment",
+   "leading_after_season_h1": "own unemployment history",
+   "leading_after_season_path": "youth and prime-age unemployment",
+   "cluster": "C",
+   "LTU plane": "against",
+   "Goodwin": "with the panel"
+  },
+  {
+   "country": "NLD",
+   "group": "Europe",
+   "h1": 0.1936972222222222,
+   "h1_lstnet": 0.3381583333333335,
+   "path": 0.3054985053395784,
+   "path_lstnet": 0.6488537037037037,
+   "season_share_h1": 4.732461019138277,
+   "leading_h1": "own unemployment history",
+   "leading_path": "own unemployment history",
+   "leading_after_season_h1": "own unemployment history",
+   "leading_after_season_path": "own unemployment history",
+   "cluster": "A",
+   "LTU plane": "with the panel",
+   "Beveridge": "with the panel",
+   "Goodwin": "with the panel"
+  },
+  {
+   "country": "NOR",
+   "group": "Europe",
+   "h1": 0.21658055555555553,
+   "h1_lstnet": 0.3430222222222222,
+   "path": 0.2925839749094512,
+   "path_lstnet": 0.4882851851851851,
+   "season_share_h1": 20.784596922080112,
+   "leading_h1": "own unemployment history",
+   "leading_path": "own unemployment history",
+   "leading_after_season_h1": "own unemployment history",
+   "leading_after_season_path": "own unemployment history",
+   "cluster": "A",
+   "LTU plane": "with the panel",
+   "Beveridge": "with the panel",
+   "Goodwin": "with the panel"
+  },
+  {
+   "country": "PER",
+   "group": "Latin America",
+   "h1": 0.4355916666666669,
+   "h1_lstnet": 0.6065166666666669,
+   "path": 0.3906537068855984,
+   "path_lstnet": 0.5381537037037041,
+   "season_share_h1": 39.46514985857872,
+   "leading_h1": "country identity",
+   "leading_path": "country identity",
+   "leading_after_season_h1": "own unemployment history",
+   "leading_after_season_path": "own unemployment history",
+   "cluster": "A"
+  },
+  {
+   "country": "POL",
+   "group": "Europe",
+   "h1": 0.2582416666666667,
+   "h1_lstnet": 0.28135833333333343,
+   "path": 0.3345475292696997,
+   "path_lstnet": 0.24204537037037038,
+   "season_share_h1": 15.30327976300279,
+   "leading_h1": "own unemployment history",
+   "leading_path": "own unemployment history",
+   "leading_after_season_h1": "own unemployment history",
+   "leading_after_season_path": "own unemployment history",
+   "cluster": "A",
+   "LTU plane": "with the panel",
+   "Beveridge": "against",
+   "Goodwin": "with the panel"
+  },
+  {
+   "country": "PRT",
+   "group": "Europe",
+   "h1": 0.2104611111111109,
+   "h1_lstnet": 0.3555444444444444,
+   "path": 0.23146451610713095,
+   "path_lstnet": 0.3811851851851852,
+   "season_share_h1": 23.9663644783589,
+   "leading_h1": "country identity",
+   "leading_path": "labour-market flows",
+   "leading_after_season_h1": "own unemployment history",
+   "leading_after_season_path": "labour-market flows",
+   "cluster": "A",
+   "LTU plane": "with the panel",
+   "Beveridge": "with the panel",
+   "Goodwin": "with the panel"
+  },
+  {
+   "country": "ROU",
+   "group": "Europe",
+   "h1": 0.3068027777777777,
+   "h1_lstnet": 0.2860361111111112,
+   "path": 0.494923896441857,
+   "path_lstnet": 0.45302685185185193,
+   "season_share_h1": 19.27052779256174,
+   "leading_h1": "own unemployment history",
+   "leading_path": "participation and employment",
+   "leading_after_season_h1": "own unemployment history",
+   "leading_after_season_path": "participation and employment",
+   "cluster": "A",
+   "LTU plane": "with the panel",
+   "Beveridge": "with the panel",
+   "Goodwin": "with the panel"
+  },
+  {
+   "country": "SRB",
+   "group": "Balkans",
+   "h1": 0.28907499999999975,
+   "h1_lstnet": 0.43343611111111113,
+   "path": 0.6293847852801835,
+   "path_lstnet": 0.7511138888888889,
+   "season_share_h1": 38.13703015147274,
+   "leading_h1": "country identity",
+   "leading_path": "country identity",
+   "leading_after_season_h1": "labour-market flows",
+   "leading_after_season_path": "labour-market flows",
+   "cluster": "C",
+   "LTU plane": "with the panel",
+   "Goodwin": "with the panel",
+   "Informality": "with the panel"
+  },
+  {
+   "country": "SVN",
+   "group": "Europe",
+   "h1": 0.495736111111111,
+   "h1_lstnet": 0.43243333333333345,
+   "path": 0.5953912152835614,
+   "path_lstnet": 0.6415120370370371,
+   "season_share_h1": 13.731263204610576,
+   "leading_h1": "own unemployment history",
+   "leading_path": "own unemployment history",
+   "leading_after_season_h1": "own unemployment history",
+   "leading_after_season_path": "own unemployment history",
+   "cluster": "A",
+   "LTU plane": "with the panel",
+   "Beveridge": "with the panel",
+   "Goodwin": "with the panel"
+  },
+  {
+   "country": "SWE",
+   "group": "Europe",
+   "h1": 0.3096888888888891,
+   "h1_lstnet": 0.41873611111111136,
+   "path": 0.6226609724157802,
+   "path_lstnet": 0.7100611111111113,
+   "season_share_h1": 53.16604066026254,
+   "leading_h1": "country identity",
+   "leading_path": "country identity",
+   "leading_after_season_h1": "education composition",
+   "leading_after_season_path": "education composition",
+   "cluster": "C",
+   "LTU plane": "with the panel",
+   "Beveridge": "with the panel",
+   "Goodwin": "with the panel"
+  },
+  {
+   "country": "TUR",
+   "group": "Europe",
+   "h1": 0.46870555555555554,
+   "h1_lstnet": 0.47098611111111116,
+   "path": 0.7502612815411005,
+   "path_lstnet": 0.8190185185185186,
+   "season_share_h1": 50.00928657769789,
+   "leading_h1": "country identity",
+   "leading_path": "country identity",
+   "leading_after_season_h1": "labour-market flows",
+   "leading_after_season_path": "labour-market flows",
+   "cluster": "C",
+   "LTU plane": "with the panel",
+   "Goodwin": "with the panel"
+  },
+  {
+   "country": "URY",
+   "group": "Latin America",
+   "h1": 0.33113055555555587,
+   "h1_lstnet": 0.3423250000000002,
+   "path": 0.4361074790904918,
+   "path_lstnet": 0.44615277777777795,
+   "season_share_h1": 25.902698668079047,
+   "leading_h1": "country identity",
+   "leading_path": "education composition",
+   "leading_after_season_h1": "unemployment by education",
+   "leading_after_season_path": "education composition",
+   "cluster": "A",
+   "LTU plane": "against",
+   "Informality": "with the panel"
+  }
+ ]
+}

@@ -1,0 +1,683 @@
+{
+ "protocol": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v18.md",
+ "protocol_sha256": "e371341058e126e82c4b3a45824c168492f1d5c6bd160040cb6db460b7b0d4c9",
+ "git": {
+  "target": {
+   "commit": "7b3da933c7b53bf3cd89977e30e6faccf7043ce5",
+   "dirty": [
+    "?? src/Unemployment_Forecast/horizon_errors.py"
+   ]
+  },
+  "workspace": {
+   "commit": "34808a0c97a9405332f4257ccc759e0f78f4878f",
+   "dirty": []
+  }
+ },
+ "groups": [
+  "own unemployment history",
+  "youth and prime-age unemployment",
+  "participation and employment",
+  "long-term unemployment share",
+  "education composition",
+  "unemployment by education",
+  "labour-market flows",
+  "regime flags (break, COVID)",
+  "country identity"
+ ],
+ "checks": [
+  [
+   "PSANH|801",
+   "0.0",
+   "6.8833827526759706e-15"
+  ],
+  [
+   "LSTNet|801",
+   "4.995079040526207e-05",
+   "2.6645352591003757e-15"
+  ],
+  [
+   "PSANH|802",
+   "0.0",
+   "7.105427357601002e-15"
+  ],
+  [
+   "LSTNet|802",
+   "4.9963212013004465e-05",
+   "1.5543122344752192e-15"
+  ],
+  [
+   "PSANH|803",
+   "0.0",
+   "5.329070518200751e-15"
+  ],
+  [
+   "LSTNet|803",
+   "4.998102188125131e-05",
+   "2.6645352591003757e-15"
+  ],
+  [
+   "Ridge|0",
+   "4.997706628984133e-05",
+   "6.217248937900877e-15"
+  ],
+  [
+   "Gradient boosting|0",
+   "4.988057726773576e-05",
+   "2.4424906541753444e-15"
+  ],
+  [
+   "PSANH|801",
+   "0.0",
+   "4.440892098500626e-15"
+  ],
+  [
+   "LSTNet|801",
+   "4.96408462522524e-05",
+   "1.2212453270876722e-15"
+  ],
+  [
+   "PSANH|802",
+   "0.0",
+   "3.9968028886505635e-15"
+  ],
+  [
+   "LSTNet|802",
+   "4.972248077272923e-05",
+   "7.077671781985373e-16"
+  ],
+  [
+   "PSANH|803",
+   "0.0",
+   "4.218847493575595e-15"
+  ],
+  [
+   "LSTNet|803",
+   "4.9502658844957637e-05",
+   "1.1102230246251565e-15"
+  ],
+  [
+   "Ridge|0",
+   "4.992065975351068e-05",
+   "2.6645352591003757e-15"
+  ],
+  [
+   "Gradient boosting|0",
+   "4.992717981933126e-05",
+   "2.0539125955565396e-15"
+  ],
+  [
+   "PSANH|801",
+   "0.0",
+   "3.774758283725532e-15"
+  ],
+  [
+   "LSTNet|801",
+   "4.992122650016029e-05",
+   "1.1102230246251565e-15"
+  ],
+  [
+   "PSANH|802",
+   "0.0",
+   "3.3306690738754696e-15"
+  ],
+  [
+   "LSTNet|802",
+   "4.995756149295261e-05",
+   "3.552713678800501e-15"
+  ],
+  [
+   "PSANH|803",
+   "0.0",
+   "4.440892098500626e-15"
+  ],
+  [
+   "LSTNet|803",
+   "4.998769760167221e-05",
+   "1.3322676295501878e-15"
+  ],
+  [
+   "Ridge|0",
+   "4.991392380482296e-05",
+   "3.552713678800501e-15"
+  ],
+  [
+   "Gradient boosting|0",
+   "4.980208013893872e-05",
+   "1.4432899320127035e-15"
+  ]
+ ],
+ "h1": {
+  "forecasters": {
+   "PSANH": {
+    "cells": 336,
+    "deletion": {
+     "1": {
+      "top": 0.35374892486022813,
+      "other": 0.062290413361985146,
+      "ratio": 5.6790267678030135,
+      "interval": [
+       4.887716703009976,
+       6.669740920324664
+      ]
+     },
+     "2": {
+      "top": 0.3281497150689127,
+      "other": 0.1511301344336864,
+      "ratio": 2.171305651904252,
+      "interval": [
+       1.9331577908728264,
+       2.4361969883348356
+      ]
+     },
+     "3": {
+      "top": 0.32526226055675317,
+      "other": 0.2003468018602383,
+      "ratio": 1.6234961453672505,
+      "interval": [
+       1.4641835965594745,
+       1.7888834832121254
+      ]
+     }
+    },
+    "share": {
+     "own unemployment history": 21.56,
+     "youth and prime-age unemployment": 9.97,
+     "participation and employment": 6.02,
+     "long-term unemployment share": 3.46,
+     "education composition": 9.68,
+     "unemployment by education": 12.04,
+     "labour-market flows": 7.61,
+     "regime flags (break, COVID)": 0.49,
+     "country identity": 29.17
+    },
+    "seeds": {
+     "cosine_per_forecast": 0.25310071922940125,
+     "spearman_of_panel_shares": 0.8666666666666666
+    }
+   },
+   "LSTNet": {
+    "cells": 336,
+    "deletion": {
+     "1": {
+      "top": 0.2410658066242283,
+      "other": 0.06998889473459077,
+      "ratio": 3.4443436710693733,
+      "interval": [
+       3.1719123302292886,
+       3.7724727293439275
+      ]
+     },
+     "2": {
+      "top": 0.27876719893769375,
+      "other": 0.14093391856346532,
+      "ratio": 1.9779993473477386,
+      "interval": [
+       1.834669080254702,
+       2.1351348834100143
+      ]
+     },
+     "3": {
+      "top": 0.30020129260060097,
+      "other": 0.18353813404125546,
+      "ratio": 1.635634437326916,
+      "interval": [
+       1.533602707380496,
+       1.743947953569319
+      ]
+     }
+    },
+    "share": {
+     "own unemployment history": 14.51,
+     "youth and prime-age unemployment": 16.36,
+     "participation and employment": 10.97,
+     "long-term unemployment share": 10.28,
+     "education composition": 10.35,
+     "unemployment by education": 16.52,
+     "labour-market flows": 18.85,
+     "regime flags (break, COVID)": 2.16,
+     "country identity": 0.0
+    },
+    "seeds": {
+     "cosine_per_forecast": 0.28709228226943356,
+     "spearman_of_panel_shares": 0.7277777777777777
+    }
+   },
+   "Ridge": {
+    "cells": 336,
+    "deletion": {
+     "1": {
+      "top": 0.13256959031482143,
+      "other": 0.023944357450233593,
+      "ratio": 5.536569130758952,
+      "interval": [
+       5.219271232923007,
+       5.84659200649637
+      ]
+     },
+     "2": {
+      "top": 0.15190882916743828,
+      "other": 0.06001106679126039,
+      "ratio": 2.531346921324206,
+      "interval": [
+       2.3105392099354125,
+       2.7575791438421273
+      ]
+     },
+     "3": {
+      "top": 0.16637833867035173,
+      "other": 0.08364787914461914,
+      "ratio": 1.989032362466711,
+      "interval": [
+       1.8571094050014678,
+       2.1165608658410675
+      ]
+     }
+    },
+    "share": {
+     "own unemployment history": 5.88,
+     "youth and prime-age unemployment": 20.09,
+     "participation and employment": 5.65,
+     "long-term unemployment share": 7.34,
+     "education composition": 10.64,
+     "unemployment by education": 26.13,
+     "labour-market flows": 23.14,
+     "regime flags (break, COVID)": 0.5,
+     "country identity": 0.64
+    }
+   },
+   "Gradient boosting": {
+    "cells": 336,
+    "deletion": {
+     "1": {
+      "top": 0.3033931493649826,
+      "other": 0.06684577049636699,
+      "ratio": 4.538703752116549,
+      "interval": [
+       4.157860350022823,
+       4.960472074110173
+      ]
+     },
+     "2": {
+      "top": 0.31486644888707893,
+      "other": 0.14918408440508044,
+      "ratio": 2.1105900816612593,
+      "interval": [
+       1.8926975325819628,
+       2.33609030940703
+      ]
+     },
+     "3": {
+      "top": 0.3137172327700029,
+      "other": 0.19587866126318426,
+      "ratio": 1.6015896307790756,
+      "interval": [
+       1.41786590789917,
+       1.78522777230123
+      ]
+     }
+    },
+    "share": {
+     "own unemployment history": 16.23,
+     "youth and prime-age unemployment": 15.56,
+     "participation and employment": 11.7,
+     "long-term unemployment share": 16.35,
+     "education composition": 11.51,
+     "unemployment by education": 15.11,
+     "labour-market flows": 11.42,
+     "regime flags (break, COVID)": 0.12,
+     "country identity": 2.01
+    }
+   }
+  },
+  "tests": [
+   {
+    "forecaster": "LSTNet",
+    "k": 1,
+    "median_ratio": 1.5037449008543697,
+    "higher": 24,
+    "economies": 28,
+    "wilcoxon": 1.259148120880127e-06,
+    "wilcoxon_holm": 1.1332333087921143e-05
+   },
+   {
+    "forecaster": "LSTNet",
+    "k": 2,
+    "median_ratio": 1.054765505736842,
+    "higher": 15,
+    "economies": 28,
+    "wilcoxon": 0.4117337390780449,
+    "wilcoxon_holm": 1.0
+   },
+   {
+    "forecaster": "LSTNet",
+    "k": 3,
+    "median_ratio": 0.9797578246238435,
+    "higher": 13,
+    "economies": 28,
+    "wilcoxon": 0.4514767527580261,
+    "wilcoxon_holm": 1.0
+   },
+   {
+    "forecaster": "Ridge",
+    "k": 1,
+    "median_ratio": 0.9573130332623481,
+    "higher": 12,
+    "economies": 28,
+    "wilcoxon": 0.7113664001226425,
+    "wilcoxon_holm": 1.0
+   },
+   {
+    "forecaster": "Ridge",
+    "k": 2,
+    "median_ratio": 0.8489761974127076,
+    "higher": 6,
+    "economies": 28,
+    "wilcoxon": 0.003160528838634491,
+    "wilcoxon_holm": 0.022123701870441437
+   },
+   {
+    "forecaster": "Ridge",
+    "k": 3,
+    "median_ratio": 0.8155024173207976,
+    "higher": 4,
+    "economies": 28,
+    "wilcoxon": 2.0518898963928223e-05,
+    "wilcoxon_holm": 0.00016415119171142578
+   },
+   {
+    "forecaster": "Gradient boosting",
+    "k": 1,
+    "median_ratio": 1.2335858095697005,
+    "higher": 17,
+    "economies": 28,
+    "wilcoxon": 0.0379299521446228,
+    "wilcoxon_holm": 0.22757971286773682
+   },
+   {
+    "forecaster": "Gradient boosting",
+    "k": 2,
+    "median_ratio": 1.074342301168485,
+    "higher": 17,
+    "economies": 28,
+    "wilcoxon": 0.6947018131613731,
+    "wilcoxon_holm": 1.0
+   },
+   {
+    "forecaster": "Gradient boosting",
+    "k": 3,
+    "median_ratio": 1.0206175636755872,
+    "higher": 17,
+    "economies": 28,
+    "wilcoxon": 0.5369088649749756,
+    "wilcoxon_holm": 1.0
+   }
+  ]
+ },
+ "path": {
+  "forecasters": {
+   "PSANH": {
+    "cells": 252,
+    "deletion": {
+     "1": {
+      "top": 0.3584808906603102,
+      "other": 0.10020481015755899,
+      "ratio": 3.5774818603682377,
+      "interval": [
+       3.20364635964034,
+       3.9885680905232435
+      ]
+     },
+     "2": {
+      "top": 0.3757150684438385,
+      "other": 0.20487928517501441,
+      "ratio": 1.8338362910769175,
+      "interval": [
+       1.6476109535032204,
+       2.0317435299610733
+      ]
+     },
+     "3": {
+      "top": 0.4052386423055496,
+      "other": 0.26844595540256067,
+      "ratio": 1.509572538345214,
+      "interval": [
+       1.3593071567611246,
+       1.6695208424749204
+      ]
+     }
+    },
+    "share": {
+     "own unemployment history": 17.95,
+     "youth and prime-age unemployment": 8.82,
+     "participation and employment": 8.7,
+     "long-term unemployment share": 6.13,
+     "education composition": 15.18,
+     "unemployment by education": 14.25,
+     "labour-market flows": 10.02,
+     "regime flags (break, COVID)": 1.07,
+     "country identity": 17.88
+    },
+    "seeds": {
+     "cosine_per_forecast": 0.44006267387536563,
+     "spearman_of_panel_shares": 0.8444444444444444
+    }
+   },
+   "LSTNet": {
+    "cells": 252,
+    "deletion": {
+     "1": {
+      "top": 0.3876781997953975,
+      "other": 0.12497201059012836,
+      "ratio": 3.1021202104755172,
+      "interval": [
+       2.821296157977867,
+       3.4179429611567573
+      ]
+     },
+     "2": {
+      "top": 0.4483419193158779,
+      "other": 0.24316392979737392,
+      "ratio": 1.843784642276002,
+      "interval": [
+       1.6922448710215123,
+       1.999832409509469
+      ]
+     },
+     "3": {
+      "top": 0.45989791424877235,
+      "other": 0.31259248003209045,
+      "ratio": 1.4712379331759986,
+      "interval": [
+       1.3623290354095532,
+       1.5730063607767408
+      ]
+     }
+    },
+    "share": {
+     "own unemployment history": 17.93,
+     "youth and prime-age unemployment": 12.09,
+     "participation and employment": 11.27,
+     "long-term unemployment share": 11.21,
+     "education composition": 12.37,
+     "unemployment by education": 16.76,
+     "labour-market flows": 16.95,
+     "regime flags (break, COVID)": 1.43,
+     "country identity": 0.0
+    },
+    "seeds": {
+     "cosine_per_forecast": 0.4136610596266174,
+     "spearman_of_panel_shares": 0.8555555555555555
+    }
+   },
+   "Ridge": {
+    "cells": 252,
+    "deletion": {
+     "1": {
+      "top": 0.18494001923790415,
+      "other": 0.0413148661145198,
+      "ratio": 4.476355283961778,
+      "interval": [
+       4.187501539397061,
+       4.783042484254875
+      ]
+     },
+     "2": {
+      "top": 0.2061539258931122,
+      "other": 0.09238335573404961,
+      "ratio": 2.2315050612210046,
+      "interval": [
+       2.0507238013574796,
+       2.4206795755901434
+      ]
+     },
+     "3": {
+      "top": 0.22857774222909633,
+      "other": 0.12468099617716584,
+      "ratio": 1.8333005769724369,
+      "interval": [
+       1.7164023880887065,
+       1.9464310197524115
+      ]
+     }
+    },
+    "share": {
+     "own unemployment history": 10.65,
+     "youth and prime-age unemployment": 16.3,
+     "participation and employment": 8.86,
+     "long-term unemployment share": 6.33,
+     "education composition": 10.68,
+     "unemployment by education": 27.35,
+     "labour-market flows": 18.88,
+     "regime flags (break, COVID)": 0.41,
+     "country identity": 0.55
+    }
+   },
+   "Gradient boosting": {
+    "cells": 252,
+    "deletion": {
+     "1": {
+      "top": 0.3853154843488584,
+      "other": 0.10122380033902412,
+      "ratio": 3.8065700265978886,
+      "interval": [
+       3.3985200135233784,
+       4.230604864640711
+      ]
+     },
+     "2": {
+      "top": 0.5066095189855832,
+      "other": 0.21317763694115308,
+      "ratio": 2.3764665292984315,
+      "interval": [
+       2.1572829067152473,
+       2.5686319483916336
+      ]
+     },
+     "3": {
+      "top": 0.5389886232065091,
+      "other": 0.28667641779348196,
+      "ratio": 1.8801289180151177,
+      "interval": [
+       1.7081918301591346,
+       2.0387819243297063
+      ]
+     }
+    },
+    "share": {
+     "own unemployment history": 18.03,
+     "youth and prime-age unemployment": 12.89,
+     "participation and employment": 9.39,
+     "long-term unemployment share": 10.69,
+     "education composition": 10.01,
+     "unemployment by education": 20.32,
+     "labour-market flows": 12.7,
+     "regime flags (break, COVID)": 0.08,
+     "country identity": 5.88
+    }
+   }
+  },
+  "tests": [
+   {
+    "forecaster": "LSTNet",
+    "k": 1,
+    "median_ratio": 1.1443555443673614,
+    "higher": 18,
+    "economies": 28,
+    "wilcoxon": 0.06981273740530014,
+    "wilcoxon_holm": 0.27925094962120056
+   },
+   {
+    "forecaster": "LSTNet",
+    "k": 2,
+    "median_ratio": 0.9282969149832747,
+    "higher": 11,
+    "economies": 28,
+    "wilcoxon": 0.7450922578573227,
+    "wilcoxon_holm": 1.0
+   },
+   {
+    "forecaster": "LSTNet",
+    "k": 3,
+    "median_ratio": 0.981669739440296,
+    "higher": 14,
+    "economies": 28,
+    "wilcoxon": 0.6781789660453796,
+    "wilcoxon_holm": 1.0
+   },
+   {
+    "forecaster": "Ridge",
+    "k": 1,
+    "median_ratio": 0.7999889551886397,
+    "higher": 8,
+    "economies": 28,
+    "wilcoxon": 0.0024397894740104675,
+    "wilcoxon_holm": 0.012198947370052338
+   },
+   {
+    "forecaster": "Ridge",
+    "k": 2,
+    "median_ratio": 0.8720247572571106,
+    "higher": 6,
+    "economies": 28,
+    "wilcoxon": 0.0008751451969146729,
+    "wilcoxon_holm": 0.00572967529296875
+   },
+   {
+    "forecaster": "Ridge",
+    "k": 3,
+    "median_ratio": 0.8199230266116836,
+    "higher": 7,
+    "economies": 28,
+    "wilcoxon": 0.0007162094116210938,
+    "wilcoxon_holm": 0.00572967529296875
+   },
+   {
+    "forecaster": "Gradient boosting",
+    "k": 1,
+    "median_ratio": 1.0091665983329838,
+    "higher": 14,
+    "economies": 28,
+    "wilcoxon": 0.6295278295874596,
+    "wilcoxon_holm": 1.0
+   },
+   {
+    "forecaster": "Gradient boosting",
+    "k": 2,
+    "median_ratio": 0.7118492410016688,
+    "higher": 8,
+    "economies": 28,
+    "wilcoxon": 0.0001353248953819275,
+    "wilcoxon_holm": 0.0012179240584373474
+   },
+   {
+    "forecaster": "Gradient boosting",
+    "k": 3,
+    "median_ratio": 0.7788403875181431,
+    "higher": 7,
+    "economies": 28,
+    "wilcoxon": 0.0007162094116210938,
+    "wilcoxon_holm": 0.00572967529296875
+   }
+  ]
+ }
+}
