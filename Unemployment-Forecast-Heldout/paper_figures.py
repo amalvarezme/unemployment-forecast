@@ -143,7 +143,7 @@ def fig_examples():
             ax.get_legend().remove()
         low = max((lo + hi) / 2 - span / 2, 0.)
         ax.set_ylim(low, low + span)
-    fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 0.0))
+    fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 0.0), borderpad=0.1)
     fig.tight_layout()
     save(fig, "rd-examples")
 
@@ -486,7 +486,7 @@ def fig_ulbiplot():
                         arrowprops=dict(arrowstyle="-", color="0.6", lw=0.5, shrinkA=1, shrinkB=2,
                                         relpos=(1.0, 0.5) if side < 0 else (0.0, 0.5)))
     pad = 3.0 * float(np.ptp(coords[:, 0]))
-    ax.set_xlim(left - pad / 2 - 6, right + pad / 2 + 6)
+    ax.set_xlim(left - 0.17 * pad, right + pad / 2 + 6)     # the left names are shorter
     ax.set_ylim(coords[:, 1].min() - 3.5, coords[:, 1].max() + 0.2)
     ax, whole = axes[1], adopted()["biplot"]
     for j, g in enumerate(("Europe", "Balkans", "Latin America")):
