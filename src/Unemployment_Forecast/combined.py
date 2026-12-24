@@ -234,8 +234,13 @@ def report() -> dict:
     out["residual"] = max(float(f["z"]["residual"]) for f in folds)
     fresh = load(F.FRESH)
     e = np.abs(fresh["combined"] - fresh["y"])
-    out["fresh"] = {h: dict(n=int(np.isfinite(e[:, h - 1]).sum()), error=float(np.nanmean(e[:, h - 1]))) for h in (1, 2, 3)}
-    out["fresh_stored"] = C.fresh()
+    mine = {(*k, h): float(e[i, h - 1]) for i, k in enumerate(fresh["keys"]) for h in (1, 2, 3) if np.isfinite(e[i, h - 1])}
+    out["fresh"] = {}
+    for h in (1, 2, 3):                               # the stored forecasts of these origins, on the same cells
+        err = {COMBINED: mine, **C.fresh_errors()}
+        keys = set.intersection(*[{k for k in err[m] if k[2] == h} for m in (COMBINED, *names)])
+        out["fresh"][h] = dict(n=len(keys), of=sum(k[2] == h for k in mine),
+                               error={m: float(np.mean([err[m][k] for k in keys])) for m in (COMBINED, *names)})
     folder = H.RESULTS / "e30"
     (folder / "summary.json").write_text(json.dumps(dict(protocol=PROTOCOL_FILE.name, protocol_sha256=H.sha256(PROTOCOL_FILE),
                                                          git=H.git_state(), **out), indent=1) + "\n")

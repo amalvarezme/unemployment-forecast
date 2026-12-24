@@ -147,8 +147,8 @@ def view(errors: dict) -> dict:
                 friedman=friedman({m: errors[m] for m in RANKED}), tests=tests)
 
 
-def fresh() -> dict:
-    """Errors on 2026 Q1 to Q3 by horizon, without a test, on the cells every forecaster covers."""
+def fresh_errors() -> dict:
+    """{forecaster: {(country, origin, h): absolute error}} on the targets of 2026 Q1 to Q3."""
     labels = {"Hybrid without GDP": PSANH, "Pooled LSTNet without GDP": "LSTNet", "Local linear": "Local linear",
               "Ridge with country seasonal effects without GDP": "Ridge", "Seasonal naive": "Seasonal naive", "Persistence": "Persistence"}
     err = defaultdict(dict)
@@ -161,7 +161,12 @@ def fresh() -> dict:
             for h, f in by.items():
                 if (c, o, h) in y:
                     err[m][c, o, h] = abs(f - y[c, o, h])
-    out = {}
+    return err
+
+
+def fresh() -> dict:
+    """Errors on 2026 Q1 to Q3 by horizon, without a test, on the cells every forecaster covers."""
+    err, out = fresh_errors(), {}
     for h in (1, 2, 3):
         keys = set.intersection(*[{k for k in err[m] if k[2] == h} for m in ORDER])
         out[h] = dict(n=len(keys), error={m: float(np.mean([err[m][k] for k in keys])) for m in ORDER})
