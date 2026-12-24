@@ -1,0 +1,28 @@
+{
+ "fold": 2023,
+ "boosting": {
+  "learning_rate": 0.05,
+  "max_iter": 200,
+  "min_samples_leaf": 20,
+  "random_state": 0
+ },
+ "epochs": {
+  "801": 136,
+  "802": 55,
+  "803": 54
+ },
+ "git": {
+  "target": {
+   "commit": "b29658236d7cdc4a7178dc8671d08352fca4fa1c",
+   "dirty": []
+  },
+  "workspace": {
+   "commit": "34808a0c97a9405332f4257ccc759e0f78f4878f",
+   "dirty": []
+  }
+ },
+ "module": "125aa4000613f9e883df5133dca5c25c5dedfab42915293f950b025dda62252e",
+ "protocol": "experiments-retrospective-unemployment-forecasting-and-selective-shapley-v18.md",
+ "protocol_sha256": "e371341058e126e82c4b3a45824c168492f1d5c6bd160040cb6db460b7b0d4c9",
+ "finished_utc": "2026-12-24T16:21:12.351829+00:00"
+}
