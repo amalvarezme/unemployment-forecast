@@ -345,7 +345,7 @@
     "Results/e21/tables/e21.md"
    ],
    "verdict": "not_supported",
-   "rationale": "The upper bound is above zero, so H15 is not supported. Three quarters and 73 cells: this is not evidence of equality, and the model with GDP stays the reported model without being chosen by its error. Earlier studies of other forecasters had already scored the same 59 economy-quarters of 2026."
+   "rationale": "The upper bound is above zero, so H15 is not supported. Three quarters and 73 cells: this is not evidence of equality. v16 kept the model with GDP as the reported one whatever this outcome; v17 withdrew that clause after the outcome was seen, and the reported model is the hybrid without GDP. Earlier studies of other forecasters had already scored the same 59 economy-quarters of 2026."
   },
   {
    "id": "H14",
