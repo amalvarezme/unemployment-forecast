@@ -299,21 +299,27 @@ def channel_rules(ax, names):
             ax.axhline(r - 0.5, color="white", linewidth=1.6)
 
 
+JOINED = [("the two rate groups together", "Unemployment, participation,\nemployment rates"), ("country identity", "Country level, season"),
+          ("unemployment by education", "Unemployment by education"), ("education composition", "Education shares"),
+          ("youth and prime-age unemployment", "Youth and prime-age"), ("long-term unemployment share", "Long-term share"),
+          ("labour-market flows", "Worker flows"), ("regime flags (break, COVID)", "Regime flags")]
+
+
 def fig_shares():
-    a = adopted()["attribution"]
-    d = dict(a["shares"], groups=a["names"])
-    order, names = channel_rows(d["groups"])
-    w, h = style(1.0, 0.58)
+    d = js(RESULTS / "e31" / "halves.json")
+    order = [d["joined_names"].index(k) for k, _ in JOINED]
+    w, h = style(1.0, 0.52)
     fig, axes = plt.subplots(1, 4, figsize=(w, h), sharey=True)
-    for i, (ax, g) in enumerate(zip(axes, ("Europe", "Balkans", "Pacific Alliance", "Other Latin America"))):
-        rows = [d[g][k] for k in order]
-        heatmap_plot(ax, rows, x_labels=["h1", "h2", "h3", "h4"], y_labels=names if i == 0 else None, colorbar=False)
+    top = max(v for g in GROUP_LABEL for row in d["joined_shares"][g] for v in row)
+    for i, (ax, g) in enumerate(zip(axes, GROUP_LABEL)):
+        rows = [d["joined_shares"][g][k] for k in order]
+        heatmap_plot(ax, rows, x_labels=["h1", "h2", "h3", "h4"], y_labels=[n for _, n in JOINED] if i == 0 else None, colorbar=False)
+        ax.images[0].set_clim(0, top)
         ax.set_xlabel(f"({'abcd'[i]}) " + GROUP_LABEL[g])
-        channel_rules(ax, d["groups"])
         for r, row in enumerate(rows):
             for q, v in enumerate(row):
-                ax.text(q, r, f"{v:.0f}", ha="center", va="center", color="black" if v > 14 else "white")
-    fig.colorbar(ax.images[0], ax=list(axes), pad=0.02, fraction=0.05, label="Share of absolute attribution (%)")
+                ax.text(q, r, f"{v:.0f}", ha="center", va="center", color="black" if v > top * .5 else "white")
+    fig.colorbar(axes[-1].images[0], ax=list(axes), pad=0.02, fraction=0.05, label="Share of absolute attribution (%)")
     save(fig, "rd-shares")
 
 
@@ -420,10 +426,9 @@ def plain(name):
 
 
 def fig_ulbiplot():
-    d = adopted()["biplot"]
+    d = js(RESULTS / "e31" / "halves.json")["network_biplot"]       # the network's half; panel (b): the average
     coords = np.array(d["coords"])
     grp = np.array(d["group"])
-    miss = np.array(d["tr3"])
     cols = palette()
     small = 8
     w, h = style(1.0, 0.72)
@@ -483,23 +488,19 @@ def fig_ulbiplot():
     pad = 3.0 * float(np.ptp(coords[:, 0]))
     ax.set_xlim(left - pad / 2 - 6, right + pad / 2 + 6)
     ax.set_ylim(coords[:, 1].min() - 3.5, coords[:, 1].max() + 0.2)
-    ax = axes[1]
-    ax.scatter(coords[miss == "not applicable", 0], coords[miss == "not applicable", 1], s=7, color="0.85",
-               linewidths=0, label="Outside Europe")
-    ax.scatter(coords[miss == "covered", 0], coords[miss == "covered", 1], s=7, color=cols[0], linewidths=0,
-               label="European path inside the 90% intervals")
-    ax.scatter(coords[miss == "missed", 0], coords[miss == "missed", 1], s=22, color="#d62728", marker="x",
-               linewidths=1.0, label="European path missed by the 90% intervals")
-    ax.set_xlabel("(b) The same layout,\nEuropean paths")
+    ax, whole = axes[1], adopted()["biplot"]
+    for j, g in enumerate(("Europe", "Balkans", "Latin America")):
+        m = np.array(whole["group"]) == g
+        ax.scatter(*np.array(whole["coords"])[m].T, s=7, color=cols[j], linewidths=0)
+    ax.set_xlabel("(b) The whole of PSANH,\nits seasonal model included")
     for a in axes:
         a.set_xticks([])
         a.set_yticks([])
         for spine in a.spines.values():
             spine.set_visible(False)       # UMAP has no scale, and the margin names would cross a frame
-    axes[0].set_xlabel("(a) The 252 trajectories by group of economies\n(first UMAP axis across, second up)")
+    axes[0].set_xlabel("(a) PSANH's network: clusters A to C and the inputs that\nlead each one (first UMAP axis across, second up)")
     h0, l0 = axes[0].get_legend_handles_labels()
-    h1, l1 = axes[1].get_legend_handles_labels()
-    fig.legend(h0 + h1, l0 + l1, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 0.0),
+    fig.legend(h0, l0, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 0.0),
                handletextpad=0.2, columnspacing=1.0, markerscale=1.5)
     fig.tight_layout()
     save(fig, "rd-ulbiplot")

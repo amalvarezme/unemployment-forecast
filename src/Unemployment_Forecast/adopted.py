@@ -3,7 +3,7 @@
 Nothing here can change the model, its weight or its intervals. The errors that set an interval issued at origin o are
 those of targets dated o or earlier, from fold 2012 on.
 
-Usage: python -m Unemployment_Forecast.adopted early YEAR | levels YEAR | report
+Usage: python -m Unemployment_Forecast.adopted early YEAR | levels YEAR | report | halves
 """
 from __future__ import annotations
 
@@ -315,6 +315,60 @@ def example_reading(intervals: dict, group: dict) -> dict:
     return out
 
 
+# ---------------------------------------------------------------- after the report: what each half attributes
+
+def halves() -> dict:
+    """Not declared in v21; added after the report. Splits the attribution of the average into its two halves. The
+    seasonal model answers only to the unemployment history and to participation with employment, whose contributions
+    offset each other, so the shares are also read with those two groups taken together."""
+    require_protocol()
+    group, a = dict(R.groups()), attributions()
+    names, label = a["names"], np.array([group[k[0]] for k in a["keys"]])
+    own, work = names.index(B.OWN), names.index(B.WORK)
+    ns = H.pipeline(B.F.cutoff_of(H.FOLDS[-1]))
+    panel = ns.m.load()
+    sar = np.zeros((len(a["keys"]), len(names), 4))
+    for i, k in enumerate(a["keys"]):
+        v = B.sarima_values(B.F.country_series(panel, *k), k[1])
+        if v is not None:
+            sar[i, own] = ((v[True, False] - v[False, False]) + (v[True, True] - v[False, True])) / 4
+            sar[i, work] = ((v[False, True] - v[False, False]) + (v[True, True] - v[True, False])) / 4
+    has = np.abs(sar).sum((1, 2)) > 0
+    phi, net = a["phi"], {s: p - sar for s, p in a["phi"].items()}
+    seen, rest = np.isfinite(a["y"]), [j for j in range(len(names)) if j not in (own, work)]
+
+    def shares(size, m):
+        t = np.array([[size[m[:, h], j, h].mean() for h in range(4)] for j in range(size.shape[1])])
+        return (100 * t / t.sum(0)).tolist()
+
+    size = lambda p: np.mean([np.abs(x) for x in p.values()], 0)
+    joined = {s: np.concatenate([p[:, rest], p[:, [own, work]].sum(1, keepdims=True)], 1) for s, p in phi.items()}
+    mean = np.mean(list(phi.values()), 0)
+    out = dict(origins=len(has), with_seasonal_model=int(has.sum()), names=names, joined_names=[names[j] for j in rest] + ["the two rate groups together"],
+               network_shares={}, joined_shares={}, size_pp={})
+    for g in ("all", *sorted(set(label))):
+        r = (label == g) | (g == "all")
+        out["network_shares"][g], out["joined_shares"][g] = shares(size(net), seen & r[:, None]), shares(size(joined), seen & r[:, None])
+        q = r & has & seen[:, 0]
+        out["size_pp"][g] = dict(own=float(np.abs(mean[q, own, 0]).mean()), work=float(np.abs(mean[q, work, 0]).mean()),
+                                 together=float(np.abs(mean[q, own, 0] + mean[q, work, 0]).mean()),
+                                 opposite_sign=float((np.sign(mean[q, own, 0]) != np.sign(mean[q, work, 0])).mean()))
+    for v, hs in (("h1", 1), ("path", 4)):
+        rows = seen[:, :hs].all(1)
+        out[f"network_seed_cosine_{v}"] = float(np.mean([
+            ((x * y).sum(1) / np.linalg.norm(x, axis=1) / np.linalg.norm(y, axis=1)).mean()
+            for x, y in (tuple(net[s][rows][:, :, :hs].reshape(rows.sum(), -1) for s in pair) for pair in itertools.combinations(T.SEEDS, 2))]))
+    size_net = size(net)
+    inside = json.loads((OUT / "summary.json").read_text())["intervals"][PSANH]["inside"]
+    out["network_biplot"] = biplot_reading(dict(a, phi=net), inside)
+    out["economies"] = {c: names[int(np.argmax(np.mean([size_net[i, :, h] for i, k in enumerate(a["keys"]) for h in range(4)
+                                                          if k[0] == c and seen[i, h]], 0) * (np.arange(len(names)) != names.index("country identity"))))]
+                        for c in sorted(group)}
+    out["economies_joined"] = {c: float(np.mean([np.abs(mean[i, own] + mean[i, work]).mean() for i, k in enumerate(a["keys"]) if k[0] == c])) for c in sorted(group)}
+    (OUT / "halves.json").write_text(json.dumps(dict(declared=False, note=" ".join(halves.__doc__.split()), git=H.git_state(), **out), indent=1) + "\n")
+    return out
+
+
 def report() -> dict:
     require_protocol()
     group, a = dict(R.groups()), attributions()
@@ -328,8 +382,8 @@ def report() -> dict:
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["report"]:
-        report()
+    if sys.argv[1:] in (["report"], ["halves"]):
+        dict(report=report, halves=halves)[sys.argv[1]]()
     elif sys.argv[1:2] in (["early"], ["levels"]) and len(sys.argv) == 3:
         print(json.dumps(dict(early=early, levels=levels)[sys.argv[1]](int(sys.argv[2]))))
     else:
